@@ -1,0 +1,77 @@
+{
+ "answer": "Jun",
+ "answer_type": "label",
+ "factors": {
+  "chart": "line",
+  "gridlines": false,
+  "markers": false,
+  "points": 6,
+  "question": "peak",
+  "series": 4
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "line-peak",
+ "options": [
+  "Jan",
+  "Feb",
+  "Mar",
+  "Apr",
+  "May",
+  "Jun"
+ ],
+ "prompt": "In which month is the line for series Alpha at its highest?\nOptions: Jan, Feb, Mar, Apr, May, Jun\nAnswer with only one of the options given, and nothing else.",
+ "question": "In which month is the line for series Alpha at its highest?",
+ "seed": 186060613326314,
+ "source": {
+  "chart": "line",
+  "series": {
+   "Alpha": [
+    64,
+    45,
+    38,
+    45,
+    69,
+    78
+   ],
+   "Bravo": [
+    34,
+    54,
+    78,
+    21,
+    67,
+    32
+   ],
+   "Cedar": [
+    60,
+    85,
+    22,
+    57,
+    30,
+    30
+   ],
+   "Dune": [
+    20,
+    10,
+    80,
+    47,
+    40,
+    54
+   ]
+  },
+  "x": [
+   "Jan",
+   "Feb",
+   "Mar",
+   "Apr",
+   "May",
+   "Jun"
+  ]
+ },
+ "spec": {
+  "q": "peak",
+  "series": "Alpha"
+ },
+ "task_id": "charts-0016",
+ "tolerance": 0.0
+}

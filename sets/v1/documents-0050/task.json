@@ -1,0 +1,79 @@
+{
+ "answer": "2025-03-05",
+ "answer_type": "date",
+ "factors": {
+  "blur": 1.2,
+  "date_format": "us_text",
+  "faded": false,
+  "font_size": 16,
+  "line_items": 9,
+  "noise": 0,
+  "question": "date",
+  "rotation_deg": 0
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-date",
+ "options": [],
+ "prompt": "What is the invoice date?\nAnswer with only a date written as YYYY-MM-DD, and nothing else.",
+ "question": "What is the invoice date?",
+ "seed": 193718182319488,
+ "source": {
+  "date": "2025-03-05",
+  "items": [
+   {
+    "desc": "Extension lead",
+    "price": 163.28,
+    "qty": 7
+   },
+   {
+    "desc": "Shelf bracket",
+    "price": 152.13,
+    "qty": 5
+   },
+   {
+    "desc": "Ballpoint pens (box)",
+    "price": 78.79,
+    "qty": 4
+   },
+   {
+    "desc": "Stapler, heavy duty",
+    "price": 20.15,
+    "qty": 13
+   },
+   {
+    "desc": "Monitor stand",
+    "price": 32.58,
+    "qty": 5
+   },
+   {
+    "desc": "Copy paper (box)",
+    "price": 30.35,
+    "qty": 4
+   },
+   {
+    "desc": "Toner cartridge",
+    "price": 50.4,
+    "qty": 5
+   },
+   {
+    "desc": "Desk lamp",
+    "price": 164.54,
+    "qty": 9
+   },
+   {
+    "desc": "Notebook, ruled",
+    "price": 13.86,
+    "qty": 23
+   }
+  ],
+  "number": "INV-10461",
+  "tax_rate": 10,
+  "vendor": "Orchard Packaging"
+ },
+ "spec": {
+  "q": "date"
+ },
+ "task_id": "documents-0050",
+ "tolerance": 0.0
+}

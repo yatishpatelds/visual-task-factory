@@ -1,0 +1,128 @@
+{
+ "answer": 2,
+ "answer_type": "integer",
+ "factors": {
+  "objects": 14,
+  "overlap": false,
+  "question": "count_kind",
+  "scene": "shapes",
+  "similar_colours": false
+ },
+ "family": "diagrams",
+ "format_version": 1,
+ "kind": "shapes-count_kind",
+ "options": [],
+ "prompt": "How many blue squares are in the picture?\nAnswer with only a whole number, and nothing else.",
+ "question": "How many blue squares are in the picture?",
+ "seed": 53162849557207,
+ "source": {
+  "objects": [
+   {
+    "colour": "purple",
+    "r": 38,
+    "shape": "circle",
+    "x": 812,
+    "y": 344
+   },
+   {
+    "colour": "blue",
+    "r": 24,
+    "shape": "circle",
+    "x": 454,
+    "y": 300
+   },
+   {
+    "colour": "orange",
+    "r": 38,
+    "shape": "circle",
+    "x": 313,
+    "y": 525
+   },
+   {
+    "colour": "blue",
+    "r": 25,
+    "shape": "square",
+    "x": 451,
+    "y": 459
+   },
+   {
+    "colour": "blue",
+    "r": 34,
+    "shape": "circle",
+    "x": 530,
+    "y": 168
+   },
+   {
+    "colour": "purple",
+    "r": 22,
+    "shape": "square",
+    "x": 150,
+    "y": 540
+   },
+   {
+    "colour": "orange",
+    "r": 35,
+    "shape": "triangle",
+    "x": 677,
+    "y": 161
+   },
+   {
+    "colour": "green",
+    "r": 24,
+    "shape": "triangle",
+    "x": 154,
+    "y": 365
+   },
+   {
+    "colour": "orange",
+    "r": 39,
+    "shape": "triangle",
+    "x": 221,
+    "y": 430
+   },
+   {
+    "colour": "red",
+    "r": 19,
+    "shape": "square",
+    "x": 434,
+    "y": 74
+   },
+   {
+    "colour": "purple",
+    "r": 19,
+    "shape": "circle",
+    "x": 667,
+    "y": 335
+   },
+   {
+    "colour": "purple",
+    "r": 30,
+    "shape": "circle",
+    "x": 293,
+    "y": 41
+   },
+   {
+    "colour": "blue",
+    "r": 38,
+    "shape": "square",
+    "x": 671,
+    "y": 515
+   },
+   {
+    "colour": "green",
+    "r": 33,
+    "shape": "triangle",
+    "x": 105,
+    "y": 243
+   }
+  ],
+  "scene": "shapes"
+ },
+ "spec": {
+  "colour": "blue",
+  "q": "count_kind",
+  "shape": "square"
+ },
+ "task_id": "diagrams-0062",
+ "tolerance": 0.0
+}

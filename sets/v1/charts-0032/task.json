@@ -1,0 +1,51 @@
+{
+ "answer": 54,
+ "answer_type": "number",
+ "factors": {
+  "chart": "line",
+  "gridlines": false,
+  "markers": true,
+  "points": 8,
+  "question": "value",
+  "series": 1
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "line-value",
+ "options": [],
+ "prompt": "What is the value of the line in Apr?\nAnswer with only a number, and nothing else.",
+ "question": "What is the value of the line in Apr?",
+ "seed": 23007270635079,
+ "source": {
+  "chart": "line",
+  "series": {
+   "Alpha": [
+    90,
+    36,
+    84,
+    54,
+    25,
+    87,
+    85,
+    62
+   ]
+  },
+  "x": [
+   "Jan",
+   "Feb",
+   "Mar",
+   "Apr",
+   "May",
+   "Jun",
+   "Jul",
+   "Aug"
+  ]
+ },
+ "spec": {
+  "q": "value",
+  "series": "Alpha",
+  "x": "Apr"
+ },
+ "task_id": "charts-0032",
+ "tolerance": 4.0
+}

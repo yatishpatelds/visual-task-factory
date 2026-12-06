@@ -1,0 +1,43 @@
+{
+ "answer": 1535,
+ "answer_type": "number",
+ "factors": {
+  "categories": 4,
+  "chart": "bar",
+  "gridlines": false,
+  "horizontal": false,
+  "label_rotation": 90,
+  "log_scale": true,
+  "question": "value",
+  "value_labels": true
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "bar-value",
+ "options": [],
+ "prompt": "In the chart \"Orders by store\", what is the value for Prairie?\nAnswer with only a number, and nothing else.",
+ "question": "In the chart \"Orders by store\", what is the value for Prairie?",
+ "seed": 197419648149250,
+ "source": {
+  "chart": "bar",
+  "labels": [
+   "Canyon",
+   "Lakes",
+   "Delta",
+   "Prairie"
+  ],
+  "title": "Orders by store",
+  "values": [
+   1704,
+   144,
+   175,
+   1535
+  ]
+ },
+ "spec": {
+  "label": "Prairie",
+  "q": "value"
+ },
+ "task_id": "charts-0040",
+ "tolerance": 122.8
+}

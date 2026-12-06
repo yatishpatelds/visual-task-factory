@@ -1,0 +1,64 @@
+{
+ "answer": 1184,
+ "answer_type": "number",
+ "factors": {
+  "categories": 14,
+  "chart": "bar",
+  "gridlines": true,
+  "horizontal": false,
+  "label_rotation": 0,
+  "log_scale": true,
+  "question": "diff",
+  "value_labels": false
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "bar-diff",
+ "options": [],
+ "prompt": "In the chart \"Sales by region\", what is the value for West minus the value for Canyon?\nAnswer with only a number, and nothing else.",
+ "question": "In the chart \"Sales by region\", what is the value for West minus the value for Canyon?",
+ "seed": 104459782434141,
+ "source": {
+  "chart": "bar",
+  "labels": [
+   "Central",
+   "Lakes",
+   "Island",
+   "West",
+   "Harbor",
+   "Alpine",
+   "Prairie",
+   "North",
+   "Delta",
+   "Coastal",
+   "Summit",
+   "Valley",
+   "Canyon",
+   "Forest"
+  ],
+  "title": "Sales by region",
+  "values": [
+   728,
+   272,
+   1922,
+   1956,
+   812,
+   475,
+   653,
+   907,
+   670,
+   1939,
+   178,
+   915,
+   772,
+   741
+  ]
+ },
+ "spec": {
+  "a": "West",
+  "b": "Canyon",
+  "q": "diff"
+ },
+ "task_id": "charts-0038",
+ "tolerance": 117.36
+}

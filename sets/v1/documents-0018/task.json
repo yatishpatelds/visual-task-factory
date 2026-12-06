@@ -1,0 +1,79 @@
+{
+ "answer": 9,
+ "answer_type": "integer",
+ "factors": {
+  "blur": 0,
+  "date_format": "iso",
+  "faded": false,
+  "font_size": 16,
+  "line_items": 9,
+  "noise": 0,
+  "question": "lines",
+  "rotation_deg": 0
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-lines",
+ "options": [],
+ "prompt": "How many line items does this invoice list?\nAnswer with only a whole number, and nothing else.",
+ "question": "How many line items does this invoice list?",
+ "seed": 258902877360542,
+ "source": {
+  "date": "2025-06-07",
+  "items": [
+   {
+    "desc": "USB-C cable",
+    "price": 157.99,
+    "qty": 11
+   },
+   {
+    "desc": "Envelopes (pack)",
+    "price": 131.26,
+    "qty": 1
+   },
+   {
+    "desc": "Filing cabinet key",
+    "price": 89.96,
+    "qty": 3
+   },
+   {
+    "desc": "Monitor stand",
+    "price": 147.56,
+    "qty": 20
+   },
+   {
+    "desc": "Label printer roll",
+    "price": 121.69,
+    "qty": 3
+   },
+   {
+    "desc": "Toner cartridge",
+    "price": 67.22,
+    "qty": 23
+   },
+   {
+    "desc": "Notebook, ruled",
+    "price": 88.41,
+    "qty": 16
+   },
+   {
+    "desc": "Whiteboard markers",
+    "price": 1.22,
+    "qty": 9
+   },
+   {
+    "desc": "Cable ties (bag)",
+    "price": 113.01,
+    "qty": 16
+   }
+  ],
+  "number": "INV-78401",
+  "tax_rate": 20,
+  "vendor": "Kestrel Electrical"
+ },
+ "spec": {
+  "q": "lines"
+ },
+ "task_id": "documents-0018",
+ "tolerance": 0.0
+}

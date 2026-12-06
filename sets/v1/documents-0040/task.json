@@ -1,0 +1,71 @@
+{
+ "answer": "Desk lamp",
+ "answer_type": "label",
+ "factors": {
+  "blur": 0.6,
+  "date_format": "iso",
+  "faded": false,
+  "font_size": 22,
+  "line_items": 6,
+  "noise": 0,
+  "question": "priciest",
+  "rotation_deg": 1.5
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-priciest",
+ "options": [
+  "Cleaning wipes",
+  "Packing tape",
+  "Desk lamp",
+  "Filing cabinet key",
+  "Mouse pad",
+  "Calculator"
+ ],
+ "prompt": "Which line item has the highest line total?\nOptions: Cleaning wipes, Packing tape, Desk lamp, Filing cabinet key, Mouse pad, Calculator\nAnswer with only one of the options given, and nothing else.",
+ "question": "Which line item has the highest line total?",
+ "seed": 89081531506130,
+ "source": {
+  "date": "2025-12-09",
+  "items": [
+   {
+    "desc": "Cleaning wipes",
+    "price": 74.62,
+    "qty": 22
+   },
+   {
+    "desc": "Packing tape",
+    "price": 119.38,
+    "qty": 7
+   },
+   {
+    "desc": "Desk lamp",
+    "price": 132.57,
+    "qty": 21
+   },
+   {
+    "desc": "Filing cabinet key",
+    "price": 99.69,
+    "qty": 20
+   },
+   {
+    "desc": "Mouse pad",
+    "price": 41.72,
+    "qty": 7
+   },
+   {
+    "desc": "Calculator",
+    "price": 178.35,
+    "qty": 2
+   }
+  ],
+  "number": "INV-97591",
+  "tax_rate": 10,
+  "vendor": "Harbor Office Goods"
+ },
+ "spec": {
+  "q": "priciest"
+ },
+ "task_id": "documents-0040",
+ "tolerance": 0.0
+}

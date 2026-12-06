@@ -1,0 +1,64 @@
+{
+ "answer": "INV-35554",
+ "answer_type": "text",
+ "factors": {
+  "blur": 1.2,
+  "date_format": "long",
+  "faded": false,
+  "font_size": 22,
+  "line_items": 6,
+  "noise": 0.02,
+  "question": "number",
+  "rotation_deg": 3
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-number",
+ "options": [],
+ "prompt": "What is the invoice number?\nAnswer with only the exact text as printed, and nothing else.",
+ "question": "What is the invoice number?",
+ "seed": 111675820185096,
+ "source": {
+  "date": "2025-04-20",
+  "items": [
+   {
+    "desc": "Label printer roll",
+    "price": 128.71,
+    "qty": 24
+   },
+   {
+    "desc": "Cleaning wipes",
+    "price": 171.27,
+    "qty": 7
+   },
+   {
+    "desc": "Shelf bracket",
+    "price": 145.79,
+    "qty": 8
+   },
+   {
+    "desc": "Whiteboard markers",
+    "price": 92.9,
+    "qty": 16
+   },
+   {
+    "desc": "Copy paper (box)",
+    "price": 90.87,
+    "qty": 10
+   },
+   {
+    "desc": "Safety gloves (pair)",
+    "price": 20.34,
+    "qty": 13
+   }
+  ],
+  "number": "INV-35554",
+  "tax_rate": 0,
+  "vendor": "Northwind Supplies"
+ },
+ "spec": {
+  "q": "number"
+ },
+ "task_id": "documents-0000",
+ "tolerance": 0.0
+}

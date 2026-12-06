@@ -1,0 +1,42 @@
+{
+ "answer": -48,
+ "answer_type": "number",
+ "factors": {
+  "categories": 3,
+  "chart": "bar",
+  "gridlines": false,
+  "horizontal": true,
+  "label_rotation": 0,
+  "log_scale": false,
+  "question": "diff",
+  "value_labels": false
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "bar-diff",
+ "options": [],
+ "prompt": "In the chart \"Visitors by site\", what is the value for Valley minus the value for Mesa?\nAnswer with only a number, and nothing else.",
+ "question": "In the chart \"Visitors by site\", what is the value for Valley minus the value for Mesa?",
+ "seed": 275485010538327,
+ "source": {
+  "chart": "bar",
+  "labels": [
+   "Valley",
+   "Prairie",
+   "Mesa"
+  ],
+  "title": "Visitors by site",
+  "values": [
+   39,
+   93,
+   87
+  ]
+ },
+ "spec": {
+  "a": "Valley",
+  "b": "Mesa",
+  "q": "diff"
+ },
+ "task_id": "charts-0073",
+ "tolerance": 5.58
+}

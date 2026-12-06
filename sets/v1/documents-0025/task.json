@@ -1,0 +1,85 @@
+{
+ "answer": 24,
+ "answer_type": "integer",
+ "factors": {
+  "blur": 0,
+  "date_format": "iso",
+  "faded": true,
+  "font_size": 18,
+  "line_items": 10,
+  "noise": 0,
+  "question": "qty",
+  "rotation_deg": 1.5
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-qty",
+ "options": [],
+ "prompt": "What quantity of \"Calculator\" is invoiced?\nAnswer with only a whole number, and nothing else.",
+ "question": "What quantity of \"Calculator\" is invoiced?",
+ "seed": 267050085821351,
+ "source": {
+  "date": "2025-04-23",
+  "items": [
+   {
+    "desc": "Cable ties (bag)",
+    "price": 22.8,
+    "qty": 13
+   },
+   {
+    "desc": "Calculator",
+    "price": 171.96,
+    "qty": 24
+   },
+   {
+    "desc": "Notebook, ruled",
+    "price": 43.42,
+    "qty": 11
+   },
+   {
+    "desc": "Extension lead",
+    "price": 108.31,
+    "qty": 19
+   },
+   {
+    "desc": "Whiteboard markers",
+    "price": 171.38,
+    "qty": 23
+   },
+   {
+    "desc": "Safety gloves (pair)",
+    "price": 126.32,
+    "qty": 23
+   },
+   {
+    "desc": "Label printer roll",
+    "price": 167.03,
+    "qty": 16
+   },
+   {
+    "desc": "Packing tape",
+    "price": 67.6,
+    "qty": 8
+   },
+   {
+    "desc": "Mouse pad",
+    "price": 120.29,
+    "qty": 12
+   },
+   {
+    "desc": "Filing cabinet key",
+    "price": 90.38,
+    "qty": 15
+   }
+  ],
+  "number": "INV-98188",
+  "tax_rate": 8,
+  "vendor": "Harbor Office Goods"
+ },
+ "spec": {
+  "item": "Calculator",
+  "q": "qty"
+ },
+ "task_id": "documents-0025",
+ "tolerance": 0.0
+}

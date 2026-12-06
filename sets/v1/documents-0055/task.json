@@ -1,0 +1,64 @@
+{
+ "answer": "2025-11-29",
+ "answer_type": "date",
+ "factors": {
+  "blur": 0.6,
+  "date_format": "iso",
+  "faded": false,
+  "font_size": 16,
+  "line_items": 6,
+  "noise": 0.05,
+  "question": "date",
+  "rotation_deg": 1.5
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-date",
+ "options": [],
+ "prompt": "What is the invoice date?\nAnswer with only a date written as YYYY-MM-DD, and nothing else.",
+ "question": "What is the invoice date?",
+ "seed": 102279854406766,
+ "source": {
+  "date": "2025-11-29",
+  "items": [
+   {
+    "desc": "Shelf bracket",
+    "price": 150.93,
+    "qty": 3
+   },
+   {
+    "desc": "Copy paper (box)",
+    "price": 19.3,
+    "qty": 20
+   },
+   {
+    "desc": "Label printer roll",
+    "price": 84.62,
+    "qty": 4
+   },
+   {
+    "desc": "Stapler, heavy duty",
+    "price": 11.48,
+    "qty": 18
+   },
+   {
+    "desc": "Envelopes (pack)",
+    "price": 109.48,
+    "qty": 7
+   },
+   {
+    "desc": "Whiteboard markers",
+    "price": 19.37,
+    "qty": 2
+   }
+  ],
+  "number": "INV-90141",
+  "tax_rate": 0,
+  "vendor": "Summit Lab Supply"
+ },
+ "spec": {
+  "q": "date"
+ },
+ "task_id": "documents-0055",
+ "tolerance": 0.0
+}

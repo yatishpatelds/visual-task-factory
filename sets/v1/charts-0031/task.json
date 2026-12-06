@@ -1,0 +1,40 @@
+{
+ "answer": 32.4,
+ "answer_type": "number",
+ "factors": {
+  "categories": 5,
+  "chart": "pie",
+  "percent_labels": false,
+  "question": "share"
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "pie-share",
+ "options": [],
+ "prompt": "What percentage of the total is Summit?\nAnswer with only a number, and nothing else.",
+ "question": "What percentage of the total is Summit?",
+ "seed": 148084775932891,
+ "source": {
+  "chart": "pie",
+  "labels": [
+   "South",
+   "Prairie",
+   "Valley",
+   "Summit",
+   "North"
+  ],
+  "values": [
+   15,
+   16,
+   31,
+   55,
+   53
+  ]
+ },
+ "spec": {
+  "label": "Summit",
+  "q": "share"
+ },
+ "task_id": "charts-0031",
+ "tolerance": 3.0
+}

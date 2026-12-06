@@ -1,0 +1,41 @@
+{
+ "tasks": 300,
+ "replies": 600,
+ "errors": 0,
+ "overall": {
+  "claude-haiku-4-5": [
+   226,
+   300
+  ],
+  "claude-sonnet-5-5": [
+   297,
+   300
+  ]
+ },
+ "by_family": {
+  "claude-haiku-4-5 / charts": [
+   88,
+   100
+  ],
+  "claude-haiku-4-5 / diagrams": [
+   66,
+   100
+  ],
+  "claude-haiku-4-5 / documents": [
+   72,
+   100
+  ],
+  "claude-sonnet-5-5 / charts": [
+   100,
+   100
+  ],
+  "claude-sonnet-5-5 / diagrams": [
+   100,
+   100
+  ],
+  "claude-sonnet-5-5 / documents": [
+   97,
+   100
+  ]
+ }
+}

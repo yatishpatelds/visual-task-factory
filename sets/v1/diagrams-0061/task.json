@@ -1,0 +1,125 @@
+{
+ "answer": "green",
+ "answer_type": "label",
+ "factors": {
+  "objects": 13,
+  "overlap": true,
+  "question": "leftmost",
+  "scene": "shapes",
+  "similar_colours": false
+ },
+ "family": "diagrams",
+ "format_version": 1,
+ "kind": "shapes-leftmost",
+ "options": [
+  "blue",
+  "green",
+  "orange",
+  "purple",
+  "red"
+ ],
+ "prompt": "What colour is the shape furthest to the left?\nOptions: blue, green, orange, purple, red\nAnswer with only one of the options given, and nothing else.",
+ "question": "What colour is the shape furthest to the left?",
+ "seed": 262387591478729,
+ "source": {
+  "objects": [
+   {
+    "colour": "red",
+    "r": 25,
+    "shape": "square",
+    "x": 198,
+    "y": 544
+   },
+   {
+    "colour": "orange",
+    "r": 28,
+    "shape": "triangle",
+    "x": 373,
+    "y": 356
+   },
+   {
+    "colour": "blue",
+    "r": 37,
+    "shape": "square",
+    "x": 686,
+    "y": 465
+   },
+   {
+    "colour": "green",
+    "r": 20,
+    "shape": "circle",
+    "x": 639,
+    "y": 69
+   },
+   {
+    "colour": "green",
+    "r": 26,
+    "shape": "circle",
+    "x": 107,
+    "y": 268
+   },
+   {
+    "colour": "green",
+    "r": 38,
+    "shape": "circle",
+    "x": 236,
+    "y": 87
+   },
+   {
+    "colour": "orange",
+    "r": 22,
+    "shape": "triangle",
+    "x": 418,
+    "y": 84
+   },
+   {
+    "colour": "red",
+    "r": 30,
+    "shape": "triangle",
+    "x": 812,
+    "y": 498
+   },
+   {
+    "colour": "green",
+    "r": 42,
+    "shape": "triangle",
+    "x": 751,
+    "y": 547
+   },
+   {
+    "colour": "green",
+    "r": 41,
+    "shape": "square",
+    "x": 331,
+    "y": 294
+   },
+   {
+    "colour": "orange",
+    "r": 33,
+    "shape": "circle",
+    "x": 176,
+    "y": 490
+   },
+   {
+    "colour": "blue",
+    "r": 23,
+    "shape": "circle",
+    "x": 537,
+    "y": 386
+   },
+   {
+    "colour": "green",
+    "r": 37,
+    "shape": "circle",
+    "x": 818,
+    "y": 249
+   }
+  ],
+  "scene": "shapes"
+ },
+ "spec": {
+  "q": "leftmost"
+ },
+ "task_id": "diagrams-0061",
+ "tolerance": 0.0
+}

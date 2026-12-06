@@ -1,0 +1,153 @@
+{
+ "answer": "red",
+ "answer_type": "label",
+ "factors": {
+  "objects": 17,
+  "overlap": false,
+  "question": "leftmost",
+  "scene": "shapes",
+  "similar_colours": false
+ },
+ "family": "diagrams",
+ "format_version": 1,
+ "kind": "shapes-leftmost",
+ "options": [
+  "blue",
+  "green",
+  "orange",
+  "purple",
+  "red"
+ ],
+ "prompt": "What colour is the shape furthest to the left?\nOptions: blue, green, orange, purple, red\nAnswer with only one of the options given, and nothing else.",
+ "question": "What colour is the shape furthest to the left?",
+ "seed": 122622555976117,
+ "source": {
+  "objects": [
+   {
+    "colour": "orange",
+    "r": 25,
+    "shape": "circle",
+    "x": 752,
+    "y": 70
+   },
+   {
+    "colour": "green",
+    "r": 27,
+    "shape": "square",
+    "x": 59,
+    "y": 340
+   },
+   {
+    "colour": "red",
+    "r": 26,
+    "shape": "triangle",
+    "x": 297,
+    "y": 374
+   },
+   {
+    "colour": "green",
+    "r": 30,
+    "shape": "square",
+    "x": 425,
+    "y": 311
+   },
+   {
+    "colour": "red",
+    "r": 20,
+    "shape": "circle",
+    "x": 32,
+    "y": 250
+   },
+   {
+    "colour": "green",
+    "r": 31,
+    "shape": "square",
+    "x": 104,
+    "y": 279
+   },
+   {
+    "colour": "orange",
+    "r": 34,
+    "shape": "triangle",
+    "x": 637,
+    "y": 197
+   },
+   {
+    "colour": "red",
+    "r": 28,
+    "shape": "triangle",
+    "x": 107,
+    "y": 162
+   },
+   {
+    "colour": "green",
+    "r": 26,
+    "shape": "square",
+    "x": 65,
+    "y": 468
+   },
+   {
+    "colour": "orange",
+    "r": 24,
+    "shape": "circle",
+    "x": 260,
+    "y": 185
+   },
+   {
+    "colour": "green",
+    "r": 32,
+    "shape": "circle",
+    "x": 197,
+    "y": 64
+   },
+   {
+    "colour": "purple",
+    "r": 19,
+    "shape": "square",
+    "x": 510,
+    "y": 454
+   },
+   {
+    "colour": "red",
+    "r": 42,
+    "shape": "circle",
+    "x": 797,
+    "y": 327
+   },
+   {
+    "colour": "orange",
+    "r": 32,
+    "shape": "square",
+    "x": 496,
+    "y": 173
+   },
+   {
+    "colour": "purple",
+    "r": 25,
+    "shape": "triangle",
+    "x": 170,
+    "y": 401
+   },
+   {
+    "colour": "blue",
+    "r": 32,
+    "shape": "square",
+    "x": 225,
+    "y": 508
+   },
+   {
+    "colour": "blue",
+    "r": 20,
+    "shape": "circle",
+    "x": 684,
+    "y": 268
+   }
+  ],
+  "scene": "shapes"
+ },
+ "spec": {
+  "q": "leftmost"
+ },
+ "task_id": "diagrams-0076",
+ "tolerance": 0.0
+}

@@ -1,0 +1,128 @@
+1
+00:00:00,000 --> 00:00:08,272
+Visual Task Factory makes visual questions whose correct answer is known by construction, then measures where vision models misread them.
+
+2
+00:00:08,272 --> 00:00:15,307
+Code draws every image from data it chose, so the answer never comes from a model, and code grades every reply.
+
+3
+00:00:15,307 --> 00:00:20,448
+I'll show a set being generated, checked, put to two models, and reported.
+
+4
+00:00:21,348 --> 00:00:26,994
+Three image families: charts, invoices, and diagrams of shapes and graphs.
+
+5
+00:00:26,994 --> 00:00:37,883
+Each task records its difficulty settings: how many bars, a log scale, how far the page is tilted, blur, noise, overlapping shapes, similar colours.
+
+6
+00:00:37,883 --> 00:00:41,436
+That's what lets the report say which condition breaks a model.
+
+7
+00:00:42,336 --> 00:00:43,814
+Five steps.
+
+8
+00:00:43,814 --> 00:00:47,490
+Generate draws the image and writes the question and its answer.
+
+9
+00:00:47,490 --> 00:00:52,023
+Validate runs five deterministic checks before any model sees a task.
+
+10
+00:00:52,023 --> 00:00:58,560
+Then the models answer, code grades each reply against the data, and the report shows where each model fails.
+
+11
+00:00:59,460 --> 00:01:04,297
+Generating twelve tasks, four per family, takes about a second.
+
+12
+00:01:04,297 --> 00:01:09,336
+This is one of them: a scene of overlapping shapes, some in look-alike colours.
+
+13
+00:01:09,336 --> 00:01:20,295
+Its task file holds the question, the answer, how to grade it, the difficulty settings, and the data the image was drawn from. The answer, 18, is counted from that data,
+
+14
+00:01:20,295 --> 00:01:21,618
+not by looking.
+
+15
+00:01:22,518 --> 00:01:32,000
+Every task gets five checks: the seed rebuilds the same pixels and the same task; the answer, worked out again from the data, matches; it has the declared type;
+
+16
+00:01:32,000 --> 00:01:35,728
+the question doesn't contain it; and the image is usable.
+
+17
+00:01:35,728 --> 00:01:38,256
+No model is involved in any of them.
+
+18
+00:01:38,256 --> 00:01:39,851
+All twelve pass.
+
+19
+00:01:39,851 --> 00:01:48,039
+The submitted set is 300 tasks from seed 2026. Rebuilding all of them takes ten seconds, and every one passes.
+
+20
+00:01:48,039 --> 00:01:52,274
+And the rebuild is identical to the committed set, file for file.
+
+21
+00:01:53,174 --> 00:02:00,762
+Now the models, through an OpenAI-compatible endpoint: Claude Sonnet 5.5 and Claude Haiku 4.5.
+
+22
+00:02:00,762 --> 00:02:06,624
+Each gets the image and the question, with the answer format. A failed request would count as wrong.
+
+23
+00:02:06,624 --> 00:02:13,369
+Code grades the replies. Sonnet 5.5 got all twelve; Haiku 4.5 got nine.
+
+24
+00:02:13,369 --> 00:02:21,703
+Haiku counted 24 shapes where there are 18, and 14 invoice rows where there are 12: the same over-counting the full run shows.
+
+25
+00:02:22,603 --> 00:02:32,230
+The report covers the submitted run: 300 tasks, two models, 600 replies, every one graded by code, and no request failed.
+
+26
+00:02:32,230 --> 00:02:39,502
+Sonnet 5.5 got 297 of 300. Haiku 4.5 got 226.
+
+27
+00:02:39,502 --> 00:02:48,858
+Accuracy by difficulty shows where Haiku breaks: as scenes get crowded, as the page tilts, and under heavy blur. Sonnet stays high throughout.
+
+28
+00:02:49,758 --> 00:02:57,105
+Haiku's counting errors are a bias, not noise: every wrong count of all shapes is too high, by one to fifteen.
+
+29
+00:02:57,105 --> 00:03:08,445
+On a tilted invoice, the amounts sit higher than their names, and Haiku names the wrong row: it finds the priciest item on 10 of 11 upright invoices, but 1 of 9 tilted ones.
+
+30
+00:03:08,445 --> 00:03:12,536
+Sonnet's three errors are all on invoices, two of them tilted.
+
+31
+00:03:12,536 --> 00:03:17,521
+Sonnet is near the ceiling on this set, so the next set should turn the dials further.
+
+32
+00:03:18,421 --> 00:03:24,805
+Everything here reruns with four commands from the README, and a new seed gives a new set that no model has seen.
+

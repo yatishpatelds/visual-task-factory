@@ -1,0 +1,59 @@
+{
+ "answer": 5,
+ "answer_type": "integer",
+ "factors": {
+  "blur": 0,
+  "date_format": "us_text",
+  "faded": false,
+  "font_size": 16,
+  "line_items": 5,
+  "noise": 0.02,
+  "question": "lines",
+  "rotation_deg": 3
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-lines",
+ "options": [],
+ "prompt": "How many line items does this invoice list?\nAnswer with only a whole number, and nothing else.",
+ "question": "How many line items does this invoice list?",
+ "seed": 140730230161082,
+ "source": {
+  "date": "2025-10-16",
+  "items": [
+   {
+    "desc": "Stapler, heavy duty",
+    "price": 95.57,
+    "qty": 19
+   },
+   {
+    "desc": "Shelf bracket",
+    "price": 167.46,
+    "qty": 16
+   },
+   {
+    "desc": "Envelopes (pack)",
+    "price": 8.6,
+    "qty": 21
+   },
+   {
+    "desc": "Packing tape",
+    "price": 51.83,
+    "qty": 24
+   },
+   {
+    "desc": "Toner cartridge",
+    "price": 166.66,
+    "qty": 8
+   }
+  ],
+  "number": "INV-23107",
+  "tax_rate": 10,
+  "vendor": "Northwind Supplies"
+ },
+ "spec": {
+  "q": "lines"
+ },
+ "task_id": "documents-0036",
+ "tolerance": 0.0
+}

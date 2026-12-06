@@ -1,0 +1,38 @@
+{
+ "answer": 10.5,
+ "answer_type": "number",
+ "factors": {
+  "categories": 4,
+  "chart": "pie",
+  "percent_labels": true,
+  "question": "share"
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "pie-share",
+ "options": [],
+ "prompt": "What percentage of the total is Central?\nAnswer with only a number, and nothing else.",
+ "question": "What percentage of the total is Central?",
+ "seed": 209157188827608,
+ "source": {
+  "chart": "pie",
+  "labels": [
+   "Canyon",
+   "North",
+   "Lakes",
+   "Central"
+  ],
+  "values": [
+   5,
+   46,
+   43,
+   11
+  ]
+ },
+ "spec": {
+  "label": "Central",
+  "q": "share"
+ },
+ "task_id": "charts-0034",
+ "tolerance": 3.0
+}

@@ -1,0 +1,44 @@
+{
+ "answer": "INV-69568",
+ "answer_type": "text",
+ "factors": {
+  "blur": 1.2,
+  "date_format": "iso",
+  "faded": false,
+  "font_size": 16,
+  "line_items": 2,
+  "noise": 0,
+  "question": "number",
+  "rotation_deg": 0
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-number",
+ "options": [],
+ "prompt": "What is the invoice number?\nAnswer with only the exact text as printed, and nothing else.",
+ "question": "What is the invoice number?",
+ "seed": 132821439355596,
+ "source": {
+  "date": "2025-08-17",
+  "items": [
+   {
+    "desc": "Shelf bracket",
+    "price": 82.87,
+    "qty": 11
+   },
+   {
+    "desc": "Stapler, heavy duty",
+    "price": 175.13,
+    "qty": 17
+   }
+  ],
+  "number": "INV-69568",
+  "tax_rate": 8,
+  "vendor": "Harbor Office Goods"
+ },
+ "spec": {
+  "q": "number"
+ },
+ "task_id": "documents-0004",
+ "tolerance": 0.0
+}

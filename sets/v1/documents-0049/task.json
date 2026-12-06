@@ -1,0 +1,59 @@
+{
+ "answer": "Packing tape",
+ "answer_type": "label",
+ "factors": {
+  "blur": 0,
+  "date_format": "iso",
+  "faded": false,
+  "font_size": 18,
+  "line_items": 4,
+  "noise": 0.02,
+  "question": "priciest",
+  "rotation_deg": 0
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-priciest",
+ "options": [
+  "Toner cartridge",
+  "Packing tape",
+  "Whiteboard markers",
+  "Monitor stand"
+ ],
+ "prompt": "Which line item has the highest line total?\nOptions: Toner cartridge, Packing tape, Whiteboard markers, Monitor stand\nAnswer with only one of the options given, and nothing else.",
+ "question": "Which line item has the highest line total?",
+ "seed": 251403553615044,
+ "source": {
+  "date": "2025-09-11",
+  "items": [
+   {
+    "desc": "Toner cartridge",
+    "price": 2.38,
+    "qty": 7
+   },
+   {
+    "desc": "Packing tape",
+    "price": 171.18,
+    "qty": 11
+   },
+   {
+    "desc": "Whiteboard markers",
+    "price": 120.19,
+    "qty": 12
+   },
+   {
+    "desc": "Monitor stand",
+    "price": 2.56,
+    "qty": 2
+   }
+  ],
+  "number": "INV-15497",
+  "tax_rate": 0,
+  "vendor": "Bluefield Paper Co."
+ },
+ "spec": {
+  "q": "priciest"
+ },
+ "task_id": "documents-0049",
+ "tolerance": 0.0
+}

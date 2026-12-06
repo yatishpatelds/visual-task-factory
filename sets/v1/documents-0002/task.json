@@ -1,0 +1,94 @@
+{
+ "answer": 20938.76,
+ "answer_type": "number",
+ "factors": {
+  "blur": 1.2,
+  "date_format": "long",
+  "faded": false,
+  "font_size": 14,
+  "line_items": 12,
+  "noise": 0,
+  "question": "total",
+  "rotation_deg": 1.5
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-total",
+ "options": [],
+ "prompt": "What is the total amount due on this invoice?\nAnswer with only a number, and nothing else.",
+ "question": "What is the total amount due on this invoice?",
+ "seed": 240254745364420,
+ "source": {
+  "date": "2025-01-23",
+  "items": [
+   {
+    "desc": "Calculator",
+    "price": 150.05,
+    "qty": 20
+   },
+   {
+    "desc": "Ballpoint pens (box)",
+    "price": 91.65,
+    "qty": 19
+   },
+   {
+    "desc": "Desk lamp",
+    "price": 63.28,
+    "qty": 19
+   },
+   {
+    "desc": "Shelf bracket",
+    "price": 172.51,
+    "qty": 1
+   },
+   {
+    "desc": "Extension lead",
+    "price": 9.2,
+    "qty": 13
+   },
+   {
+    "desc": "Mouse pad",
+    "price": 166.52,
+    "qty": 12
+   },
+   {
+    "desc": "Notebook, ruled",
+    "price": 7.52,
+    "qty": 8
+   },
+   {
+    "desc": "Packing tape",
+    "price": 82.14,
+    "qty": 19
+   },
+   {
+    "desc": "Cleaning wipes",
+    "price": 178.46,
+    "qty": 16
+   },
+   {
+    "desc": "Safety gloves (pair)",
+    "price": 110.09,
+    "qty": 21
+   },
+   {
+    "desc": "Label printer roll",
+    "price": 63.19,
+    "qty": 8
+   },
+   {
+    "desc": "Filing cabinet key",
+    "price": 147.72,
+    "qty": 13
+   }
+  ],
+  "number": "INV-31971",
+  "tax_rate": 20,
+  "vendor": "Lumen Print House"
+ },
+ "spec": {
+  "q": "total"
+ },
+ "task_id": "documents-0002",
+ "tolerance": 0.005
+}

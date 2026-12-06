@@ -1,0 +1,44 @@
+{
+ "answer": 458.0,
+ "answer_type": "number",
+ "factors": {
+  "blur": 1.2,
+  "date_format": "long",
+  "faded": false,
+  "font_size": 18,
+  "line_items": 2,
+  "noise": 0,
+  "question": "total",
+  "rotation_deg": 0
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-total",
+ "options": [],
+ "prompt": "What is the total amount due on this invoice?\nAnswer with only a number, and nothing else.",
+ "question": "What is the total amount due on this invoice?",
+ "seed": 122450892293859,
+ "source": {
+  "date": "2025-10-27",
+  "items": [
+   {
+    "desc": "Packing tape",
+    "price": 85.06,
+    "qty": 2
+   },
+   {
+    "desc": "USB-C cable",
+    "price": 143.94,
+    "qty": 2
+   }
+  ],
+  "number": "INV-69164",
+  "tax_rate": 0,
+  "vendor": "Harbor Office Goods"
+ },
+ "spec": {
+  "q": "total"
+ },
+ "task_id": "documents-0043",
+ "tolerance": 0.005
+}

@@ -1,0 +1,69 @@
+{
+ "answer": "yes",
+ "answer_type": "label",
+ "factors": {
+  "edges": 7,
+  "layout": "random",
+  "nodes": 5,
+  "question": "linked",
+  "scene": "graph"
+ },
+ "family": "diagrams",
+ "format_version": 1,
+ "kind": "graph-linked",
+ "options": [
+  "yes",
+  "no"
+ ],
+ "prompt": "Is node A directly connected to node E by a line?\nOptions: yes, no\nAnswer with only one of the options given, and nothing else.",
+ "question": "Is node A directly connected to node E by a line?",
+ "seed": 186841216483899,
+ "source": {
+  "edges": [
+   [
+    "A",
+    "B"
+   ],
+   [
+    "A",
+    "C"
+   ],
+   [
+    "A",
+    "D"
+   ],
+   [
+    "A",
+    "E"
+   ],
+   [
+    "B",
+    "C"
+   ],
+   [
+    "B",
+    "E"
+   ],
+   [
+    "D",
+    "E"
+   ]
+  ],
+  "layout": "random",
+  "nodes": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E"
+  ],
+  "scene": "graph"
+ },
+ "spec": {
+  "a": "A",
+  "b": "E",
+  "q": "linked"
+ },
+ "task_id": "diagrams-0014",
+ "tolerance": 0.0
+}

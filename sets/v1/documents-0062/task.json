@@ -1,0 +1,65 @@
+{
+ "answer": 20,
+ "answer_type": "integer",
+ "factors": {
+  "blur": 1.2,
+  "date_format": "long",
+  "faded": false,
+  "font_size": 22,
+  "line_items": 6,
+  "noise": 0,
+  "question": "qty",
+  "rotation_deg": 3
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-qty",
+ "options": [],
+ "prompt": "What quantity of \"Cleaning wipes\" is invoiced?\nAnswer with only a whole number, and nothing else.",
+ "question": "What quantity of \"Cleaning wipes\" is invoiced?",
+ "seed": 44550919998882,
+ "source": {
+  "date": "2025-04-13",
+  "items": [
+   {
+    "desc": "Whiteboard markers",
+    "price": 74.71,
+    "qty": 17
+   },
+   {
+    "desc": "USB-C cable",
+    "price": 52.82,
+    "qty": 9
+   },
+   {
+    "desc": "Copy paper (box)",
+    "price": 167.42,
+    "qty": 5
+   },
+   {
+    "desc": "Envelopes (pack)",
+    "price": 97.27,
+    "qty": 6
+   },
+   {
+    "desc": "Cleaning wipes",
+    "price": 118.39,
+    "qty": 20
+   },
+   {
+    "desc": "Shelf bracket",
+    "price": 152.36,
+    "qty": 4
+   }
+  ],
+  "number": "INV-35082",
+  "tax_rate": 5,
+  "vendor": "Harbor Office Goods"
+ },
+ "spec": {
+  "item": "Cleaning wipes",
+  "q": "qty"
+ },
+ "task_id": "documents-0062",
+ "tolerance": 0.0
+}

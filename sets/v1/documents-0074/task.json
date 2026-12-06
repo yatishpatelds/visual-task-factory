@@ -1,0 +1,49 @@
+{
+ "answer": 3345.84,
+ "answer_type": "number",
+ "factors": {
+  "blur": 1.2,
+  "date_format": "long",
+  "faded": true,
+  "font_size": 16,
+  "line_items": 3,
+  "noise": 0.02,
+  "question": "total",
+  "rotation_deg": 1.5
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-total",
+ "options": [],
+ "prompt": "What is the total amount due on this invoice?\nAnswer with only a number, and nothing else.",
+ "question": "What is the total amount due on this invoice?",
+ "seed": 116977434274043,
+ "source": {
+  "date": "2025-05-20",
+  "items": [
+   {
+    "desc": "Filing cabinet key",
+    "price": 177.52,
+    "qty": 10
+   },
+   {
+    "desc": "Mouse pad",
+    "price": 61.24,
+    "qty": 7
+   },
+   {
+    "desc": "Envelopes (pack)",
+    "price": 89.33,
+    "qty": 11
+   }
+  ],
+  "number": "INV-37050",
+  "tax_rate": 5,
+  "vendor": "Orchard Packaging"
+ },
+ "spec": {
+  "q": "total"
+ },
+ "task_id": "documents-0074",
+ "tolerance": 0.005
+}

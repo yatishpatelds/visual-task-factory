@@ -1,0 +1,54 @@
+{
+ "answer": -587,
+ "answer_type": "number",
+ "factors": {
+  "categories": 9,
+  "chart": "bar",
+  "gridlines": true,
+  "horizontal": false,
+  "label_rotation": 90,
+  "log_scale": true,
+  "question": "diff",
+  "value_labels": true
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "bar-diff",
+ "options": [],
+ "prompt": "In the chart \"Output by plant\", what is the value for Harbor minus the value for Lakes?\nAnswer with only a number, and nothing else.",
+ "question": "In the chart \"Output by plant\", what is the value for Harbor minus the value for Lakes?",
+ "seed": 29939264607750,
+ "source": {
+  "chart": "bar",
+  "labels": [
+   "South",
+   "Mesa",
+   "Alpine",
+   "Forest",
+   "Lakes",
+   "Central",
+   "East",
+   "Canyon",
+   "Harbor"
+  ],
+  "title": "Output by plant",
+  "values": [
+   609,
+   1986,
+   744,
+   1837,
+   1992,
+   1989,
+   1550,
+   1261,
+   1405
+  ]
+ },
+ "spec": {
+  "a": "Harbor",
+  "b": "Lakes",
+  "q": "diff"
+ },
+ "task_id": "charts-0089",
+ "tolerance": 119.52
+}

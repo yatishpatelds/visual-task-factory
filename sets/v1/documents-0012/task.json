@@ -1,0 +1,94 @@
+{
+ "answer": 16481.17,
+ "answer_type": "number",
+ "factors": {
+  "blur": 0,
+  "date_format": "iso",
+  "faded": true,
+  "font_size": 22,
+  "line_items": 12,
+  "noise": 0.05,
+  "question": "subtotal",
+  "rotation_deg": 5
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-subtotal",
+ "options": [],
+ "prompt": "What is the subtotal on this invoice, before tax?\nAnswer with only a number, and nothing else.",
+ "question": "What is the subtotal on this invoice, before tax?",
+ "seed": 276518612806180,
+ "source": {
+  "date": "2025-03-02",
+  "items": [
+   {
+    "desc": "Mouse pad",
+    "price": 68.07,
+    "qty": 2
+   },
+   {
+    "desc": "Packing tape",
+    "price": 31.08,
+    "qty": 23
+   },
+   {
+    "desc": "Toner cartridge",
+    "price": 108.37,
+    "qty": 22
+   },
+   {
+    "desc": "Copy paper (box)",
+    "price": 63.65,
+    "qty": 11
+   },
+   {
+    "desc": "Cleaning wipes",
+    "price": 70.0,
+    "qty": 17
+   },
+   {
+    "desc": "Envelopes (pack)",
+    "price": 147.38,
+    "qty": 24
+   },
+   {
+    "desc": "Safety gloves (pair)",
+    "price": 121.29,
+    "qty": 13
+   },
+   {
+    "desc": "Notebook, ruled",
+    "price": 165.21,
+    "qty": 18
+   },
+   {
+    "desc": "Calculator",
+    "price": 56.68,
+    "qty": 11
+   },
+   {
+    "desc": "Monitor stand",
+    "price": 155.95,
+    "qty": 9
+   },
+   {
+    "desc": "Filing cabinet key",
+    "price": 21.83,
+    "qty": 2
+   },
+   {
+    "desc": "Desk lamp",
+    "price": 66.53,
+    "qty": 18
+   }
+  ],
+  "number": "INV-17967",
+  "tax_rate": 10,
+  "vendor": "Lumen Print House"
+ },
+ "spec": {
+  "q": "subtotal"
+ },
+ "task_id": "documents-0012",
+ "tolerance": 0.005
+}

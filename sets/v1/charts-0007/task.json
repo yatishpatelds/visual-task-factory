@@ -1,0 +1,53 @@
+{
+ "answer": 51,
+ "answer_type": "number",
+ "factors": {
+  "categories": 9,
+  "chart": "bar",
+  "gridlines": false,
+  "horizontal": false,
+  "label_rotation": 90,
+  "log_scale": false,
+  "question": "value",
+  "value_labels": false
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "bar-value",
+ "options": [],
+ "prompt": "In the chart \"Incidents by area\", what is the value for Forest?\nAnswer with only a number, and nothing else.",
+ "question": "In the chart \"Incidents by area\", what is the value for Forest?",
+ "seed": 255459072163938,
+ "source": {
+  "chart": "bar",
+  "labels": [
+   "Coastal",
+   "North",
+   "Harbor",
+   "Canyon",
+   "East",
+   "South",
+   "Alpine",
+   "Forest",
+   "Valley"
+  ],
+  "title": "Incidents by area",
+  "values": [
+   54,
+   10,
+   58,
+   53,
+   70,
+   96,
+   12,
+   51,
+   19
+  ]
+ },
+ "spec": {
+  "label": "Forest",
+  "q": "value"
+ },
+ "task_id": "charts-0007",
+ "tolerance": 2.88
+}

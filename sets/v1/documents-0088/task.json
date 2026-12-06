@@ -1,0 +1,70 @@
+{
+ "answer": 3,
+ "answer_type": "integer",
+ "factors": {
+  "blur": 0,
+  "date_format": "us_text",
+  "faded": false,
+  "font_size": 18,
+  "line_items": 7,
+  "noise": 0,
+  "question": "qty",
+  "rotation_deg": 0
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-qty",
+ "options": [],
+ "prompt": "What quantity of \"Mouse pad\" is invoiced?\nAnswer with only a whole number, and nothing else.",
+ "question": "What quantity of \"Mouse pad\" is invoiced?",
+ "seed": 217578749493393,
+ "source": {
+  "date": "2025-08-21",
+  "items": [
+   {
+    "desc": "Filing cabinet key",
+    "price": 109.88,
+    "qty": 8
+   },
+   {
+    "desc": "Mouse pad",
+    "price": 29.51,
+    "qty": 3
+   },
+   {
+    "desc": "Ballpoint pens (box)",
+    "price": 160.88,
+    "qty": 8
+   },
+   {
+    "desc": "Notebook, ruled",
+    "price": 148.99,
+    "qty": 18
+   },
+   {
+    "desc": "Safety gloves (pair)",
+    "price": 103.8,
+    "qty": 24
+   },
+   {
+    "desc": "Envelopes (pack)",
+    "price": 62.4,
+    "qty": 6
+   },
+   {
+    "desc": "Packing tape",
+    "price": 169.63,
+    "qty": 16
+   }
+  ],
+  "number": "INV-92992",
+  "tax_rate": 10,
+  "vendor": "Harbor Office Goods"
+ },
+ "spec": {
+  "item": "Mouse pad",
+  "q": "qty"
+ },
+ "task_id": "documents-0088",
+ "tolerance": 0.0
+}

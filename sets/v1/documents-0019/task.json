@@ -1,0 +1,101 @@
+{
+ "answer": "Calculator",
+ "answer_type": "label",
+ "factors": {
+  "blur": 0,
+  "date_format": "us_text",
+  "faded": false,
+  "font_size": 14,
+  "line_items": 11,
+  "noise": 0.02,
+  "question": "priciest",
+  "rotation_deg": 0
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-priciest",
+ "options": [
+  "Notebook, ruled",
+  "Mouse pad",
+  "Whiteboard markers",
+  "Stapler, heavy duty",
+  "Calculator",
+  "Desk lamp",
+  "Filing cabinet key",
+  "Label printer roll",
+  "Packing tape",
+  "USB-C cable",
+  "Copy paper (box)"
+ ],
+ "prompt": "Which line item has the highest line total?\nOptions: Notebook, ruled, Mouse pad, Whiteboard markers, Stapler, heavy duty, Calculator, Desk lamp, Filing cabinet key, Label printer roll, Packing tape, USB-C cable, Copy paper (box)\nAnswer with only one of the options given, and nothing else.",
+ "question": "Which line item has the highest line total?",
+ "seed": 83977857686450,
+ "source": {
+  "date": "2025-04-20",
+  "items": [
+   {
+    "desc": "Notebook, ruled",
+    "price": 62.25,
+    "qty": 2
+   },
+   {
+    "desc": "Mouse pad",
+    "price": 2.6,
+    "qty": 19
+   },
+   {
+    "desc": "Whiteboard markers",
+    "price": 3.31,
+    "qty": 5
+   },
+   {
+    "desc": "Stapler, heavy duty",
+    "price": 146.22,
+    "qty": 9
+   },
+   {
+    "desc": "Calculator",
+    "price": 153.89,
+    "qty": 21
+   },
+   {
+    "desc": "Desk lamp",
+    "price": 91.34,
+    "qty": 13
+   },
+   {
+    "desc": "Filing cabinet key",
+    "price": 84.91,
+    "qty": 13
+   },
+   {
+    "desc": "Label printer roll",
+    "price": 10.53,
+    "qty": 5
+   },
+   {
+    "desc": "Packing tape",
+    "price": 151.25,
+    "qty": 11
+   },
+   {
+    "desc": "USB-C cable",
+    "price": 51.69,
+    "qty": 24
+   },
+   {
+    "desc": "Copy paper (box)",
+    "price": 11.99,
+    "qty": 10
+   }
+  ],
+  "number": "INV-94090",
+  "tax_rate": 0,
+  "vendor": "Lumen Print House"
+ },
+ "spec": {
+  "q": "priciest"
+ },
+ "task_id": "documents-0019",
+ "tolerance": 0.0
+}

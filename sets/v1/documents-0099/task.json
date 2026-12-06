@@ -1,0 +1,71 @@
+{
+ "answer": "Envelopes (pack)",
+ "answer_type": "label",
+ "factors": {
+  "blur": 0.6,
+  "date_format": "iso",
+  "faded": true,
+  "font_size": 22,
+  "line_items": 6,
+  "noise": 0,
+  "question": "priciest",
+  "rotation_deg": 0
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-priciest",
+ "options": [
+  "Cleaning wipes",
+  "Label printer roll",
+  "Desk lamp",
+  "Mouse pad",
+  "Filing cabinet key",
+  "Envelopes (pack)"
+ ],
+ "prompt": "Which line item has the highest line total?\nOptions: Cleaning wipes, Label printer roll, Desk lamp, Mouse pad, Filing cabinet key, Envelopes (pack)\nAnswer with only one of the options given, and nothing else.",
+ "question": "Which line item has the highest line total?",
+ "seed": 168825414149038,
+ "source": {
+  "date": "2025-10-10",
+  "items": [
+   {
+    "desc": "Cleaning wipes",
+    "price": 54.14,
+    "qty": 16
+   },
+   {
+    "desc": "Label printer roll",
+    "price": 74.71,
+    "qty": 1
+   },
+   {
+    "desc": "Desk lamp",
+    "price": 117.64,
+    "qty": 6
+   },
+   {
+    "desc": "Mouse pad",
+    "price": 173.55,
+    "qty": 3
+   },
+   {
+    "desc": "Filing cabinet key",
+    "price": 159.07,
+    "qty": 8
+   },
+   {
+    "desc": "Envelopes (pack)",
+    "price": 177.47,
+    "qty": 11
+   }
+  ],
+  "number": "INV-72124",
+  "tax_rate": 20,
+  "vendor": "Orchard Packaging"
+ },
+ "spec": {
+  "q": "priciest"
+ },
+ "task_id": "documents-0099",
+ "tolerance": 0.0
+}

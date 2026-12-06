@@ -1,0 +1,51 @@
+{
+ "answer": "Coastal",
+ "answer_type": "label",
+ "factors": {
+  "categories": 5,
+  "chart": "bar",
+  "gridlines": false,
+  "horizontal": false,
+  "label_rotation": 0,
+  "log_scale": false,
+  "question": "min",
+  "top_gap_pct": 12.7,
+  "value_labels": false
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "bar-min",
+ "options": [
+  "Plains",
+  "South",
+  "Coastal",
+  "North",
+  "Harbor"
+ ],
+ "prompt": "In the chart \"Orders by store\", which category has the lowest value?\nOptions: Plains, South, Coastal, North, Harbor\nAnswer with only one of the options given, and nothing else.",
+ "question": "In the chart \"Orders by store\", which category has the lowest value?",
+ "seed": 130315753479502,
+ "source": {
+  "chart": "bar",
+  "labels": [
+   "Plains",
+   "South",
+   "Coastal",
+   "North",
+   "Harbor"
+  ],
+  "title": "Orders by store",
+  "values": [
+   61,
+   88,
+   25,
+   33,
+   41
+  ]
+ },
+ "spec": {
+  "q": "min"
+ },
+ "task_id": "charts-0037",
+ "tolerance": 0.0
+}

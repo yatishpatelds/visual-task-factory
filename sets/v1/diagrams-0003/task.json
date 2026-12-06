@@ -1,0 +1,119 @@
+{
+ "answer": 13,
+ "answer_type": "integer",
+ "factors": {
+  "objects": 13,
+  "overlap": false,
+  "question": "count_all",
+  "scene": "shapes",
+  "similar_colours": false
+ },
+ "family": "diagrams",
+ "format_version": 1,
+ "kind": "shapes-count_all",
+ "options": [],
+ "prompt": "How many shapes are in the picture in total?\nAnswer with only a whole number, and nothing else.",
+ "question": "How many shapes are in the picture in total?",
+ "seed": 183369215550013,
+ "source": {
+  "objects": [
+   {
+    "colour": "green",
+    "r": 22,
+    "shape": "triangle",
+    "x": 518,
+    "y": 552
+   },
+   {
+    "colour": "orange",
+    "r": 21,
+    "shape": "triangle",
+    "x": 96,
+    "y": 103
+   },
+   {
+    "colour": "red",
+    "r": 26,
+    "shape": "square",
+    "x": 518,
+    "y": 346
+   },
+   {
+    "colour": "blue",
+    "r": 18,
+    "shape": "square",
+    "x": 760,
+    "y": 209
+   },
+   {
+    "colour": "blue",
+    "r": 24,
+    "shape": "circle",
+    "x": 99,
+    "y": 46
+   },
+   {
+    "colour": "orange",
+    "r": 21,
+    "shape": "square",
+    "x": 216,
+    "y": 314
+   },
+   {
+    "colour": "blue",
+    "r": 31,
+    "shape": "square",
+    "x": 324,
+    "y": 354
+   },
+   {
+    "colour": "purple",
+    "r": 27,
+    "shape": "square",
+    "x": 265,
+    "y": 86
+   },
+   {
+    "colour": "orange",
+    "r": 33,
+    "shape": "square",
+    "x": 347,
+    "y": 269
+   },
+   {
+    "colour": "green",
+    "r": 24,
+    "shape": "circle",
+    "x": 370,
+    "y": 91
+   },
+   {
+    "colour": "red",
+    "r": 24,
+    "shape": "circle",
+    "x": 369,
+    "y": 193
+   },
+   {
+    "colour": "red",
+    "r": 22,
+    "shape": "square",
+    "x": 727,
+    "y": 308
+   },
+   {
+    "colour": "red",
+    "r": 31,
+    "shape": "circle",
+    "x": 739,
+    "y": 597
+   }
+  ],
+  "scene": "shapes"
+ },
+ "spec": {
+  "q": "count_all"
+ },
+ "task_id": "diagrams-0003",
+ "tolerance": 0.0
+}

@@ -1,0 +1,55 @@
+{
+ "answer": 13,
+ "answer_type": "integer",
+ "factors": {
+  "blur": 1.2,
+  "date_format": "us_text",
+  "faded": false,
+  "font_size": 16,
+  "line_items": 4,
+  "noise": 0,
+  "question": "qty",
+  "rotation_deg": 3
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-qty",
+ "options": [],
+ "prompt": "What quantity of \"Envelopes (pack)\" is invoiced?\nAnswer with only a whole number, and nothing else.",
+ "question": "What quantity of \"Envelopes (pack)\" is invoiced?",
+ "seed": 236689385018696,
+ "source": {
+  "date": "2025-04-07",
+  "items": [
+   {
+    "desc": "Envelopes (pack)",
+    "price": 36.1,
+    "qty": 13
+   },
+   {
+    "desc": "Mouse pad",
+    "price": 64.14,
+    "qty": 8
+   },
+   {
+    "desc": "Ballpoint pens (box)",
+    "price": 47.02,
+    "qty": 11
+   },
+   {
+    "desc": "Notebook, ruled",
+    "price": 119.16,
+    "qty": 7
+   }
+  ],
+  "number": "INV-33845",
+  "tax_rate": 20,
+  "vendor": "Lumen Print House"
+ },
+ "spec": {
+  "item": "Envelopes (pack)",
+  "q": "qty"
+ },
+ "task_id": "documents-0053",
+ "tolerance": 0.0
+}

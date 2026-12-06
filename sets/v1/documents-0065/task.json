@@ -1,0 +1,49 @@
+{
+ "answer": "INV-21492",
+ "answer_type": "text",
+ "factors": {
+  "blur": 0.6,
+  "date_format": "long",
+  "faded": false,
+  "font_size": 18,
+  "line_items": 3,
+  "noise": 0,
+  "question": "number",
+  "rotation_deg": 1.5
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-number",
+ "options": [],
+ "prompt": "What is the invoice number?\nAnswer with only the exact text as printed, and nothing else.",
+ "question": "What is the invoice number?",
+ "seed": 16467069362859,
+ "source": {
+  "date": "2025-02-18",
+  "items": [
+   {
+    "desc": "Copy paper (box)",
+    "price": 64.86,
+    "qty": 17
+   },
+   {
+    "desc": "Label printer roll",
+    "price": 139.33,
+    "qty": 22
+   },
+   {
+    "desc": "Monitor stand",
+    "price": 126.58,
+    "qty": 7
+   }
+  ],
+  "number": "INV-21492",
+  "tax_rate": 8,
+  "vendor": "Granite Tools Ltd"
+ },
+ "spec": {
+  "q": "number"
+ },
+ "task_id": "documents-0065",
+ "tolerance": 0.0
+}

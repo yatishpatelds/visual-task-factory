@@ -1,0 +1,95 @@
+{
+ "answer": 21,
+ "answer_type": "integer",
+ "factors": {
+  "blur": 1.2,
+  "date_format": "long",
+  "faded": false,
+  "font_size": 16,
+  "line_items": 12,
+  "noise": 0.02,
+  "question": "qty",
+  "rotation_deg": 0
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-qty",
+ "options": [],
+ "prompt": "What quantity of \"Label printer roll\" is invoiced?\nAnswer with only a whole number, and nothing else.",
+ "question": "What quantity of \"Label printer roll\" is invoiced?",
+ "seed": 73767194465196,
+ "source": {
+  "date": "2025-02-01",
+  "items": [
+   {
+    "desc": "Monitor stand",
+    "price": 78.88,
+    "qty": 5
+   },
+   {
+    "desc": "Packing tape",
+    "price": 22.77,
+    "qty": 20
+   },
+   {
+    "desc": "Cleaning wipes",
+    "price": 68.79,
+    "qty": 11
+   },
+   {
+    "desc": "Desk lamp",
+    "price": 80.03,
+    "qty": 20
+   },
+   {
+    "desc": "Label printer roll",
+    "price": 15.69,
+    "qty": 21
+   },
+   {
+    "desc": "Safety gloves (pair)",
+    "price": 174.97,
+    "qty": 20
+   },
+   {
+    "desc": "Cable ties (bag)",
+    "price": 114.9,
+    "qty": 6
+   },
+   {
+    "desc": "Calculator",
+    "price": 174.59,
+    "qty": 17
+   },
+   {
+    "desc": "Notebook, ruled",
+    "price": 65.14,
+    "qty": 6
+   },
+   {
+    "desc": "Whiteboard markers",
+    "price": 174.26,
+    "qty": 18
+   },
+   {
+    "desc": "Extension lead",
+    "price": 24.04,
+    "qty": 22
+   },
+   {
+    "desc": "USB-C cable",
+    "price": 76.91,
+    "qty": 5
+   }
+  ],
+  "number": "INV-32996",
+  "tax_rate": 8,
+  "vendor": "Harbor Office Goods"
+ },
+ "spec": {
+  "item": "Label printer roll",
+  "q": "qty"
+ },
+ "task_id": "documents-0091",
+ "tolerance": 0.0
+}

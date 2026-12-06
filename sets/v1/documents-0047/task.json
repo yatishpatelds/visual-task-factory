@@ -1,0 +1,53 @@
+{
+ "answer": "Filing cabinet key",
+ "answer_type": "label",
+ "factors": {
+  "blur": 0,
+  "date_format": "iso",
+  "faded": true,
+  "font_size": 16,
+  "line_items": 3,
+  "noise": 0,
+  "question": "priciest",
+  "rotation_deg": 3
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-priciest",
+ "options": [
+  "Copy paper (box)",
+  "Ballpoint pens (box)",
+  "Filing cabinet key"
+ ],
+ "prompt": "Which line item has the highest line total?\nOptions: Copy paper (box), Ballpoint pens (box), Filing cabinet key\nAnswer with only one of the options given, and nothing else.",
+ "question": "Which line item has the highest line total?",
+ "seed": 51104125053163,
+ "source": {
+  "date": "2025-10-30",
+  "items": [
+   {
+    "desc": "Copy paper (box)",
+    "price": 21.53,
+    "qty": 6
+   },
+   {
+    "desc": "Ballpoint pens (box)",
+    "price": 40.4,
+    "qty": 15
+   },
+   {
+    "desc": "Filing cabinet key",
+    "price": 147.19,
+    "qty": 21
+   }
+  ],
+  "number": "INV-57057",
+  "tax_rate": 8,
+  "vendor": "Summit Lab Supply"
+ },
+ "spec": {
+  "q": "priciest"
+ },
+ "task_id": "documents-0047",
+ "tolerance": 0.0
+}

@@ -1,0 +1,42 @@
+{
+ "answer": 4,
+ "answer_type": "integer",
+ "factors": {
+  "categories": 4,
+  "chart": "bar",
+  "gridlines": true,
+  "horizontal": false,
+  "label_rotation": 45,
+  "log_scale": false,
+  "question": "count",
+  "value_labels": false
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "bar-count",
+ "options": [],
+ "prompt": "How many bars are in the chart \"Orders by store\"?\nAnswer with only a whole number, and nothing else.",
+ "question": "How many bars are in the chart \"Orders by store\"?",
+ "seed": 167385771307746,
+ "source": {
+  "chart": "bar",
+  "labels": [
+   "Delta",
+   "Harbor",
+   "Coastal",
+   "West"
+  ],
+  "title": "Orders by store",
+  "values": [
+   54,
+   6,
+   43,
+   79
+  ]
+ },
+ "spec": {
+  "q": "count"
+ },
+ "task_id": "charts-0075",
+ "tolerance": 0.0
+}

@@ -1,0 +1,51 @@
+{
+ "answer": 56,
+ "answer_type": "number",
+ "factors": {
+  "chart": "line",
+  "gridlines": false,
+  "markers": true,
+  "points": 8,
+  "question": "value",
+  "series": 1
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "line-value",
+ "options": [],
+ "prompt": "What is the value of the line in Aug?\nAnswer with only a number, and nothing else.",
+ "question": "What is the value of the line in Aug?",
+ "seed": 220064968013937,
+ "source": {
+  "chart": "line",
+  "series": {
+   "Alpha": [
+    89,
+    59,
+    73,
+    70,
+    28,
+    64,
+    66,
+    56
+   ]
+  },
+  "x": [
+   "Jan",
+   "Feb",
+   "Mar",
+   "Apr",
+   "May",
+   "Jun",
+   "Jul",
+   "Aug"
+  ]
+ },
+ "spec": {
+  "q": "value",
+  "series": "Alpha",
+  "x": "Aug"
+ },
+ "task_id": "charts-0085",
+ "tolerance": 4.0
+}

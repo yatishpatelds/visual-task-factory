@@ -1,0 +1,40 @@
+{
+ "answer": 4.9,
+ "answer_type": "number",
+ "factors": {
+  "categories": 5,
+  "chart": "pie",
+  "percent_labels": true,
+  "question": "share"
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "pie-share",
+ "options": [],
+ "prompt": "What percentage of the total is East?\nAnswer with only a number, and nothing else.",
+ "question": "What percentage of the total is East?",
+ "seed": 117062120622995,
+ "source": {
+  "chart": "pie",
+  "labels": [
+   "Harbor",
+   "East",
+   "Mesa",
+   "West",
+   "Prairie"
+  ],
+  "values": [
+   20,
+   8,
+   57,
+   52,
+   27
+  ]
+ },
+ "spec": {
+  "label": "East",
+  "q": "share"
+ },
+ "task_id": "charts-0006",
+ "tolerance": 3.0
+}

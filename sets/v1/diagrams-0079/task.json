@@ -1,0 +1,62 @@
+{
+ "answer": "orange",
+ "answer_type": "label",
+ "factors": {
+  "objects": 4,
+  "overlap": false,
+  "question": "leftmost",
+  "scene": "shapes",
+  "similar_colours": false
+ },
+ "family": "diagrams",
+ "format_version": 1,
+ "kind": "shapes-leftmost",
+ "options": [
+  "blue",
+  "green",
+  "orange",
+  "purple",
+  "red"
+ ],
+ "prompt": "What colour is the shape furthest to the left?\nOptions: blue, green, orange, purple, red\nAnswer with only one of the options given, and nothing else.",
+ "question": "What colour is the shape furthest to the left?",
+ "seed": 156937402956576,
+ "source": {
+  "objects": [
+   {
+    "colour": "orange",
+    "r": 33,
+    "shape": "square",
+    "x": 139,
+    "y": 473
+   },
+   {
+    "colour": "orange",
+    "r": 18,
+    "shape": "triangle",
+    "x": 85,
+    "y": 330
+   },
+   {
+    "colour": "red",
+    "r": 21,
+    "shape": "square",
+    "x": 464,
+    "y": 252
+   },
+   {
+    "colour": "purple",
+    "r": 28,
+    "shape": "square",
+    "x": 726,
+    "y": 330
+   }
+  ],
+  "scene": "shapes"
+ },
+ "spec": {
+  "q": "leftmost"
+ },
+ "task_id": "diagrams-0079",
+ "tolerance": 0.0
+}

@@ -1,0 +1,89 @@
+{
+ "answer": 7046.97,
+ "answer_type": "number",
+ "factors": {
+  "blur": 1.2,
+  "date_format": "iso",
+  "faded": false,
+  "font_size": 14,
+  "line_items": 11,
+  "noise": 0,
+  "question": "subtotal",
+  "rotation_deg": 3
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-subtotal",
+ "options": [],
+ "prompt": "What is the subtotal on this invoice, before tax?\nAnswer with only a number, and nothing else.",
+ "question": "What is the subtotal on this invoice, before tax?",
+ "seed": 20914860735067,
+ "source": {
+  "date": "2025-05-27",
+  "items": [
+   {
+    "desc": "Toner cartridge",
+    "price": 77.58,
+    "qty": 2
+   },
+   {
+    "desc": "Desk lamp",
+    "price": 9.84,
+    "qty": 7
+   },
+   {
+    "desc": "Mouse pad",
+    "price": 25.22,
+    "qty": 8
+   },
+   {
+    "desc": "Filing cabinet key",
+    "price": 41.13,
+    "qty": 15
+   },
+   {
+    "desc": "Packing tape",
+    "price": 94.09,
+    "qty": 20
+   },
+   {
+    "desc": "Envelopes (pack)",
+    "price": 16.72,
+    "qty": 16
+   },
+   {
+    "desc": "Monitor stand",
+    "price": 64.89,
+    "qty": 19
+   },
+   {
+    "desc": "USB-C cable",
+    "price": 66.26,
+    "qty": 8
+   },
+   {
+    "desc": "Cleaning wipes",
+    "price": 170.72,
+    "qty": 5
+   },
+   {
+    "desc": "Safety gloves (pair)",
+    "price": 103.11,
+    "qty": 11
+   },
+   {
+    "desc": "Shelf bracket",
+    "price": 6.94,
+    "qty": 15
+   }
+  ],
+  "number": "INV-37931",
+  "tax_rate": 5,
+  "vendor": "Orchard Packaging"
+ },
+ "spec": {
+  "q": "subtotal"
+ },
+ "task_id": "documents-0089",
+ "tolerance": 0.005
+}

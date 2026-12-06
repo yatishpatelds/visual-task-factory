@@ -1,0 +1,53 @@
+{
+ "answer": "Desk lamp",
+ "answer_type": "label",
+ "factors": {
+  "blur": 0,
+  "date_format": "us_text",
+  "faded": false,
+  "font_size": 14,
+  "line_items": 3,
+  "noise": 0,
+  "question": "priciest",
+  "rotation_deg": 0
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-priciest",
+ "options": [
+  "Desk lamp",
+  "Envelopes (pack)",
+  "Notebook, ruled"
+ ],
+ "prompt": "Which line item has the highest line total?\nOptions: Desk lamp, Envelopes (pack), Notebook, ruled\nAnswer with only one of the options given, and nothing else.",
+ "question": "Which line item has the highest line total?",
+ "seed": 90696281071842,
+ "source": {
+  "date": "2025-02-05",
+  "items": [
+   {
+    "desc": "Desk lamp",
+    "price": 122.93,
+    "qty": 5
+   },
+   {
+    "desc": "Envelopes (pack)",
+    "price": 175.41,
+    "qty": 1
+   },
+   {
+    "desc": "Notebook, ruled",
+    "price": 11.55,
+    "qty": 3
+   }
+  ],
+  "number": "INV-17133",
+  "tax_rate": 5,
+  "vendor": "Granite Tools Ltd"
+ },
+ "spec": {
+  "q": "priciest"
+ },
+ "task_id": "documents-0092",
+ "tolerance": 0.0
+}

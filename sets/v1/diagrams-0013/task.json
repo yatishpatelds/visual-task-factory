@@ -1,0 +1,135 @@
+{
+ "answer": 2,
+ "answer_type": "integer",
+ "factors": {
+  "objects": 15,
+  "overlap": false,
+  "question": "count_kind",
+  "scene": "shapes",
+  "similar_colours": true
+ },
+ "family": "diagrams",
+ "format_version": 1,
+ "kind": "shapes-count_kind",
+ "options": [],
+ "prompt": "How many red triangles are in the picture?\nAnswer with only a whole number, and nothing else.",
+ "question": "How many red triangles are in the picture?",
+ "seed": 109187973641372,
+ "source": {
+  "objects": [
+   {
+    "colour": "purple",
+    "r": 32,
+    "shape": "circle",
+    "x": 829,
+    "y": 479
+   },
+   {
+    "colour": "red",
+    "r": 40,
+    "shape": "triangle",
+    "x": 567,
+    "y": 62
+   },
+   {
+    "colour": "pink",
+    "r": 27,
+    "shape": "square",
+    "x": 410,
+    "y": 408
+   },
+   {
+    "colour": "red",
+    "r": 18,
+    "shape": "square",
+    "x": 30,
+    "y": 408
+   },
+   {
+    "colour": "teal",
+    "r": 26,
+    "shape": "square",
+    "x": 352,
+    "y": 483
+   },
+   {
+    "colour": "teal",
+    "r": 34,
+    "shape": "square",
+    "x": 454,
+    "y": 209
+   },
+   {
+    "colour": "red",
+    "r": 34,
+    "shape": "triangle",
+    "x": 669,
+    "y": 44
+   },
+   {
+    "colour": "red",
+    "r": 29,
+    "shape": "square",
+    "x": 131,
+    "y": 117
+   },
+   {
+    "colour": "teal",
+    "r": 32,
+    "shape": "square",
+    "x": 682,
+    "y": 429
+   },
+   {
+    "colour": "teal",
+    "r": 24,
+    "shape": "square",
+    "x": 478,
+    "y": 553
+   },
+   {
+    "colour": "pink",
+    "r": 37,
+    "shape": "triangle",
+    "x": 165,
+    "y": 308
+   },
+   {
+    "colour": "green",
+    "r": 37,
+    "shape": "circle",
+    "x": 821,
+    "y": 151
+   },
+   {
+    "colour": "blue",
+    "r": 27,
+    "shape": "circle",
+    "x": 469,
+    "y": 339
+   },
+   {
+    "colour": "teal",
+    "r": 36,
+    "shape": "square",
+    "x": 533,
+    "y": 199
+   },
+   {
+    "colour": "purple",
+    "r": 31,
+    "shape": "circle",
+    "x": 157,
+    "y": 388
+   }
+  ],
+  "scene": "shapes"
+ },
+ "spec": {
+  "colour": "red",
+  "q": "count_kind",
+  "shape": "triangle"
+ },
+ "task_id": "diagrams-0013",
+ "tolerance": 0.0
+}

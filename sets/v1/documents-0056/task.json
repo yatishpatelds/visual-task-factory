@@ -1,0 +1,69 @@
+{
+ "answer": 7,
+ "answer_type": "integer",
+ "factors": {
+  "blur": 0.6,
+  "date_format": "long",
+  "faded": false,
+  "font_size": 14,
+  "line_items": 7,
+  "noise": 0.05,
+  "question": "lines",
+  "rotation_deg": 0
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-lines",
+ "options": [],
+ "prompt": "How many line items does this invoice list?\nAnswer with only a whole number, and nothing else.",
+ "question": "How many line items does this invoice list?",
+ "seed": 211556543186038,
+ "source": {
+  "date": "2025-04-04",
+  "items": [
+   {
+    "desc": "Stapler, heavy duty",
+    "price": 75.79,
+    "qty": 5
+   },
+   {
+    "desc": "Calculator",
+    "price": 64.84,
+    "qty": 19
+   },
+   {
+    "desc": "Shelf bracket",
+    "price": 162.77,
+    "qty": 2
+   },
+   {
+    "desc": "Packing tape",
+    "price": 25.94,
+    "qty": 23
+   },
+   {
+    "desc": "Envelopes (pack)",
+    "price": 119.94,
+    "qty": 18
+   },
+   {
+    "desc": "Cleaning wipes",
+    "price": 25.72,
+    "qty": 18
+   },
+   {
+    "desc": "Extension lead",
+    "price": 132.55,
+    "qty": 21
+   }
+  ],
+  "number": "INV-28333",
+  "tax_rate": 5,
+  "vendor": "Kestrel Electrical"
+ },
+ "spec": {
+  "q": "lines"
+ },
+ "task_id": "documents-0056",
+ "tolerance": 0.0
+}

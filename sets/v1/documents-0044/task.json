@@ -1,0 +1,95 @@
+{
+ "answer": "Cleaning wipes",
+ "answer_type": "label",
+ "factors": {
+  "blur": 0,
+  "date_format": "long",
+  "faded": false,
+  "font_size": 16,
+  "line_items": 10,
+  "noise": 0.02,
+  "question": "priciest",
+  "rotation_deg": 3
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-priciest",
+ "options": [
+  "Stapler, heavy duty",
+  "Copy paper (box)",
+  "Label printer roll",
+  "Cleaning wipes",
+  "Packing tape",
+  "Notebook, ruled",
+  "Mouse pad",
+  "Monitor stand",
+  "Toner cartridge",
+  "Calculator"
+ ],
+ "prompt": "Which line item has the highest line total?\nOptions: Stapler, heavy duty, Copy paper (box), Label printer roll, Cleaning wipes, Packing tape, Notebook, ruled, Mouse pad, Monitor stand, Toner cartridge, Calculator\nAnswer with only one of the options given, and nothing else.",
+ "question": "Which line item has the highest line total?",
+ "seed": 232846130501114,
+ "source": {
+  "date": "2025-08-26",
+  "items": [
+   {
+    "desc": "Stapler, heavy duty",
+    "price": 14.28,
+    "qty": 1
+   },
+   {
+    "desc": "Copy paper (box)",
+    "price": 1.78,
+    "qty": 9
+   },
+   {
+    "desc": "Label printer roll",
+    "price": 141.96,
+    "qty": 22
+   },
+   {
+    "desc": "Cleaning wipes",
+    "price": 176.34,
+    "qty": 20
+   },
+   {
+    "desc": "Packing tape",
+    "price": 111.6,
+    "qty": 11
+   },
+   {
+    "desc": "Notebook, ruled",
+    "price": 117.98,
+    "qty": 20
+   },
+   {
+    "desc": "Mouse pad",
+    "price": 176.38,
+    "qty": 8
+   },
+   {
+    "desc": "Monitor stand",
+    "price": 157.54,
+    "qty": 2
+   },
+   {
+    "desc": "Toner cartridge",
+    "price": 91.35,
+    "qty": 24
+   },
+   {
+    "desc": "Calculator",
+    "price": 156.81,
+    "qty": 2
+   }
+  ],
+  "number": "INV-98701",
+  "tax_rate": 20,
+  "vendor": "Harbor Office Goods"
+ },
+ "spec": {
+  "q": "priciest"
+ },
+ "task_id": "documents-0044",
+ "tolerance": 0.0
+}

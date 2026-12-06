@@ -1,0 +1,58 @@
+{
+ "answer": "Summit",
+ "answer_type": "label",
+ "factors": {
+  "categories": 9,
+  "chart": "pie",
+  "percent_labels": true,
+  "question": "max",
+  "top_gap_pct": 12.2
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "pie-max",
+ "options": [
+  "Prairie",
+  "Coastal",
+  "Harbor",
+  "Summit",
+  "Island",
+  "Delta",
+  "North",
+  "South",
+  "Forest"
+ ],
+ "prompt": "Which category has the largest share of the pie?\nOptions: Prairie, Coastal, Harbor, Summit, Island, Delta, North, South, Forest\nAnswer with only one of the options given, and nothing else.",
+ "question": "Which category has the largest share of the pie?",
+ "seed": 258629060085095,
+ "source": {
+  "chart": "pie",
+  "labels": [
+   "Prairie",
+   "Coastal",
+   "Harbor",
+   "Summit",
+   "Island",
+   "Delta",
+   "North",
+   "South",
+   "Forest"
+  ],
+  "values": [
+   25,
+   18,
+   5,
+   54,
+   48,
+   9,
+   21,
+   27,
+   10
+  ]
+ },
+ "spec": {
+  "q": "max"
+ },
+ "task_id": "charts-0078",
+ "tolerance": 0.0
+}

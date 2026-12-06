@@ -1,0 +1,53 @@
+{
+ "answer": "Copy paper (box)",
+ "answer_type": "label",
+ "factors": {
+  "blur": 0,
+  "date_format": "us_text",
+  "faded": false,
+  "font_size": 14,
+  "line_items": 3,
+  "noise": 0.05,
+  "question": "priciest",
+  "rotation_deg": 0
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-priciest",
+ "options": [
+  "Safety gloves (pair)",
+  "Copy paper (box)",
+  "Label printer roll"
+ ],
+ "prompt": "Which line item has the highest line total?\nOptions: Safety gloves (pair), Copy paper (box), Label printer roll\nAnswer with only one of the options given, and nothing else.",
+ "question": "Which line item has the highest line total?",
+ "seed": 36693789246355,
+ "source": {
+  "date": "2025-02-16",
+  "items": [
+   {
+    "desc": "Safety gloves (pair)",
+    "price": 45.83,
+    "qty": 14
+   },
+   {
+    "desc": "Copy paper (box)",
+    "price": 113.13,
+    "qty": 21
+   },
+   {
+    "desc": "Label printer roll",
+    "price": 115.46,
+    "qty": 12
+   }
+  ],
+  "number": "INV-95122",
+  "tax_rate": 5,
+  "vendor": "Granite Tools Ltd"
+ },
+ "spec": {
+  "q": "priciest"
+ },
+ "task_id": "documents-0035",
+ "tolerance": 0.0
+}

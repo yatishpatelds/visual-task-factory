@@ -1,0 +1,95 @@
+{
+ "answer": "Notebook, ruled",
+ "answer_type": "label",
+ "factors": {
+  "blur": 0,
+  "date_format": "iso",
+  "faded": false,
+  "font_size": 18,
+  "line_items": 10,
+  "noise": 0,
+  "question": "priciest",
+  "rotation_deg": 0
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-priciest",
+ "options": [
+  "Notebook, ruled",
+  "Packing tape",
+  "Envelopes (pack)",
+  "Mouse pad",
+  "Toner cartridge",
+  "Whiteboard markers",
+  "Label printer roll",
+  "Desk lamp",
+  "Cleaning wipes",
+  "USB-C cable"
+ ],
+ "prompt": "Which line item has the highest line total?\nOptions: Notebook, ruled, Packing tape, Envelopes (pack), Mouse pad, Toner cartridge, Whiteboard markers, Label printer roll, Desk lamp, Cleaning wipes, USB-C cable\nAnswer with only one of the options given, and nothing else.",
+ "question": "Which line item has the highest line total?",
+ "seed": 149918192456437,
+ "source": {
+  "date": "2025-04-04",
+  "items": [
+   {
+    "desc": "Notebook, ruled",
+    "price": 178.89,
+    "qty": 15
+   },
+   {
+    "desc": "Packing tape",
+    "price": 17.64,
+    "qty": 9
+   },
+   {
+    "desc": "Envelopes (pack)",
+    "price": 89.41,
+    "qty": 22
+   },
+   {
+    "desc": "Mouse pad",
+    "price": 14.19,
+    "qty": 23
+   },
+   {
+    "desc": "Toner cartridge",
+    "price": 9.37,
+    "qty": 12
+   },
+   {
+    "desc": "Whiteboard markers",
+    "price": 170.14,
+    "qty": 5
+   },
+   {
+    "desc": "Label printer roll",
+    "price": 95.89,
+    "qty": 11
+   },
+   {
+    "desc": "Desk lamp",
+    "price": 117.43,
+    "qty": 15
+   },
+   {
+    "desc": "Cleaning wipes",
+    "price": 119.8,
+    "qty": 1
+   },
+   {
+    "desc": "USB-C cable",
+    "price": 90.84,
+    "qty": 1
+   }
+  ],
+  "number": "INV-91973",
+  "tax_rate": 0,
+  "vendor": "Bluefield Paper Co."
+ },
+ "spec": {
+  "q": "priciest"
+ },
+ "task_id": "documents-0017",
+ "tolerance": 0.0
+}

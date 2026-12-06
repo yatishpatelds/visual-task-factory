@@ -1,0 +1,89 @@
+{
+ "answer": 6684.88,
+ "answer_type": "number",
+ "factors": {
+  "blur": 0,
+  "date_format": "long",
+  "faded": false,
+  "font_size": 14,
+  "line_items": 11,
+  "noise": 0,
+  "question": "total",
+  "rotation_deg": 3
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-total",
+ "options": [],
+ "prompt": "What is the total amount due on this invoice?\nAnswer with only a number, and nothing else.",
+ "question": "What is the total amount due on this invoice?",
+ "seed": 267924842053082,
+ "source": {
+  "date": "2025-11-09",
+  "items": [
+   {
+    "desc": "Cable ties (bag)",
+    "price": 16.02,
+    "qty": 3
+   },
+   {
+    "desc": "Cleaning wipes",
+    "price": 22.98,
+    "qty": 24
+   },
+   {
+    "desc": "Mouse pad",
+    "price": 34.3,
+    "qty": 15
+   },
+   {
+    "desc": "Shelf bracket",
+    "price": 71.28,
+    "qty": 2
+   },
+   {
+    "desc": "Label printer roll",
+    "price": 93.83,
+    "qty": 14
+   },
+   {
+    "desc": "Desk lamp",
+    "price": 70.53,
+    "qty": 9
+   },
+   {
+    "desc": "Copy paper (box)",
+    "price": 63.03,
+    "qty": 1
+   },
+   {
+    "desc": "Packing tape",
+    "price": 129.49,
+    "qty": 7
+   },
+   {
+    "desc": "Safety gloves (pair)",
+    "price": 151.6,
+    "qty": 5
+   },
+   {
+    "desc": "Calculator",
+    "price": 57.3,
+    "qty": 12
+   },
+   {
+    "desc": "Envelopes (pack)",
+    "price": 63.29,
+    "qty": 9
+   }
+  ],
+  "number": "INV-63575",
+  "tax_rate": 8,
+  "vendor": "Bluefield Paper Co."
+ },
+ "spec": {
+  "q": "total"
+ },
+ "task_id": "documents-0024",
+ "tolerance": 0.005
+}

@@ -1,0 +1,94 @@
+{
+ "answer": 12,
+ "answer_type": "integer",
+ "factors": {
+  "blur": 0,
+  "date_format": "us_text",
+  "faded": false,
+  "font_size": 14,
+  "line_items": 12,
+  "noise": 0.05,
+  "question": "lines",
+  "rotation_deg": 5
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-lines",
+ "options": [],
+ "prompt": "How many line items does this invoice list?\nAnswer with only a whole number, and nothing else.",
+ "question": "How many line items does this invoice list?",
+ "seed": 161727504404389,
+ "source": {
+  "date": "2025-07-19",
+  "items": [
+   {
+    "desc": "Cleaning wipes",
+    "price": 110.5,
+    "qty": 1
+   },
+   {
+    "desc": "Filing cabinet key",
+    "price": 175.25,
+    "qty": 1
+   },
+   {
+    "desc": "Toner cartridge",
+    "price": 63.42,
+    "qty": 4
+   },
+   {
+    "desc": "Calculator",
+    "price": 110.05,
+    "qty": 1
+   },
+   {
+    "desc": "Monitor stand",
+    "price": 58.32,
+    "qty": 10
+   },
+   {
+    "desc": "Extension lead",
+    "price": 167.67,
+    "qty": 2
+   },
+   {
+    "desc": "Label printer roll",
+    "price": 89.22,
+    "qty": 9
+   },
+   {
+    "desc": "Envelopes (pack)",
+    "price": 173.33,
+    "qty": 18
+   },
+   {
+    "desc": "Mouse pad",
+    "price": 151.42,
+    "qty": 15
+   },
+   {
+    "desc": "Whiteboard markers",
+    "price": 132.8,
+    "qty": 19
+   },
+   {
+    "desc": "Shelf bracket",
+    "price": 121.49,
+    "qty": 16
+   },
+   {
+    "desc": "Copy paper (box)",
+    "price": 66.7,
+    "qty": 24
+   }
+  ],
+  "number": "INV-81595",
+  "tax_rate": 0,
+  "vendor": "Kestrel Electrical"
+ },
+ "spec": {
+  "q": "lines"
+ },
+ "task_id": "documents-0094",
+ "tolerance": 0.0
+}

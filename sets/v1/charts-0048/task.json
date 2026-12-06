@@ -1,0 +1,51 @@
+{
+ "answer": "Plains",
+ "answer_type": "label",
+ "factors": {
+  "categories": 5,
+  "chart": "bar",
+  "gridlines": true,
+  "horizontal": false,
+  "label_rotation": 45,
+  "log_scale": false,
+  "question": "max",
+  "top_gap_pct": 48.1,
+  "value_labels": true
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "bar-max",
+ "options": [
+  "Valley",
+  "West",
+  "Forest",
+  "Plains",
+  "Mesa"
+ ],
+ "prompt": "In the chart \"Incidents by area\", which category has the highest value?\nOptions: Valley, West, Forest, Plains, Mesa\nAnswer with only one of the options given, and nothing else.",
+ "question": "In the chart \"Incidents by area\", which category has the highest value?",
+ "seed": 240987740137631,
+ "source": {
+  "chart": "bar",
+  "labels": [
+   "Valley",
+   "West",
+   "Forest",
+   "Plains",
+   "Mesa"
+  ],
+  "title": "Incidents by area",
+  "values": [
+   73,
+   70,
+   45,
+   99,
+   66
+  ]
+ },
+ "spec": {
+  "q": "max"
+ },
+ "task_id": "charts-0048",
+ "tolerance": 0.0
+}

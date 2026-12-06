@@ -1,0 +1,53 @@
+{
+ "answer": 65,
+ "answer_type": "number",
+ "factors": {
+  "categories": 9,
+  "chart": "bar",
+  "gridlines": false,
+  "horizontal": true,
+  "label_rotation": 45,
+  "log_scale": false,
+  "question": "value",
+  "value_labels": false
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "bar-value",
+ "options": [],
+ "prompt": "In the chart \"Sales by region\", what is the value for East?\nAnswer with only a number, and nothing else.",
+ "question": "In the chart \"Sales by region\", what is the value for East?",
+ "seed": 87502516934744,
+ "source": {
+  "chart": "bar",
+  "labels": [
+   "East",
+   "Lakes",
+   "Alpine",
+   "North",
+   "West",
+   "Central",
+   "Prairie",
+   "Harbor",
+   "South"
+  ],
+  "title": "Sales by region",
+  "values": [
+   65,
+   20,
+   67,
+   37,
+   62,
+   83,
+   30,
+   42,
+   100
+  ]
+ },
+ "spec": {
+  "label": "East",
+  "q": "value"
+ },
+ "task_id": "charts-0055",
+ "tolerance": 3.0
+}

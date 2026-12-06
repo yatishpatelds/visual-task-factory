@@ -1,0 +1,45 @@
+{
+ "answer": 9,
+ "answer_type": "integer",
+ "factors": {
+  "blur": 0,
+  "date_format": "iso",
+  "faded": false,
+  "font_size": 22,
+  "line_items": 2,
+  "noise": 0.02,
+  "question": "qty",
+  "rotation_deg": 1.5
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-qty",
+ "options": [],
+ "prompt": "What quantity of \"Extension lead\" is invoiced?\nAnswer with only a whole number, and nothing else.",
+ "question": "What quantity of \"Extension lead\" is invoiced?",
+ "seed": 249580435897619,
+ "source": {
+  "date": "2025-01-26",
+  "items": [
+   {
+    "desc": "Extension lead",
+    "price": 89.3,
+    "qty": 9
+   },
+   {
+    "desc": "Calculator",
+    "price": 111.44,
+    "qty": 8
+   }
+  ],
+  "number": "INV-21757",
+  "tax_rate": 5,
+  "vendor": "Harbor Office Goods"
+ },
+ "spec": {
+  "item": "Extension lead",
+  "q": "qty"
+ },
+ "task_id": "documents-0068",
+ "tolerance": 0.0
+}

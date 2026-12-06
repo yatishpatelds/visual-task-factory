@@ -1,0 +1,84 @@
+{
+ "answer": 13890.52,
+ "answer_type": "number",
+ "factors": {
+  "blur": 1.2,
+  "date_format": "us_text",
+  "faded": false,
+  "font_size": 18,
+  "line_items": 10,
+  "noise": 0,
+  "question": "subtotal",
+  "rotation_deg": 0
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-subtotal",
+ "options": [],
+ "prompt": "What is the subtotal on this invoice, before tax?\nAnswer with only a number, and nothing else.",
+ "question": "What is the subtotal on this invoice, before tax?",
+ "seed": 65475204831902,
+ "source": {
+  "date": "2025-01-30",
+  "items": [
+   {
+    "desc": "Safety gloves (pair)",
+    "price": 88.84,
+    "qty": 4
+   },
+   {
+    "desc": "Envelopes (pack)",
+    "price": 120.7,
+    "qty": 10
+   },
+   {
+    "desc": "Calculator",
+    "price": 69.55,
+    "qty": 21
+   },
+   {
+    "desc": "Extension lead",
+    "price": 81.89,
+    "qty": 24
+   },
+   {
+    "desc": "Label printer roll",
+    "price": 5.32,
+    "qty": 3
+   },
+   {
+    "desc": "Notebook, ruled",
+    "price": 36.76,
+    "qty": 21
+   },
+   {
+    "desc": "Whiteboard markers",
+    "price": 8.57,
+    "qty": 14
+   },
+   {
+    "desc": "Stapler, heavy duty",
+    "price": 158.97,
+    "qty": 24
+   },
+   {
+    "desc": "Filing cabinet key",
+    "price": 173.33,
+    "qty": 21
+   },
+   {
+    "desc": "Cable ties (bag)",
+    "price": 77.02,
+    "qty": 7
+   }
+  ],
+  "number": "INV-62719",
+  "tax_rate": 0,
+  "vendor": "Harbor Office Goods"
+ },
+ "spec": {
+  "q": "subtotal"
+ },
+ "task_id": "documents-0075",
+ "tolerance": 0.005
+}

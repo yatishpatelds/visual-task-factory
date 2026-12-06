@@ -1,0 +1,45 @@
+{
+ "answer": "Lakes",
+ "answer_type": "label",
+ "factors": {
+  "categories": 3,
+  "chart": "bar",
+  "gridlines": true,
+  "horizontal": true,
+  "label_rotation": 90,
+  "log_scale": false,
+  "question": "max",
+  "top_gap_pct": 41.9,
+  "value_labels": false
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "bar-max",
+ "options": [
+  "Mesa",
+  "Valley",
+  "Lakes"
+ ],
+ "prompt": "In the chart \"Visitors by site\", which category has the highest value?\nOptions: Mesa, Valley, Lakes\nAnswer with only one of the options given, and nothing else.",
+ "question": "In the chart \"Visitors by site\", which category has the highest value?",
+ "seed": 92000325139656,
+ "source": {
+  "chart": "bar",
+  "labels": [
+   "Mesa",
+   "Valley",
+   "Lakes"
+  ],
+  "title": "Visitors by site",
+  "values": [
+   13,
+   63,
+   99
+  ]
+ },
+ "spec": {
+  "q": "max"
+ },
+ "task_id": "charts-0022",
+ "tolerance": 0.0
+}

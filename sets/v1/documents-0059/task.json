@@ -1,0 +1,69 @@
+{
+ "answer": "2025-08-29",
+ "answer_type": "date",
+ "factors": {
+  "blur": 0,
+  "date_format": "long",
+  "faded": true,
+  "font_size": 16,
+  "line_items": 7,
+  "noise": 0.02,
+  "question": "date",
+  "rotation_deg": 5
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-date",
+ "options": [],
+ "prompt": "What is the invoice date?\nAnswer with only a date written as YYYY-MM-DD, and nothing else.",
+ "question": "What is the invoice date?",
+ "seed": 164018581454964,
+ "source": {
+  "date": "2025-08-29",
+  "items": [
+   {
+    "desc": "Packing tape",
+    "price": 36.28,
+    "qty": 22
+   },
+   {
+    "desc": "Copy paper (box)",
+    "price": 94.05,
+    "qty": 23
+   },
+   {
+    "desc": "Calculator",
+    "price": 35.97,
+    "qty": 22
+   },
+   {
+    "desc": "Whiteboard markers",
+    "price": 159.59,
+    "qty": 12
+   },
+   {
+    "desc": "Filing cabinet key",
+    "price": 85.94,
+    "qty": 10
+   },
+   {
+    "desc": "Safety gloves (pair)",
+    "price": 80.83,
+    "qty": 7
+   },
+   {
+    "desc": "Cleaning wipes",
+    "price": 119.09,
+    "qty": 17
+   }
+  ],
+  "number": "INV-56487",
+  "tax_rate": 20,
+  "vendor": "Lumen Print House"
+ },
+ "spec": {
+  "q": "date"
+ },
+ "task_id": "documents-0059",
+ "tolerance": 0.0
+}

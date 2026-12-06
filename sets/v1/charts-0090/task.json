@@ -1,0 +1,57 @@
+{
+ "answer": 33,
+ "answer_type": "number",
+ "factors": {
+  "categories": 11,
+  "chart": "bar",
+  "gridlines": false,
+  "horizontal": false,
+  "label_rotation": 45,
+  "log_scale": false,
+  "question": "value",
+  "value_labels": false
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "bar-value",
+ "options": [],
+ "prompt": "In the chart \"Output by plant\", what is the value for South?\nAnswer with only a number, and nothing else.",
+ "question": "In the chart \"Output by plant\", what is the value for South?",
+ "seed": 140744857867934,
+ "source": {
+  "chart": "bar",
+  "labels": [
+   "West",
+   "Island",
+   "South",
+   "East",
+   "North",
+   "Prairie",
+   "Forest",
+   "Mesa",
+   "Delta",
+   "Alpine",
+   "Valley"
+  ],
+  "title": "Output by plant",
+  "values": [
+   39,
+   15,
+   33,
+   34,
+   58,
+   93,
+   62,
+   7,
+   86,
+   46,
+   2
+  ]
+ },
+ "spec": {
+  "label": "South",
+  "q": "value"
+ },
+ "task_id": "charts-0090",
+ "tolerance": 2.79
+}

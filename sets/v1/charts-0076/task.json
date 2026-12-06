@@ -1,0 +1,43 @@
+{
+ "answer": "Delta",
+ "answer_type": "label",
+ "factors": {
+  "categories": 4,
+  "chart": "pie",
+  "percent_labels": true,
+  "question": "max",
+  "top_gap_pct": 52.2
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "pie-max",
+ "options": [
+  "Forest",
+  "Delta",
+  "Mesa",
+  "South"
+ ],
+ "prompt": "Which category has the largest share of the pie?\nOptions: Forest, Delta, Mesa, South\nAnswer with only one of the options given, and nothing else.",
+ "question": "Which category has the largest share of the pie?",
+ "seed": 225817531755701,
+ "source": {
+  "chart": "pie",
+  "labels": [
+   "Forest",
+   "Delta",
+   "Mesa",
+   "South"
+  ],
+  "values": [
+   29,
+   52,
+   40,
+   37
+  ]
+ },
+ "spec": {
+  "q": "max"
+ },
+ "task_id": "charts-0076",
+ "tolerance": 0.0
+}

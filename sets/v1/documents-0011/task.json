@@ -1,0 +1,107 @@
+{
+ "answer": "Cleaning wipes",
+ "answer_type": "label",
+ "factors": {
+  "blur": 0,
+  "date_format": "us_text",
+  "faded": false,
+  "font_size": 16,
+  "line_items": 12,
+  "noise": 0,
+  "question": "priciest",
+  "rotation_deg": 0
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-priciest",
+ "options": [
+  "Safety gloves (pair)",
+  "Stapler, heavy duty",
+  "USB-C cable",
+  "Shelf bracket",
+  "Copy paper (box)",
+  "Cleaning wipes",
+  "Extension lead",
+  "Packing tape",
+  "Filing cabinet key",
+  "Calculator",
+  "Notebook, ruled",
+  "Toner cartridge"
+ ],
+ "prompt": "Which line item has the highest line total?\nOptions: Safety gloves (pair), Stapler, heavy duty, USB-C cable, Shelf bracket, Copy paper (box), Cleaning wipes, Extension lead, Packing tape, Filing cabinet key, Calculator, Notebook, ruled, Toner cartridge\nAnswer with only one of the options given, and nothing else.",
+ "question": "Which line item has the highest line total?",
+ "seed": 7042687213249,
+ "source": {
+  "date": "2025-10-18",
+  "items": [
+   {
+    "desc": "Safety gloves (pair)",
+    "price": 131.22,
+    "qty": 4
+   },
+   {
+    "desc": "Stapler, heavy duty",
+    "price": 55.03,
+    "qty": 24
+   },
+   {
+    "desc": "USB-C cable",
+    "price": 15.24,
+    "qty": 1
+   },
+   {
+    "desc": "Shelf bracket",
+    "price": 92.03,
+    "qty": 11
+   },
+   {
+    "desc": "Copy paper (box)",
+    "price": 136.56,
+    "qty": 22
+   },
+   {
+    "desc": "Cleaning wipes",
+    "price": 179.16,
+    "qty": 21
+   },
+   {
+    "desc": "Extension lead",
+    "price": 118.51,
+    "qty": 11
+   },
+   {
+    "desc": "Packing tape",
+    "price": 145.21,
+    "qty": 16
+   },
+   {
+    "desc": "Filing cabinet key",
+    "price": 90.17,
+    "qty": 14
+   },
+   {
+    "desc": "Calculator",
+    "price": 54.02,
+    "qty": 23
+   },
+   {
+    "desc": "Notebook, ruled",
+    "price": 19.87,
+    "qty": 15
+   },
+   {
+    "desc": "Toner cartridge",
+    "price": 16.56,
+    "qty": 16
+   }
+  ],
+  "number": "INV-96758",
+  "tax_rate": 5,
+  "vendor": "Summit Lab Supply"
+ },
+ "spec": {
+  "q": "priciest"
+ },
+ "task_id": "documents-0011",
+ "tolerance": 0.0
+}

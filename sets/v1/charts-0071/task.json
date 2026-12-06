@@ -1,0 +1,75 @@
+{
+ "answer": 34,
+ "answer_type": "number",
+ "factors": {
+  "chart": "line",
+  "gridlines": true,
+  "markers": true,
+  "points": 9,
+  "question": "value",
+  "series": 3
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "line-value",
+ "options": [],
+ "prompt": "What is the value of the line for series Alpha in Jul?\nAnswer with only a number, and nothing else.",
+ "question": "What is the value of the line for series Alpha in Jul?",
+ "seed": 58719564857495,
+ "source": {
+  "chart": "line",
+  "series": {
+   "Alpha": [
+    90,
+    85,
+    56,
+    27,
+    26,
+    72,
+    34,
+    68,
+    30
+   ],
+   "Bravo": [
+    15,
+    29,
+    31,
+    40,
+    58,
+    38,
+    64,
+    52,
+    14
+   ],
+   "Cedar": [
+    19,
+    28,
+    38,
+    77,
+    71,
+    31,
+    70,
+    14,
+    88
+   ]
+  },
+  "x": [
+   "Jan",
+   "Feb",
+   "Mar",
+   "Apr",
+   "May",
+   "Jun",
+   "Jul",
+   "Aug",
+   "Sep"
+  ]
+ },
+ "spec": {
+  "q": "value",
+  "series": "Alpha",
+  "x": "Jul"
+ },
+ "task_id": "charts-0071",
+ "tolerance": 4.0
+}

@@ -1,0 +1,94 @@
+{
+ "answer": 19440.54,
+ "answer_type": "number",
+ "factors": {
+  "blur": 0.6,
+  "date_format": "long",
+  "faded": true,
+  "font_size": 22,
+  "line_items": 12,
+  "noise": 0.02,
+  "question": "subtotal",
+  "rotation_deg": 0
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-subtotal",
+ "options": [],
+ "prompt": "What is the subtotal on this invoice, before tax?\nAnswer with only a number, and nothing else.",
+ "question": "What is the subtotal on this invoice, before tax?",
+ "seed": 281172016213323,
+ "source": {
+  "date": "2025-08-29",
+  "items": [
+   {
+    "desc": "Filing cabinet key",
+    "price": 53.72,
+    "qty": 23
+   },
+   {
+    "desc": "Cleaning wipes",
+    "price": 136.96,
+    "qty": 18
+   },
+   {
+    "desc": "Cable ties (bag)",
+    "price": 138.83,
+    "qty": 15
+   },
+   {
+    "desc": "Ballpoint pens (box)",
+    "price": 155.28,
+    "qty": 22
+   },
+   {
+    "desc": "Label printer roll",
+    "price": 111.14,
+    "qty": 23
+   },
+   {
+    "desc": "Desk lamp",
+    "price": 33.68,
+    "qty": 6
+   },
+   {
+    "desc": "Toner cartridge",
+    "price": 173.68,
+    "qty": 20
+   },
+   {
+    "desc": "Stapler, heavy duty",
+    "price": 1.68,
+    "qty": 5
+   },
+   {
+    "desc": "USB-C cable",
+    "price": 74.61,
+    "qty": 15
+   },
+   {
+    "desc": "Calculator",
+    "price": 99.03,
+    "qty": 13
+   },
+   {
+    "desc": "Whiteboard markers",
+    "price": 58.52,
+    "qty": 16
+   },
+   {
+    "desc": "Packing tape",
+    "price": 93.99,
+    "qty": 7
+   }
+  ],
+  "number": "INV-91911",
+  "tax_rate": 5,
+  "vendor": "Granite Tools Ltd"
+ },
+ "spec": {
+  "q": "subtotal"
+ },
+ "task_id": "documents-0086",
+ "tolerance": 0.005
+}

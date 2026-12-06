@@ -1,0 +1,51 @@
+{
+ "answer": "Forest",
+ "answer_type": "label",
+ "factors": {
+  "categories": 5,
+  "chart": "bar",
+  "gridlines": true,
+  "horizontal": true,
+  "label_rotation": 90,
+  "log_scale": false,
+  "question": "max",
+  "top_gap_pct": 36.8,
+  "value_labels": false
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "bar-max",
+ "options": [
+  "Forest",
+  "Alpine",
+  "Plains",
+  "Harbor",
+  "South"
+ ],
+ "prompt": "In the chart \"Orders by store\", which category has the highest value?\nOptions: Forest, Alpine, Plains, Harbor, South\nAnswer with only one of the options given, and nothing else.",
+ "question": "In the chart \"Orders by store\", which category has the highest value?",
+ "seed": 57745143434319,
+ "source": {
+  "chart": "bar",
+  "labels": [
+   "Forest",
+   "Alpine",
+   "Plains",
+   "Harbor",
+   "South"
+  ],
+  "title": "Orders by store",
+  "values": [
+   92,
+   67,
+   34,
+   24,
+   42
+  ]
+ },
+ "spec": {
+  "q": "max"
+ },
+ "task_id": "charts-0080",
+ "tolerance": 0.0
+}

@@ -1,0 +1,62 @@
+{
+ "answer": -55,
+ "answer_type": "number",
+ "factors": {
+  "categories": 13,
+  "chart": "bar",
+  "gridlines": false,
+  "horizontal": false,
+  "label_rotation": 0,
+  "log_scale": false,
+  "question": "diff",
+  "value_labels": false
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "bar-diff",
+ "options": [],
+ "prompt": "In the chart \"Output by plant\", what is the value for Coastal minus the value for Prairie?\nAnswer with only a number, and nothing else.",
+ "question": "In the chart \"Output by plant\", what is the value for Coastal minus the value for Prairie?",
+ "seed": 35643866367445,
+ "source": {
+  "chart": "bar",
+  "labels": [
+   "West",
+   "Coastal",
+   "Central",
+   "Forest",
+   "Prairie",
+   "Canyon",
+   "Plains",
+   "East",
+   "Lakes",
+   "South",
+   "Island",
+   "Valley",
+   "Delta"
+  ],
+  "title": "Output by plant",
+  "values": [
+   8,
+   5,
+   81,
+   40,
+   60,
+   85,
+   39,
+   21,
+   37,
+   78,
+   68,
+   55,
+   51
+  ]
+ },
+ "spec": {
+  "a": "Coastal",
+  "b": "Prairie",
+  "q": "diff"
+ },
+ "task_id": "charts-0053",
+ "tolerance": 5.1
+}

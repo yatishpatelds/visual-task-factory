@@ -1,0 +1,40 @@
+{
+ "answer": "South",
+ "answer_type": "label",
+ "factors": {
+  "categories": 3,
+  "chart": "pie",
+  "percent_labels": false,
+  "question": "max",
+  "top_gap_pct": 28.6
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "pie-max",
+ "options": [
+  "Harbor",
+  "South",
+  "Valley"
+ ],
+ "prompt": "Which category has the largest share of the pie?\nOptions: Harbor, South, Valley\nAnswer with only one of the options given, and nothing else.",
+ "question": "Which category has the largest share of the pie?",
+ "seed": 237903765786270,
+ "source": {
+  "chart": "pie",
+  "labels": [
+   "Harbor",
+   "South",
+   "Valley"
+  ],
+  "values": [
+   36,
+   42,
+   21
+  ]
+ },
+ "spec": {
+  "q": "max"
+ },
+ "task_id": "charts-0088",
+ "tolerance": 0.0
+}

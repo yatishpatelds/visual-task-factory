@@ -1,0 +1,74 @@
+{
+ "answer": "INV-87188",
+ "answer_type": "text",
+ "factors": {
+  "blur": 0,
+  "date_format": "iso",
+  "faded": true,
+  "font_size": 14,
+  "line_items": 8,
+  "noise": 0.05,
+  "question": "number",
+  "rotation_deg": 0
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-number",
+ "options": [],
+ "prompt": "What is the invoice number?\nAnswer with only the exact text as printed, and nothing else.",
+ "question": "What is the invoice number?",
+ "seed": 132486410927607,
+ "source": {
+  "date": "2025-03-08",
+  "items": [
+   {
+    "desc": "Copy paper (box)",
+    "price": 114.4,
+    "qty": 20
+   },
+   {
+    "desc": "Label printer roll",
+    "price": 99.29,
+    "qty": 4
+   },
+   {
+    "desc": "Safety gloves (pair)",
+    "price": 99.3,
+    "qty": 15
+   },
+   {
+    "desc": "Monitor stand",
+    "price": 172.1,
+    "qty": 23
+   },
+   {
+    "desc": "Cable ties (bag)",
+    "price": 14.78,
+    "qty": 22
+   },
+   {
+    "desc": "Whiteboard markers",
+    "price": 164.98,
+    "qty": 2
+   },
+   {
+    "desc": "Notebook, ruled",
+    "price": 94.14,
+    "qty": 10
+   },
+   {
+    "desc": "Envelopes (pack)",
+    "price": 95.26,
+    "qty": 22
+   }
+  ],
+  "number": "INV-87188",
+  "tax_rate": 8,
+  "vendor": "Kestrel Electrical"
+ },
+ "spec": {
+  "q": "number"
+ },
+ "task_id": "documents-0008",
+ "tolerance": 0.0
+}

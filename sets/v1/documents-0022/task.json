@@ -1,0 +1,89 @@
+{
+ "answer": "Ballpoint pens (box)",
+ "answer_type": "label",
+ "factors": {
+  "blur": 0,
+  "date_format": "long",
+  "faded": true,
+  "font_size": 18,
+  "line_items": 9,
+  "noise": 0.05,
+  "question": "priciest",
+  "rotation_deg": 3
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-priciest",
+ "options": [
+  "Mouse pad",
+  "Filing cabinet key",
+  "Label printer roll",
+  "Monitor stand",
+  "Desk lamp",
+  "Ballpoint pens (box)",
+  "Safety gloves (pair)",
+  "Toner cartridge",
+  "Shelf bracket"
+ ],
+ "prompt": "Which line item has the highest line total?\nOptions: Mouse pad, Filing cabinet key, Label printer roll, Monitor stand, Desk lamp, Ballpoint pens (box), Safety gloves (pair), Toner cartridge, Shelf bracket\nAnswer with only one of the options given, and nothing else.",
+ "question": "Which line item has the highest line total?",
+ "seed": 24676643118750,
+ "source": {
+  "date": "2025-10-11",
+  "items": [
+   {
+    "desc": "Mouse pad",
+    "price": 158.82,
+    "qty": 10
+   },
+   {
+    "desc": "Filing cabinet key",
+    "price": 174.03,
+    "qty": 3
+   },
+   {
+    "desc": "Label printer roll",
+    "price": 39.67,
+    "qty": 10
+   },
+   {
+    "desc": "Monitor stand",
+    "price": 69.31,
+    "qty": 19
+   },
+   {
+    "desc": "Desk lamp",
+    "price": 49.73,
+    "qty": 3
+   },
+   {
+    "desc": "Ballpoint pens (box)",
+    "price": 152.16,
+    "qty": 14
+   },
+   {
+    "desc": "Safety gloves (pair)",
+    "price": 7.02,
+    "qty": 16
+   },
+   {
+    "desc": "Toner cartridge",
+    "price": 141.12,
+    "qty": 6
+   },
+   {
+    "desc": "Shelf bracket",
+    "price": 139.45,
+    "qty": 13
+   }
+  ],
+  "number": "INV-46942",
+  "tax_rate": 5,
+  "vendor": "Summit Lab Supply"
+ },
+ "spec": {
+  "q": "priciest"
+ },
+ "task_id": "documents-0022",
+ "tolerance": 0.0
+}

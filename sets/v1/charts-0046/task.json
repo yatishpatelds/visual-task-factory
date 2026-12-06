@@ -1,0 +1,38 @@
+{
+ "answer": 33.3,
+ "answer_type": "number",
+ "factors": {
+  "categories": 4,
+  "chart": "pie",
+  "percent_labels": true,
+  "question": "share"
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "pie-share",
+ "options": [],
+ "prompt": "What percentage of the total is Summit?\nAnswer with only a number, and nothing else.",
+ "question": "What percentage of the total is Summit?",
+ "seed": 152211219593007,
+ "source": {
+  "chart": "pie",
+  "labels": [
+   "Mesa",
+   "East",
+   "Summit",
+   "West"
+  ],
+  "values": [
+   6,
+   21,
+   32,
+   37
+  ]
+ },
+ "spec": {
+  "label": "Summit",
+  "q": "share"
+ },
+ "task_id": "charts-0046",
+ "tolerance": 3.0
+}

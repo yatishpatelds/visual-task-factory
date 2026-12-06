@@ -1,0 +1,77 @@
+{
+ "answer": "Safety gloves (pair)",
+ "answer_type": "label",
+ "factors": {
+  "blur": 1.2,
+  "date_format": "iso",
+  "faded": true,
+  "font_size": 18,
+  "line_items": 7,
+  "noise": 0.02,
+  "question": "priciest",
+  "rotation_deg": 1.5
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-priciest",
+ "options": [
+  "Notebook, ruled",
+  "Label printer roll",
+  "Shelf bracket",
+  "Toner cartridge",
+  "Safety gloves (pair)",
+  "Ballpoint pens (box)",
+  "Filing cabinet key"
+ ],
+ "prompt": "Which line item has the highest line total?\nOptions: Notebook, ruled, Label printer roll, Shelf bracket, Toner cartridge, Safety gloves (pair), Ballpoint pens (box), Filing cabinet key\nAnswer with only one of the options given, and nothing else.",
+ "question": "Which line item has the highest line total?",
+ "seed": 66856929559673,
+ "source": {
+  "date": "2025-10-10",
+  "items": [
+   {
+    "desc": "Notebook, ruled",
+    "price": 158.3,
+    "qty": 8
+   },
+   {
+    "desc": "Label printer roll",
+    "price": 19.83,
+    "qty": 19
+   },
+   {
+    "desc": "Shelf bracket",
+    "price": 36.14,
+    "qty": 10
+   },
+   {
+    "desc": "Toner cartridge",
+    "price": 131.64,
+    "qty": 7
+   },
+   {
+    "desc": "Safety gloves (pair)",
+    "price": 105.78,
+    "qty": 17
+   },
+   {
+    "desc": "Ballpoint pens (box)",
+    "price": 76.37,
+    "qty": 13
+   },
+   {
+    "desc": "Filing cabinet key",
+    "price": 93.23,
+    "qty": 10
+   }
+  ],
+  "number": "INV-41459",
+  "tax_rate": 10,
+  "vendor": "Kestrel Electrical"
+ },
+ "spec": {
+  "q": "priciest"
+ },
+ "task_id": "documents-0097",
+ "tolerance": 0.0
+}

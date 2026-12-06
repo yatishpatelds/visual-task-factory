@@ -1,0 +1,84 @@
+{
+ "answer": 10,
+ "answer_type": "integer",
+ "factors": {
+  "blur": 0,
+  "date_format": "iso",
+  "faded": false,
+  "font_size": 22,
+  "line_items": 10,
+  "noise": 0,
+  "question": "lines",
+  "rotation_deg": 0
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-lines",
+ "options": [],
+ "prompt": "How many line items does this invoice list?\nAnswer with only a whole number, and nothing else.",
+ "question": "How many line items does this invoice list?",
+ "seed": 229112587455994,
+ "source": {
+  "date": "2025-05-07",
+  "items": [
+   {
+    "desc": "Copy paper (box)",
+    "price": 11.18,
+    "qty": 19
+   },
+   {
+    "desc": "USB-C cable",
+    "price": 9.41,
+    "qty": 20
+   },
+   {
+    "desc": "Stapler, heavy duty",
+    "price": 68.13,
+    "qty": 5
+   },
+   {
+    "desc": "Envelopes (pack)",
+    "price": 133.71,
+    "qty": 19
+   },
+   {
+    "desc": "Extension lead",
+    "price": 49.6,
+    "qty": 21
+   },
+   {
+    "desc": "Cable ties (bag)",
+    "price": 66.13,
+    "qty": 23
+   },
+   {
+    "desc": "Ballpoint pens (box)",
+    "price": 149.7,
+    "qty": 12
+   },
+   {
+    "desc": "Label printer roll",
+    "price": 163.14,
+    "qty": 22
+   },
+   {
+    "desc": "Shelf bracket",
+    "price": 111.77,
+    "qty": 11
+   },
+   {
+    "desc": "Desk lamp",
+    "price": 20.61,
+    "qty": 7
+   }
+  ],
+  "number": "INV-11588",
+  "tax_rate": 10,
+  "vendor": "Lumen Print House"
+ },
+ "spec": {
+  "q": "lines"
+ },
+ "task_id": "documents-0060",
+ "tolerance": 0.0
+}

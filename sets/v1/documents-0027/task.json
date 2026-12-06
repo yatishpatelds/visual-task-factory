@@ -1,0 +1,55 @@
+{
+ "answer": 21,
+ "answer_type": "integer",
+ "factors": {
+  "blur": 0,
+  "date_format": "us_text",
+  "faded": false,
+  "font_size": 22,
+  "line_items": 4,
+  "noise": 0.02,
+  "question": "qty",
+  "rotation_deg": 3
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-qty",
+ "options": [],
+ "prompt": "What quantity of \"Shelf bracket\" is invoiced?\nAnswer with only a whole number, and nothing else.",
+ "question": "What quantity of \"Shelf bracket\" is invoiced?",
+ "seed": 51994630310970,
+ "source": {
+  "date": "2025-10-31",
+  "items": [
+   {
+    "desc": "Notebook, ruled",
+    "price": 88.64,
+    "qty": 5
+   },
+   {
+    "desc": "Copy paper (box)",
+    "price": 68.06,
+    "qty": 16
+   },
+   {
+    "desc": "Cable ties (bag)",
+    "price": 56.26,
+    "qty": 6
+   },
+   {
+    "desc": "Shelf bracket",
+    "price": 11.77,
+    "qty": 21
+   }
+  ],
+  "number": "INV-36372",
+  "tax_rate": 10,
+  "vendor": "Summit Lab Supply"
+ },
+ "spec": {
+  "item": "Shelf bracket",
+  "q": "qty"
+ },
+ "task_id": "documents-0027",
+ "tolerance": 0.0
+}

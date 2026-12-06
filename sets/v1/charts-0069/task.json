@@ -1,0 +1,43 @@
+{
+ "answer": 77,
+ "answer_type": "number",
+ "factors": {
+  "categories": 4,
+  "chart": "bar",
+  "gridlines": true,
+  "horizontal": true,
+  "label_rotation": 0,
+  "log_scale": false,
+  "question": "value",
+  "value_labels": false
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "bar-value",
+ "options": [],
+ "prompt": "In the chart \"Output by plant\", what is the value for Coastal?\nAnswer with only a number, and nothing else.",
+ "question": "In the chart \"Output by plant\", what is the value for Coastal?",
+ "seed": 225443968655646,
+ "source": {
+  "chart": "bar",
+  "labels": [
+   "North",
+   "Coastal",
+   "West",
+   "East"
+  ],
+  "title": "Output by plant",
+  "values": [
+   99,
+   77,
+   71,
+   79
+  ]
+ },
+ "spec": {
+  "label": "Coastal",
+  "q": "value"
+ },
+ "task_id": "charts-0069",
+ "tolerance": 2.97
+}

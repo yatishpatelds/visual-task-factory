@@ -1,0 +1,147 @@
+{
+ "answer": 17,
+ "answer_type": "integer",
+ "factors": {
+  "objects": 17,
+  "overlap": false,
+  "question": "count_all",
+  "scene": "shapes",
+  "similar_colours": true
+ },
+ "family": "diagrams",
+ "format_version": 1,
+ "kind": "shapes-count_all",
+ "options": [],
+ "prompt": "How many shapes are in the picture in total?\nAnswer with only a whole number, and nothing else.",
+ "question": "How many shapes are in the picture in total?",
+ "seed": 53830084529882,
+ "source": {
+  "objects": [
+   {
+    "colour": "teal",
+    "r": 21,
+    "shape": "triangle",
+    "x": 74,
+    "y": 73
+   },
+   {
+    "colour": "red",
+    "r": 28,
+    "shape": "triangle",
+    "x": 218,
+    "y": 467
+   },
+   {
+    "colour": "red",
+    "r": 24,
+    "shape": "square",
+    "x": 267,
+    "y": 35
+   },
+   {
+    "colour": "pink",
+    "r": 27,
+    "shape": "circle",
+    "x": 59,
+    "y": 309
+   },
+   {
+    "colour": "teal",
+    "r": 26,
+    "shape": "triangle",
+    "x": 682,
+    "y": 176
+   },
+   {
+    "colour": "pink",
+    "r": 25,
+    "shape": "circle",
+    "x": 824,
+    "y": 298
+   },
+   {
+    "colour": "green",
+    "r": 34,
+    "shape": "triangle",
+    "x": 469,
+    "y": 349
+   },
+   {
+    "colour": "purple",
+    "r": 37,
+    "shape": "circle",
+    "x": 178,
+    "y": 134
+   },
+   {
+    "colour": "pink",
+    "r": 37,
+    "shape": "triangle",
+    "x": 737,
+    "y": 420
+   },
+   {
+    "colour": "blue",
+    "r": 30,
+    "shape": "circle",
+    "x": 330,
+    "y": 478
+   },
+   {
+    "colour": "orange",
+    "r": 30,
+    "shape": "circle",
+    "x": 122,
+    "y": 216
+   },
+   {
+    "colour": "orange",
+    "r": 20,
+    "shape": "triangle",
+    "x": 64,
+    "y": 161
+   },
+   {
+    "colour": "blue",
+    "r": 19,
+    "shape": "square",
+    "x": 491,
+    "y": 439
+   },
+   {
+    "colour": "blue",
+    "r": 42,
+    "shape": "square",
+    "x": 94,
+    "y": 409
+   },
+   {
+    "colour": "purple",
+    "r": 32,
+    "shape": "circle",
+    "x": 548,
+    "y": 493
+   },
+   {
+    "colour": "orange",
+    "r": 36,
+    "shape": "triangle",
+    "x": 608,
+    "y": 361
+   },
+   {
+    "colour": "green",
+    "r": 19,
+    "shape": "square",
+    "x": 251,
+    "y": 360
+   }
+  ],
+  "scene": "shapes"
+ },
+ "spec": {
+  "q": "count_all"
+ },
+ "task_id": "diagrams-0068",
+ "tolerance": 0.0
+}

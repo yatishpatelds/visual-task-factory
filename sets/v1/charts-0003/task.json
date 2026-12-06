@@ -1,0 +1,36 @@
+{
+ "answer": 35.1,
+ "answer_type": "number",
+ "factors": {
+  "categories": 3,
+  "chart": "pie",
+  "percent_labels": true,
+  "question": "share"
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "pie-share",
+ "options": [],
+ "prompt": "What percentage of the total is Prairie?\nAnswer with only a number, and nothing else.",
+ "question": "What percentage of the total is Prairie?",
+ "seed": 20360685859523,
+ "source": {
+  "chart": "pie",
+  "labels": [
+   "Prairie",
+   "Valley",
+   "Harbor"
+  ],
+  "values": [
+   47,
+   50,
+   37
+  ]
+ },
+ "spec": {
+  "label": "Prairie",
+  "q": "share"
+ },
+ "task_id": "charts-0003",
+ "tolerance": 3.0
+}

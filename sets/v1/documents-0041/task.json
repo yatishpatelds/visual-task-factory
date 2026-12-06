@@ -1,0 +1,55 @@
+{
+ "answer": 15,
+ "answer_type": "integer",
+ "factors": {
+  "blur": 0,
+  "date_format": "iso",
+  "faded": false,
+  "font_size": 16,
+  "line_items": 4,
+  "noise": 0,
+  "question": "qty",
+  "rotation_deg": 1.5
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-qty",
+ "options": [],
+ "prompt": "What quantity of \"Toner cartridge\" is invoiced?\nAnswer with only a whole number, and nothing else.",
+ "question": "What quantity of \"Toner cartridge\" is invoiced?",
+ "seed": 67111218582375,
+ "source": {
+  "date": "2025-08-28",
+  "items": [
+   {
+    "desc": "Cable ties (bag)",
+    "price": 7.67,
+    "qty": 14
+   },
+   {
+    "desc": "Desk lamp",
+    "price": 111.28,
+    "qty": 15
+   },
+   {
+    "desc": "Safety gloves (pair)",
+    "price": 132.22,
+    "qty": 22
+   },
+   {
+    "desc": "Toner cartridge",
+    "price": 80.57,
+    "qty": 15
+   }
+  ],
+  "number": "INV-64508",
+  "tax_rate": 8,
+  "vendor": "Lumen Print House"
+ },
+ "spec": {
+  "item": "Toner cartridge",
+  "q": "qty"
+ },
+ "task_id": "documents-0041",
+ "tolerance": 0.0
+}

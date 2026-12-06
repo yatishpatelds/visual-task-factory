@@ -1,0 +1,49 @@
+{
+ "answer": "Plains",
+ "answer_type": "label",
+ "factors": {
+  "categories": 6,
+  "chart": "pie",
+  "percent_labels": false,
+  "question": "max",
+  "top_gap_pct": 40.4
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "pie-max",
+ "options": [
+  "Central",
+  "Plains",
+  "Alpine",
+  "South",
+  "Lakes",
+  "North"
+ ],
+ "prompt": "Which category has the largest share of the pie?\nOptions: Central, Plains, Alpine, South, Lakes, North\nAnswer with only one of the options given, and nothing else.",
+ "question": "Which category has the largest share of the pie?",
+ "seed": 275711638263132,
+ "source": {
+  "chart": "pie",
+  "labels": [
+   "Central",
+   "Plains",
+   "Alpine",
+   "South",
+   "Lakes",
+   "North"
+  ],
+  "values": [
+   29,
+   57,
+   30,
+   22,
+   5,
+   36
+  ]
+ },
+ "spec": {
+  "q": "max"
+ },
+ "task_id": "charts-0028",
+ "tolerance": 0.0
+}

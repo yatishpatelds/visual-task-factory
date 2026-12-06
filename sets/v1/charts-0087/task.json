@@ -1,0 +1,58 @@
+{
+ "answer": "East",
+ "answer_type": "label",
+ "factors": {
+  "categories": 9,
+  "chart": "pie",
+  "percent_labels": true,
+  "question": "max",
+  "top_gap_pct": 11.9
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "pie-max",
+ "options": [
+  "Central",
+  "Prairie",
+  "Canyon",
+  "Delta",
+  "Lakes",
+  "East",
+  "Forest",
+  "Valley",
+  "Island"
+ ],
+ "prompt": "Which category has the largest share of the pie?\nOptions: Central, Prairie, Canyon, Delta, Lakes, East, Forest, Valley, Island\nAnswer with only one of the options given, and nothing else.",
+ "question": "Which category has the largest share of the pie?",
+ "seed": 112539727641275,
+ "source": {
+  "chart": "pie",
+  "labels": [
+   "Central",
+   "Prairie",
+   "Canyon",
+   "Delta",
+   "Lakes",
+   "East",
+   "Forest",
+   "Valley",
+   "Island"
+  ],
+  "values": [
+   18,
+   25,
+   13,
+   3,
+   36,
+   45,
+   22,
+   24,
+   40
+  ]
+ },
+ "spec": {
+  "q": "max"
+ },
+ "task_id": "charts-0087",
+ "tolerance": 0.0
+}

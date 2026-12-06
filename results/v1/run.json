@@ -1,0 +1,14 @@
+{
+ "tasks": "sets/v1",
+ "temperature": "0 where the model accepts it, else its default",
+ "models": [
+  {
+   "role": "reasoning",
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "role": "non_reasoning",
+   "model": "claude-haiku-4-5"
+  }
+ ]
+}

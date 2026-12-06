@@ -1,0 +1,49 @@
+{
+ "answer": "2025-08-07",
+ "answer_type": "date",
+ "factors": {
+  "blur": 0.6,
+  "date_format": "us_text",
+  "faded": false,
+  "font_size": 14,
+  "line_items": 3,
+  "noise": 0,
+  "question": "date",
+  "rotation_deg": 0
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-date",
+ "options": [],
+ "prompt": "What is the invoice date?\nAnswer with only a date written as YYYY-MM-DD, and nothing else.",
+ "question": "What is the invoice date?",
+ "seed": 229924095227256,
+ "source": {
+  "date": "2025-08-07",
+  "items": [
+   {
+    "desc": "Desk lamp",
+    "price": 96.7,
+    "qty": 18
+   },
+   {
+    "desc": "Ballpoint pens (box)",
+    "price": 56.66,
+    "qty": 13
+   },
+   {
+    "desc": "Extension lead",
+    "price": 71.66,
+    "qty": 9
+   }
+  ],
+  "number": "INV-23473",
+  "tax_rate": 5,
+  "vendor": "Summit Lab Supply"
+ },
+ "spec": {
+  "q": "date"
+ },
+ "task_id": "documents-0029",
+ "tolerance": 0.0
+}

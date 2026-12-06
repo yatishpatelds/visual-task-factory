@@ -1,0 +1,52 @@
+{
+ "answer": -2,
+ "answer_type": "number",
+ "factors": {
+  "categories": 8,
+  "chart": "bar",
+  "gridlines": false,
+  "horizontal": true,
+  "label_rotation": 0,
+  "log_scale": false,
+  "question": "diff",
+  "value_labels": true
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "bar-diff",
+ "options": [],
+ "prompt": "In the chart \"Orders by store\", what is the value for East minus the value for Lakes?\nAnswer with only a number, and nothing else.",
+ "question": "In the chart \"Orders by store\", what is the value for East minus the value for Lakes?",
+ "seed": 200869409836056,
+ "source": {
+  "chart": "bar",
+  "labels": [
+   "Valley",
+   "Summit",
+   "Delta",
+   "Harbor",
+   "North",
+   "East",
+   "Lakes",
+   "Central"
+  ],
+  "title": "Orders by store",
+  "values": [
+   5,
+   59,
+   29,
+   18,
+   50,
+   9,
+   11,
+   26
+  ]
+ },
+ "spec": {
+  "a": "East",
+  "b": "Lakes",
+  "q": "diff"
+ },
+ "task_id": "charts-0068",
+ "tolerance": 3.54
+}

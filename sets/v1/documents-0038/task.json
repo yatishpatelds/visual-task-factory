@@ -1,0 +1,59 @@
+{
+ "answer": "Toner cartridge",
+ "answer_type": "label",
+ "factors": {
+  "blur": 0,
+  "date_format": "us_text",
+  "faded": false,
+  "font_size": 22,
+  "line_items": 4,
+  "noise": 0.05,
+  "question": "priciest",
+  "rotation_deg": 0
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-priciest",
+ "options": [
+  "Copy paper (box)",
+  "Toner cartridge",
+  "Desk lamp",
+  "Whiteboard markers"
+ ],
+ "prompt": "Which line item has the highest line total?\nOptions: Copy paper (box), Toner cartridge, Desk lamp, Whiteboard markers\nAnswer with only one of the options given, and nothing else.",
+ "question": "Which line item has the highest line total?",
+ "seed": 31773798966510,
+ "source": {
+  "date": "2025-09-29",
+  "items": [
+   {
+    "desc": "Copy paper (box)",
+    "price": 71.55,
+    "qty": 23
+   },
+   {
+    "desc": "Toner cartridge",
+    "price": 112.59,
+    "qty": 16
+   },
+   {
+    "desc": "Desk lamp",
+    "price": 109.44,
+    "qty": 1
+   },
+   {
+    "desc": "Whiteboard markers",
+    "price": 17.4,
+    "qty": 15
+   }
+  ],
+  "number": "INV-67692",
+  "tax_rate": 5,
+  "vendor": "Kestrel Electrical"
+ },
+ "spec": {
+  "q": "priciest"
+ },
+ "task_id": "documents-0038",
+ "tolerance": 0.0
+}

@@ -1,0 +1,83 @@
+{
+ "answer": "Label printer roll",
+ "answer_type": "label",
+ "factors": {
+  "blur": 0,
+  "date_format": "iso",
+  "faded": false,
+  "font_size": 18,
+  "line_items": 8,
+  "noise": 0,
+  "question": "priciest",
+  "rotation_deg": 0
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-priciest",
+ "options": [
+  "Packing tape",
+  "Label printer roll",
+  "Cleaning wipes",
+  "Notebook, ruled",
+  "Calculator",
+  "Envelopes (pack)",
+  "Mouse pad",
+  "Whiteboard markers"
+ ],
+ "prompt": "Which line item has the highest line total?\nOptions: Packing tape, Label printer roll, Cleaning wipes, Notebook, ruled, Calculator, Envelopes (pack), Mouse pad, Whiteboard markers\nAnswer with only one of the options given, and nothing else.",
+ "question": "Which line item has the highest line total?",
+ "seed": 30271462552988,
+ "source": {
+  "date": "2025-05-04",
+  "items": [
+   {
+    "desc": "Packing tape",
+    "price": 13.33,
+    "qty": 17
+   },
+   {
+    "desc": "Label printer roll",
+    "price": 97.16,
+    "qty": 21
+   },
+   {
+    "desc": "Cleaning wipes",
+    "price": 35.07,
+    "qty": 2
+   },
+   {
+    "desc": "Notebook, ruled",
+    "price": 61.01,
+    "qty": 1
+   },
+   {
+    "desc": "Calculator",
+    "price": 8.79,
+    "qty": 8
+   },
+   {
+    "desc": "Envelopes (pack)",
+    "price": 33.19,
+    "qty": 9
+   },
+   {
+    "desc": "Mouse pad",
+    "price": 113.96,
+    "qty": 16
+   },
+   {
+    "desc": "Whiteboard markers",
+    "price": 121.12,
+    "qty": 12
+   }
+  ],
+  "number": "INV-84643",
+  "tax_rate": 5,
+  "vendor": "Harbor Office Goods"
+ },
+ "spec": {
+  "q": "priciest"
+ },
+ "task_id": "documents-0054",
+ "tolerance": 0.0
+}

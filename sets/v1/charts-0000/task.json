@@ -1,0 +1,63 @@
+{
+ "answer": "Prairie",
+ "answer_type": "label",
+ "factors": {
+  "categories": 9,
+  "chart": "bar",
+  "gridlines": false,
+  "horizontal": false,
+  "label_rotation": 0,
+  "log_scale": false,
+  "question": "max",
+  "top_gap_pct": 7.0,
+  "value_labels": false
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "bar-max",
+ "options": [
+  "Prairie",
+  "East",
+  "Alpine",
+  "Canyon",
+  "West",
+  "Central",
+  "Delta",
+  "Plains",
+  "Harbor"
+ ],
+ "prompt": "In the chart \"Sales by region\", which category has the highest value?\nOptions: Prairie, East, Alpine, Canyon, West, Central, Delta, Plains, Harbor\nAnswer with only one of the options given, and nothing else.",
+ "question": "In the chart \"Sales by region\", which category has the highest value?",
+ "seed": 2844754933500,
+ "source": {
+  "chart": "bar",
+  "labels": [
+   "Prairie",
+   "East",
+   "Alpine",
+   "Canyon",
+   "West",
+   "Central",
+   "Delta",
+   "Plains",
+   "Harbor"
+  ],
+  "title": "Sales by region",
+  "values": [
+   97,
+   31,
+   33,
+   49,
+   88,
+   50,
+   91,
+   71,
+   11
+  ]
+ },
+ "spec": {
+  "q": "max"
+ },
+ "task_id": "charts-0000",
+ "tolerance": 0.0
+}

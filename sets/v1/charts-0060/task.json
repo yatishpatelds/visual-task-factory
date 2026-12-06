@@ -1,0 +1,38 @@
+{
+ "answer": 32.6,
+ "answer_type": "number",
+ "factors": {
+  "categories": 4,
+  "chart": "pie",
+  "percent_labels": false,
+  "question": "share"
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "pie-share",
+ "options": [],
+ "prompt": "What percentage of the total is Island?\nAnswer with only a number, and nothing else.",
+ "question": "What percentage of the total is Island?",
+ "seed": 118370054060772,
+ "source": {
+  "chart": "pie",
+  "labels": [
+   "South",
+   "Delta",
+   "Island",
+   "Coastal"
+  ],
+  "values": [
+   4,
+   43,
+   28,
+   11
+  ]
+ },
+ "spec": {
+  "label": "Island",
+  "q": "share"
+ },
+ "task_id": "charts-0060",
+ "tolerance": 3.0
+}

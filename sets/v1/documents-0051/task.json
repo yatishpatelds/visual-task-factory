@@ -1,0 +1,94 @@
+{
+ "answer": "2025-07-27",
+ "answer_type": "date",
+ "factors": {
+  "blur": 0,
+  "date_format": "us_text",
+  "faded": false,
+  "font_size": 14,
+  "line_items": 12,
+  "noise": 0,
+  "question": "date",
+  "rotation_deg": 0
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-date",
+ "options": [],
+ "prompt": "What is the invoice date?\nAnswer with only a date written as YYYY-MM-DD, and nothing else.",
+ "question": "What is the invoice date?",
+ "seed": 271750802743459,
+ "source": {
+  "date": "2025-07-27",
+  "items": [
+   {
+    "desc": "Whiteboard markers",
+    "price": 93.77,
+    "qty": 16
+   },
+   {
+    "desc": "Notebook, ruled",
+    "price": 52.92,
+    "qty": 23
+   },
+   {
+    "desc": "Desk lamp",
+    "price": 90.0,
+    "qty": 22
+   },
+   {
+    "desc": "Copy paper (box)",
+    "price": 112.73,
+    "qty": 17
+   },
+   {
+    "desc": "Packing tape",
+    "price": 25.5,
+    "qty": 22
+   },
+   {
+    "desc": "Filing cabinet key",
+    "price": 125.85,
+    "qty": 16
+   },
+   {
+    "desc": "Label printer roll",
+    "price": 86.59,
+    "qty": 21
+   },
+   {
+    "desc": "Cable ties (bag)",
+    "price": 17.46,
+    "qty": 15
+   },
+   {
+    "desc": "Cleaning wipes",
+    "price": 76.65,
+    "qty": 6
+   },
+   {
+    "desc": "Calculator",
+    "price": 13.54,
+    "qty": 12
+   },
+   {
+    "desc": "Envelopes (pack)",
+    "price": 101.75,
+    "qty": 8
+   },
+   {
+    "desc": "Monitor stand",
+    "price": 173.24,
+    "qty": 24
+   }
+  ],
+  "number": "INV-81129",
+  "tax_rate": 0,
+  "vendor": "Kestrel Electrical"
+ },
+ "spec": {
+  "q": "date"
+ },
+ "task_id": "documents-0051",
+ "tolerance": 0.0
+}

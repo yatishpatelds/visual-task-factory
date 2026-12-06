@@ -1,0 +1,114 @@
+{
+ "answer": 2,
+ "answer_type": "integer",
+ "factors": {
+  "objects": 12,
+  "overlap": false,
+  "question": "count_kind",
+  "scene": "shapes",
+  "similar_colours": false
+ },
+ "family": "diagrams",
+ "format_version": 1,
+ "kind": "shapes-count_kind",
+ "options": [],
+ "prompt": "How many blue triangles are in the picture?\nAnswer with only a whole number, and nothing else.",
+ "question": "How many blue triangles are in the picture?",
+ "seed": 10847917616729,
+ "source": {
+  "objects": [
+   {
+    "colour": "red",
+    "r": 38,
+    "shape": "square",
+    "x": 143,
+    "y": 555
+   },
+   {
+    "colour": "orange",
+    "r": 20,
+    "shape": "triangle",
+    "x": 802,
+    "y": 432
+   },
+   {
+    "colour": "blue",
+    "r": 37,
+    "shape": "circle",
+    "x": 705,
+    "y": 527
+   },
+   {
+    "colour": "red",
+    "r": 23,
+    "shape": "circle",
+    "x": 620,
+    "y": 582
+   },
+   {
+    "colour": "blue",
+    "r": 40,
+    "shape": "triangle",
+    "x": 293,
+    "y": 257
+   },
+   {
+    "colour": "orange",
+    "r": 24,
+    "shape": "circle",
+    "x": 704,
+    "y": 37
+   },
+   {
+    "colour": "red",
+    "r": 32,
+    "shape": "circle",
+    "x": 841,
+    "y": 235
+   },
+   {
+    "colour": "purple",
+    "r": 23,
+    "shape": "square",
+    "x": 622,
+    "y": 324
+   },
+   {
+    "colour": "orange",
+    "r": 29,
+    "shape": "triangle",
+    "x": 450,
+    "y": 430
+   },
+   {
+    "colour": "blue",
+    "r": 26,
+    "shape": "triangle",
+    "x": 649,
+    "y": 393
+   },
+   {
+    "colour": "green",
+    "r": 26,
+    "shape": "square",
+    "x": 545,
+    "y": 112
+   },
+   {
+    "colour": "blue",
+    "r": 40,
+    "shape": "square",
+    "x": 483,
+    "y": 304
+   }
+  ],
+  "scene": "shapes"
+ },
+ "spec": {
+  "colour": "blue",
+  "q": "count_kind",
+  "shape": "triangle"
+ },
+ "task_id": "diagrams-0045",
+ "tolerance": 0.0
+}

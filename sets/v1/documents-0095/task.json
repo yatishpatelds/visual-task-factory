@@ -1,0 +1,64 @@
+{
+ "answer": 2911.76,
+ "answer_type": "number",
+ "factors": {
+  "blur": 0,
+  "date_format": "us_text",
+  "faded": false,
+  "font_size": 16,
+  "line_items": 6,
+  "noise": 0,
+  "question": "total",
+  "rotation_deg": 1.5
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-total",
+ "options": [],
+ "prompt": "What is the total amount due on this invoice?\nAnswer with only a number, and nothing else.",
+ "question": "What is the total amount due on this invoice?",
+ "seed": 213833636215150,
+ "source": {
+  "date": "2025-12-02",
+  "items": [
+   {
+    "desc": "Calculator",
+    "price": 5.16,
+    "qty": 3
+   },
+   {
+    "desc": "Safety gloves (pair)",
+    "price": 151.48,
+    "qty": 3
+   },
+   {
+    "desc": "Stapler, heavy duty",
+    "price": 45.03,
+    "qty": 16
+   },
+   {
+    "desc": "Extension lead",
+    "price": 63.61,
+    "qty": 11
+   },
+   {
+    "desc": "Whiteboard markers",
+    "price": 64.73,
+    "qty": 11
+   },
+   {
+    "desc": "Toner cartridge",
+    "price": 21.37,
+    "qty": 8
+   }
+  ],
+  "number": "INV-84264",
+  "tax_rate": 5,
+  "vendor": "Bluefield Paper Co."
+ },
+ "spec": {
+  "q": "total"
+ },
+ "task_id": "documents-0095",
+ "tolerance": 0.005
+}

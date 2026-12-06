@@ -1,0 +1,69 @@
+{
+ "answer": "INV-47764",
+ "answer_type": "text",
+ "factors": {
+  "blur": 0,
+  "date_format": "us_text",
+  "faded": false,
+  "font_size": 16,
+  "line_items": 7,
+  "noise": 0.05,
+  "question": "number",
+  "rotation_deg": 1.5
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-number",
+ "options": [],
+ "prompt": "What is the invoice number?\nAnswer with only the exact text as printed, and nothing else.",
+ "question": "What is the invoice number?",
+ "seed": 54984008607446,
+ "source": {
+  "date": "2025-08-14",
+  "items": [
+   {
+    "desc": "Copy paper (box)",
+    "price": 178.96,
+    "qty": 3
+   },
+   {
+    "desc": "Desk lamp",
+    "price": 106.93,
+    "qty": 20
+   },
+   {
+    "desc": "Label printer roll",
+    "price": 179.51,
+    "qty": 23
+   },
+   {
+    "desc": "Cable ties (bag)",
+    "price": 171.22,
+    "qty": 15
+   },
+   {
+    "desc": "USB-C cable",
+    "price": 13.93,
+    "qty": 19
+   },
+   {
+    "desc": "Mouse pad",
+    "price": 43.36,
+    "qty": 23
+   },
+   {
+    "desc": "Calculator",
+    "price": 172.83,
+    "qty": 14
+   }
+  ],
+  "number": "INV-47764",
+  "tax_rate": 0,
+  "vendor": "Kestrel Electrical"
+ },
+ "spec": {
+  "q": "number"
+ },
+ "task_id": "documents-0031",
+ "tolerance": 0.0
+}

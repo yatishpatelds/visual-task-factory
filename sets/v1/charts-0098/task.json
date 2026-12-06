@@ -1,0 +1,51 @@
+{
+ "answer": 36,
+ "answer_type": "number",
+ "factors": {
+  "chart": "line",
+  "gridlines": false,
+  "markers": false,
+  "points": 8,
+  "question": "value",
+  "series": 1
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "line-value",
+ "options": [],
+ "prompt": "What is the value of the line in Jan?\nAnswer with only a number, and nothing else.",
+ "question": "What is the value of the line in Jan?",
+ "seed": 46759287534896,
+ "source": {
+  "chart": "line",
+  "series": {
+   "Alpha": [
+    36,
+    55,
+    24,
+    72,
+    32,
+    56,
+    64,
+    77
+   ]
+  },
+  "x": [
+   "Jan",
+   "Feb",
+   "Mar",
+   "Apr",
+   "May",
+   "Jun",
+   "Jul",
+   "Aug"
+  ]
+ },
+ "spec": {
+  "q": "value",
+  "series": "Alpha",
+  "x": "Jan"
+ },
+ "task_id": "charts-0098",
+ "tolerance": 4.0
+}

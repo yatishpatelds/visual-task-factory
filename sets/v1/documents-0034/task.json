@@ -1,0 +1,64 @@
+{
+ "answer": "2025-03-28",
+ "answer_type": "date",
+ "factors": {
+  "blur": 0,
+  "date_format": "us_text",
+  "faded": true,
+  "font_size": 14,
+  "line_items": 6,
+  "noise": 0,
+  "question": "date",
+  "rotation_deg": 0
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-date",
+ "options": [],
+ "prompt": "What is the invoice date?\nAnswer with only a date written as YYYY-MM-DD, and nothing else.",
+ "question": "What is the invoice date?",
+ "seed": 242386001695539,
+ "source": {
+  "date": "2025-03-28",
+  "items": [
+   {
+    "desc": "Cleaning wipes",
+    "price": 155.3,
+    "qty": 19
+   },
+   {
+    "desc": "Toner cartridge",
+    "price": 24.63,
+    "qty": 20
+   },
+   {
+    "desc": "Safety gloves (pair)",
+    "price": 174.23,
+    "qty": 4
+   },
+   {
+    "desc": "Extension lead",
+    "price": 16.08,
+    "qty": 12
+   },
+   {
+    "desc": "Cable ties (bag)",
+    "price": 128.82,
+    "qty": 3
+   },
+   {
+    "desc": "Notebook, ruled",
+    "price": 165.56,
+    "qty": 5
+   }
+  ],
+  "number": "INV-17309",
+  "tax_rate": 20,
+  "vendor": "Summit Lab Supply"
+ },
+ "spec": {
+  "q": "date"
+ },
+ "task_id": "documents-0034",
+ "tolerance": 0.0
+}

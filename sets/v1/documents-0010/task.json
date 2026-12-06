@@ -1,0 +1,49 @@
+{
+ "answer": 2503.55,
+ "answer_type": "number",
+ "factors": {
+  "blur": 1.2,
+  "date_format": "iso",
+  "faded": false,
+  "font_size": 22,
+  "line_items": 3,
+  "noise": 0,
+  "question": "total",
+  "rotation_deg": 5
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-total",
+ "options": [],
+ "prompt": "What is the total amount due on this invoice?\nAnswer with only a number, and nothing else.",
+ "question": "What is the total amount due on this invoice?",
+ "seed": 110962448634381,
+ "source": {
+  "date": "2025-03-22",
+  "items": [
+   {
+    "desc": "Cleaning wipes",
+    "price": 123.65,
+    "qty": 6
+   },
+   {
+    "desc": "Envelopes (pack)",
+    "price": 76.14,
+    "qty": 10
+   },
+   {
+    "desc": "Calculator",
+    "price": 81.48,
+    "qty": 10
+   }
+  ],
+  "number": "INV-83162",
+  "tax_rate": 8,
+  "vendor": "Kestrel Electrical"
+ },
+ "spec": {
+  "q": "total"
+ },
+ "task_id": "documents-0010",
+ "tolerance": 0.005
+}

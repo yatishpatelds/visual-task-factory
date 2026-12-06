@@ -1,0 +1,50 @@
+{
+ "answer": 3,
+ "answer_type": "integer",
+ "factors": {
+  "blur": 0.6,
+  "date_format": "iso",
+  "faded": false,
+  "font_size": 18,
+  "line_items": 3,
+  "noise": 0,
+  "question": "qty",
+  "rotation_deg": 5
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-qty",
+ "options": [],
+ "prompt": "What quantity of \"USB-C cable\" is invoiced?\nAnswer with only a whole number, and nothing else.",
+ "question": "What quantity of \"USB-C cable\" is invoiced?",
+ "seed": 58517853862001,
+ "source": {
+  "date": "2025-10-20",
+  "items": [
+   {
+    "desc": "Stapler, heavy duty",
+    "price": 76.54,
+    "qty": 6
+   },
+   {
+    "desc": "Safety gloves (pair)",
+    "price": 12.49,
+    "qty": 11
+   },
+   {
+    "desc": "USB-C cable",
+    "price": 93.53,
+    "qty": 3
+   }
+  ],
+  "number": "INV-60826",
+  "tax_rate": 10,
+  "vendor": "Kestrel Electrical"
+ },
+ "spec": {
+  "item": "USB-C cable",
+  "q": "qty"
+ },
+ "task_id": "documents-0005",
+ "tolerance": 0.0
+}

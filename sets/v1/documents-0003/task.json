@@ -1,0 +1,80 @@
+{
+ "answer": 6,
+ "answer_type": "integer",
+ "factors": {
+  "blur": 0.6,
+  "date_format": "long",
+  "faded": true,
+  "font_size": 16,
+  "line_items": 9,
+  "noise": 0.05,
+  "question": "qty",
+  "rotation_deg": 1.5
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-qty",
+ "options": [],
+ "prompt": "What quantity of \"Label printer roll\" is invoiced?\nAnswer with only a whole number, and nothing else.",
+ "question": "What quantity of \"Label printer roll\" is invoiced?",
+ "seed": 227296931400157,
+ "source": {
+  "date": "2025-01-07",
+  "items": [
+   {
+    "desc": "Calculator",
+    "price": 132.01,
+    "qty": 18
+   },
+   {
+    "desc": "Extension lead",
+    "price": 122.02,
+    "qty": 14
+   },
+   {
+    "desc": "Filing cabinet key",
+    "price": 16.03,
+    "qty": 19
+   },
+   {
+    "desc": "Envelopes (pack)",
+    "price": 41.54,
+    "qty": 18
+   },
+   {
+    "desc": "Stapler, heavy duty",
+    "price": 23.97,
+    "qty": 17
+   },
+   {
+    "desc": "Whiteboard markers",
+    "price": 86.27,
+    "qty": 14
+   },
+   {
+    "desc": "Cleaning wipes",
+    "price": 144.05,
+    "qty": 13
+   },
+   {
+    "desc": "Packing tape",
+    "price": 55.07,
+    "qty": 17
+   },
+   {
+    "desc": "Label printer roll",
+    "price": 93.5,
+    "qty": 6
+   }
+  ],
+  "number": "INV-70681",
+  "tax_rate": 20,
+  "vendor": "Summit Lab Supply"
+ },
+ "spec": {
+  "item": "Label printer roll",
+  "q": "qty"
+ },
+ "task_id": "documents-0003",
+ "tolerance": 0.0
+}

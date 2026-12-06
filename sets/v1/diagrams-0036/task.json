@@ -1,0 +1,56 @@
+{
+ "answer": 4,
+ "answer_type": "integer",
+ "factors": {
+  "objects": 4,
+  "overlap": true,
+  "question": "count_all",
+  "scene": "shapes",
+  "similar_colours": false
+ },
+ "family": "diagrams",
+ "format_version": 1,
+ "kind": "shapes-count_all",
+ "options": [],
+ "prompt": "How many shapes are in the picture in total?\nAnswer with only a whole number, and nothing else.",
+ "question": "How many shapes are in the picture in total?",
+ "seed": 47107670782275,
+ "source": {
+  "objects": [
+   {
+    "colour": "orange",
+    "r": 23,
+    "shape": "square",
+    "x": 446,
+    "y": 325
+   },
+   {
+    "colour": "orange",
+    "r": 27,
+    "shape": "square",
+    "x": 581,
+    "y": 294
+   },
+   {
+    "colour": "blue",
+    "r": 28,
+    "shape": "square",
+    "x": 355,
+    "y": 423
+   },
+   {
+    "colour": "red",
+    "r": 27,
+    "shape": "square",
+    "x": 403,
+    "y": 422
+   }
+  ],
+  "scene": "shapes"
+ },
+ "spec": {
+  "q": "count_all"
+ },
+ "task_id": "diagrams-0036",
+ "tolerance": 0.0
+}

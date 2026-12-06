@@ -1,0 +1,63 @@
+{
+ "answer": "Alpine",
+ "answer_type": "label",
+ "factors": {
+  "categories": 9,
+  "chart": "bar",
+  "gridlines": false,
+  "horizontal": true,
+  "label_rotation": 0,
+  "log_scale": false,
+  "question": "max",
+  "top_gap_pct": 7.4,
+  "value_labels": false
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "bar-max",
+ "options": [
+  "Lakes",
+  "North",
+  "Summit",
+  "Mesa",
+  "Alpine",
+  "Central",
+  "Plains",
+  "Island",
+  "Canyon"
+ ],
+ "prompt": "In the chart \"Orders by store\", which category has the highest value?\nOptions: Lakes, North, Summit, Mesa, Alpine, Central, Plains, Island, Canyon\nAnswer with only one of the options given, and nothing else.",
+ "question": "In the chart \"Orders by store\", which category has the highest value?",
+ "seed": 143534055156625,
+ "source": {
+  "chart": "bar",
+  "labels": [
+   "Lakes",
+   "North",
+   "Summit",
+   "Mesa",
+   "Alpine",
+   "Central",
+   "Plains",
+   "Island",
+   "Canyon"
+  ],
+  "title": "Orders by store",
+  "values": [
+   49,
+   79,
+   94,
+   64,
+   100,
+   65,
+   35,
+   19,
+   46
+  ]
+ },
+ "spec": {
+  "q": "max"
+ },
+ "task_id": "charts-0067",
+ "tolerance": 0.0
+}

@@ -1,0 +1,100 @@
+{
+ "answer": 1,
+ "answer_type": "integer",
+ "factors": {
+  "objects": 10,
+  "overlap": false,
+  "question": "count_kind",
+  "scene": "shapes",
+  "similar_colours": false
+ },
+ "family": "diagrams",
+ "format_version": 1,
+ "kind": "shapes-count_kind",
+ "options": [],
+ "prompt": "How many red squares are in the picture?\nAnswer with only a whole number, and nothing else.",
+ "question": "How many red squares are in the picture?",
+ "seed": 31445174465063,
+ "source": {
+  "objects": [
+   {
+    "colour": "red",
+    "r": 30,
+    "shape": "square",
+    "x": 427,
+    "y": 494
+   },
+   {
+    "colour": "green",
+    "r": 18,
+    "shape": "triangle",
+    "x": 840,
+    "y": 102
+   },
+   {
+    "colour": "orange",
+    "r": 35,
+    "shape": "square",
+    "x": 156,
+    "y": 238
+   },
+   {
+    "colour": "blue",
+    "r": 34,
+    "shape": "triangle",
+    "x": 330,
+    "y": 98
+   },
+   {
+    "colour": "purple",
+    "r": 28,
+    "shape": "square",
+    "x": 797,
+    "y": 364
+   },
+   {
+    "colour": "green",
+    "r": 30,
+    "shape": "square",
+    "x": 349,
+    "y": 369
+   },
+   {
+    "colour": "purple",
+    "r": 19,
+    "shape": "circle",
+    "x": 203,
+    "y": 523
+   },
+   {
+    "colour": "orange",
+    "r": 22,
+    "shape": "triangle",
+    "x": 782,
+    "y": 234
+   },
+   {
+    "colour": "blue",
+    "r": 41,
+    "shape": "triangle",
+    "x": 516,
+    "y": 451
+   },
+   {
+    "colour": "purple",
+    "r": 29,
+    "shape": "triangle",
+    "x": 673,
+    "y": 454
+   }
+  ],
+  "scene": "shapes"
+ },
+ "spec": {
+  "colour": "red",
+  "q": "count_kind",
+  "shape": "square"
+ },
+ "task_id": "diagrams-0006",
+ "tolerance": 0.0
+}

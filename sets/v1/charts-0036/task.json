@@ -1,0 +1,64 @@
+{
+ "answer": 39,
+ "answer_type": "number",
+ "factors": {
+  "chart": "line",
+  "gridlines": false,
+  "markers": false,
+  "points": 9,
+  "question": "value",
+  "series": 2
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "line-value",
+ "options": [],
+ "prompt": "What is the value of the line for series Alpha in Mar?\nAnswer with only a number, and nothing else.",
+ "question": "What is the value of the line for series Alpha in Mar?",
+ "seed": 33288548071063,
+ "source": {
+  "chart": "line",
+  "series": {
+   "Alpha": [
+    40,
+    26,
+    39,
+    21,
+    78,
+    42,
+    51,
+    86,
+    25
+   ],
+   "Bravo": [
+    20,
+    55,
+    18,
+    87,
+    61,
+    48,
+    61,
+    52,
+    26
+   ]
+  },
+  "x": [
+   "Jan",
+   "Feb",
+   "Mar",
+   "Apr",
+   "May",
+   "Jun",
+   "Jul",
+   "Aug",
+   "Sep"
+  ]
+ },
+ "spec": {
+  "q": "value",
+  "series": "Alpha",
+  "x": "Mar"
+ },
+ "task_id": "charts-0036",
+ "tolerance": 4.0
+}

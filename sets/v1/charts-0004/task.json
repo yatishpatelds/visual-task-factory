@@ -1,0 +1,43 @@
+{
+ "answer": 853,
+ "answer_type": "number",
+ "factors": {
+  "categories": 4,
+  "chart": "bar",
+  "gridlines": false,
+  "horizontal": false,
+  "label_rotation": 0,
+  "log_scale": true,
+  "question": "value",
+  "value_labels": false
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "bar-value",
+ "options": [],
+ "prompt": "In the chart \"Output by plant\", what is the value for East?\nAnswer with only a number, and nothing else.",
+ "question": "In the chart \"Output by plant\", what is the value for East?",
+ "seed": 11902806231466,
+ "source": {
+  "chart": "bar",
+  "labels": [
+   "Coastal",
+   "Summit",
+   "Central",
+   "East"
+  ],
+  "title": "Output by plant",
+  "values": [
+   671,
+   361,
+   593,
+   853
+  ]
+ },
+ "spec": {
+  "label": "East",
+  "q": "value"
+ },
+ "task_id": "charts-0004",
+ "tolerance": 68.24
+}

@@ -1,0 +1,64 @@
+{
+ "answer": "INV-67024",
+ "answer_type": "text",
+ "factors": {
+  "blur": 1.2,
+  "date_format": "us_text",
+  "faded": false,
+  "font_size": 14,
+  "line_items": 6,
+  "noise": 0,
+  "question": "number",
+  "rotation_deg": 0
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-number",
+ "options": [],
+ "prompt": "What is the invoice number?\nAnswer with only the exact text as printed, and nothing else.",
+ "question": "What is the invoice number?",
+ "seed": 118409605365297,
+ "source": {
+  "date": "2025-06-01",
+  "items": [
+   {
+    "desc": "Cable ties (bag)",
+    "price": 42.21,
+    "qty": 11
+   },
+   {
+    "desc": "Label printer roll",
+    "price": 5.23,
+    "qty": 7
+   },
+   {
+    "desc": "Whiteboard markers",
+    "price": 139.68,
+    "qty": 14
+   },
+   {
+    "desc": "Toner cartridge",
+    "price": 126.67,
+    "qty": 22
+   },
+   {
+    "desc": "Stapler, heavy duty",
+    "price": 163.67,
+    "qty": 15
+   },
+   {
+    "desc": "Ballpoint pens (box)",
+    "price": 172.81,
+    "qty": 16
+   }
+  ],
+  "number": "INV-67024",
+  "tax_rate": 10,
+  "vendor": "Kestrel Electrical"
+ },
+ "spec": {
+  "q": "number"
+ },
+ "task_id": "documents-0039",
+ "tolerance": 0.0
+}

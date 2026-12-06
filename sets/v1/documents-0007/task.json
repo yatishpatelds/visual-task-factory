@@ -1,0 +1,79 @@
+{
+ "answer": "INV-81346",
+ "answer_type": "text",
+ "factors": {
+  "blur": 0,
+  "date_format": "long",
+  "faded": false,
+  "font_size": 18,
+  "line_items": 9,
+  "noise": 0,
+  "question": "number",
+  "rotation_deg": 5
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-number",
+ "options": [],
+ "prompt": "What is the invoice number?\nAnswer with only the exact text as printed, and nothing else.",
+ "question": "What is the invoice number?",
+ "seed": 99495472126560,
+ "source": {
+  "date": "2025-10-03",
+  "items": [
+   {
+    "desc": "Desk lamp",
+    "price": 106.73,
+    "qty": 9
+   },
+   {
+    "desc": "Cleaning wipes",
+    "price": 62.28,
+    "qty": 2
+   },
+   {
+    "desc": "Notebook, ruled",
+    "price": 29.51,
+    "qty": 19
+   },
+   {
+    "desc": "USB-C cable",
+    "price": 49.08,
+    "qty": 23
+   },
+   {
+    "desc": "Toner cartridge",
+    "price": 108.44,
+    "qty": 5
+   },
+   {
+    "desc": "Calculator",
+    "price": 167.91,
+    "qty": 21
+   },
+   {
+    "desc": "Extension lead",
+    "price": 167.36,
+    "qty": 9
+   },
+   {
+    "desc": "Safety gloves (pair)",
+    "price": 30.98,
+    "qty": 8
+   },
+   {
+    "desc": "Packing tape",
+    "price": 128.79,
+    "qty": 9
+   }
+  ],
+  "number": "INV-81346",
+  "tax_rate": 20,
+  "vendor": "Orchard Packaging"
+ },
+ "spec": {
+  "q": "number"
+ },
+ "task_id": "documents-0007",
+ "tolerance": 0.0
+}

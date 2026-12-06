@@ -1,0 +1,94 @@
+{
+ "answer": "2025-06-12",
+ "answer_type": "date",
+ "factors": {
+  "blur": 0,
+  "date_format": "us_text",
+  "faded": false,
+  "font_size": 16,
+  "line_items": 12,
+  "noise": 0.05,
+  "question": "date",
+  "rotation_deg": 3
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-date",
+ "options": [],
+ "prompt": "What is the invoice date?\nAnswer with only a date written as YYYY-MM-DD, and nothing else.",
+ "question": "What is the invoice date?",
+ "seed": 158094864406156,
+ "source": {
+  "date": "2025-06-12",
+  "items": [
+   {
+    "desc": "Calculator",
+    "price": 31.36,
+    "qty": 2
+   },
+   {
+    "desc": "Extension lead",
+    "price": 84.48,
+    "qty": 8
+   },
+   {
+    "desc": "Safety gloves (pair)",
+    "price": 173.38,
+    "qty": 11
+   },
+   {
+    "desc": "Copy paper (box)",
+    "price": 137.32,
+    "qty": 19
+   },
+   {
+    "desc": "Ballpoint pens (box)",
+    "price": 168.47,
+    "qty": 3
+   },
+   {
+    "desc": "Cable ties (bag)",
+    "price": 107.19,
+    "qty": 5
+   },
+   {
+    "desc": "Mouse pad",
+    "price": 110.59,
+    "qty": 11
+   },
+   {
+    "desc": "Shelf bracket",
+    "price": 19.83,
+    "qty": 6
+   },
+   {
+    "desc": "Envelopes (pack)",
+    "price": 88.84,
+    "qty": 16
+   },
+   {
+    "desc": "USB-C cable",
+    "price": 168.39,
+    "qty": 20
+   },
+   {
+    "desc": "Cleaning wipes",
+    "price": 154.14,
+    "qty": 23
+   },
+   {
+    "desc": "Whiteboard markers",
+    "price": 136.36,
+    "qty": 22
+   }
+  ],
+  "number": "INV-79800",
+  "tax_rate": 10,
+  "vendor": "Harbor Office Goods"
+ },
+ "spec": {
+  "q": "date"
+ },
+ "task_id": "documents-0001",
+ "tolerance": 0.0
+}

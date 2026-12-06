@@ -1,0 +1,84 @@
+{
+ "answer": 10,
+ "answer_type": "integer",
+ "factors": {
+  "blur": 0,
+  "date_format": "us_text",
+  "faded": false,
+  "font_size": 16,
+  "line_items": 10,
+  "noise": 0,
+  "question": "lines",
+  "rotation_deg": 5
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-lines",
+ "options": [],
+ "prompt": "How many line items does this invoice list?\nAnswer with only a whole number, and nothing else.",
+ "question": "How many line items does this invoice list?",
+ "seed": 206089622911193,
+ "source": {
+  "date": "2025-03-05",
+  "items": [
+   {
+    "desc": "Monitor stand",
+    "price": 138.73,
+    "qty": 1
+   },
+   {
+    "desc": "Mouse pad",
+    "price": 25.49,
+    "qty": 15
+   },
+   {
+    "desc": "Copy paper (box)",
+    "price": 108.04,
+    "qty": 6
+   },
+   {
+    "desc": "Extension lead",
+    "price": 72.25,
+    "qty": 23
+   },
+   {
+    "desc": "Shelf bracket",
+    "price": 72.31,
+    "qty": 20
+   },
+   {
+    "desc": "USB-C cable",
+    "price": 141.34,
+    "qty": 9
+   },
+   {
+    "desc": "Toner cartridge",
+    "price": 30.32,
+    "qty": 10
+   },
+   {
+    "desc": "Envelopes (pack)",
+    "price": 22.71,
+    "qty": 9
+   },
+   {
+    "desc": "Packing tape",
+    "price": 84.89,
+    "qty": 5
+   },
+   {
+    "desc": "Filing cabinet key",
+    "price": 64.13,
+    "qty": 24
+   }
+  ],
+  "number": "INV-99634",
+  "tax_rate": 20,
+  "vendor": "Lumen Print House"
+ },
+ "spec": {
+  "q": "lines"
+ },
+ "task_id": "documents-0076",
+ "tolerance": 0.0
+}

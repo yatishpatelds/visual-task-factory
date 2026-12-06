@@ -1,0 +1,101 @@
+{
+ "answer": "Desk lamp",
+ "answer_type": "label",
+ "factors": {
+  "blur": 0,
+  "date_format": "long",
+  "faded": false,
+  "font_size": 22,
+  "line_items": 11,
+  "noise": 0,
+  "question": "priciest",
+  "rotation_deg": 5
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-priciest",
+ "options": [
+  "Cleaning wipes",
+  "Monitor stand",
+  "Safety gloves (pair)",
+  "Mouse pad",
+  "Packing tape",
+  "Extension lead",
+  "Copy paper (box)",
+  "Desk lamp",
+  "Stapler, heavy duty",
+  "Envelopes (pack)",
+  "Shelf bracket"
+ ],
+ "prompt": "Which line item has the highest line total?\nOptions: Cleaning wipes, Monitor stand, Safety gloves (pair), Mouse pad, Packing tape, Extension lead, Copy paper (box), Desk lamp, Stapler, heavy duty, Envelopes (pack), Shelf bracket\nAnswer with only one of the options given, and nothing else.",
+ "question": "Which line item has the highest line total?",
+ "seed": 40018215790980,
+ "source": {
+  "date": "2025-04-17",
+  "items": [
+   {
+    "desc": "Cleaning wipes",
+    "price": 145.23,
+    "qty": 14
+   },
+   {
+    "desc": "Monitor stand",
+    "price": 173.25,
+    "qty": 15
+   },
+   {
+    "desc": "Safety gloves (pair)",
+    "price": 150.6,
+    "qty": 16
+   },
+   {
+    "desc": "Mouse pad",
+    "price": 102.1,
+    "qty": 23
+   },
+   {
+    "desc": "Packing tape",
+    "price": 166.71,
+    "qty": 5
+   },
+   {
+    "desc": "Extension lead",
+    "price": 69.91,
+    "qty": 22
+   },
+   {
+    "desc": "Copy paper (box)",
+    "price": 138.1,
+    "qty": 4
+   },
+   {
+    "desc": "Desk lamp",
+    "price": 143.37,
+    "qty": 21
+   },
+   {
+    "desc": "Stapler, heavy duty",
+    "price": 162.53,
+    "qty": 4
+   },
+   {
+    "desc": "Envelopes (pack)",
+    "price": 114.63,
+    "qty": 22
+   },
+   {
+    "desc": "Shelf bracket",
+    "price": 174.76,
+    "qty": 15
+   }
+  ],
+  "number": "INV-63959",
+  "tax_rate": 5,
+  "vendor": "Harbor Office Goods"
+ },
+ "spec": {
+  "q": "priciest"
+ },
+ "task_id": "documents-0073",
+ "tolerance": 0.0
+}

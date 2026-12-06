@@ -1,0 +1,44 @@
+{
+ "answer": -137,
+ "answer_type": "number",
+ "factors": {
+  "categories": 4,
+  "chart": "bar",
+  "gridlines": false,
+  "horizontal": true,
+  "label_rotation": 45,
+  "log_scale": true,
+  "question": "diff",
+  "value_labels": false
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "bar-diff",
+ "options": [],
+ "prompt": "In the chart \"Sales by region\", what is the value for Delta minus the value for Coastal?\nAnswer with only a number, and nothing else.",
+ "question": "In the chart \"Sales by region\", what is the value for Delta minus the value for Coastal?",
+ "seed": 254554803029579,
+ "source": {
+  "chart": "bar",
+  "labels": [
+   "Lakes",
+   "Delta",
+   "Coastal",
+   "Island"
+  ],
+  "title": "Sales by region",
+  "values": [
+   421,
+   582,
+   719,
+   383
+  ]
+ },
+ "spec": {
+  "a": "Delta",
+  "b": "Coastal",
+  "q": "diff"
+ },
+ "task_id": "charts-0064",
+ "tolerance": 43.14
+}

@@ -1,0 +1,63 @@
+{
+ "answer": "Canyon",
+ "answer_type": "label",
+ "factors": {
+  "categories": 9,
+  "chart": "bar",
+  "gridlines": false,
+  "horizontal": false,
+  "label_rotation": 45,
+  "log_scale": false,
+  "question": "max",
+  "top_gap_pct": 17.1,
+  "value_labels": false
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "bar-max",
+ "options": [
+  "Lakes",
+  "Central",
+  "South",
+  "Prairie",
+  "West",
+  "Canyon",
+  "Coastal",
+  "Valley",
+  "Plains"
+ ],
+ "prompt": "In the chart \"Output by plant\", which category has the highest value?\nOptions: Lakes, Central, South, Prairie, West, Canyon, Coastal, Valley, Plains\nAnswer with only one of the options given, and nothing else.",
+ "question": "In the chart \"Output by plant\", which category has the highest value?",
+ "seed": 123612128986243,
+ "source": {
+  "chart": "bar",
+  "labels": [
+   "Lakes",
+   "Central",
+   "South",
+   "Prairie",
+   "West",
+   "Canyon",
+   "Coastal",
+   "Valley",
+   "Plains"
+  ],
+  "title": "Output by plant",
+  "values": [
+   24,
+   56,
+   82,
+   68,
+   43,
+   94,
+   38,
+   79,
+   78
+  ]
+ },
+ "spec": {
+  "q": "max"
+ },
+ "task_id": "charts-0009",
+ "tolerance": 0.0
+}

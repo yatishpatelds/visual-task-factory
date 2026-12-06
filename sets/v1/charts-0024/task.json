@@ -1,0 +1,40 @@
+{
+ "answer": 52.4,
+ "answer_type": "number",
+ "factors": {
+  "categories": 5,
+  "chart": "pie",
+  "percent_labels": true,
+  "question": "share"
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "pie-share",
+ "options": [],
+ "prompt": "What percentage of the total is Plains?\nAnswer with only a number, and nothing else.",
+ "question": "What percentage of the total is Plains?",
+ "seed": 223185067781120,
+ "source": {
+  "chart": "pie",
+  "labels": [
+   "Alpine",
+   "East",
+   "Lakes",
+   "West",
+   "Plains"
+  ],
+  "values": [
+   12,
+   27,
+   4,
+   7,
+   55
+  ]
+ },
+ "spec": {
+  "label": "Plains",
+  "q": "share"
+ },
+ "task_id": "charts-0024",
+ "tolerance": 3.0
+}

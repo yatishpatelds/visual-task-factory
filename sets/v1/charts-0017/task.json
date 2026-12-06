@@ -1,0 +1,86 @@
+{
+ "answer": 71,
+ "answer_type": "number",
+ "factors": {
+  "chart": "line",
+  "gridlines": true,
+  "markers": false,
+  "points": 9,
+  "question": "value",
+  "series": 4
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "line-value",
+ "options": [],
+ "prompt": "What is the value of the line for series Dune in Jan?\nAnswer with only a number, and nothing else.",
+ "question": "What is the value of the line for series Dune in Jan?",
+ "seed": 121335244651770,
+ "source": {
+  "chart": "line",
+  "series": {
+   "Alpha": [
+    16,
+    47,
+    40,
+    70,
+    34,
+    11,
+    63,
+    19,
+    26
+   ],
+   "Bravo": [
+    59,
+    84,
+    81,
+    16,
+    52,
+    24,
+    66,
+    89,
+    85
+   ],
+   "Cedar": [
+    27,
+    21,
+    87,
+    21,
+    83,
+    58,
+    35,
+    56,
+    46
+   ],
+   "Dune": [
+    71,
+    70,
+    46,
+    43,
+    47,
+    54,
+    51,
+    84,
+    15
+   ]
+  },
+  "x": [
+   "Jan",
+   "Feb",
+   "Mar",
+   "Apr",
+   "May",
+   "Jun",
+   "Jul",
+   "Aug",
+   "Sep"
+  ]
+ },
+ "spec": {
+  "q": "value",
+  "series": "Dune",
+  "x": "Jan"
+ },
+ "task_id": "charts-0017",
+ "tolerance": 4.0
+}

@@ -1,0 +1,107 @@
+{
+ "answer": "Nov",
+ "answer_type": "label",
+ "factors": {
+  "chart": "line",
+  "gridlines": false,
+  "markers": true,
+  "points": 11,
+  "question": "peak",
+  "series": 4
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "line-peak",
+ "options": [
+  "Jan",
+  "Feb",
+  "Mar",
+  "Apr",
+  "May",
+  "Jun",
+  "Jul",
+  "Aug",
+  "Sep",
+  "Oct",
+  "Nov"
+ ],
+ "prompt": "In which month is the line for series Dune at its highest?\nOptions: Jan, Feb, Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov\nAnswer with only one of the options given, and nothing else.",
+ "question": "In which month is the line for series Dune at its highest?",
+ "seed": 158423634418771,
+ "source": {
+  "chart": "line",
+  "series": {
+   "Alpha": [
+    33,
+    70,
+    38,
+    25,
+    15,
+    41,
+    39,
+    26,
+    69,
+    90,
+    33
+   ],
+   "Bravo": [
+    18,
+    86,
+    88,
+    26,
+    83,
+    53,
+    29,
+    38,
+    31,
+    21,
+    35
+   ],
+   "Cedar": [
+    17,
+    49,
+    83,
+    69,
+    48,
+    16,
+    87,
+    47,
+    20,
+    28,
+    59
+   ],
+   "Dune": [
+    18,
+    72,
+    68,
+    27,
+    35,
+    30,
+    59,
+    15,
+    60,
+    75,
+    89
+   ]
+  },
+  "x": [
+   "Jan",
+   "Feb",
+   "Mar",
+   "Apr",
+   "May",
+   "Jun",
+   "Jul",
+   "Aug",
+   "Sep",
+   "Oct",
+   "Nov"
+  ]
+ },
+ "spec": {
+  "q": "peak",
+  "series": "Dune"
+ },
+ "task_id": "charts-0057",
+ "tolerance": 0.0
+}

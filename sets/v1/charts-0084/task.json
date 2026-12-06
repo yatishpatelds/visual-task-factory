@@ -1,0 +1,51 @@
+{
+ "answer": 29,
+ "answer_type": "number",
+ "factors": {
+  "categories": 8,
+  "chart": "bar",
+  "gridlines": true,
+  "horizontal": false,
+  "label_rotation": 0,
+  "log_scale": false,
+  "question": "value",
+  "value_labels": false
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "bar-value",
+ "options": [],
+ "prompt": "In the chart \"Incidents by area\", what is the value for Alpine?\nAnswer with only a number, and nothing else.",
+ "question": "In the chart \"Incidents by area\", what is the value for Alpine?",
+ "seed": 24241214630043,
+ "source": {
+  "chart": "bar",
+  "labels": [
+   "Prairie",
+   "Harbor",
+   "Central",
+   "Alpine",
+   "Coastal",
+   "Valley",
+   "Lakes",
+   "West"
+  ],
+  "title": "Incidents by area",
+  "values": [
+   54,
+   78,
+   99,
+   29,
+   26,
+   52,
+   13,
+   83
+  ]
+ },
+ "spec": {
+  "label": "Alpine",
+  "q": "value"
+ },
+ "task_id": "charts-0084",
+ "tolerance": 2.97
+}

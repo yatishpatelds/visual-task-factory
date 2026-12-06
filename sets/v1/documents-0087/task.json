@@ -1,0 +1,69 @@
+{
+ "answer": 4384.91,
+ "answer_type": "number",
+ "factors": {
+  "blur": 1.2,
+  "date_format": "us_text",
+  "faded": true,
+  "font_size": 16,
+  "line_items": 7,
+  "noise": 0,
+  "question": "subtotal",
+  "rotation_deg": 3
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-subtotal",
+ "options": [],
+ "prompt": "What is the subtotal on this invoice, before tax?\nAnswer with only a number, and nothing else.",
+ "question": "What is the subtotal on this invoice, before tax?",
+ "seed": 45875911053207,
+ "source": {
+  "date": "2025-12-14",
+  "items": [
+   {
+    "desc": "Filing cabinet key",
+    "price": 31.98,
+    "qty": 2
+   },
+   {
+    "desc": "Stapler, heavy duty",
+    "price": 87.1,
+    "qty": 16
+   },
+   {
+    "desc": "USB-C cable",
+    "price": 74.46,
+    "qty": 4
+   },
+   {
+    "desc": "Cleaning wipes",
+    "price": 54.27,
+    "qty": 23
+   },
+   {
+    "desc": "Shelf bracket",
+    "price": 4.63,
+    "qty": 5
+   },
+   {
+    "desc": "Monitor stand",
+    "price": 4.61,
+    "qty": 24
+   },
+   {
+    "desc": "Whiteboard markers",
+    "price": 113.41,
+    "qty": 11
+   }
+  ],
+  "number": "INV-48175",
+  "tax_rate": 0,
+  "vendor": "Granite Tools Ltd"
+ },
+ "spec": {
+  "q": "subtotal"
+ },
+ "task_id": "documents-0087",
+ "tolerance": 0.005
+}

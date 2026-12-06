@@ -1,0 +1,56 @@
+{
+ "answer": 11,
+ "answer_type": "integer",
+ "factors": {
+  "categories": 11,
+  "chart": "bar",
+  "gridlines": false,
+  "horizontal": false,
+  "label_rotation": 90,
+  "log_scale": false,
+  "question": "count",
+  "value_labels": true
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "bar-count",
+ "options": [],
+ "prompt": "How many bars are in the chart \"Visitors by site\"?\nAnswer with only a whole number, and nothing else.",
+ "question": "How many bars are in the chart \"Visitors by site\"?",
+ "seed": 57703627252443,
+ "source": {
+  "chart": "bar",
+  "labels": [
+   "East",
+   "Lakes",
+   "Forest",
+   "Alpine",
+   "Summit",
+   "Coastal",
+   "Mesa",
+   "Central",
+   "West",
+   "Harbor",
+   "Island"
+  ],
+  "title": "Visitors by site",
+  "values": [
+   91,
+   60,
+   45,
+   19,
+   94,
+   48,
+   65,
+   73,
+   17,
+   4,
+   77
+  ]
+ },
+ "spec": {
+  "q": "count"
+ },
+ "task_id": "charts-0074",
+ "tolerance": 0.0
+}

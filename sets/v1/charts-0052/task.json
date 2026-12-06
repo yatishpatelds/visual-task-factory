@@ -1,0 +1,72 @@
+{
+ "answer": "Harbor",
+ "answer_type": "label",
+ "factors": {
+  "categories": 12,
+  "chart": "bar",
+  "gridlines": true,
+  "horizontal": true,
+  "label_rotation": 90,
+  "log_scale": false,
+  "question": "max",
+  "top_gap_pct": 15.9,
+  "value_labels": true
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "bar-max",
+ "options": [
+  "Canyon",
+  "Island",
+  "Plains",
+  "Alpine",
+  "Harbor",
+  "Delta",
+  "South",
+  "East",
+  "Valley",
+  "Central",
+  "West",
+  "Lakes"
+ ],
+ "prompt": "In the chart \"Sales by region\", which category has the highest value?\nOptions: Canyon, Island, Plains, Alpine, Harbor, Delta, South, East, Valley, Central, West, Lakes\nAnswer with only one of the options given, and nothing else.",
+ "question": "In the chart \"Sales by region\", which category has the highest value?",
+ "seed": 110321322443218,
+ "source": {
+  "chart": "bar",
+  "labels": [
+   "Canyon",
+   "Island",
+   "Plains",
+   "Alpine",
+   "Harbor",
+   "Delta",
+   "South",
+   "East",
+   "Valley",
+   "Central",
+   "West",
+   "Lakes"
+  ],
+  "title": "Sales by region",
+  "values": [
+   79,
+   86,
+   23,
+   37,
+   100,
+   69,
+   12,
+   30,
+   33,
+   57,
+   25,
+   56
+  ]
+ },
+ "spec": {
+  "q": "max"
+ },
+ "task_id": "charts-0052",
+ "tolerance": 0.0
+}

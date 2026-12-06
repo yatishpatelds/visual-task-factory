@@ -1,0 +1,107 @@
+{
+ "answer": 1,
+ "answer_type": "integer",
+ "factors": {
+  "objects": 11,
+  "overlap": false,
+  "question": "count_kind",
+  "scene": "shapes",
+  "similar_colours": false
+ },
+ "family": "diagrams",
+ "format_version": 1,
+ "kind": "shapes-count_kind",
+ "options": [],
+ "prompt": "How many blue squares are in the picture?\nAnswer with only a whole number, and nothing else.",
+ "question": "How many blue squares are in the picture?",
+ "seed": 255572998338650,
+ "source": {
+  "objects": [
+   {
+    "colour": "red",
+    "r": 21,
+    "shape": "square",
+    "x": 81,
+    "y": 144
+   },
+   {
+    "colour": "red",
+    "r": 18,
+    "shape": "triangle",
+    "x": 726,
+    "y": 418
+   },
+   {
+    "colour": "green",
+    "r": 20,
+    "shape": "square",
+    "x": 696,
+    "y": 475
+   },
+   {
+    "colour": "purple",
+    "r": 18,
+    "shape": "square",
+    "x": 200,
+    "y": 218
+   },
+   {
+    "colour": "blue",
+    "r": 26,
+    "shape": "triangle",
+    "x": 570,
+    "y": 311
+   },
+   {
+    "colour": "orange",
+    "r": 39,
+    "shape": "square",
+    "x": 497,
+    "y": 59
+   },
+   {
+    "colour": "red",
+    "r": 20,
+    "shape": "triangle",
+    "x": 361,
+    "y": 308
+   },
+   {
+    "colour": "orange",
+    "r": 23,
+    "shape": "circle",
+    "x": 36,
+    "y": 425
+   },
+   {
+    "colour": "red",
+    "r": 32,
+    "shape": "square",
+    "x": 164,
+    "y": 523
+   },
+   {
+    "colour": "blue",
+    "r": 35,
+    "shape": "triangle",
+    "x": 631,
+    "y": 246
+   },
+   {
+    "colour": "blue",
+    "r": 19,
+    "shape": "square",
+    "x": 762,
+    "y": 323
+   }
+  ],
+  "scene": "shapes"
+ },
+ "spec": {
+  "colour": "blue",
+  "q": "count_kind",
+  "shape": "square"
+ },
+ "task_id": "diagrams-0059",
+ "tolerance": 0.0
+}

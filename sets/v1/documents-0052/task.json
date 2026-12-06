@@ -1,0 +1,44 @@
+{
+ "answer": 3540.65,
+ "answer_type": "number",
+ "factors": {
+  "blur": 0.6,
+  "date_format": "iso",
+  "faded": false,
+  "font_size": 18,
+  "line_items": 2,
+  "noise": 0.02,
+  "question": "total",
+  "rotation_deg": 5
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-total",
+ "options": [],
+ "prompt": "What is the total amount due on this invoice?\nAnswer with only a number, and nothing else.",
+ "question": "What is the total amount due on this invoice?",
+ "seed": 242612836903837,
+ "source": {
+  "date": "2025-07-11",
+  "items": [
+   {
+    "desc": "Calculator",
+    "price": 59.22,
+    "qty": 13
+   },
+   {
+    "desc": "Safety gloves (pair)",
+    "price": 153.07,
+    "qty": 17
+   }
+  ],
+  "number": "INV-38825",
+  "tax_rate": 5,
+  "vendor": "Kestrel Electrical"
+ },
+ "spec": {
+  "q": "total"
+ },
+ "task_id": "documents-0052",
+ "tolerance": 0.005
+}

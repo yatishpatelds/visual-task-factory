@@ -1,0 +1,36 @@
+{
+ "answer": 50.9,
+ "answer_type": "number",
+ "factors": {
+  "categories": 3,
+  "chart": "pie",
+  "percent_labels": true,
+  "question": "share"
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "pie-share",
+ "options": [],
+ "prompt": "What percentage of the total is Coastal?\nAnswer with only a number, and nothing else.",
+ "question": "What percentage of the total is Coastal?",
+ "seed": 160393163337199,
+ "source": {
+  "chart": "pie",
+  "labels": [
+   "Coastal",
+   "Mesa",
+   "Central"
+  ],
+  "values": [
+   57,
+   36,
+   19
+  ]
+ },
+ "spec": {
+  "label": "Coastal",
+  "q": "share"
+ },
+ "task_id": "charts-0020",
+ "tolerance": 3.0
+}

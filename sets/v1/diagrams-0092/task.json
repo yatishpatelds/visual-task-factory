@@ -1,0 +1,100 @@
+{
+ "answer": 2,
+ "answer_type": "integer",
+ "factors": {
+  "objects": 10,
+  "overlap": false,
+  "question": "count_kind",
+  "scene": "shapes",
+  "similar_colours": false
+ },
+ "family": "diagrams",
+ "format_version": 1,
+ "kind": "shapes-count_kind",
+ "options": [],
+ "prompt": "How many green squares are in the picture?\nAnswer with only a whole number, and nothing else.",
+ "question": "How many green squares are in the picture?",
+ "seed": 120408198800055,
+ "source": {
+  "objects": [
+   {
+    "colour": "orange",
+    "r": 41,
+    "shape": "square",
+    "x": 113,
+    "y": 425
+   },
+   {
+    "colour": "purple",
+    "r": 20,
+    "shape": "circle",
+    "x": 815,
+    "y": 114
+   },
+   {
+    "colour": "green",
+    "r": 24,
+    "shape": "circle",
+    "x": 852,
+    "y": 448
+   },
+   {
+    "colour": "orange",
+    "r": 31,
+    "shape": "square",
+    "x": 677,
+    "y": 212
+   },
+   {
+    "colour": "purple",
+    "r": 24,
+    "shape": "triangle",
+    "x": 760,
+    "y": 500
+   },
+   {
+    "colour": "orange",
+    "r": 20,
+    "shape": "square",
+    "x": 599,
+    "y": 153
+   },
+   {
+    "colour": "red",
+    "r": 30,
+    "shape": "square",
+    "x": 376,
+    "y": 597
+   },
+   {
+    "colour": "green",
+    "r": 21,
+    "shape": "square",
+    "x": 785,
+    "y": 580
+   },
+   {
+    "colour": "orange",
+    "r": 33,
+    "shape": "circle",
+    "x": 650,
+    "y": 397
+   },
+   {
+    "colour": "green",
+    "r": 27,
+    "shape": "square",
+    "x": 362,
+    "y": 465
+   }
+  ],
+  "scene": "shapes"
+ },
+ "spec": {
+  "colour": "green",
+  "q": "count_kind",
+  "shape": "square"
+ },
+ "task_id": "diagrams-0092",
+ "tolerance": 0.0
+}

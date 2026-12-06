@@ -1,0 +1,45 @@
+{
+ "answer": "North",
+ "answer_type": "label",
+ "factors": {
+  "categories": 3,
+  "chart": "bar",
+  "gridlines": true,
+  "horizontal": false,
+  "label_rotation": 0,
+  "log_scale": true,
+  "question": "min",
+  "top_gap_pct": 23.7,
+  "value_labels": false
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "bar-min",
+ "options": [
+  "Delta",
+  "North",
+  "Alpine"
+ ],
+ "prompt": "In the chart \"Visitors by site\", which category has the lowest value?\nOptions: Delta, North, Alpine\nAnswer with only one of the options given, and nothing else.",
+ "question": "In the chart \"Visitors by site\", which category has the lowest value?",
+ "seed": 140358457666703,
+ "source": {
+  "chart": "bar",
+  "labels": [
+   "Delta",
+   "North",
+   "Alpine"
+  ],
+  "title": "Visitors by site",
+  "values": [
+   581,
+   149,
+   1972
+  ]
+ },
+ "spec": {
+  "q": "min"
+ },
+ "task_id": "charts-0005",
+ "tolerance": 0.0
+}

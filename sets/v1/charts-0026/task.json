@@ -1,0 +1,40 @@
+{
+ "answer": 3,
+ "answer_type": "integer",
+ "factors": {
+  "categories": 3,
+  "chart": "bar",
+  "gridlines": false,
+  "horizontal": false,
+  "label_rotation": 90,
+  "log_scale": false,
+  "question": "count",
+  "value_labels": false
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "bar-count",
+ "options": [],
+ "prompt": "How many bars are in the chart \"Sales by region\"?\nAnswer with only a whole number, and nothing else.",
+ "question": "How many bars are in the chart \"Sales by region\"?",
+ "seed": 51686198155411,
+ "source": {
+  "chart": "bar",
+  "labels": [
+   "Summit",
+   "North",
+   "Island"
+  ],
+  "title": "Sales by region",
+  "values": [
+   70,
+   76,
+   27
+  ]
+ },
+ "spec": {
+  "q": "count"
+ },
+ "task_id": "charts-0026",
+ "tolerance": 0.0
+}

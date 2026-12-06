@@ -1,0 +1,65 @@
+{
+ "answer": "Jun",
+ "answer_type": "label",
+ "factors": {
+  "chart": "line",
+  "gridlines": true,
+  "markers": false,
+  "points": 10,
+  "question": "peak",
+  "series": 1
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "line-peak",
+ "options": [
+  "Jan",
+  "Feb",
+  "Mar",
+  "Apr",
+  "May",
+  "Jun",
+  "Jul",
+  "Aug",
+  "Sep",
+  "Oct"
+ ],
+ "prompt": "In which month is the line at its highest?\nOptions: Jan, Feb, Mar, Apr, May, Jun, Jul, Aug, Sep, Oct\nAnswer with only one of the options given, and nothing else.",
+ "question": "In which month is the line at its highest?",
+ "seed": 99729187278496,
+ "source": {
+  "chart": "line",
+  "series": {
+   "Alpha": [
+    17,
+    37,
+    16,
+    19,
+    35,
+    66,
+    49,
+    48,
+    13,
+    41
+   ]
+  },
+  "x": [
+   "Jan",
+   "Feb",
+   "Mar",
+   "Apr",
+   "May",
+   "Jun",
+   "Jul",
+   "Aug",
+   "Sep",
+   "Oct"
+  ]
+ },
+ "spec": {
+  "q": "peak",
+  "series": "Alpha"
+ },
+ "task_id": "charts-0002",
+ "tolerance": 0.0
+}

@@ -1,0 +1,43 @@
+{
+ "answer": 24,
+ "answer_type": "number",
+ "factors": {
+  "categories": 4,
+  "chart": "bar",
+  "gridlines": true,
+  "horizontal": false,
+  "label_rotation": 0,
+  "log_scale": false,
+  "question": "value",
+  "value_labels": false
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "bar-value",
+ "options": [],
+ "prompt": "In the chart \"Sales by region\", what is the value for Alpine?\nAnswer with only a number, and nothing else.",
+ "question": "In the chart \"Sales by region\", what is the value for Alpine?",
+ "seed": 65740005474794,
+ "source": {
+  "chart": "bar",
+  "labels": [
+   "Alpine",
+   "Mesa",
+   "West",
+   "Central"
+  ],
+  "title": "Sales by region",
+  "values": [
+   24,
+   44,
+   15,
+   46
+  ]
+ },
+ "spec": {
+  "label": "Alpine",
+  "q": "value"
+ },
+ "task_id": "charts-0070",
+ "tolerance": 1.38
+}

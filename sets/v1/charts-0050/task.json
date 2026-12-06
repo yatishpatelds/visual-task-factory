@@ -1,0 +1,40 @@
+{
+ "answer": 10.0,
+ "answer_type": "number",
+ "factors": {
+  "categories": 5,
+  "chart": "pie",
+  "percent_labels": true,
+  "question": "share"
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "pie-share",
+ "options": [],
+ "prompt": "What percentage of the total is Forest?\nAnswer with only a number, and nothing else.",
+ "question": "What percentage of the total is Forest?",
+ "seed": 188810200499246,
+ "source": {
+  "chart": "pie",
+  "labels": [
+   "Lakes",
+   "Central",
+   "Coastal",
+   "Canyon",
+   "Forest"
+  ],
+  "values": [
+   35,
+   53,
+   9,
+   38,
+   15
+  ]
+ },
+ "spec": {
+  "label": "Forest",
+  "q": "share"
+ },
+ "task_id": "charts-0050",
+ "tolerance": 3.0
+}

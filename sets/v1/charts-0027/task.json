@@ -1,0 +1,64 @@
+{
+ "answer": 33,
+ "answer_type": "number",
+ "factors": {
+  "chart": "line",
+  "gridlines": false,
+  "markers": true,
+  "points": 9,
+  "question": "value",
+  "series": 2
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "line-value",
+ "options": [],
+ "prompt": "What is the value of the line for series Bravo in Jun?\nAnswer with only a number, and nothing else.",
+ "question": "What is the value of the line for series Bravo in Jun?",
+ "seed": 235403488950581,
+ "source": {
+  "chart": "line",
+  "series": {
+   "Alpha": [
+    72,
+    86,
+    48,
+    19,
+    43,
+    61,
+    47,
+    84,
+    54
+   ],
+   "Bravo": [
+    41,
+    47,
+    32,
+    82,
+    39,
+    33,
+    46,
+    75,
+    86
+   ]
+  },
+  "x": [
+   "Jan",
+   "Feb",
+   "Mar",
+   "Apr",
+   "May",
+   "Jun",
+   "Jul",
+   "Aug",
+   "Sep"
+  ]
+ },
+ "spec": {
+  "q": "value",
+  "series": "Bravo",
+  "x": "Jun"
+ },
+ "task_id": "charts-0027",
+ "tolerance": 4.0
+}

@@ -1,0 +1,89 @@
+{
+ "answer": 15139.1,
+ "answer_type": "number",
+ "factors": {
+  "blur": 0.6,
+  "date_format": "us_text",
+  "faded": false,
+  "font_size": 22,
+  "line_items": 11,
+  "noise": 0,
+  "question": "total",
+  "rotation_deg": 1.5
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-total",
+ "options": [],
+ "prompt": "What is the total amount due on this invoice?\nAnswer with only a number, and nothing else.",
+ "question": "What is the total amount due on this invoice?",
+ "seed": 209938361131808,
+ "source": {
+  "date": "2025-12-07",
+  "items": [
+   {
+    "desc": "Envelopes (pack)",
+    "price": 111.4,
+    "qty": 11
+   },
+   {
+    "desc": "Safety gloves (pair)",
+    "price": 70.88,
+    "qty": 22
+   },
+   {
+    "desc": "Mouse pad",
+    "price": 114.15,
+    "qty": 24
+   },
+   {
+    "desc": "Calculator",
+    "price": 27.32,
+    "qty": 5
+   },
+   {
+    "desc": "USB-C cable",
+    "price": 75.93,
+    "qty": 2
+   },
+   {
+    "desc": "Packing tape",
+    "price": 129.6,
+    "qty": 2
+   },
+   {
+    "desc": "Whiteboard markers",
+    "price": 53.44,
+    "qty": 20
+   },
+   {
+    "desc": "Label printer roll",
+    "price": 159.41,
+    "qty": 23
+   },
+   {
+    "desc": "Copy paper (box)",
+    "price": 178.78,
+    "qty": 9
+   },
+   {
+    "desc": "Filing cabinet key",
+    "price": 98.39,
+    "qty": 19
+   },
+   {
+    "desc": "Cable ties (bag)",
+    "price": 18.93,
+    "qty": 7
+   }
+  ],
+  "number": "INV-95600",
+  "tax_rate": 5,
+  "vendor": "Granite Tools Ltd"
+ },
+ "spec": {
+  "q": "total"
+ },
+ "task_id": "documents-0042",
+ "tolerance": 0.005
+}

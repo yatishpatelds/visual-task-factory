@@ -1,0 +1,44 @@
+{
+ "answer": -15,
+ "answer_type": "number",
+ "factors": {
+  "categories": 4,
+  "chart": "bar",
+  "gridlines": false,
+  "horizontal": false,
+  "label_rotation": 0,
+  "log_scale": false,
+  "question": "diff",
+  "value_labels": false
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "bar-diff",
+ "options": [],
+ "prompt": "In the chart \"Orders by store\", what is the value for Mesa minus the value for Harbor?\nAnswer with only a number, and nothing else.",
+ "question": "In the chart \"Orders by store\", what is the value for Mesa minus the value for Harbor?",
+ "seed": 124519067221645,
+ "source": {
+  "chart": "bar",
+  "labels": [
+   "Mesa",
+   "Island",
+   "Central",
+   "Harbor"
+  ],
+  "title": "Orders by store",
+  "values": [
+   65,
+   15,
+   43,
+   80
+  ]
+ },
+ "spec": {
+  "a": "Mesa",
+  "b": "Harbor",
+  "q": "diff"
+ },
+ "task_id": "charts-0063",
+ "tolerance": 4.8
+}

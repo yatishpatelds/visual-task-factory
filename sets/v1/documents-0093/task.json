@@ -1,0 +1,54 @@
+{
+ "answer": "INV-87344",
+ "answer_type": "text",
+ "factors": {
+  "blur": 0,
+  "date_format": "us_text",
+  "faded": false,
+  "font_size": 14,
+  "line_items": 4,
+  "noise": 0.05,
+  "question": "number",
+  "rotation_deg": 5
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-number",
+ "options": [],
+ "prompt": "What is the invoice number?\nAnswer with only the exact text as printed, and nothing else.",
+ "question": "What is the invoice number?",
+ "seed": 200947630948537,
+ "source": {
+  "date": "2025-08-22",
+  "items": [
+   {
+    "desc": "Calculator",
+    "price": 41.6,
+    "qty": 11
+   },
+   {
+    "desc": "Extension lead",
+    "price": 45.84,
+    "qty": 10
+   },
+   {
+    "desc": "Label printer roll",
+    "price": 85.05,
+    "qty": 6
+   },
+   {
+    "desc": "Notebook, ruled",
+    "price": 168.12,
+    "qty": 22
+   }
+  ],
+  "number": "INV-87344",
+  "tax_rate": 20,
+  "vendor": "Northwind Supplies"
+ },
+ "spec": {
+  "q": "number"
+ },
+ "task_id": "documents-0093",
+ "tolerance": 0.0
+}

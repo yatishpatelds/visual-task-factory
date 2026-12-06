@@ -1,0 +1,55 @@
+{
+ "answer": "Plains",
+ "answer_type": "label",
+ "factors": {
+  "categories": 8,
+  "chart": "pie",
+  "percent_labels": false,
+  "question": "max",
+  "top_gap_pct": 17.3
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "pie-max",
+ "options": [
+  "Plains",
+  "East",
+  "Central",
+  "Delta",
+  "South",
+  "Harbor",
+  "Valley",
+  "Mesa"
+ ],
+ "prompt": "Which category has the largest share of the pie?\nOptions: Plains, East, Central, Delta, South, Harbor, Valley, Mesa\nAnswer with only one of the options given, and nothing else.",
+ "question": "Which category has the largest share of the pie?",
+ "seed": 194005908182563,
+ "source": {
+  "chart": "pie",
+  "labels": [
+   "Plains",
+   "East",
+   "Central",
+   "Delta",
+   "South",
+   "Harbor",
+   "Valley",
+   "Mesa"
+  ],
+  "values": [
+   56,
+   25,
+   4,
+   47,
+   14,
+   24,
+   38,
+   44
+  ]
+ },
+ "spec": {
+  "q": "max"
+ },
+ "task_id": "charts-0058",
+ "tolerance": 0.0
+}

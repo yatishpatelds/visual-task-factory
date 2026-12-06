@@ -1,0 +1,44 @@
+{
+ "answer": "2025-09-04",
+ "answer_type": "date",
+ "factors": {
+  "blur": 0,
+  "date_format": "us_text",
+  "faded": false,
+  "font_size": 22,
+  "line_items": 2,
+  "noise": 0,
+  "question": "date",
+  "rotation_deg": 0
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-date",
+ "options": [],
+ "prompt": "What is the invoice date?\nAnswer with only a date written as YYYY-MM-DD, and nothing else.",
+ "question": "What is the invoice date?",
+ "seed": 26469284528778,
+ "source": {
+  "date": "2025-09-04",
+  "items": [
+   {
+    "desc": "Extension lead",
+    "price": 146.5,
+    "qty": 22
+   },
+   {
+    "desc": "Safety gloves (pair)",
+    "price": 85.18,
+    "qty": 6
+   }
+  ],
+  "number": "INV-42995",
+  "tax_rate": 5,
+  "vendor": "Northwind Supplies"
+ },
+ "spec": {
+  "q": "date"
+ },
+ "task_id": "documents-0016",
+ "tolerance": 0.0
+}

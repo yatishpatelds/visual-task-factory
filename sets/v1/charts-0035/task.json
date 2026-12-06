@@ -1,0 +1,69 @@
+{
+ "answer": "West",
+ "answer_type": "label",
+ "factors": {
+  "categories": 11,
+  "chart": "bar",
+  "gridlines": true,
+  "horizontal": false,
+  "label_rotation": 90,
+  "log_scale": false,
+  "question": "max",
+  "top_gap_pct": 8.5,
+  "value_labels": false
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "bar-max",
+ "options": [
+  "Island",
+  "Prairie",
+  "Coastal",
+  "East",
+  "North",
+  "Lakes",
+  "Canyon",
+  "Harbor",
+  "Delta",
+  "West",
+  "Alpine"
+ ],
+ "prompt": "In the chart \"Visitors by site\", which category has the highest value?\nOptions: Island, Prairie, Coastal, East, North, Lakes, Canyon, Harbor, Delta, West, Alpine\nAnswer with only one of the options given, and nothing else.",
+ "question": "In the chart \"Visitors by site\", which category has the highest value?",
+ "seed": 44866421329943,
+ "source": {
+  "chart": "bar",
+  "labels": [
+   "Island",
+   "Prairie",
+   "Coastal",
+   "East",
+   "North",
+   "Lakes",
+   "Canyon",
+   "Harbor",
+   "Delta",
+   "West",
+   "Alpine"
+  ],
+  "title": "Visitors by site",
+  "values": [
+   12,
+   42,
+   52,
+   20,
+   90,
+   4,
+   84,
+   28,
+   59,
+   98,
+   77
+  ]
+ },
+ "spec": {
+  "q": "max"
+ },
+ "task_id": "charts-0035",
+ "tolerance": 0.0
+}

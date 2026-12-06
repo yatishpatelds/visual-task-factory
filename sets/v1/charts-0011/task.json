@@ -1,0 +1,48 @@
+{
+ "answer": "Delta",
+ "answer_type": "label",
+ "factors": {
+  "categories": 4,
+  "chart": "bar",
+  "gridlines": false,
+  "horizontal": true,
+  "label_rotation": 90,
+  "log_scale": false,
+  "question": "max",
+  "top_gap_pct": 5.5,
+  "value_labels": true
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "bar-max",
+ "options": [
+  "Summit",
+  "Delta",
+  "Coastal",
+  "Plains"
+ ],
+ "prompt": "In the chart \"Orders by store\", which category has the highest value?\nOptions: Summit, Delta, Coastal, Plains\nAnswer with only one of the options given, and nothing else.",
+ "question": "In the chart \"Orders by store\", which category has the highest value?",
+ "seed": 70988239857243,
+ "source": {
+  "chart": "bar",
+  "labels": [
+   "Summit",
+   "Delta",
+   "Coastal",
+   "Plains"
+  ],
+  "title": "Orders by store",
+  "values": [
+   52,
+   100,
+   9,
+   95
+  ]
+ },
+ "spec": {
+  "q": "max"
+ },
+ "task_id": "charts-0011",
+ "tolerance": 0.0
+}

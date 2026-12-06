@@ -1,0 +1,54 @@
+{
+ "answer": 61,
+ "answer_type": "number",
+ "factors": {
+  "categories": 9,
+  "chart": "bar",
+  "gridlines": false,
+  "horizontal": false,
+  "label_rotation": 0,
+  "log_scale": false,
+  "question": "diff",
+  "value_labels": true
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "bar-diff",
+ "options": [],
+ "prompt": "In the chart \"Orders by store\", what is the value for Coastal minus the value for North?\nAnswer with only a number, and nothing else.",
+ "question": "In the chart \"Orders by store\", what is the value for Coastal minus the value for North?",
+ "seed": 216103787221676,
+ "source": {
+  "chart": "bar",
+  "labels": [
+   "Alpine",
+   "Plains",
+   "Prairie",
+   "Delta",
+   "Lakes",
+   "Forest",
+   "South",
+   "North",
+   "Coastal"
+  ],
+  "title": "Orders by store",
+  "values": [
+   55,
+   66,
+   13,
+   50,
+   12,
+   49,
+   41,
+   10,
+   71
+  ]
+ },
+ "spec": {
+  "a": "Coastal",
+  "b": "North",
+  "q": "diff"
+ },
+ "task_id": "charts-0097",
+ "tolerance": 4.26
+}

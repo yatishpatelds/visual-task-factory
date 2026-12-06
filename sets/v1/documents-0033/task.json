@@ -1,0 +1,59 @@
+{
+ "answer": 4182.96,
+ "answer_type": "number",
+ "factors": {
+  "blur": 0,
+  "date_format": "iso",
+  "faded": false,
+  "font_size": 14,
+  "line_items": 5,
+  "noise": 0,
+  "question": "total",
+  "rotation_deg": 0
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-total",
+ "options": [],
+ "prompt": "What is the total amount due on this invoice?\nAnswer with only a number, and nothing else.",
+ "question": "What is the total amount due on this invoice?",
+ "seed": 70474745270040,
+ "source": {
+  "date": "2025-03-18",
+  "items": [
+   {
+    "desc": "Ballpoint pens (box)",
+    "price": 126.88,
+    "qty": 1
+   },
+   {
+    "desc": "Calculator",
+    "price": 146.81,
+    "qty": 8
+   },
+   {
+    "desc": "Packing tape",
+    "price": 86.47,
+    "qty": 18
+   },
+   {
+    "desc": "USB-C cable",
+    "price": 83.37,
+    "qty": 12
+   },
+   {
+    "desc": "Desk lamp",
+    "price": 19.1,
+    "qty": 17
+   }
+  ],
+  "number": "INV-42702",
+  "tax_rate": 0,
+  "vendor": "Summit Lab Supply"
+ },
+ "spec": {
+  "q": "total"
+ },
+ "task_id": "documents-0033",
+ "tolerance": 0.005
+}

@@ -1,0 +1,66 @@
+{
+ "answer": "North",
+ "answer_type": "label",
+ "factors": {
+  "categories": 10,
+  "chart": "bar",
+  "gridlines": true,
+  "horizontal": false,
+  "label_rotation": 90,
+  "log_scale": false,
+  "question": "max",
+  "top_gap_pct": 2.2,
+  "value_labels": false
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "bar-max",
+ "options": [
+  "Summit",
+  "Harbor",
+  "Central",
+  "Prairie",
+  "Lakes",
+  "North",
+  "Plains",
+  "Forest",
+  "Delta",
+  "Canyon"
+ ],
+ "prompt": "In the chart \"Visitors by site\", which category has the highest value?\nOptions: Summit, Harbor, Central, Prairie, Lakes, North, Plains, Forest, Delta, Canyon\nAnswer with only one of the options given, and nothing else.",
+ "question": "In the chart \"Visitors by site\", which category has the highest value?",
+ "seed": 10492804536991,
+ "source": {
+  "chart": "bar",
+  "labels": [
+   "Summit",
+   "Harbor",
+   "Central",
+   "Prairie",
+   "Lakes",
+   "North",
+   "Plains",
+   "Forest",
+   "Delta",
+   "Canyon"
+  ],
+  "title": "Visitors by site",
+  "values": [
+   61,
+   25,
+   66,
+   5,
+   82,
+   97,
+   18,
+   91,
+   60,
+   95
+  ]
+ },
+ "spec": {
+  "q": "max"
+ },
+ "task_id": "charts-0061",
+ "tolerance": 0.0
+}

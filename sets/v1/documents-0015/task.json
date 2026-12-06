@@ -1,0 +1,84 @@
+{
+ "answer": 13693.98,
+ "answer_type": "number",
+ "factors": {
+  "blur": 1.2,
+  "date_format": "us_text",
+  "faded": false,
+  "font_size": 16,
+  "line_items": 10,
+  "noise": 0.05,
+  "question": "subtotal",
+  "rotation_deg": 0
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-subtotal",
+ "options": [],
+ "prompt": "What is the subtotal on this invoice, before tax?\nAnswer with only a number, and nothing else.",
+ "question": "What is the subtotal on this invoice, before tax?",
+ "seed": 253621802097074,
+ "source": {
+  "date": "2025-02-05",
+  "items": [
+   {
+    "desc": "Whiteboard markers",
+    "price": 0.77,
+    "qty": 14
+   },
+   {
+    "desc": "Envelopes (pack)",
+    "price": 175.98,
+    "qty": 6
+   },
+   {
+    "desc": "Monitor stand",
+    "price": 121.68,
+    "qty": 9
+   },
+   {
+    "desc": "Label printer roll",
+    "price": 89.31,
+    "qty": 21
+   },
+   {
+    "desc": "Cleaning wipes",
+    "price": 166.32,
+    "qty": 4
+   },
+   {
+    "desc": "Extension lead",
+    "price": 115.54,
+    "qty": 5
+   },
+   {
+    "desc": "Desk lamp",
+    "price": 139.01,
+    "qty": 9
+   },
+   {
+    "desc": "Cable ties (bag)",
+    "price": 175.6,
+    "qty": 16
+   },
+   {
+    "desc": "Packing tape",
+    "price": 172.11,
+    "qty": 14
+   },
+   {
+    "desc": "Shelf bracket",
+    "price": 88.34,
+    "qty": 22
+   }
+  ],
+  "number": "INV-14811",
+  "tax_rate": 20,
+  "vendor": "Bluefield Paper Co."
+ },
+ "spec": {
+  "q": "subtotal"
+ },
+ "task_id": "documents-0015",
+ "tolerance": 0.005
+}

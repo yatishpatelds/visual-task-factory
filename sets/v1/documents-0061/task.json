@@ -1,0 +1,59 @@
+{
+ "answer": "Packing tape",
+ "answer_type": "label",
+ "factors": {
+  "blur": 1.2,
+  "date_format": "us_text",
+  "faded": false,
+  "font_size": 14,
+  "line_items": 4,
+  "noise": 0.02,
+  "question": "priciest",
+  "rotation_deg": 1.5
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-priciest",
+ "options": [
+  "Cleaning wipes",
+  "Toner cartridge",
+  "Packing tape",
+  "Extension lead"
+ ],
+ "prompt": "Which line item has the highest line total?\nOptions: Cleaning wipes, Toner cartridge, Packing tape, Extension lead\nAnswer with only one of the options given, and nothing else.",
+ "question": "Which line item has the highest line total?",
+ "seed": 241376548117749,
+ "source": {
+  "date": "2025-03-25",
+  "items": [
+   {
+    "desc": "Cleaning wipes",
+    "price": 10.03,
+    "qty": 9
+   },
+   {
+    "desc": "Toner cartridge",
+    "price": 103.94,
+    "qty": 10
+   },
+   {
+    "desc": "Packing tape",
+    "price": 156.59,
+    "qty": 24
+   },
+   {
+    "desc": "Extension lead",
+    "price": 57.25,
+    "qty": 12
+   }
+  ],
+  "number": "INV-60658",
+  "tax_rate": 20,
+  "vendor": "Harbor Office Goods"
+ },
+ "spec": {
+  "q": "priciest"
+ },
+ "task_id": "documents-0061",
+ "tolerance": 0.0
+}

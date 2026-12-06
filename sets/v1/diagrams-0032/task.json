@@ -1,0 +1,142 @@
+{
+ "answer": 2,
+ "answer_type": "integer",
+ "factors": {
+  "objects": 16,
+  "overlap": false,
+  "question": "count_kind",
+  "scene": "shapes",
+  "similar_colours": false
+ },
+ "family": "diagrams",
+ "format_version": 1,
+ "kind": "shapes-count_kind",
+ "options": [],
+ "prompt": "How many blue circles are in the picture?\nAnswer with only a whole number, and nothing else.",
+ "question": "How many blue circles are in the picture?",
+ "seed": 195743993779806,
+ "source": {
+  "objects": [
+   {
+    "colour": "purple",
+    "r": 40,
+    "shape": "circle",
+    "x": 292,
+    "y": 352
+   },
+   {
+    "colour": "purple",
+    "r": 30,
+    "shape": "triangle",
+    "x": 379,
+    "y": 173
+   },
+   {
+    "colour": "blue",
+    "r": 29,
+    "shape": "triangle",
+    "x": 672,
+    "y": 487
+   },
+   {
+    "colour": "purple",
+    "r": 31,
+    "shape": "square",
+    "x": 849,
+    "y": 302
+   },
+   {
+    "colour": "blue",
+    "r": 28,
+    "shape": "circle",
+    "x": 117,
+    "y": 454
+   },
+   {
+    "colour": "orange",
+    "r": 21,
+    "shape": "square",
+    "x": 119,
+    "y": 207
+   },
+   {
+    "colour": "green",
+    "r": 36,
+    "shape": "square",
+    "x": 544,
+    "y": 393
+   },
+   {
+    "colour": "red",
+    "r": 23,
+    "shape": "square",
+    "x": 64,
+    "y": 188
+   },
+   {
+    "colour": "purple",
+    "r": 36,
+    "shape": "circle",
+    "x": 203,
+    "y": 557
+   },
+   {
+    "colour": "blue",
+    "r": 24,
+    "shape": "circle",
+    "x": 42,
+    "y": 405
+   },
+   {
+    "colour": "red",
+    "r": 25,
+    "shape": "triangle",
+    "x": 310,
+    "y": 147
+   },
+   {
+    "colour": "blue",
+    "r": 41,
+    "shape": "square",
+    "x": 572,
+    "y": 176
+   },
+   {
+    "colour": "red",
+    "r": 34,
+    "shape": "square",
+    "x": 460,
+    "y": 89
+   },
+   {
+    "colour": "blue",
+    "r": 27,
+    "shape": "triangle",
+    "x": 849,
+    "y": 584
+   },
+   {
+    "colour": "orange",
+    "r": 20,
+    "shape": "square",
+    "x": 762,
+    "y": 259
+   },
+   {
+    "colour": "red",
+    "r": 30,
+    "shape": "square",
+    "x": 447,
+    "y": 187
+   }
+  ],
+  "scene": "shapes"
+ },
+ "spec": {
+  "colour": "blue",
+  "q": "count_kind",
+  "shape": "circle"
+ },
+ "task_id": "diagrams-0032",
+ "tolerance": 0.0
+}

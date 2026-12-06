@@ -1,0 +1,49 @@
+{
+ "answer": "Summit",
+ "answer_type": "label",
+ "factors": {
+  "categories": 6,
+  "chart": "pie",
+  "percent_labels": true,
+  "question": "max",
+  "top_gap_pct": 16.3
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "pie-max",
+ "options": [
+  "Summit",
+  "East",
+  "Coastal",
+  "Valley",
+  "Plains",
+  "South"
+ ],
+ "prompt": "Which category has the largest share of the pie?\nOptions: Summit, East, Coastal, Valley, Plains, South\nAnswer with only one of the options given, and nothing else.",
+ "question": "Which category has the largest share of the pie?",
+ "seed": 10258116108111,
+ "source": {
+  "chart": "pie",
+  "labels": [
+   "Summit",
+   "East",
+   "Coastal",
+   "Valley",
+   "Plains",
+   "South"
+  ],
+  "values": [
+   60,
+   11,
+   29,
+   23,
+   52,
+   17
+  ]
+ },
+ "spec": {
+  "q": "max"
+ },
+ "task_id": "charts-0039",
+ "tolerance": 0.0
+}

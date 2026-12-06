@@ -1,0 +1,44 @@
+{
+ "answer": 2,
+ "answer_type": "integer",
+ "factors": {
+  "blur": 1.2,
+  "date_format": "us_text",
+  "faded": false,
+  "font_size": 14,
+  "line_items": 2,
+  "noise": 0.05,
+  "question": "lines",
+  "rotation_deg": 1.5
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-lines",
+ "options": [],
+ "prompt": "How many line items does this invoice list?\nAnswer with only a whole number, and nothing else.",
+ "question": "How many line items does this invoice list?",
+ "seed": 85616764958703,
+ "source": {
+  "date": "2025-07-09",
+  "items": [
+   {
+    "desc": "Toner cartridge",
+    "price": 143.91,
+    "qty": 24
+   },
+   {
+    "desc": "Packing tape",
+    "price": 39.82,
+    "qty": 13
+   }
+  ],
+  "number": "INV-16263",
+  "tax_rate": 8,
+  "vendor": "Summit Lab Supply"
+ },
+ "spec": {
+  "q": "lines"
+ },
+ "task_id": "documents-0006",
+ "tolerance": 0.0
+}

@@ -1,0 +1,49 @@
+{
+ "answer": 84,
+ "answer_type": "number",
+ "factors": {
+  "categories": 7,
+  "chart": "bar",
+  "gridlines": true,
+  "horizontal": false,
+  "label_rotation": 0,
+  "log_scale": false,
+  "question": "value",
+  "value_labels": false
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "bar-value",
+ "options": [],
+ "prompt": "In the chart \"Output by plant\", what is the value for Plains?\nAnswer with only a number, and nothing else.",
+ "question": "In the chart \"Output by plant\", what is the value for Plains?",
+ "seed": 74586184870856,
+ "source": {
+  "chart": "bar",
+  "labels": [
+   "Island",
+   "Prairie",
+   "Delta",
+   "West",
+   "Valley",
+   "Plains",
+   "Alpine"
+  ],
+  "title": "Output by plant",
+  "values": [
+   16,
+   64,
+   7,
+   61,
+   44,
+   84,
+   97
+  ]
+ },
+ "spec": {
+  "label": "Plains",
+  "q": "value"
+ },
+ "task_id": "charts-0066",
+ "tolerance": 2.91
+}

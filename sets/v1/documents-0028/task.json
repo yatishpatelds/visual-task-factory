@@ -1,0 +1,84 @@
+{
+ "answer": "2025-05-02",
+ "answer_type": "date",
+ "factors": {
+  "blur": 0,
+  "date_format": "iso",
+  "faded": false,
+  "font_size": 16,
+  "line_items": 10,
+  "noise": 0.05,
+  "question": "date",
+  "rotation_deg": 0
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-date",
+ "options": [],
+ "prompt": "What is the invoice date?\nAnswer with only a date written as YYYY-MM-DD, and nothing else.",
+ "question": "What is the invoice date?",
+ "seed": 260575520382320,
+ "source": {
+  "date": "2025-05-02",
+  "items": [
+   {
+    "desc": "Extension lead",
+    "price": 55.71,
+    "qty": 12
+   },
+   {
+    "desc": "Filing cabinet key",
+    "price": 150.72,
+    "qty": 23
+   },
+   {
+    "desc": "Envelopes (pack)",
+    "price": 148.94,
+    "qty": 11
+   },
+   {
+    "desc": "Copy paper (box)",
+    "price": 7.21,
+    "qty": 15
+   },
+   {
+    "desc": "Safety gloves (pair)",
+    "price": 100.5,
+    "qty": 21
+   },
+   {
+    "desc": "Notebook, ruled",
+    "price": 127.75,
+    "qty": 5
+   },
+   {
+    "desc": "Cable ties (bag)",
+    "price": 95.21,
+    "qty": 5
+   },
+   {
+    "desc": "Monitor stand",
+    "price": 148.45,
+    "qty": 20
+   },
+   {
+    "desc": "Packing tape",
+    "price": 172.21,
+    "qty": 24
+   },
+   {
+    "desc": "Mouse pad",
+    "price": 77.13,
+    "qty": 14
+   }
+  ],
+  "number": "INV-80239",
+  "tax_rate": 10,
+  "vendor": "Harbor Office Goods"
+ },
+ "spec": {
+  "q": "date"
+ },
+ "task_id": "documents-0028",
+ "tolerance": 0.0
+}

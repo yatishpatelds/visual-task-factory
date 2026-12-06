@@ -1,0 +1,69 @@
+{
+ "answer": "2025-04-02",
+ "answer_type": "date",
+ "factors": {
+  "blur": 1.2,
+  "date_format": "long",
+  "faded": false,
+  "font_size": 22,
+  "line_items": 7,
+  "noise": 0.02,
+  "question": "date",
+  "rotation_deg": 0
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-date",
+ "options": [],
+ "prompt": "What is the invoice date?\nAnswer with only a date written as YYYY-MM-DD, and nothing else.",
+ "question": "What is the invoice date?",
+ "seed": 141731914648496,
+ "source": {
+  "date": "2025-04-02",
+  "items": [
+   {
+    "desc": "Shelf bracket",
+    "price": 29.2,
+    "qty": 21
+   },
+   {
+    "desc": "Calculator",
+    "price": 135.31,
+    "qty": 13
+   },
+   {
+    "desc": "Packing tape",
+    "price": 65.68,
+    "qty": 22
+   },
+   {
+    "desc": "Whiteboard markers",
+    "price": 139.19,
+    "qty": 5
+   },
+   {
+    "desc": "Filing cabinet key",
+    "price": 49.35,
+    "qty": 20
+   },
+   {
+    "desc": "Mouse pad",
+    "price": 134.17,
+    "qty": 20
+   },
+   {
+    "desc": "Desk lamp",
+    "price": 83.88,
+    "qty": 24
+   }
+  ],
+  "number": "INV-25290",
+  "tax_rate": 8,
+  "vendor": "Bluefield Paper Co."
+ },
+ "spec": {
+  "q": "date"
+ },
+ "task_id": "documents-0009",
+ "tolerance": 0.0
+}

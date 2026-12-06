@@ -1,0 +1,91 @@
+{
+ "answer": 18,
+ "answer_type": "number",
+ "factors": {
+  "chart": "line",
+  "gridlines": false,
+  "markers": true,
+  "points": 10,
+  "question": "value",
+  "series": 4
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "line-value",
+ "options": [],
+ "prompt": "What is the value of the line for series Bravo in Jan?\nAnswer with only a number, and nothing else.",
+ "question": "What is the value of the line for series Bravo in Jan?",
+ "seed": 192523919133672,
+ "source": {
+  "chart": "line",
+  "series": {
+   "Alpha": [
+    38,
+    18,
+    52,
+    36,
+    45,
+    61,
+    67,
+    28,
+    46,
+    62
+   ],
+   "Bravo": [
+    18,
+    90,
+    77,
+    45,
+    51,
+    30,
+    87,
+    71,
+    51,
+    87
+   ],
+   "Cedar": [
+    79,
+    67,
+    73,
+    66,
+    79,
+    57,
+    89,
+    49,
+    35,
+    19
+   ],
+   "Dune": [
+    84,
+    74,
+    81,
+    82,
+    84,
+    67,
+    23,
+    11,
+    73,
+    64
+   ]
+  },
+  "x": [
+   "Jan",
+   "Feb",
+   "Mar",
+   "Apr",
+   "May",
+   "Jun",
+   "Jul",
+   "Aug",
+   "Sep",
+   "Oct"
+  ]
+ },
+ "spec": {
+  "q": "value",
+  "series": "Bravo",
+  "x": "Jan"
+ },
+ "task_id": "charts-0079",
+ "tolerance": 4.0
+}

@@ -1,0 +1,64 @@
+{
+ "answer": 12412.5,
+ "answer_type": "number",
+ "factors": {
+  "blur": 0.6,
+  "date_format": "us_text",
+  "faded": false,
+  "font_size": 22,
+  "line_items": 6,
+  "noise": 0,
+  "question": "total",
+  "rotation_deg": 5
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-total",
+ "options": [],
+ "prompt": "What is the total amount due on this invoice?\nAnswer with only a number, and nothing else.",
+ "question": "What is the total amount due on this invoice?",
+ "seed": 209929194951823,
+ "source": {
+  "date": "2025-05-17",
+  "items": [
+   {
+    "desc": "Shelf bracket",
+    "price": 167.87,
+    "qty": 2
+   },
+   {
+    "desc": "Label printer roll",
+    "price": 175.11,
+    "qty": 9
+   },
+   {
+    "desc": "Monitor stand",
+    "price": 123.23,
+    "qty": 8
+   },
+   {
+    "desc": "Packing tape",
+    "price": 163.49,
+    "qty": 20
+   },
+   {
+    "desc": "Copy paper (box)",
+    "price": 108.24,
+    "qty": 18
+   },
+   {
+    "desc": "Cleaning wipes",
+    "price": 158.42,
+    "qty": 20
+   }
+  ],
+  "number": "INV-22779",
+  "tax_rate": 10,
+  "vendor": "Northwind Supplies"
+ },
+ "spec": {
+  "q": "total"
+ },
+ "task_id": "documents-0090",
+ "tolerance": 0.005
+}

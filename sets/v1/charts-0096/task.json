@@ -1,0 +1,42 @@
+{
+ "answer": 13.9,
+ "answer_type": "number",
+ "factors": {
+  "categories": 6,
+  "chart": "pie",
+  "percent_labels": true,
+  "question": "share"
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "pie-share",
+ "options": [],
+ "prompt": "What percentage of the total is Central?\nAnswer with only a number, and nothing else.",
+ "question": "What percentage of the total is Central?",
+ "seed": 148926482071979,
+ "source": {
+  "chart": "pie",
+  "labels": [
+   "Prairie",
+   "Island",
+   "North",
+   "South",
+   "Central",
+   "Mesa"
+  ],
+  "values": [
+   54,
+   9,
+   26,
+   56,
+   31,
+   47
+  ]
+ },
+ "spec": {
+  "label": "Central",
+  "q": "share"
+ },
+ "task_id": "charts-0096",
+ "tolerance": 3.0
+}

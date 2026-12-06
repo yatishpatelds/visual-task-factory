@@ -1,0 +1,44 @@
+{
+ "answer": -24,
+ "answer_type": "number",
+ "factors": {
+  "categories": 4,
+  "chart": "bar",
+  "gridlines": false,
+  "horizontal": true,
+  "label_rotation": 90,
+  "log_scale": false,
+  "question": "diff",
+  "value_labels": false
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "bar-diff",
+ "options": [],
+ "prompt": "In the chart \"Sales by region\", what is the value for Island minus the value for Coastal?\nAnswer with only a number, and nothing else.",
+ "question": "In the chart \"Sales by region\", what is the value for Island minus the value for Coastal?",
+ "seed": 259888949135555,
+ "source": {
+  "chart": "bar",
+  "labels": [
+   "Alpine",
+   "Coastal",
+   "Island",
+   "East"
+  ],
+  "title": "Sales by region",
+  "values": [
+   76,
+   35,
+   11,
+   85
+  ]
+ },
+ "spec": {
+  "a": "Island",
+  "b": "Coastal",
+  "q": "diff"
+ },
+ "task_id": "charts-0086",
+ "tolerance": 5.1
+}

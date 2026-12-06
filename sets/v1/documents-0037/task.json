@@ -1,0 +1,75 @@
+{
+ "answer": 16,
+ "answer_type": "integer",
+ "factors": {
+  "blur": 0,
+  "date_format": "long",
+  "faded": false,
+  "font_size": 16,
+  "line_items": 8,
+  "noise": 0,
+  "question": "qty",
+  "rotation_deg": 0
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-qty",
+ "options": [],
+ "prompt": "What quantity of \"Cleaning wipes\" is invoiced?\nAnswer with only a whole number, and nothing else.",
+ "question": "What quantity of \"Cleaning wipes\" is invoiced?",
+ "seed": 131812811047846,
+ "source": {
+  "date": "2025-02-05",
+  "items": [
+   {
+    "desc": "Toner cartridge",
+    "price": 114.28,
+    "qty": 10
+   },
+   {
+    "desc": "Desk lamp",
+    "price": 126.3,
+    "qty": 19
+   },
+   {
+    "desc": "Notebook, ruled",
+    "price": 22.63,
+    "qty": 9
+   },
+   {
+    "desc": "Cleaning wipes",
+    "price": 153.69,
+    "qty": 16
+   },
+   {
+    "desc": "Filing cabinet key",
+    "price": 61.18,
+    "qty": 10
+   },
+   {
+    "desc": "Extension lead",
+    "price": 113.68,
+    "qty": 11
+   },
+   {
+    "desc": "Stapler, heavy duty",
+    "price": 17.44,
+    "qty": 2
+   },
+   {
+    "desc": "Label printer roll",
+    "price": 100.98,
+    "qty": 15
+   }
+  ],
+  "number": "INV-17526",
+  "tax_rate": 5,
+  "vendor": "Kestrel Electrical"
+ },
+ "spec": {
+  "item": "Cleaning wipes",
+  "q": "qty"
+ },
+ "task_id": "documents-0037",
+ "tolerance": 0.0
+}

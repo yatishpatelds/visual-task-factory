@@ -1,0 +1,126 @@
+{
+ "answer": 14,
+ "answer_type": "integer",
+ "factors": {
+  "objects": 14,
+  "overlap": false,
+  "question": "count_all",
+  "scene": "shapes",
+  "similar_colours": false
+ },
+ "family": "diagrams",
+ "format_version": 1,
+ "kind": "shapes-count_all",
+ "options": [],
+ "prompt": "How many shapes are in the picture in total?\nAnswer with only a whole number, and nothing else.",
+ "question": "How many shapes are in the picture in total?",
+ "seed": 122062543731441,
+ "source": {
+  "objects": [
+   {
+    "colour": "purple",
+    "r": 42,
+    "shape": "triangle",
+    "x": 602,
+    "y": 267
+   },
+   {
+    "colour": "blue",
+    "r": 39,
+    "shape": "circle",
+    "x": 494,
+    "y": 480
+   },
+   {
+    "colour": "purple",
+    "r": 21,
+    "shape": "triangle",
+    "x": 281,
+    "y": 338
+   },
+   {
+    "colour": "red",
+    "r": 19,
+    "shape": "circle",
+    "x": 725,
+    "y": 523
+   },
+   {
+    "colour": "orange",
+    "r": 20,
+    "shape": "square",
+    "x": 790,
+    "y": 408
+   },
+   {
+    "colour": "green",
+    "r": 20,
+    "shape": "circle",
+    "x": 478,
+    "y": 77
+   },
+   {
+    "colour": "green",
+    "r": 37,
+    "shape": "triangle",
+    "x": 805,
+    "y": 490
+   },
+   {
+    "colour": "red",
+    "r": 26,
+    "shape": "triangle",
+    "x": 671,
+    "y": 62
+   },
+   {
+    "colour": "purple",
+    "r": 40,
+    "shape": "circle",
+    "x": 240,
+    "y": 100
+   },
+   {
+    "colour": "purple",
+    "r": 29,
+    "shape": "triangle",
+    "x": 535,
+    "y": 165
+   },
+   {
+    "colour": "purple",
+    "r": 18,
+    "shape": "circle",
+    "x": 256,
+    "y": 294
+   },
+   {
+    "colour": "red",
+    "r": 40,
+    "shape": "square",
+    "x": 579,
+    "y": 73
+   },
+   {
+    "colour": "orange",
+    "r": 42,
+    "shape": "triangle",
+    "x": 264,
+    "y": 432
+   },
+   {
+    "colour": "green",
+    "r": 30,
+    "shape": "circle",
+    "x": 219,
+    "y": 586
+   }
+  ],
+  "scene": "shapes"
+ },
+ "spec": {
+  "q": "count_all"
+ },
+ "task_id": "diagrams-0066",
+ "tolerance": 0.0
+}

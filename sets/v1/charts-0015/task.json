@@ -1,0 +1,43 @@
+{
+ "answer": "Lakes",
+ "answer_type": "label",
+ "factors": {
+  "categories": 4,
+  "chart": "pie",
+  "percent_labels": true,
+  "question": "max",
+  "top_gap_pct": 36.5
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "pie-max",
+ "options": [
+  "Canyon",
+  "Forest",
+  "Lakes",
+  "Island"
+ ],
+ "prompt": "Which category has the largest share of the pie?\nOptions: Canyon, Forest, Lakes, Island\nAnswer with only one of the options given, and nothing else.",
+ "question": "Which category has the largest share of the pie?",
+ "seed": 272574405412116,
+ "source": {
+  "chart": "pie",
+  "labels": [
+   "Canyon",
+   "Forest",
+   "Lakes",
+   "Island"
+  ],
+  "values": [
+   8,
+   6,
+   58,
+   39
+  ]
+ },
+ "spec": {
+  "q": "max"
+ },
+ "task_id": "charts-0015",
+ "tolerance": 0.0
+}

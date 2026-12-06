@@ -1,0 +1,84 @@
+{
+ "answer": "INV-97318",
+ "answer_type": "text",
+ "factors": {
+  "blur": 0.6,
+  "date_format": "iso",
+  "faded": false,
+  "font_size": 14,
+  "line_items": 10,
+  "noise": 0,
+  "question": "number",
+  "rotation_deg": 3
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-number",
+ "options": [],
+ "prompt": "What is the invoice number?\nAnswer with only the exact text as printed, and nothing else.",
+ "question": "What is the invoice number?",
+ "seed": 122685180340667,
+ "source": {
+  "date": "2025-05-05",
+  "items": [
+   {
+    "desc": "Toner cartridge",
+    "price": 138.1,
+    "qty": 11
+   },
+   {
+    "desc": "Ballpoint pens (box)",
+    "price": 157.1,
+    "qty": 15
+   },
+   {
+    "desc": "Notebook, ruled",
+    "price": 18.48,
+    "qty": 14
+   },
+   {
+    "desc": "Calculator",
+    "price": 24.38,
+    "qty": 1
+   },
+   {
+    "desc": "Cleaning wipes",
+    "price": 132.7,
+    "qty": 8
+   },
+   {
+    "desc": "Stapler, heavy duty",
+    "price": 10.91,
+    "qty": 13
+   },
+   {
+    "desc": "USB-C cable",
+    "price": 145.33,
+    "qty": 4
+   },
+   {
+    "desc": "Filing cabinet key",
+    "price": 161.44,
+    "qty": 11
+   },
+   {
+    "desc": "Safety gloves (pair)",
+    "price": 159.75,
+    "qty": 12
+   },
+   {
+    "desc": "Mouse pad",
+    "price": 154.73,
+    "qty": 19
+   }
+  ],
+  "number": "INV-97318",
+  "tax_rate": 20,
+  "vendor": "Summit Lab Supply"
+ },
+ "spec": {
+  "q": "number"
+ },
+ "task_id": "documents-0064",
+ "tolerance": 0.0
+}

@@ -1,0 +1,89 @@
+{
+ "answer": "Feb",
+ "answer_type": "label",
+ "factors": {
+  "chart": "line",
+  "gridlines": false,
+  "markers": true,
+  "points": 10,
+  "question": "peak",
+  "series": 3
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "line-peak",
+ "options": [
+  "Jan",
+  "Feb",
+  "Mar",
+  "Apr",
+  "May",
+  "Jun",
+  "Jul",
+  "Aug",
+  "Sep",
+  "Oct"
+ ],
+ "prompt": "In which month is the line for series Bravo at its highest?\nOptions: Jan, Feb, Mar, Apr, May, Jun, Jul, Aug, Sep, Oct\nAnswer with only one of the options given, and nothing else.",
+ "question": "In which month is the line for series Bravo at its highest?",
+ "seed": 174422490977404,
+ "source": {
+  "chart": "line",
+  "series": {
+   "Alpha": [
+    50,
+    13,
+    72,
+    31,
+    77,
+    70,
+    50,
+    35,
+    71,
+    10
+   ],
+   "Bravo": [
+    37,
+    68,
+    29,
+    35,
+    20,
+    41,
+    25,
+    17,
+    20,
+    31
+   ],
+   "Cedar": [
+    30,
+    30,
+    51,
+    17,
+    20,
+    43,
+    15,
+    48,
+    86,
+    78
+   ]
+  },
+  "x": [
+   "Jan",
+   "Feb",
+   "Mar",
+   "Apr",
+   "May",
+   "Jun",
+   "Jul",
+   "Aug",
+   "Sep",
+   "Oct"
+  ]
+ },
+ "spec": {
+  "q": "peak",
+  "series": "Bravo"
+ },
+ "task_id": "charts-0043",
+ "tolerance": 0.0
+}

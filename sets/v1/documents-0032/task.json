@@ -1,0 +1,49 @@
+{
+ "answer": "2025-11-28",
+ "answer_type": "date",
+ "factors": {
+  "blur": 0.6,
+  "date_format": "iso",
+  "faded": false,
+  "font_size": 22,
+  "line_items": 3,
+  "noise": 0.02,
+  "question": "date",
+  "rotation_deg": 5
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-date",
+ "options": [],
+ "prompt": "What is the invoice date?\nAnswer with only a date written as YYYY-MM-DD, and nothing else.",
+ "question": "What is the invoice date?",
+ "seed": 193966914985889,
+ "source": {
+  "date": "2025-11-28",
+  "items": [
+   {
+    "desc": "USB-C cable",
+    "price": 110.57,
+    "qty": 8
+   },
+   {
+    "desc": "Monitor stand",
+    "price": 6.3,
+    "qty": 1
+   },
+   {
+    "desc": "Whiteboard markers",
+    "price": 31.71,
+    "qty": 8
+   }
+  ],
+  "number": "INV-63967",
+  "tax_rate": 10,
+  "vendor": "Lumen Print House"
+ },
+ "spec": {
+  "q": "date"
+ },
+ "task_id": "documents-0032",
+ "tolerance": 0.0
+}

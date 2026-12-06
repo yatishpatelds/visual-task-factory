@@ -1,0 +1,42 @@
+{
+ "answer": 4,
+ "answer_type": "integer",
+ "factors": {
+  "categories": 4,
+  "chart": "bar",
+  "gridlines": true,
+  "horizontal": false,
+  "label_rotation": 0,
+  "log_scale": false,
+  "question": "count",
+  "value_labels": false
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "bar-count",
+ "options": [],
+ "prompt": "How many bars are in the chart \"Incidents by area\"?\nAnswer with only a whole number, and nothing else.",
+ "question": "How many bars are in the chart \"Incidents by area\"?",
+ "seed": 157845589390531,
+ "source": {
+  "chart": "bar",
+  "labels": [
+   "Central",
+   "Mesa",
+   "Island",
+   "Delta"
+  ],
+  "title": "Incidents by area",
+  "values": [
+   67,
+   46,
+   10,
+   54
+  ]
+ },
+ "spec": {
+  "q": "count"
+ },
+ "task_id": "charts-0044",
+ "tolerance": 0.0
+}

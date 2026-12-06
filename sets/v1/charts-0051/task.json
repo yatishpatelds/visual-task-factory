@@ -1,0 +1,69 @@
+{
+ "answer": "Lakes",
+ "answer_type": "label",
+ "factors": {
+  "categories": 11,
+  "chart": "bar",
+  "gridlines": false,
+  "horizontal": true,
+  "label_rotation": 0,
+  "log_scale": true,
+  "question": "min",
+  "top_gap_pct": 23.3,
+  "value_labels": false
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "bar-min",
+ "options": [
+  "South",
+  "Prairie",
+  "Summit",
+  "Coastal",
+  "Central",
+  "Lakes",
+  "Island",
+  "Forest",
+  "Mesa",
+  "Harbor",
+  "North"
+ ],
+ "prompt": "In the chart \"Incidents by area\", which category has the lowest value?\nOptions: South, Prairie, Summit, Coastal, Central, Lakes, Island, Forest, Mesa, Harbor, North\nAnswer with only one of the options given, and nothing else.",
+ "question": "In the chart \"Incidents by area\", which category has the lowest value?",
+ "seed": 127613095548740,
+ "source": {
+  "chart": "bar",
+  "labels": [
+   "South",
+   "Prairie",
+   "Summit",
+   "Coastal",
+   "Central",
+   "Lakes",
+   "Island",
+   "Forest",
+   "Mesa",
+   "Harbor",
+   "North"
+  ],
+  "title": "Incidents by area",
+  "values": [
+   1101,
+   1900,
+   1618,
+   449,
+   1034,
+   8,
+   1596,
+   1686,
+   1300,
+   1308,
+   1003
+  ]
+ },
+ "spec": {
+  "q": "min"
+ },
+ "task_id": "charts-0051",
+ "tolerance": 0.0
+}

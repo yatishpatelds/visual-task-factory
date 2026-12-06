@@ -1,0 +1,60 @@
+{
+ "answer": "Island",
+ "answer_type": "label",
+ "factors": {
+  "categories": 8,
+  "chart": "bar",
+  "gridlines": true,
+  "horizontal": false,
+  "label_rotation": 0,
+  "log_scale": false,
+  "question": "min",
+  "top_gap_pct": 19.8,
+  "value_labels": false
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "bar-min",
+ "options": [
+  "Prairie",
+  "Alpine",
+  "Canyon",
+  "Plains",
+  "Coastal",
+  "Island",
+  "Delta",
+  "West"
+ ],
+ "prompt": "In the chart \"Orders by store\", which category has the lowest value?\nOptions: Prairie, Alpine, Canyon, Plains, Coastal, Island, Delta, West\nAnswer with only one of the options given, and nothing else.",
+ "question": "In the chart \"Orders by store\", which category has the lowest value?",
+ "seed": 170039401756756,
+ "source": {
+  "chart": "bar",
+  "labels": [
+   "Prairie",
+   "Alpine",
+   "Canyon",
+   "Plains",
+   "Coastal",
+   "Island",
+   "Delta",
+   "West"
+  ],
+  "title": "Orders by store",
+  "values": [
+   100,
+   55,
+   68,
+   23,
+   66,
+   4,
+   52,
+   26
+  ]
+ },
+ "spec": {
+  "q": "min"
+ },
+ "task_id": "charts-0083",
+ "tolerance": 0.0
+}

@@ -1,0 +1,69 @@
+{
+ "answer": "2025-01-21",
+ "answer_type": "date",
+ "factors": {
+  "blur": 0,
+  "date_format": "long",
+  "faded": false,
+  "font_size": 18,
+  "line_items": 7,
+  "noise": 0.05,
+  "question": "date",
+  "rotation_deg": 0
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-date",
+ "options": [],
+ "prompt": "What is the invoice date?\nAnswer with only a date written as YYYY-MM-DD, and nothing else.",
+ "question": "What is the invoice date?",
+ "seed": 35148238560522,
+ "source": {
+  "date": "2025-01-21",
+  "items": [
+   {
+    "desc": "Copy paper (box)",
+    "price": 155.55,
+    "qty": 22
+   },
+   {
+    "desc": "Packing tape",
+    "price": 63.66,
+    "qty": 13
+   },
+   {
+    "desc": "Shelf bracket",
+    "price": 118.78,
+    "qty": 9
+   },
+   {
+    "desc": "Monitor stand",
+    "price": 59.48,
+    "qty": 10
+   },
+   {
+    "desc": "Filing cabinet key",
+    "price": 120.83,
+    "qty": 11
+   },
+   {
+    "desc": "Extension lead",
+    "price": 20.58,
+    "qty": 3
+   },
+   {
+    "desc": "Envelopes (pack)",
+    "price": 48.19,
+    "qty": 14
+   }
+  ],
+  "number": "INV-86641",
+  "tax_rate": 0,
+  "vendor": "Orchard Packaging"
+ },
+ "spec": {
+  "q": "date"
+ },
+ "task_id": "documents-0013",
+ "tolerance": 0.0
+}

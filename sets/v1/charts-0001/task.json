@@ -1,0 +1,51 @@
+{
+ "answer": "Mesa",
+ "answer_type": "label",
+ "factors": {
+  "categories": 5,
+  "chart": "bar",
+  "gridlines": true,
+  "horizontal": false,
+  "label_rotation": 0,
+  "log_scale": false,
+  "question": "max",
+  "top_gap_pct": 10.7,
+  "value_labels": false
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "bar-max",
+ "options": [
+  "Plains",
+  "Central",
+  "North",
+  "Mesa",
+  "Delta"
+ ],
+ "prompt": "In the chart \"Output by plant\", which category has the highest value?\nOptions: Plains, Central, North, Mesa, Delta\nAnswer with only one of the options given, and nothing else.",
+ "question": "In the chart \"Output by plant\", which category has the highest value?",
+ "seed": 47658351077484,
+ "source": {
+  "chart": "bar",
+  "labels": [
+   "Plains",
+   "Central",
+   "North",
+   "Mesa",
+   "Delta"
+  ],
+  "title": "Output by plant",
+  "values": [
+   29,
+   21,
+   32,
+   49,
+   46
+  ]
+ },
+ "spec": {
+  "q": "max"
+ },
+ "task_id": "charts-0001",
+ "tolerance": 0.0
+}

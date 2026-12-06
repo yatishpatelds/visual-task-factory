@@ -1,0 +1,38 @@
+{
+ "answer": 4.1,
+ "answer_type": "number",
+ "factors": {
+  "categories": 4,
+  "chart": "pie",
+  "percent_labels": true,
+  "question": "share"
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "pie-share",
+ "options": [],
+ "prompt": "What percentage of the total is Valley?\nAnswer with only a number, and nothing else.",
+ "question": "What percentage of the total is Valley?",
+ "seed": 6432934266238,
+ "source": {
+  "chart": "pie",
+  "labels": [
+   "Alpine",
+   "East",
+   "Central",
+   "Valley"
+  ],
+  "values": [
+   5,
+   49,
+   40,
+   4
+  ]
+ },
+ "spec": {
+  "label": "Valley",
+  "q": "share"
+ },
+ "task_id": "charts-0045",
+ "tolerance": 3.0
+}

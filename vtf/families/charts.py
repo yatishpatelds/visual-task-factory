@@ -1,0 +1,219 @@
+"""Charts: bar, line and pie charts drawn from data the generator chose.
+
+Difficulty is set on purpose and recorded in `factors`, so the findings can say
+how accuracy changes as each one grows: how many categories, rotated labels,
+a log scale, value labels shown or not, how close the top two values are, how
+many series share a plot.
+"""
+
+from __future__ import annotations
+
+import io
+import random
+
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+
+from vtf.task import Task
+
+FAMILY = "charts"
+WORDS = ["North", "South", "East", "West", "Central", "Coastal", "Alpine", "Delta", "Harbor",
+         "Prairie", "Summit", "Valley", "Mesa", "Lakes", "Forest", "Canyon", "Island", "Plains"]
+MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+SERIES = ["Alpha", "Bravo", "Cedar", "Dune"]
+TOPICS = ["Sales by region", "Visitors by site", "Orders by store", "Incidents by area", "Output by plant"]
+
+
+def _png(fig) -> bytes:
+    buf = io.BytesIO()
+    fig.savefig(buf, format="png", dpi=100, metadata={"Software": None})
+    plt.close(fig)
+    return buf.getvalue()
+
+
+# --- deriving answers from the data alone (also used by validate.py) ---------
+def derive(source: dict, spec: dict):
+    q = spec["q"]
+    if source["chart"] in ("bar", "pie"):
+        values = dict(zip(source["labels"], source["values"]))
+        if q == "value":
+            return values[spec["label"]]
+        if q == "share":
+            return round(100 * values[spec["label"]] / sum(source["values"]), 1)
+        if q == "max":
+            return max(values, key=values.get)
+        if q == "min":
+            return min(values, key=values.get)
+        if q == "count":
+            return len(values)
+        if q == "diff":
+            return values[spec["a"]] - values[spec["b"]]
+    if source["chart"] == "line":
+        ys = source["series"][spec["series"]]
+        if q == "peak":
+            return source["x"][ys.index(max(ys))]
+        if q == "value":
+            return ys[source["x"].index(spec["x"])]
+    raise ValueError(f"cannot derive {spec} for {source['chart']}")
+
+
+def _gap_pct(values: list[float], top: bool) -> float:
+    s = sorted(values, reverse=top)
+    span = (max(values) - min(values)) or 1
+    return round(100 * abs(s[0] - s[1]) / span, 1)
+
+
+def make(seed: int) -> Task:
+    rng = random.Random(seed)
+    chart = rng.choice(["bar", "bar", "line", "pie"])
+    if chart == "bar":
+        return _bar(rng, seed)
+    if chart == "line":
+        return _line(rng, seed)
+    return _pie(rng, seed)
+
+
+def _bar(rng: random.Random, seed: int) -> Task:
+    while True:
+        n = rng.randint(3, 14)
+        labels = rng.sample(WORDS, n)
+        log = rng.random() < 0.2
+        values = [rng.randint(5, 2000) if log else rng.randint(2, 100) for _ in labels]
+        q = rng.choice(["value", "max", "min", "count", "diff"])
+        if q in ("max", "min") and _gap_pct(values, q == "max") < 1.0:
+            continue  # a tie by eye is not a fair question
+        if len(set(values)) == len(values):
+            break
+    rotate = rng.choice([0, 0, 45, 90])
+    show_values = rng.random() < 0.35
+    horizontal = rng.random() < 0.25
+    grid = rng.random() < 0.5
+    title = rng.choice(TOPICS)
+
+    fig, ax = plt.subplots(figsize=(8, 5))
+    if horizontal:
+        bars = ax.barh(labels, values, color="#4C72B0")
+    else:
+        bars = ax.bar(labels, values, color="#4C72B0")
+        plt.setp(ax.get_xticklabels(), rotation=rotate, ha="right" if rotate else "center")
+    if log:
+        (ax.set_xscale if horizontal else ax.set_yscale)("log")
+    if show_values:
+        ax.bar_label(bars, fmt="%d", fontsize=8)
+    if grid:
+        ax.grid(axis="x" if horizontal else "y", alpha=0.4)
+    ax.set_title(title)
+    fig.tight_layout()
+
+    spec: dict = {"q": q}
+    tolerance = 0.0
+    if q == "value":
+        spec["label"] = rng.choice(labels)
+        question = f"In the chart \"{title}\", what is the value for {spec['label']}?"
+        answer_type = "number"
+        value = values[labels.index(spec["label"])]
+        # Read by eye: 3% of the axis on a linear scale, 8% of the value on a log one.
+        tolerance = round(max(1.0, 0.08 * value) if log else max(1.0, 0.03 * max(values)), 2)
+    elif q == "diff":
+        a, b = rng.sample(labels, 2)
+        spec.update(a=a, b=b)
+        question = f"In the chart \"{title}\", what is the value for {a} minus the value for {b}?"
+        answer_type = "number"
+        tolerance = round(max(2.0, 0.06 * max(values)), 2)
+    elif q == "count":
+        question = f"How many bars are in the chart \"{title}\"?"
+        answer_type = "integer"
+    else:
+        word = "highest" if q == "max" else "lowest"
+        question = f"In the chart \"{title}\", which category has the {word} value?"
+        answer_type = "label"
+    source = {"chart": "bar", "labels": labels, "values": values, "title": title}
+    factors = {"chart": "bar", "question": q, "categories": n, "label_rotation": rotate,
+               "log_scale": log, "value_labels": show_values, "horizontal": horizontal,
+               "gridlines": grid}
+    if q in ("max", "min"):
+        factors["top_gap_pct"] = _gap_pct(values, q == "max")
+    return Task(
+        task_id="", family=FAMILY, kind=f"bar-{q}", question=question,
+        answer=derive(source, spec), answer_type=answer_type, seed=seed, factors=factors,
+        source=source, spec=spec, options=labels if answer_type == "label" else [],
+        tolerance=tolerance, image=_png(fig),
+    )
+
+
+def _line(rng: random.Random, seed: int) -> Task:
+    k = rng.randint(1, 4)
+    months = MONTHS[: rng.randint(6, 12)]
+    while True:
+        series = {SERIES[i]: [rng.randint(10, 90) for _ in months] for i in range(k)}
+        ys = series[SERIES[rng.randrange(k)]]
+        low, high = sorted(ys)[-2:]
+        if high - low >= 3:
+            break
+    name = next(s for s, v in series.items() if v is ys)
+    q = rng.choice(["peak", "value"])
+    markers = rng.random() < 0.5
+    grid = rng.random() < 0.5
+    fig, ax = plt.subplots(figsize=(8, 5))
+    for s, v in series.items():
+        ax.plot(months, v, marker="o" if markers else None, label=s)
+    if k > 1:
+        ax.legend(loc="upper left", fontsize=8)
+    if grid:
+        ax.grid(alpha=0.4)
+    ax.set_title("Monthly index")
+    ax.set_ylim(0, 100)
+    fig.tight_layout()
+    spec: dict = {"q": q, "series": name}
+    tolerance = 0.0
+    which = f" for series {name}" if k > 1 else ""
+    if q == "peak":
+        question = f"In which month is the line{which} at its highest?"
+        answer_type, options = "label", months
+    else:
+        spec["x"] = rng.choice(months)
+        question = f"What is the value of the line{which} in {spec['x']}?"
+        answer_type, options, tolerance = "number", [], 4.0
+    source = {"chart": "line", "x": months, "series": series}
+    factors = {"chart": "line", "question": q, "series": k, "points": len(months),
+               "markers": markers, "gridlines": grid}
+    return Task(
+        task_id="", family=FAMILY, kind=f"line-{q}", question=question,
+        answer=derive(source, spec), answer_type=answer_type, seed=seed, factors=factors,
+        source=source, spec=spec, options=options, tolerance=tolerance, image=_png(fig),
+    )
+
+
+def _pie(rng: random.Random, seed: int) -> Task:
+    while True:
+        n = rng.randint(3, 9)
+        labels = rng.sample(WORDS, n)
+        values = [rng.randint(3, 60) for _ in labels]
+        if _gap_pct(values, True) >= 4 and len(set(values)) == n:
+            break
+    q = rng.choice(["max", "share"])
+    pct = rng.random() < 0.5
+    fig, ax = plt.subplots(figsize=(7, 5))
+    ax.pie(values, labels=labels, autopct="%1.0f%%" if pct else None, startangle=rng.choice([0, 90, 140]),
+           textprops={"fontsize": 9})
+    ax.set_title("Share of total")
+    fig.tight_layout()
+    spec: dict = {"q": q}
+    if q == "max":
+        question = "Which category has the largest share of the pie?"
+        answer_type, options, tolerance = "label", labels, 0.0
+    else:
+        spec["label"] = rng.choice(labels)
+        question = f"What percentage of the total is {spec['label']}?"
+        answer_type, options, tolerance = "number", [], 3.0
+    source = {"chart": "pie", "labels": labels, "values": values}
+    factors = {"chart": "pie", "question": q, "categories": n, "percent_labels": pct}
+    if q == "max":
+        factors["top_gap_pct"] = _gap_pct(values, True)
+    return Task(
+        task_id="", family=FAMILY, kind=f"pie-{q}", question=question,
+        answer=derive(source, spec), answer_type=answer_type, seed=seed, factors=factors,
+        source=source, spec=spec, options=options, tolerance=tolerance, image=_png(fig),
+    )

@@ -1,0 +1,50 @@
+{
+ "answer": 8,
+ "answer_type": "number",
+ "factors": {
+  "categories": 7,
+  "chart": "bar",
+  "gridlines": true,
+  "horizontal": true,
+  "label_rotation": 45,
+  "log_scale": false,
+  "question": "diff",
+  "value_labels": false
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "bar-diff",
+ "options": [],
+ "prompt": "In the chart \"Output by plant\", what is the value for Summit minus the value for Prairie?\nAnswer with only a number, and nothing else.",
+ "question": "In the chart \"Output by plant\", what is the value for Summit minus the value for Prairie?",
+ "seed": 41464957474050,
+ "source": {
+  "chart": "bar",
+  "labels": [
+   "Island",
+   "Prairie",
+   "Alpine",
+   "Plains",
+   "Summit",
+   "Delta",
+   "Harbor"
+  ],
+  "title": "Output by plant",
+  "values": [
+   46,
+   10,
+   66,
+   79,
+   18,
+   100,
+   21
+  ]
+ },
+ "spec": {
+  "a": "Summit",
+  "b": "Prairie",
+  "q": "diff"
+ },
+ "task_id": "charts-0023",
+ "tolerance": 6.0
+}

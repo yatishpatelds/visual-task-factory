@@ -1,0 +1,84 @@
+{
+ "answer": "INV-94246",
+ "answer_type": "text",
+ "factors": {
+  "blur": 0,
+  "date_format": "long",
+  "faded": false,
+  "font_size": 22,
+  "line_items": 10,
+  "noise": 0,
+  "question": "number",
+  "rotation_deg": 3
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-number",
+ "options": [],
+ "prompt": "What is the invoice number?\nAnswer with only the exact text as printed, and nothing else.",
+ "question": "What is the invoice number?",
+ "seed": 244031864450689,
+ "source": {
+  "date": "2025-07-09",
+  "items": [
+   {
+    "desc": "Ballpoint pens (box)",
+    "price": 73.9,
+    "qty": 3
+   },
+   {
+    "desc": "Safety gloves (pair)",
+    "price": 111.21,
+    "qty": 19
+   },
+   {
+    "desc": "USB-C cable",
+    "price": 61.39,
+    "qty": 14
+   },
+   {
+    "desc": "Cable ties (bag)",
+    "price": 86.64,
+    "qty": 24
+   },
+   {
+    "desc": "Monitor stand",
+    "price": 12.39,
+    "qty": 11
+   },
+   {
+    "desc": "Shelf bracket",
+    "price": 55.77,
+    "qty": 2
+   },
+   {
+    "desc": "Copy paper (box)",
+    "price": 95.53,
+    "qty": 24
+   },
+   {
+    "desc": "Cleaning wipes",
+    "price": 20.41,
+    "qty": 4
+   },
+   {
+    "desc": "Notebook, ruled",
+    "price": 172.59,
+    "qty": 22
+   },
+   {
+    "desc": "Envelopes (pack)",
+    "price": 34.95,
+    "qty": 22
+   }
+  ],
+  "number": "INV-94246",
+  "tax_rate": 10,
+  "vendor": "Lumen Print House"
+ },
+ "spec": {
+  "q": "number"
+ },
+ "task_id": "documents-0083",
+ "tolerance": 0.0
+}

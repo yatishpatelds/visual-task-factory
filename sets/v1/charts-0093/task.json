@@ -1,0 +1,48 @@
+{
+ "answer": 20.6,
+ "answer_type": "number",
+ "factors": {
+  "categories": 9,
+  "chart": "pie",
+  "percent_labels": false,
+  "question": "share"
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "pie-share",
+ "options": [],
+ "prompt": "What percentage of the total is Coastal?\nAnswer with only a number, and nothing else.",
+ "question": "What percentage of the total is Coastal?",
+ "seed": 17659542536690,
+ "source": {
+  "chart": "pie",
+  "labels": [
+   "Island",
+   "Lakes",
+   "South",
+   "Alpine",
+   "Summit",
+   "Coastal",
+   "Harbor",
+   "North",
+   "East"
+  ],
+  "values": [
+   18,
+   47,
+   52,
+   41,
+   19,
+   60,
+   14,
+   7,
+   33
+  ]
+ },
+ "spec": {
+  "label": "Coastal",
+  "q": "share"
+ },
+ "task_id": "charts-0093",
+ "tolerance": 3.0
+}

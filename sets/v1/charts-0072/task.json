@@ -1,0 +1,71 @@
+{
+ "answer": 59,
+ "answer_type": "number",
+ "factors": {
+  "chart": "line",
+  "gridlines": false,
+  "markers": false,
+  "points": 6,
+  "question": "value",
+  "series": 4
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "line-value",
+ "options": [],
+ "prompt": "What is the value of the line for series Cedar in Apr?\nAnswer with only a number, and nothing else.",
+ "question": "What is the value of the line for series Cedar in Apr?",
+ "seed": 55106415046147,
+ "source": {
+  "chart": "line",
+  "series": {
+   "Alpha": [
+    39,
+    36,
+    58,
+    64,
+    69,
+    31
+   ],
+   "Bravo": [
+    23,
+    39,
+    53,
+    29,
+    52,
+    54
+   ],
+   "Cedar": [
+    53,
+    18,
+    23,
+    59,
+    45,
+    79
+   ],
+   "Dune": [
+    10,
+    23,
+    55,
+    87,
+    35,
+    90
+   ]
+  },
+  "x": [
+   "Jan",
+   "Feb",
+   "Mar",
+   "Apr",
+   "May",
+   "Jun"
+  ]
+ },
+ "spec": {
+  "q": "value",
+  "series": "Cedar",
+  "x": "Apr"
+ },
+ "task_id": "charts-0072",
+ "tolerance": 4.0
+}

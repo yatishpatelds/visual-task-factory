@@ -1,0 +1,54 @@
+{
+ "answer": 4,
+ "answer_type": "integer",
+ "factors": {
+  "blur": 0,
+  "date_format": "us_text",
+  "faded": false,
+  "font_size": 16,
+  "line_items": 4,
+  "noise": 0.05,
+  "question": "lines",
+  "rotation_deg": 0
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-lines",
+ "options": [],
+ "prompt": "How many line items does this invoice list?\nAnswer with only a whole number, and nothing else.",
+ "question": "How many line items does this invoice list?",
+ "seed": 48126795975065,
+ "source": {
+  "date": "2025-01-13",
+  "items": [
+   {
+    "desc": "Cleaning wipes",
+    "price": 49.46,
+    "qty": 4
+   },
+   {
+    "desc": "Stapler, heavy duty",
+    "price": 0.91,
+    "qty": 11
+   },
+   {
+    "desc": "Toner cartridge",
+    "price": 136.44,
+    "qty": 13
+   },
+   {
+    "desc": "Safety gloves (pair)",
+    "price": 61.56,
+    "qty": 20
+   }
+  ],
+  "number": "INV-21379",
+  "tax_rate": 8,
+  "vendor": "Kestrel Electrical"
+ },
+ "spec": {
+  "q": "lines"
+ },
+ "task_id": "documents-0066",
+ "tolerance": 0.0
+}

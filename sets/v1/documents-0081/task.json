@@ -1,0 +1,94 @@
+{
+ "answer": "INV-79382",
+ "answer_type": "text",
+ "factors": {
+  "blur": 0,
+  "date_format": "long",
+  "faded": false,
+  "font_size": 16,
+  "line_items": 12,
+  "noise": 0,
+  "question": "number",
+  "rotation_deg": 0
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-number",
+ "options": [],
+ "prompt": "What is the invoice number?\nAnswer with only the exact text as printed, and nothing else.",
+ "question": "What is the invoice number?",
+ "seed": 161826863720759,
+ "source": {
+  "date": "2025-02-13",
+  "items": [
+   {
+    "desc": "Mouse pad",
+    "price": 77.97,
+    "qty": 12
+   },
+   {
+    "desc": "USB-C cable",
+    "price": 14.88,
+    "qty": 8
+   },
+   {
+    "desc": "Envelopes (pack)",
+    "price": 110.27,
+    "qty": 24
+   },
+   {
+    "desc": "Packing tape",
+    "price": 31.8,
+    "qty": 9
+   },
+   {
+    "desc": "Cleaning wipes",
+    "price": 52.11,
+    "qty": 4
+   },
+   {
+    "desc": "Toner cartridge",
+    "price": 132.22,
+    "qty": 11
+   },
+   {
+    "desc": "Ballpoint pens (box)",
+    "price": 46.61,
+    "qty": 4
+   },
+   {
+    "desc": "Whiteboard markers",
+    "price": 154.43,
+    "qty": 9
+   },
+   {
+    "desc": "Extension lead",
+    "price": 102.78,
+    "qty": 14
+   },
+   {
+    "desc": "Desk lamp",
+    "price": 86.44,
+    "qty": 9
+   },
+   {
+    "desc": "Stapler, heavy duty",
+    "price": 112.83,
+    "qty": 22
+   },
+   {
+    "desc": "Calculator",
+    "price": 31.47,
+    "qty": 1
+   }
+  ],
+  "number": "INV-79382",
+  "tax_rate": 20,
+  "vendor": "Bluefield Paper Co."
+ },
+ "spec": {
+  "q": "number"
+ },
+ "task_id": "documents-0081",
+ "tolerance": 0.0
+}

@@ -1,0 +1,75 @@
+{
+ "answer": 7,
+ "answer_type": "integer",
+ "factors": {
+  "blur": 0,
+  "date_format": "iso",
+  "faded": false,
+  "font_size": 22,
+  "line_items": 8,
+  "noise": 0.05,
+  "question": "qty",
+  "rotation_deg": 0
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-qty",
+ "options": [],
+ "prompt": "What quantity of \"Shelf bracket\" is invoiced?\nAnswer with only a whole number, and nothing else.",
+ "question": "What quantity of \"Shelf bracket\" is invoiced?",
+ "seed": 145478098698549,
+ "source": {
+  "date": "2025-01-27",
+  "items": [
+   {
+    "desc": "Toner cartridge",
+    "price": 105.98,
+    "qty": 14
+   },
+   {
+    "desc": "Calculator",
+    "price": 38.73,
+    "qty": 8
+   },
+   {
+    "desc": "USB-C cable",
+    "price": 69.79,
+    "qty": 12
+   },
+   {
+    "desc": "Copy paper (box)",
+    "price": 151.5,
+    "qty": 17
+   },
+   {
+    "desc": "Notebook, ruled",
+    "price": 145.29,
+    "qty": 3
+   },
+   {
+    "desc": "Shelf bracket",
+    "price": 34.6,
+    "qty": 7
+   },
+   {
+    "desc": "Extension lead",
+    "price": 160.65,
+    "qty": 21
+   },
+   {
+    "desc": "Stapler, heavy duty",
+    "price": 144.17,
+    "qty": 21
+   }
+  ],
+  "number": "INV-22001",
+  "tax_rate": 10,
+  "vendor": "Lumen Print House"
+ },
+ "spec": {
+  "item": "Shelf bracket",
+  "q": "qty"
+ },
+ "task_id": "documents-0067",
+ "tolerance": 0.0
+}

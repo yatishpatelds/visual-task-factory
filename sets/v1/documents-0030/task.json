@@ -1,0 +1,101 @@
+{
+ "answer": "Safety gloves (pair)",
+ "answer_type": "label",
+ "factors": {
+  "blur": 1.2,
+  "date_format": "us_text",
+  "faded": true,
+  "font_size": 14,
+  "line_items": 11,
+  "noise": 0,
+  "question": "priciest",
+  "rotation_deg": 1.5
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-priciest",
+ "options": [
+  "Toner cartridge",
+  "Packing tape",
+  "Cable ties (bag)",
+  "USB-C cable",
+  "Calculator",
+  "Filing cabinet key",
+  "Label printer roll",
+  "Safety gloves (pair)",
+  "Copy paper (box)",
+  "Envelopes (pack)",
+  "Mouse pad"
+ ],
+ "prompt": "Which line item has the highest line total?\nOptions: Toner cartridge, Packing tape, Cable ties (bag), USB-C cable, Calculator, Filing cabinet key, Label printer roll, Safety gloves (pair), Copy paper (box), Envelopes (pack), Mouse pad\nAnswer with only one of the options given, and nothing else.",
+ "question": "Which line item has the highest line total?",
+ "seed": 138091580973893,
+ "source": {
+  "date": "2025-07-28",
+  "items": [
+   {
+    "desc": "Toner cartridge",
+    "price": 119.92,
+    "qty": 16
+   },
+   {
+    "desc": "Packing tape",
+    "price": 157.23,
+    "qty": 4
+   },
+   {
+    "desc": "Cable ties (bag)",
+    "price": 178.13,
+    "qty": 7
+   },
+   {
+    "desc": "USB-C cable",
+    "price": 20.01,
+    "qty": 24
+   },
+   {
+    "desc": "Calculator",
+    "price": 83.86,
+    "qty": 24
+   },
+   {
+    "desc": "Filing cabinet key",
+    "price": 101.5,
+    "qty": 12
+   },
+   {
+    "desc": "Label printer roll",
+    "price": 109.97,
+    "qty": 20
+   },
+   {
+    "desc": "Safety gloves (pair)",
+    "price": 150.34,
+    "qty": 24
+   },
+   {
+    "desc": "Copy paper (box)",
+    "price": 160.79,
+    "qty": 6
+   },
+   {
+    "desc": "Envelopes (pack)",
+    "price": 28.17,
+    "qty": 9
+   },
+   {
+    "desc": "Mouse pad",
+    "price": 70.19,
+    "qty": 22
+   }
+  ],
+  "number": "INV-15964",
+  "tax_rate": 8,
+  "vendor": "Orchard Packaging"
+ },
+ "spec": {
+  "q": "priciest"
+ },
+ "task_id": "documents-0030",
+ "tolerance": 0.0
+}

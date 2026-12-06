@@ -1,0 +1,101 @@
+{
+ "answer": "Cleaning wipes",
+ "answer_type": "label",
+ "factors": {
+  "blur": 1.2,
+  "date_format": "iso",
+  "faded": false,
+  "font_size": 14,
+  "line_items": 11,
+  "noise": 0,
+  "question": "priciest",
+  "rotation_deg": 0
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-priciest",
+ "options": [
+  "Notebook, ruled",
+  "Copy paper (box)",
+  "Packing tape",
+  "Cleaning wipes",
+  "Extension lead",
+  "Toner cartridge",
+  "Calculator",
+  "Stapler, heavy duty",
+  "USB-C cable",
+  "Mouse pad",
+  "Desk lamp"
+ ],
+ "prompt": "Which line item has the highest line total?\nOptions: Notebook, ruled, Copy paper (box), Packing tape, Cleaning wipes, Extension lead, Toner cartridge, Calculator, Stapler, heavy duty, USB-C cable, Mouse pad, Desk lamp\nAnswer with only one of the options given, and nothing else.",
+ "question": "Which line item has the highest line total?",
+ "seed": 256206348073348,
+ "source": {
+  "date": "2025-12-31",
+  "items": [
+   {
+    "desc": "Notebook, ruled",
+    "price": 99.59,
+    "qty": 17
+   },
+   {
+    "desc": "Copy paper (box)",
+    "price": 1.48,
+    "qty": 20
+   },
+   {
+    "desc": "Packing tape",
+    "price": 144.21,
+    "qty": 6
+   },
+   {
+    "desc": "Cleaning wipes",
+    "price": 123.76,
+    "qty": 18
+   },
+   {
+    "desc": "Extension lead",
+    "price": 34.04,
+    "qty": 14
+   },
+   {
+    "desc": "Toner cartridge",
+    "price": 44.7,
+    "qty": 19
+   },
+   {
+    "desc": "Calculator",
+    "price": 153.12,
+    "qty": 7
+   },
+   {
+    "desc": "Stapler, heavy duty",
+    "price": 102.0,
+    "qty": 17
+   },
+   {
+    "desc": "USB-C cable",
+    "price": 172.29,
+    "qty": 7
+   },
+   {
+    "desc": "Mouse pad",
+    "price": 84.58,
+    "qty": 20
+   },
+   {
+    "desc": "Desk lamp",
+    "price": 89.56,
+    "qty": 23
+   }
+  ],
+  "number": "INV-80297",
+  "tax_rate": 5,
+  "vendor": "Orchard Packaging"
+ },
+ "spec": {
+  "q": "priciest"
+ },
+ "task_id": "documents-0084",
+ "tolerance": 0.0
+}
