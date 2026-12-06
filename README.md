@@ -2,6 +2,8 @@
 
 Innodata AI Hackathon, Track 2 (Visual Problem & Model Evaluation).
 
+**Author:** Yatish Patel ([@yatishpatelds](https://github.com/yatishpatelds))
+
 **Hackathon reviewers:** the walkthrough video is [video/visual-task-factory-walkthrough.mp4](video/visual-task-factory-walkthrough.mp4) (3 min 26 s, captions in the `.srt` beside it), and the technical explanation is [Visual Task Factory - Technical Explanation.pdf](Visual%20Task%20Factory%20-%20Technical%20Explanation.pdf). Results and findings are in [FINDINGS.md](FINDINGS.md).
 
 Visual Task Factory generates visual question tasks whose correct answer is
