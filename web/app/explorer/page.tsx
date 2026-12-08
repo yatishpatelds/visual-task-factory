@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { ReleasePicker, useRelease } from "@/components/ReleasePicker";
 import { Alert, Badge, Card, Factors, PageHeader, Select, Skeleton, TaskImage, cx } from "@/components/ui";
@@ -47,6 +48,12 @@ export default function ExplorerPage() {
         Filter the 300 tasks of the submitted set by family, question type and outcome, and read exactly what each
         model answered.
       </PageHeader>
+      <p className="-mt-3 mb-6 text-xs text-slate-500">
+        These are the fixed benchmark runs. Answers you get in the{" "}
+        <Link href="/playground" className="text-brand hover:underline">Playground</Link> are kept in its History, in your
+        browser; runs you start in the <Link href="/console" className="text-brand hover:underline">Console</Link> are saved
+        on their run pages.
+      </p>
       <ReleasePicker {...release} />
 
       <div className="mb-6 grid gap-4 sm:grid-cols-3">
