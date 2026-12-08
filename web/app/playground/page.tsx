@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { Suspense, useEffect, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Alert, Badge, Button, Card, Factors, PageHeader, Select, Skeleton, Spinner, TaskImage, cx } from "@/components/ui";
@@ -7,6 +8,9 @@ import {
   api, errorMessage, kindLabel, modelColor, modelName, orderModels,
   type AskResult, type Meta, type Task,
 } from "@/lib/api";
+import {
+  type HistoryEntry, addToHistory, clearHistory, historyCsv, loadHistory, removeFromHistory, taskLink,
+} from "@/lib/history";
 
 export default function PlaygroundPage() {
   return (
@@ -34,13 +38,44 @@ function Playground() {
   const [asking, setAsking] = useState(false);
   const [result, setResult] = useState<AskResult | null>(null);
   const [askError, setAskError] = useState<string | null>(null);
+  const [history, setHistory] = useState<HistoryEntry[]>([]);
+  const [savedAt, setSavedAt] = useState<string | null>(null); // the shown answers come from the history
   const started = useRef(false);
 
   function show(t: Task) {
     setTask(t);
     setRevealed(false);
     setResult(null);
+    setSavedAt(null);
     setAskError(null);
+  }
+
+  async function openEntry(e: HistoryEntry) {
+    setLoading(true);
+    setError(null);
+    try {
+      const p = e.profile === "hard" ? "?profile=hard" : "";
+      const t = await api<Task>(`/api/tasks/${encodeURIComponent(e.family)}/${e.set_seed}/${e.index}${p}`);
+      show(t);
+      setFamily(t.family);
+      setSeed(t.set_seed);
+      setProfile(t.profile);
+      setResult(e.result);
+      setSavedAt(e.at);
+      router.replace(taskLink(e), { scroll: false });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } catch (err) {
+      setError(errorMessage(err));
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  function downloadHistory() {
+    const url = URL.createObjectURL(new Blob([historyCsv(history)], { type: "text/csv" }));
+    const a = Object.assign(document.createElement("a"), { href: url, download: "playground-history.csv" });
+    a.click();
+    URL.revokeObjectURL(url);
   }
 
   async function generate(f = family, k = kind, s = seed, p = profile) {
@@ -61,6 +96,7 @@ function Playground() {
   useEffect(() => {
     if (started.current) return;
     started.current = true;
+    setHistory(loadHistory());
     api<Meta>("/api/meta")
       .then((m) => {
         setMeta(m);
@@ -86,6 +122,7 @@ function Playground() {
     setAsking(true);
     setAskError(null);
     setResult(null);
+    setSavedAt(null);
     try {
       const r = await api<AskResult>("/api/ask", {
         body: { family: task.family, set_seed: task.set_seed, index: task.index, profile: task.profile, models: chosen },
@@ -93,6 +130,7 @@ function Playground() {
       });
       r.replies = orderModels(r.replies.map((x) => x.model)).map((m) => r.replies.find((x) => x.model === m)!);
       setResult(r);
+      setHistory(addToHistory(task, r));
     } catch (e) {
       setAskError(errorMessage(e));
     } finally {
@@ -305,14 +343,97 @@ function Playground() {
                         ))}
                       </div>
                     )}
-                    {result && <p className="text-xs text-slate-500">{result.remaining_this_hour} model requests left this hour.</p>}
+                    {result && (savedAt ? (
+                      <p className="text-xs text-slate-500">Saved answers from {new Date(savedAt).toLocaleString()}: not asked again.</p>
+                    ) : (
+                      <p className="text-xs text-slate-500">{result.remaining_this_hour} model requests left this hour.</p>
+                    ))}
                   </div>
                 )}
+                <div className="mt-5 rounded-lg bg-slate-50 px-4 py-3 text-xs leading-relaxed text-slate-600 ring-1 ring-inset ring-slate-200">
+                  <span className="font-semibold text-slate-700">Answers here are not saved on the server.</span> They do not
+                  appear under Results or Explorer, which show the fixed benchmark runs. Your recent asks are kept in this
+                  browser, under History below. To save results for your team, with accuracy by family and question type
+                  and a CSV export, run a task set in the{" "}
+                  <Link href="/console" className="font-medium text-brand hover:underline">Console</Link>.
+                </div>
               </Card>
+
+              <History entries={history} models={models} onOpen={(e) => void openEntry(e)}
+                onRemove={(id) => setHistory(removeFromHistory(id))} onDownload={downloadHistory}
+                onClear={() => { if (confirm("Clear the Playground history in this browser?")) setHistory(clearHistory()); }} />
             </>
           )}
         </div>
       </div>
     </>
+  );
+}
+
+function History({ entries, models, onOpen, onRemove, onClear, onDownload }: {
+  entries: HistoryEntry[];
+  models: string[];
+  onOpen: (e: HistoryEntry) => void;
+  onRemove: (id: string) => void;
+  onClear: () => void;
+  onDownload: () => void;
+}) {
+  const tally: Record<string, { correct: number; total: number }> = {};
+  for (const e of entries)
+    for (const r of e.result.replies) {
+      const t = (tally[r.model] ??= { correct: 0, total: 0 });
+      t.total += 1;
+      t.correct += r.correct ? 1 : 0;
+    }
+  const all = orderModels(Object.keys(tally));
+
+  return (
+    <Card title="History" action={entries.length > 0 && (
+      <div className="flex gap-2">
+        <Button variant="ghost" onClick={onDownload}>Download CSV</Button>
+        <Button variant="ghost" onClick={onClear}>Clear</Button>
+      </div>
+    )}>
+      {entries.length === 0 ? (
+        <p className="text-sm text-slate-500">Your asks will be listed here, in this browser only (the last 50).</p>
+      ) : (
+        <>
+          <div className="mb-4 flex flex-wrap gap-2 text-xs">
+            <span className="text-slate-500">{entries.length} ask{entries.length === 1 ? "" : "s"}:</span>
+            {all.map((m) => (
+              <span key={m} className="flex items-center gap-1.5 rounded-full bg-slate-100 px-2.5 py-1 text-slate-700">
+                <span className="h-2 w-2 rounded-full" style={{ background: modelColor(m, models.length ? models : all) }} />
+                {modelName(m)} {tally[m].correct}/{tally[m].total} correct
+              </span>
+            ))}
+          </div>
+          <ul className="divide-y divide-slate-100">
+            {entries.map((e) => (
+              <li key={e.id} className="flex flex-wrap items-center justify-between gap-3 py-3 first:pt-0 last:pb-0">
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-sm text-slate-900">{e.question}</p>
+                  <p className="text-xs text-slate-500">
+                    {new Date(e.at).toLocaleString()} · {e.family_label} · {kindLabel(e.kind)}
+                    {e.profile === "hard" && " · hard"} · <span className="font-mono">{e.result.task_id}</span>
+                  </p>
+                </div>
+                <div className="flex flex-wrap items-center gap-1.5">
+                  {orderModels(e.result.replies.map((r) => r.model)).map((m) => {
+                    const r = e.result.replies.find((x) => x.model === m)!;
+                    return (
+                      <Badge key={m} tone={r.correct ? "good" : "bad"}>
+                        {modelName(m)}: {r.error ? "error" : r.correct ? "right" : "wrong"}
+                      </Badge>
+                    );
+                  })}
+                  <Button variant="secondary" onClick={() => onOpen(e)}>Open</Button>
+                  <Button variant="ghost" onClick={() => onRemove(e.id)}>Remove</Button>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+    </Card>
   );
 }

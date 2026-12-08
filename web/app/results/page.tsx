@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { AccuracyChart } from "@/components/AccuracyChart";
 import { ReleasePicker, useRelease } from "@/components/ReleasePicker";
@@ -33,6 +34,12 @@ export default function ResultsPage() {
         reply graded by code against the value the image was drawn from. A failed request counts as wrong
         {s ? (s.errors ? `; ${s.errors} failed.` : "; none failed.") : "."}
       </PageHeader>
+      <p className="-mt-3 mb-6 text-xs text-slate-500">
+        These are the fixed benchmark runs. Answers you get in the{" "}
+        <Link href="/playground" className="text-brand hover:underline">Playground</Link> are kept in its History, in your
+        browser; runs you start in the <Link href="/console" className="text-brand hover:underline">Console</Link> are saved
+        on their run pages.
+      </p>
       <ReleasePicker {...release} />
       {release.current && release.set !== "v1" && <p className="-mt-3 mb-6 text-sm text-slate-600">{release.current.blurb}</p>}
 
