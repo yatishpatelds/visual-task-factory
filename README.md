@@ -21,6 +21,7 @@ measures exactly that, with each difficulty set on purpose and recorded.
 **Guides:** [user guide](docs/user-guide.md) (the console) ·
 [API guide](docs/api.md) (scripts and CI) ·
 [self-hosting guide](docs/self-hosting.md) (install, upgrade, back up, monitor) ·
+[air-gapped install](docs/air-gapped.md) ·
 [security overview](docs/security.md) · [reporting a vulnerability](SECURITY.md)
 
 ## Image families

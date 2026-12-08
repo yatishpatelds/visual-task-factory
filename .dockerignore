@@ -18,3 +18,4 @@ node_modules/
 *.db-wal
 *.db-shm
 backups
+dist
