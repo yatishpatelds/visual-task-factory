@@ -58,6 +58,16 @@ RANGES: dict[str, dict[str, dict]] = {
             "layout": ["circle"],
         },
     },
+    "tables": {
+        "standard": {
+            "rows": (4, 10), "columns": (2, 4), "borders": ["full", "full", "rows", "none"], "banded_p": 0.4,
+            "font_size": [14, 16, 18], "thousands_p": 0.5, "min_gap_pct": 3.0,
+        },
+        "hard": {
+            "rows": (12, 20), "columns": (4, 6), "borders": ["rows", "none", "none"], "banded_p": 0.2,
+            "font_size": [12, 13, 14], "thousands_p": 0.3, "min_gap_pct": 1.0,
+        },
+    },
 }
 
 

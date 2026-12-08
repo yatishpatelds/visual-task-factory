@@ -9,6 +9,7 @@ const FAMILIES = [
   { id: "charts", label: "Charts", sample: "charts-0001", text: "Bar, line and pie charts: a bar's value, the highest category, a difference, a line's peak, a slice's share." },
   { id: "documents", label: "Invoices", sample: "documents-0000", text: "Totals, dates, invoice numbers and line items, on upright or tilted pages with blur, noise and faded ink." },
   { id: "diagrams", label: "Diagrams", sample: "diagrams-0001", text: "Shape scenes and node-link graphs: count shapes, name a colour, a node's degree, whether two nodes link." },
+  { id: "tables", label: "Tables", image: "/api/tasks/tables/2026/1/image.png", text: "Data tables with and without rules: a cell, the highest or lowest row, a column's total, a count above a threshold." },
 ];
 
 const STEPS = [
@@ -34,7 +35,7 @@ export default function Overview() {
             Find where vision models <span className="text-brand">misread images</span>.
           </h1>
           <p className="mt-5 text-lg leading-relaxed text-slate-600">
-            Visual Task Factory generates questions about charts, invoices and diagrams whose correct answer is
+            Visual Task Factory generates questions about charts, invoices, diagrams and tables whose correct answer is
             <strong className="font-semibold text-slate-900"> known by construction</strong>. Every task is checked by
             code, every reply is graded by code, and every difficulty setting is recorded, so you see exactly which
             conditions break a model.
@@ -81,15 +82,15 @@ export default function Overview() {
       </section>
 
       <section>
-        <h2 className="text-xl font-semibold text-slate-900">Three image families</h2>
-        <p className="mt-1 text-slate-600">21 question types and 22 difficulty dials, all drawn and checked by code.</p>
-        <div className="mt-6 grid gap-6 md:grid-cols-3">
+        <h2 className="text-xl font-semibold text-slate-900">Four image families</h2>
+        <p className="mt-1 text-slate-600">27 question types, each with recorded difficulty dials, all drawn and checked by code.</p>
+        <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {FAMILIES.map((f) => (
             <Link key={f.id} href={`/playground?family=${f.id}`}
               className="group overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-slate-200 transition hover:-translate-y-0.5 hover:shadow-md">
               <div className="flex h-44 items-center justify-center border-b border-slate-100 bg-white p-3">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={`/api/results/tasks/${f.sample}/image.png`} alt={`Example ${f.label.toLowerCase()} task`}
+                <img src={f.image ?? `/api/results/tasks/${f.sample}/image.png`} alt={`Example ${f.label.toLowerCase()} task`}
                   className="max-h-full object-contain" />
               </div>
               <div className="p-5">

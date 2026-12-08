@@ -174,10 +174,18 @@ export const KIND_LABEL: Record<string, string> = {
   "shapes-leftmost": "Colour of the leftmost shape",
   "graph-degree": "Degree of a node",
   "graph-linked": "Are two nodes linked?",
+  "table-cell": "Value of a cell",
+  "table-max": "Row with the highest value",
+  "table-min": "Row with the lowest value",
+  "table-above": "Rows above a threshold",
+  "table-sum": "Total of a column",
+  "table-rows": "Number of rows",
 };
 
 export const kindLabel = (k: string) => KIND_LABEL[k] ?? k;
 
-export const FAMILY_LABEL: Record<string, string> = { charts: "Charts", documents: "Invoices", diagrams: "Diagrams" };
+export const FAMILY_LABEL: Record<string, string> = {
+  charts: "Charts", documents: "Invoices", diagrams: "Diagrams", tables: "Tables",
+};
 
 export const dialLabel = (f: string) => f.replace(/_/g, " ");

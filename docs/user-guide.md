@@ -53,7 +53,7 @@ private addresses) unless your administrator has allowed them.
 **Task sets > New task set.** Choose:
 
 - **Image families**: bar, line and pie charts; invoices; shape scenes and
-  graphs. Optionally narrow to particular question types.
+  graphs; data tables. Optionally narrow to particular question types.
 - **Tasks per family**: up to 500.
 - **Difficulty**: *standard*, or *hard* for models that score near 100% on
   standard.
@@ -64,10 +64,10 @@ private addresses) unless your administrator has allowed them.
 under **Kind of set** instead of a mixed set. A sweep steps one setting through
 fixed levels, for example invoice blur at 0, 0.6, 1.2 and 1.5, and draws every
 base task once at each level. For settings that only change how the image looks
-(blur, noise, tilt, font size, bar label angle, value labels) the tasks at
+(blur, noise, tilt, font size, bar label angle, value labels, table rules) the tasks at
 every level are the same invoice or chart with the same question, so accuracy
 is compared on identical content. For settings that change the content (number
-of bars, line items, shapes, graph nodes) each level has different tasks.
+of bars, line items, shapes, graph nodes, table rows) each level has different tasks.
 *Tasks per family* becomes the number of base tasks: 50 base tasks at 4 levels
 make 200 tasks.
 

@@ -98,7 +98,7 @@ function Tasks({ setId }: { setId: number }) {
 function NewSet({ onCreated }: { onCreated: () => void }) {
   const [meta, setMeta] = useState<Meta | null>(null);
   const [name, setName] = useState("");
-  const [families, setFamilies] = useState<string[]>(["charts", "documents", "diagrams"]);
+  const [families, setFamilies] = useState<string[]>(["charts", "documents", "diagrams", "tables"]);
   const [kinds, setKinds] = useState<string[]>([]);
   const [perFamily, setPerFamily] = useState("50");
   const [seed, setSeed] = useState("");

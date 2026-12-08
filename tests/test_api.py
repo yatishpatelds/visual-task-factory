@@ -22,7 +22,7 @@ def client(monkeypatch, tmp_path):
 
 def test_meta_without_credentials(client):
     m = client.get("/api/meta").json()
-    assert [f["id"] for f in m["families"]] == ["charts", "documents", "diagrams"]
+    assert [f["id"] for f in m["families"]] == ["charts", "documents", "diagrams", "tables"]
     assert m["ask_enabled"] is False and m["models"] == []
 
 

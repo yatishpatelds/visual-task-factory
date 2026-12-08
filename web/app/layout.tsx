@@ -7,7 +7,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: { default: "Visual Task Factory", template: "%s · Visual Task Factory" },
   description:
-    "Visual questions with answers known by construction, checked and graded by code, to measure where vision models misread charts, invoices and diagrams.",
+    "Visual questions with answers known by construction, checked and graded by code, to measure where vision models misread charts, invoices, diagrams and tables.",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

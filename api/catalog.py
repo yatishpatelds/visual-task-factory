@@ -10,10 +10,12 @@ KINDS = {
     "documents": ["invoice-total", "invoice-subtotal", "invoice-number", "invoice-date", "invoice-lines",
                   "invoice-qty", "invoice-priciest"],
     "diagrams": ["shapes-count_all", "shapes-count_kind", "shapes-leftmost", "graph-degree", "graph-linked"],
+    "tables": ["table-cell", "table-max", "table-min", "table-above", "table-sum", "table-rows"],
 }
-FAMILY_LABEL = {"charts": "Charts", "documents": "Invoices", "diagrams": "Diagrams"}
+FAMILY_LABEL = {"charts": "Charts", "documents": "Invoices", "diagrams": "Diagrams", "tables": "Tables"}
 FAMILY_BLURB = {"charts": "Bar, line and pie charts", "documents": "Invoices, upright or tilted, clean or noisy",
-                "diagrams": "Shape scenes and node-link graphs"}
+                "diagrams": "Shape scenes and node-link graphs",
+                "tables": "Data tables from reports and exports: find, compare, count and add"}
 CHECK_LABEL = {
     "rebuilds_identically": "Rebuilds identically from its seed",
     "answer_derived_from_data": "Answer re-derived from the data",

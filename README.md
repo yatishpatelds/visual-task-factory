@@ -30,6 +30,12 @@ measures exactly that, with each difficulty set on purpose and recorded.
 | `charts` | bar, line and pie charts | a bar's value, the highest or lowest category, a difference, a count, a line's peak month or value, a slice's share | categories, label rotation, log scale, value labels, horizontal bars, gridlines, gap between the top two values, series, markers |
 | `documents` | invoices | total, subtotal, invoice number, date, number of line items, an item's quantity, the line item with the highest total | line items, font size, rotation, blur, speckle noise, faded ink, date format |
 | `diagrams` | shape scenes and node-link graphs | count shapes of one colour and kind, count all shapes, the leftmost shape's colour, a node's degree, whether two nodes are linked | objects, overlap, similar colours, nodes, edges, layout |
+| `tables` | data tables from reports and exports | a cell by row and column, the row with the highest or lowest value, rows above a threshold, a column's total, the number of rows | rows, columns, rules (full grid, between rows, none), banded rows, font size, thousands separators |
+
+The `tables` family arrived with generator 4. The other families draw exactly
+as they did under generator 3, so sets built earlier rebuild unchanged, and
+`vtf generate` still defaults to the first three families (pass
+`--families charts,documents,diagrams,tables` to include it).
 
 ## How it works
 
@@ -288,7 +294,7 @@ set `TRUSTED_PROXIES` to that address.
 
 | Path | What it is |
 |---|---|
-| `vtf/` | The pipeline: `families/` (the three generators), `validate.py`, `evaluate.py`, `grading.py`, `report.py` |
+| `vtf/` | The pipeline: `families/` (the four generators), `validate.py`, `evaluate.py`, `grading.py`, `report.py` |
 | `sets/v1/` | The submitted task set: 300 tasks, 100 per family, seed 2026, each with its `checks.json` |
 | `results/v1/` | Every graded reply (`results.jsonl`), and the report tables and charts |
 | `FINDINGS.md` | What the results show about each model's strengths and weaknesses |

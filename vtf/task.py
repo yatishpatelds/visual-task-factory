@@ -19,7 +19,8 @@ FORMAT_VERSION = 1
 #   1: the submitted set (sets/v1, whose manifest predates this field)
 #   2: horizontal bar charts record label_rotation 0, since their labels are drawn level
 #   3: adds difficulty profiles (vtf/profiles.py); the standard profile draws exactly as 2
-GENERATOR_VERSION = 3
+#   4: adds the tables family; the other families draw exactly as 3
+GENERATOR_VERSION = 4
 PROFILES_SINCE = 3  # the first generator version with a profile other than "standard"
 SWEEPS_SINCE = 3  # sweeps (vtf/sweeps.py) pin dials; unpinned draws are unchanged, so no new version
 
