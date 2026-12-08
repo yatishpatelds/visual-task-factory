@@ -17,7 +17,7 @@ jobs:
     name: Pipeline and API
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
@@ -38,7 +38,7 @@ jobs:
       run:
         working-directory: web
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v5
         with:
           node-version: 22
@@ -55,7 +55,7 @@ jobs:
     runs-on: ubuntu-latest
     needs: [python, web]
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - name: Settings without model credentials
         run: cp .env.example .env
       - name: Platform secrets for this run
