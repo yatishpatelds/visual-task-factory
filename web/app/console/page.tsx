@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { type FormEvent, useEffect, useState } from "react";
+import { useCan } from "@/components/ConsoleContext";
 import { Check, Empty, Field, Input } from "@/components/form";
 import { Alert, Badge, Button, Card, PageHeader, Select, Skeleton, Spinner } from "@/components/ui";
 import {
@@ -13,6 +14,7 @@ export default function RunsPage() {
   const [polling, setPolling] = useState(false);
   const { data, error } = useLoad<Run[]>("/runs", polling);
   useEffect(() => setPolling(!!data?.some((r) => isActive(r.status))), [data]);
+  const isMember = useCan("member");
 
   return (
     <>
@@ -20,7 +22,7 @@ export default function RunsPage() {
         Every task of a set asked of every chosen model, graded by code. Runs carry on after a restart, can be cancelled,
         and stop at a token budget if you set one.
       </PageHeader>
-      <div className="grid gap-6 lg:grid-cols-[1fr_380px]">
+      <div className={isMember ? "grid gap-6 lg:grid-cols-[1fr_380px]" : ""}>
         <Card title="Runs">
           {error && <Alert>{error}</Alert>}
           {!data ? <Skeleton className="h-32" /> : data.length === 0 ? <Empty>No runs yet.</Empty> : (
@@ -53,7 +55,7 @@ export default function RunsPage() {
             </div>
           )}
         </Card>
-        <NewRun />
+        {isMember && <NewRun />}
       </div>
     </>
   );

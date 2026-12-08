@@ -121,10 +121,24 @@ checked task sets:
   accuracy by family and question type, every reply with its image, and a CSV
   export.
 
+- **Accounts and organisations:** people sign in with email and password and
+  work in one or more organisations, whose data is kept apart. Roles: viewer
+  (reads), member (also builds task sets, starts runs, tests connections), admin
+  (also manages connections, members, API tokens and the audit log) and owner
+  (also manages admins and owners). Invitations and password resets are links
+  an admin copies and sends, so no email server is needed.
+- **API tokens** (`vtf_…`) let scripts and CI call `/api/v1` with a fixed role;
+  the API reference is at `/api/docs`.
+- **Audit log:** sign-ins, membership and role changes, tokens, connections and
+  runs, with who and from where.
+
 Data lives in PostgreSQL (SQLite when `DATABASE_URL` is unset, for local use);
-the schema is managed by Alembic (`alembic upgrade head`). Until user accounts
-arrive, the console is opened with one access token, `VTF_ADMIN_TOKEN`;
-without it the platform is off. To run the platform locally:
+the schema is managed by Alembic (`alembic upgrade head`). On a new server,
+open `/console` and create the first account with `VTF_ADMIN_TOKEN` as the
+setup token; it owns the organisation and invites everyone else. The admin
+token keeps working as an owner token for emergencies, so keep it secret.
+Sessions use an httpOnly cookie, passwords are hashed with scrypt, and
+repeated failed sign-ins are slowed down. To run the platform locally:
 
 ```bash
 export VTF_ADMIN_TOKEN=some-long-random-string
@@ -145,8 +159,8 @@ cp .env.example .env    # model settings, plus DOMAIN=demo.example.com (or DOMAI
 ```
 
 On its first run `deploy.sh` generates `POSTGRES_PASSWORD`, `VTF_ADMIN_TOKEN`
-and `VTF_SECRET_KEY` in `.env` if they are empty. Sign in to the console with
-`VTF_ADMIN_TOKEN`. Back up the `pgdata` volume, and keep `VTF_SECRET_KEY`: if
+and `VTF_SECRET_KEY` in `.env` if they are empty. Open `/console` and create the
+first account with `VTF_ADMIN_TOKEN` as the setup token. Back up the `pgdata` volume, and keep `VTF_SECRET_KEY`: if
 it is lost, saved connections must be entered again.
 
 Caddy serves ports 80 and 443, sends `/api/*` to FastAPI and everything else

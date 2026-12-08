@@ -4,24 +4,20 @@
 import { useCallback, useEffect, useState } from "react";
 import type { ByModel, Summary } from "./api";
 
-const TOKEN_KEY = "vtf-console-token";
-
-export const getToken = () => (typeof window === "undefined" ? "" : localStorage.getItem(TOKEN_KEY) ?? "");
-export const setToken = (t: string) => localStorage.setItem(TOKEN_KEY, t);
-export const clearToken = () => localStorage.removeItem(TOKEN_KEY);
-
 export class ApiError extends Error {
   constructor(message: string, public status: number) {
     super(message);
   }
 }
 
-type Options = { method?: string; body?: unknown; token?: string };
+type Options = { method?: string; body?: unknown };
 
+/** The session cookie goes with every request; the CSRF header marks it as ours. */
 export async function capi<T>(path: string, opts: Options = {}): Promise<T> {
   const res = await fetch(`/api/v1${path}`, {
     method: opts.method ?? (opts.body === undefined ? "GET" : "POST"),
-    headers: { "content-type": "application/json", authorization: `Bearer ${opts.token ?? getToken()}` },
+    headers: { "content-type": "application/json", "x-vtf-csrf": "1" },
+    credentials: "same-origin",
     body: opts.body === undefined ? undefined : JSON.stringify(opts.body),
   });
   if (!res.ok) {
@@ -34,21 +30,55 @@ export async function capi<T>(path: string, opts: Options = {}): Promise<T> {
     } catch {
       /* not JSON */
     }
-    if (res.status === 401) window.dispatchEvent(new Event("vtf-signed-out"));
+    if (res.status === 401 && !path.startsWith("/auth/")) window.dispatchEvent(new Event("vtf-signed-out"));
     throw new ApiError(message, res.status);
   }
   return res.status === 204 ? (undefined as T) : ((await res.json()) as T);
 }
 
-/** Download a file that needs the token (a plain link cannot send it). */
+/** Download a file through the session (keeps the filename). */
 export async function download(path: string, filename: string) {
-  const res = await fetch(`/api/v1${path}`, { headers: { authorization: `Bearer ${getToken()}` } });
+  const res = await fetch(`/api/v1${path}`, { credentials: "same-origin" });
   if (!res.ok) throw new ApiError(`${res.status} ${res.statusText}`, res.status);
   const url = URL.createObjectURL(await res.blob());
   const a = Object.assign(document.createElement("a"), { href: url, download: filename });
   a.click();
   URL.revokeObjectURL(url);
 }
+
+export type Role = "viewer" | "member" | "admin" | "owner";
+export const ROLES: Role[] = ["viewer", "member", "admin", "owner"];
+export const ROLE_LABEL: Record<Role, string> = { viewer: "Viewer", member: "Member", admin: "Admin", owner: "Owner" };
+export const ROLE_BLURB: Record<Role, string> = {
+  viewer: "Sees task sets, runs and results",
+  member: "Also builds task sets, starts runs and tests connections",
+  admin: "Also manages connections, members, API tokens and the audit log",
+  owner: "Also manages admins and owners, and renames the organisation",
+};
+export const atLeast = (role: Role | undefined, needed: Role) => !!role && ROLES.indexOf(role) >= ROLES.indexOf(needed);
+
+export type Me = {
+  org: { id: number; name: string };
+  role: Role;
+  via: "session" | "token" | "admin";
+  user: { id: number; email: string; name: string; orgs: { id: number; name: string; role: Role }[] } | null;
+};
+
+export type Member = {
+  user_id: number;
+  email: string;
+  name: string;
+  role: Role;
+  joined_at: string;
+  last_login_at: string | null;
+  is_you: boolean;
+};
+
+export type Link = { id: number; kind: "invite" | "reset"; email: string; role: Role; created_at: string; expires_at: string; url?: string };
+
+export type ApiTokenRow = { id: number; name: string; prefix: string; role: Role; created_at: string; last_used_at: string | null; token?: string };
+
+export type AuditRow = { id: number; actor: string; action: string; target: string | null; ip: string | null; created_at: string };
 
 /** Load once, reload on demand, and every `pollMs` while `poll` is true. */
 export function useLoad<T>(path: string | null, poll = false, pollMs = 2500) {

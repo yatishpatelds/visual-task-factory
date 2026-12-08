@@ -1,6 +1,7 @@
 "use client";
 
 import { type FormEvent, useEffect, useState } from "react";
+import { useCan } from "@/components/ConsoleContext";
 import { Check, Empty, Field, Input } from "@/components/form";
 import { Alert, Badge, Button, Card, PageHeader, Skeleton, Spinner } from "@/components/ui";
 import { FAMILY_LABEL, api, kindLabel, type Meta } from "@/lib/api";
@@ -10,6 +11,7 @@ export default function TaskSetsPage() {
   const [polling, setPolling] = useState(false);
   const { data, error, reload } = useLoad<TaskSet[]>("/task-sets", polling);
   const [open, setOpen] = useState<number | null>(null);
+  const isMember = useCan("member");
 
   useEffect(() => setPolling(!!data?.some((s) => s.status === "building")), [data]);
 
@@ -19,7 +21,7 @@ export default function TaskSetsPage() {
         A fixed list of generated tasks. Every task is checked five ways before it is kept; a task that fails any check
         is never shown to a model. Runs on the same set are directly comparable.
       </PageHeader>
-      <div className="grid gap-6 lg:grid-cols-[1fr_380px]">
+      <div className={isMember ? "grid gap-6 lg:grid-cols-[1fr_380px]" : ""}>
         <Card title="Task sets">
           {error && <Alert>{error}</Alert>}
           {!data ? <Skeleton className="h-32" /> : data.length === 0 ? <Empty>No task sets yet.</Empty> : (
@@ -55,7 +57,7 @@ export default function TaskSetsPage() {
             </ul>
           )}
         </Card>
-        <NewSet onCreated={() => void reload()} />
+        {isMember && <NewSet onCreated={() => void reload()} />}
       </div>
     </>
   );

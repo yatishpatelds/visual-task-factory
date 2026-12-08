@@ -28,7 +28,9 @@ from fastapi import FastAPI, Header, HTTPException, Request
 from fastapi.responses import FileResponse, Response
 from pydantic import BaseModel, Field
 
+from api.auth import router as auth_router
 from api.catalog import CHECK_LABEL, DRAW_LOCK, FAMILY_BLURB, FAMILY_LABEL, HIDDEN_DIALS, KINDS
+from api.org import router as org_router
 from api.platform import router as platform_router
 from api.summary import summarize
 from vtf.evaluate import _ask, models_from_env, read_env
@@ -43,6 +45,8 @@ RESULTS = ROOT / "results" / "v1"
 REPO_URL = "https://github.com/yatishpatelds/visual-task-factory"
 
 app = FastAPI(title="Visual Task Factory API", version="1.1.0", docs_url="/api/docs", openapi_url="/api/openapi.json")
+app.include_router(auth_router)
+app.include_router(org_router)
 app.include_router(platform_router)
 
 # ----------------------------------------------------------------- settings

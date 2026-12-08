@@ -1,29 +1,28 @@
 """The client platform API under /api/v1: model connections, task sets and runs.
 
-Until accounts arrive (Milestone 2) every route needs the admin token,
-VTF_ADMIN_TOKEN, as `Authorization: Bearer <token>`, and works in one default
-organisation. Without the token set, the platform is off (503).
+Every route works in the caller's current organisation (see api/auth.py).
+Viewers can read; members can also build task sets and start and manage runs
+and test connections; admins can also add and remove connections.
 """
 
 from __future__ import annotations
 
 import csv
-import hmac
 import io
 import os
 import time
-from typing import Annotated
 
-from fastapi import APIRouter, Depends, Header, HTTPException, Query
+from fastapi import APIRouter, HTTPException, Query, Request
 from fastapi.responses import Response
 from pydantic import BaseModel, Field, field_validator
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from api import crypto, runner
+from api.auth import DB, Actor, Admin, Member, Viewer, audit
 from api.catalog import DRAW_LOCK, KINDS
-from api.db import get_db, utcnow
-from api.models import Connection, Organization, Run, RunResult, TaskSet
+from api.db import utcnow
+from api.models import Connection, Run, RunResult, TaskSet
 from api.summary import summarize
 from vtf.generate import build
 from vtf.grading import GRADER_VERSION, grade
@@ -33,32 +32,12 @@ MAX_PER_FAMILY = 500
 TEST_TASK = ("charts", 2026, 1)  # a small bar chart whose answer is known
 
 
-def require_admin(authorization: str | None = Header(default=None)) -> None:
-    token = os.environ.get("VTF_ADMIN_TOKEN", "")
-    if not token:
-        raise HTTPException(503, "The platform is off: set VTF_ADMIN_TOKEN on the server")
-    given = (authorization or "").removeprefix("Bearer ").strip()
-    if not hmac.compare_digest(given.encode(), token.encode()):
-        raise HTTPException(401, "Missing or wrong token")
+router = APIRouter(prefix="/api/v1")
 
 
-DB = Annotated[Session, Depends(get_db)]
-
-router = APIRouter(prefix="/api/v1", dependencies=[Depends(require_admin)])
-
-
-def org_id(db: Session) -> int:
-    org = db.scalars(select(Organization).order_by(Organization.id).limit(1)).first()
-    if org is None:
-        org = Organization(name="Default")
-        db.add(org)
-        db.commit()
-    return org.id
-
-
-def _own(db: Session, model, obj_id: int):
+def _own(db: Session, actor: Actor, model, obj_id: int):
     obj = db.get(model, obj_id)
-    if obj is None or obj.org_id != org_id(db):
+    if obj is None or obj.org_id != actor.org_id:
         raise HTTPException(404, f"No such {model.__name__.lower()}")
     return obj
 
@@ -91,47 +70,43 @@ def connection_out(c: Connection) -> dict:
             "last_tested_at": _time(c.last_tested_at), "created_at": _time(c.created_at)}
 
 
-@router.get("/me")
-def me(db: DB):
-    org = db.get(Organization, org_id(db))
-    return {"org": {"id": org.id, "name": org.name}, "role": "admin", "generator": GENERATOR_VERSION,
-            "grader": GRADER_VERSION}
-
-
 @router.get("/connections")
-def list_connections(db: DB):
-    rows = db.scalars(select(Connection).where(Connection.org_id == org_id(db), Connection.archived.is_(False))
+def list_connections(actor: Viewer, db: DB):
+    rows = db.scalars(select(Connection).where(Connection.org_id == actor.org_id, Connection.archived.is_(False))
                       .order_by(Connection.id))
     return [connection_out(c) for c in rows]
 
 
 @router.post("/connections", status_code=201)
-def create_connection(req: ConnectionIn, db: DB):
+def create_connection(req: ConnectionIn, actor: Admin, request: Request, db: DB):
     try:
         encrypted = crypto.encrypt(req.api_key.strip())
     except crypto.SecretKeyMissing as exc:
         raise HTTPException(503, str(exc)) from exc
-    c = Connection(org_id=org_id(db), name=req.name.strip(), endpoint=req.endpoint, model=req.model.strip(),
+    c = Connection(org_id=actor.org_id, name=req.name.strip(), endpoint=req.endpoint, model=req.model.strip(),
                    key_encrypted=encrypted, key_hint=crypto.hint(req.api_key.strip()),
-                   input_price_per_mtok=req.input_price_per_mtok, output_price_per_mtok=req.output_price_per_mtok)
+                   input_price_per_mtok=req.input_price_per_mtok, output_price_per_mtok=req.output_price_per_mtok,
+                   created_by=actor.user_id)
     db.add(c)
+    audit(db, actor, "connection.created", f"{c.name} ({c.model})", request=request)
     db.commit()
     return connection_out(c)
 
 
 @router.delete("/connections/{conn_id}", status_code=204)
-def archive_connection(conn_id: int, db: DB):
+def archive_connection(conn_id: int, actor: Admin, request: Request, db: DB):
     """Archived, not deleted: past runs still name it."""
-    c = _own(db, Connection, conn_id)
+    c = _own(db, actor, Connection, conn_id)
     c.archived = True
+    audit(db, actor, "connection.removed", c.name, request=request)
     db.commit()
     return Response(status_code=204)
 
 
 @router.post("/connections/{conn_id}/test")
-def test_connection(conn_id: int, db: DB):
+def test_connection(conn_id: int, actor: Member, db: DB):
     """Ask one known task and report whether the model answered, and correctly."""
-    c = _own(db, Connection, conn_id)
+    c = _own(db, actor, Connection, conn_id)
     try:
         model = runner.model_for(c)
     except crypto.SecretKeyMissing as exc:
@@ -187,18 +162,18 @@ def task_set_out(ts: TaskSet) -> dict:
 
 
 @router.get("/task-sets")
-def list_task_sets(db: DB):
-    rows = db.scalars(select(TaskSet).where(TaskSet.org_id == org_id(db)).order_by(TaskSet.id.desc()))
+def list_task_sets(actor: Viewer, db: DB):
+    rows = db.scalars(select(TaskSet).where(TaskSet.org_id == actor.org_id).order_by(TaskSet.id.desc()))
     return [task_set_out(ts) for ts in rows]
 
 
 @router.post("/task-sets", status_code=201)
-def create_task_set(req: TaskSetIn, db: DB):
+def create_task_set(req: TaskSetIn, actor: Member, db: DB):
     if req.kinds and not any(set(req.kinds) & set(KINDS[f]) for f in req.families):
         raise HTTPException(422, "None of the chosen question types belongs to the chosen families")
     seed = req.set_seed if req.set_seed is not None else int.from_bytes(os.urandom(4), "big") % 2**31
-    ts = TaskSet(org_id=org_id(db), name=req.name.strip(), set_seed=seed, generator=GENERATOR_VERSION,
-                 families=req.families, kinds=req.kinds, per_family=req.per_family)
+    ts = TaskSet(org_id=actor.org_id, name=req.name.strip(), set_seed=seed, generator=GENERATOR_VERSION,
+                 families=req.families, kinds=req.kinds, per_family=req.per_family, created_by=actor.user_id)
     db.add(ts)
     db.flush()
     runner.enqueue(db, "build_set", ts.id)
@@ -207,13 +182,13 @@ def create_task_set(req: TaskSetIn, db: DB):
 
 
 @router.get("/task-sets/{set_id}")
-def get_task_set(set_id: int, db: DB):
-    return task_set_out(_own(db, TaskSet, set_id))
+def get_task_set(set_id: int, actor: Viewer, db: DB):
+    return task_set_out(_own(db, actor, TaskSet, set_id))
 
 
 @router.get("/task-sets/{set_id}/tasks")
-def task_set_tasks(set_id: int, db: DB, offset: int = Query(0, ge=0), limit: int = Query(50, ge=1, le=200)):
-    ts = _own(db, TaskSet, set_id)
+def task_set_tasks(set_id: int, actor: Viewer, db: DB, offset: int = Query(0, ge=0), limit: int = Query(50, ge=1, le=200)):
+    ts = _own(db, actor, TaskSet, set_id)
     items = ts.items or []
     q = f"generator={ts.generator}"
     page = [{"family": f, "index": i, "kind": k, "task_id": f"{f}-{i:04d}",
@@ -233,12 +208,12 @@ class RunIn(EstimateIn):
     max_input_tokens: int | None = Field(default=None, ge=1)
 
 
-def _run_inputs(req: EstimateIn, db: Session) -> tuple[TaskSet, list[Connection]]:
-    ts = _own(db, TaskSet, req.task_set_id)
+def _run_inputs(req: EstimateIn, actor: Actor, db: Session) -> tuple[TaskSet, list[Connection]]:
+    ts = _own(db, actor, TaskSet, req.task_set_id)
     if ts.status != "ready":
         raise HTTPException(409, "The task set is not ready yet")
     ids = list(dict.fromkeys(req.connection_ids))
-    conns = [_own(db, Connection, cid) for cid in ids]
+    conns = [_own(db, actor, Connection, cid) for cid in ids]
     if any(c.archived for c in conns):
         raise HTTPException(409, "An archived connection cannot be used")
     return ts, conns
@@ -257,56 +232,58 @@ def run_out(r: Run, db: Session) -> dict:
 
 
 @router.post("/runs/estimate")
-def estimate_run(req: EstimateIn, db: DB):
-    ts, conns = _run_inputs(req, db)
+def estimate_run(req: EstimateIn, actor: Viewer, db: DB):
+    ts, conns = _run_inputs(req, actor, db)
     return runner.estimate(len(ts.items), conns)
 
 
 @router.post("/runs", status_code=201)
-def create_run(req: RunIn, db: DB):
-    ts, conns = _run_inputs(req, db)
+def create_run(req: RunIn, actor: Member, request: Request, db: DB):
+    ts, conns = _run_inputs(req, actor, db)
     run = Run(org_id=ts.org_id, task_set_id=ts.id, name=req.name.strip() or f"{ts.name} run",
               connection_ids=[c.id for c in conns], total=len(ts.items) * len(conns),
               max_input_tokens=req.max_input_tokens, estimate=runner.estimate(len(ts.items), conns),
-              grader=GRADER_VERSION)
+              grader=GRADER_VERSION, created_by=actor.user_id)
     db.add(run)
     db.flush()
     runner.enqueue(db, "run", run.id)
+    audit(db, actor, "run.started", f"#{run.id} {run.name}", request=request)
     db.commit()
     return run_out(run, db)
 
 
 @router.get("/runs")
-def list_runs(db: DB):
-    rows = db.scalars(select(Run).where(Run.org_id == org_id(db)).order_by(Run.id.desc()).limit(200))
+def list_runs(actor: Viewer, db: DB):
+    rows = db.scalars(select(Run).where(Run.org_id == actor.org_id).order_by(Run.id.desc()).limit(200))
     return [run_out(r, db) for r in rows]
 
 
 @router.get("/runs/{run_id}")
-def get_run(run_id: int, db: DB):
-    return run_out(_own(db, Run, run_id), db)
+def get_run(run_id: int, actor: Viewer, db: DB):
+    return run_out(_own(db, actor, Run, run_id), db)
 
 
 @router.post("/runs/{run_id}/cancel")
-def cancel_run(run_id: int, db: DB):
-    r = _own(db, Run, run_id)
+def cancel_run(run_id: int, actor: Member, request: Request, db: DB):
+    r = _own(db, actor, Run, run_id)
     if r.status == "queued":
         r.status, r.finished_at = "cancelled", utcnow()
     r.cancel_requested = True
+    audit(db, actor, "run.cancelled", f"#{r.id} {r.name}", request=request)
     db.commit()
     return run_out(r, db)
 
 
 @router.post("/runs/{run_id}/resume")
-def resume_run(run_id: int, db: DB):
+def resume_run(run_id: int, actor: Member, db: DB):
     """Carry on a cancelled, budget-stopped or failed run. Replies already
     stored are kept; with retry_errors, failed requests are asked again."""
-    return _restart(_own(db, Run, run_id), db, retry_errors=False)
+    return _restart(_own(db, actor, Run, run_id), db, retry_errors=False)
 
 
 @router.post("/runs/{run_id}/retry-errors")
-def retry_errors(run_id: int, db: DB):
-    return _restart(_own(db, Run, run_id), db, retry_errors=True)
+def retry_errors(run_id: int, actor: Member, db: DB):
+    return _restart(_own(db, actor, Run, run_id), db, retry_errors=True)
 
 
 def _restart(r: Run, db: Session, retry_errors: bool) -> dict:
@@ -332,8 +309,8 @@ class BudgetIn(BaseModel):
 
 
 @router.patch("/runs/{run_id}")
-def set_budget(run_id: int, req: BudgetIn, db: DB):
-    r = _own(db, Run, run_id)
+def set_budget(run_id: int, req: BudgetIn, actor: Member, db: DB):
+    r = _own(db, actor, Run, run_id)
     r.max_input_tokens = req.max_input_tokens
     db.commit()
     return run_out(r, db)
@@ -344,17 +321,17 @@ def _result_rows(db: Session, run_id: int):
 
 
 @router.get("/runs/{run_id}/summary")
-def run_summary(run_id: int, db: DB):
-    r = _own(db, Run, run_id)
+def run_summary(run_id: int, actor: Viewer, db: DB):
+    r = _own(db, actor, Run, run_id)
     rows = ({"model": x.model, "family": x.family, "kind": x.kind, "correct": x.correct, "error": x.error,
              "factors": x.factors} for x in _result_rows(db, r.id))
     return {"run": run_out(r, db), **summarize(rows)}
 
 
 @router.get("/runs/{run_id}/results")
-def run_results(run_id: int, db: DB, offset: int = Query(0, ge=0), limit: int = Query(50, ge=1, le=200),
+def run_results(run_id: int, actor: Viewer, db: DB, offset: int = Query(0, ge=0), limit: int = Query(50, ge=1, le=200),
                 model: str | None = None, family: str | None = None, outcome: str | None = None):
-    r = _own(db, Run, run_id)
+    r = _own(db, actor, Run, run_id)
     ts = db.get(TaskSet, r.task_set_id)
     q = select(RunResult).where(RunResult.run_id == r.id)
     if model:
@@ -379,8 +356,8 @@ def run_results(run_id: int, db: DB, offset: int = Query(0, ge=0), limit: int = 
 
 
 @router.get("/runs/{run_id}/export.csv")
-def export_csv(run_id: int, db: DB):
-    r = _own(db, Run, run_id)
+def export_csv(run_id: int, actor: Viewer, db: DB):
+    r = _own(db, actor, Run, run_id)
     out = io.StringIO()
     w = csv.writer(out)
     w.writerow(["task_id", "family", "kind", "model", "question", "answer", "reply", "parsed", "correct",
