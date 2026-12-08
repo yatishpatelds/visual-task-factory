@@ -26,8 +26,20 @@ export type Task = {
 
 export type Family = { id: string; label: string; blurb: string; kinds: string[] };
 
+/** A controlled sweep: one dial stepped through fixed levels on the same base tasks. */
+export type SweepInfo = {
+  id: string; family: string; label: string; dial: string; values: (number | boolean)[]; unit: string;
+  /** true: the same content at every level, so levels compare task by task */
+  paired: boolean;
+};
+
+/** A dial value as shown: "45°", "on"/"off". */
+export const levelLabel = (v: number | boolean, unit = "") =>
+  typeof v === "boolean" ? (v ? "on" : "off") : `${v}${unit}`;
+
 export type Meta = {
   families: Family[];
+  sweeps: SweepInfo[];
   models: { name: string; role: string }[];
   ask_enabled: boolean;
   ask_disabled_reason: string | null;

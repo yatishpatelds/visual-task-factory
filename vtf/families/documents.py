@@ -15,6 +15,7 @@ from datetime import date, timedelta
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 from vtf.profiles import ranges
+from vtf.sweeps import Pins
 from vtf.task import GENERATOR_VERSION, Task
 
 FAMILY = "documents"
@@ -58,12 +59,14 @@ def derive(source: dict, spec: dict):
     raise ValueError(f"cannot derive {spec}")
 
 
-def make(seed: int, generator: int = GENERATOR_VERSION, profile: str = "standard") -> Task:
+def make(seed: int, generator: int = GENERATOR_VERSION, profile: str = "standard",
+         pins: dict | None = None) -> Task:
     rng = random.Random(seed)
     R = ranges(FAMILY, profile)
+    pin = Pins(pins)
     names = ITEMS if profile == "standard" else ITEMS_HARD
     while True:
-        n = rng.randint(*R["line_items"])
+        n = pin("line_items", rng.randint(*R["line_items"]))
         items = [{"desc": d, "qty": rng.randint(1, 24), "price": round(rng.uniform(0.5, 180), 2)}
                  for d in rng.sample(names, n)]
         totals = sorted((i["qty"] * i["price"] for i in items), reverse=True)
@@ -77,14 +80,18 @@ def make(seed: int, generator: int = GENERATOR_VERSION, profile: str = "standard
     source = {"vendor": vendor, "number": number, "date": day.isoformat(), "tax_rate": tax_rate,
               "items": items}
 
-    font_size = rng.choice(R["font_size"])
-    rotation = rng.choice(R["rotation_deg"])
+    font_size = pin("font_size", rng.choice(R["font_size"]))
+    rotation = pin("rotation_deg", rng.choice(R["rotation_deg"]))
     blur = rng.choice(R["blur"])
-    noise = rng.choice(R["noise"])
-    faded = rng.random() < R["faded_p"]
+    noise = pin("noise", rng.choice(R["noise"]))
+    faded = pin("faded", rng.random() < R["faded_p"])
     if faded and R["max_blur_if_faded"] is not None and blur > R["max_blur_if_faded"]:
         blur = rng.choice([b for b in R["blur"] if b <= R["max_blur_if_faded"]])
-    image = _draw(source, date_format, font_size, rotation, blur, noise, faded, rng)
+    blur = pin("blur", blur)
+    # The speckles are random too. In a sweep they come from their own stream,
+    # so the question drawn next is the same at every noise level.
+    paint = random.Random(seed ^ 0x5EED) if pin else rng
+    image = _draw(source, date_format, font_size, rotation, blur, noise, faded, paint)
 
     q = rng.choice(["total", "subtotal", "number", "date", "lines", "qty", "priciest"])
     spec: dict = {"q": q}

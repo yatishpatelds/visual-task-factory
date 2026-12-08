@@ -15,6 +15,7 @@ import random
 from PIL import Image, ImageDraw, ImageFont
 
 from vtf.profiles import ranges
+from vtf.sweeps import Pins
 from vtf.task import GENERATOR_VERSION, Task
 
 FAMILY = "diagrams"
@@ -60,10 +61,13 @@ def _png(img: Image.Image) -> bytes:
     return buf.getvalue()
 
 
-def make(seed: int, generator: int = GENERATOR_VERSION, profile: str = "standard") -> Task:
+def make(seed: int, generator: int = GENERATOR_VERSION, profile: str = "standard",
+         pins: dict | None = None) -> Task:
     rng = random.Random(seed)
     R = ranges(FAMILY, profile)
-    task = _shapes(rng, seed, R) if rng.random() < R["shapes_p"] else _graph(rng, seed, R)
+    pin = Pins(pins)
+    scene = pin("scene", "shapes" if rng.random() < R["shapes_p"] else "graph")
+    task = _shapes(rng, seed, R, pin) if scene == "shapes" else _graph(rng, seed, R, pin)
     if profile != "standard":
         task.factors["profile"] = profile
     return task
@@ -94,8 +98,8 @@ def _visible_fractions(objs: list[dict]) -> list[float]:
     return out
 
 
-def _shapes(rng: random.Random, seed: int, R: dict) -> Task:
-    n = rng.randint(*R["objects"])
+def _shapes(rng: random.Random, seed: int, R: dict, pin: Pins) -> Task:
+    n = pin("objects", rng.randint(*R["objects"]))
     overlap = rng.random() < R["overlap_p"]
     similar = rng.random() < R["similar_p"]
     palette = dict(COLOURS, **({k: LOOKALIKES[k] for k in R["lookalikes"]} if similar else {}))
@@ -148,8 +152,8 @@ def _shapes(rng: random.Random, seed: int, R: dict) -> Task:
     )
 
 
-def _graph(rng: random.Random, seed: int, R: dict) -> Task:
-    n = rng.randint(*R["nodes"])
+def _graph(rng: random.Random, seed: int, R: dict, pin: Pins) -> Task:
+    n = pin("nodes", rng.randint(*R["nodes"]))
     names = [chr(ord("A") + i) for i in range(n)]
     density = rng.choice(R["density"])
     pairs = [(a, b) for i, a in enumerate(names) for b in names[i + 1:]]

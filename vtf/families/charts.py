@@ -17,6 +17,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 from vtf.profiles import ranges
+from vtf.sweeps import Pins
 from vtf.task import GENERATOR_VERSION, Task
 
 FAMILY = "charts"
@@ -70,12 +71,14 @@ def _gap_pct(values: list[float], top: bool) -> float:
     return round(100 * abs(s[0] - s[1]) / span, 1)
 
 
-def make(seed: int, generator: int = GENERATOR_VERSION, profile: str = "standard") -> Task:
+def make(seed: int, generator: int = GENERATOR_VERSION, profile: str = "standard",
+         pins: dict | None = None) -> Task:
     rng = random.Random(seed)
     R = ranges(FAMILY, profile)
-    chart = rng.choice(R["chart"])
+    pin = Pins(pins)
+    chart = pin("chart", rng.choice(R["chart"]))
     if chart == "bar":
-        task = _bar(rng, seed, generator, R, profile)
+        task = _bar(rng, seed, generator, R, profile, pin)
     elif chart == "line":
         task = _line(rng, seed, R, profile)
     else:
@@ -85,10 +88,10 @@ def make(seed: int, generator: int = GENERATOR_VERSION, profile: str = "standard
     return task
 
 
-def _bar(rng: random.Random, seed: int, generator: int, R: dict, profile: str) -> Task:
+def _bar(rng: random.Random, seed: int, generator: int, R: dict, profile: str, pin: Pins) -> Task:
     words = WORDS if profile == "standard" else WORDS_HARD
     while True:
-        n = rng.randint(*R["bar_categories"])
+        n = pin("categories", rng.randint(*R["bar_categories"]))
         labels = rng.sample(words, n)
         log = rng.random() < R["log_scale_p"]
         values = [rng.randint(5, 2000) if log else rng.randint(2, 100) for _ in labels]
@@ -97,9 +100,9 @@ def _bar(rng: random.Random, seed: int, generator: int, R: dict, profile: str) -
             continue  # a tie by eye is not a fair question; the hard profile keeps the top two close
         if len(set(values)) == len(values):
             break
-    rotate = rng.choice(R["rotation"])
-    show_values = rng.random() < R["value_labels_p"]
-    horizontal = rng.random() < R["horizontal_p"]
+    rotate = pin("label_rotation", rng.choice(R["rotation"]))
+    show_values = pin("value_labels", rng.random() < R["value_labels_p"])
+    horizontal = pin("horizontal", rng.random() < R["horizontal_p"])
     if horizontal and generator >= 2:
         rotate = 0  # category labels sit level on the y axis: record what is drawn
     grid = rng.random() < R["gridlines_p"]

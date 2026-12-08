@@ -7,9 +7,9 @@ import { AccuracyChart } from "@/components/AccuracyChart";
 import { useCan } from "@/components/ConsoleContext";
 import { Empty } from "@/components/form";
 import { Alert, Badge, Button, Card, PageHeader, Select, Skeleton, Stat, cx, scoreTone } from "@/components/ui";
-import { FAMILY_LABEL, interval, kindLabel, modelName, pct } from "@/lib/api";
+import { FAMILY_LABEL, interval, kindLabel, levelLabel, modelName, pct } from "@/lib/api";
 import {
-  type Consistency, type Page, type ResultRow, type Run, type RunSummary, RUN_STATUS, capi, download, isActive, num, useLoad, when,
+  type Consistency, type Page, type SweepSummary, type ResultRow, type Run, type RunSummary, RUN_STATUS, capi, download, isActive, num, useLoad, when,
 } from "@/lib/console";
 
 export default function RunPage() {
@@ -153,6 +153,7 @@ export default function RunPage() {
               ))}
             </div>
           </Card>
+          {summary.data.sweep && <SweepCard sweep={summary.data.sweep} models={models} />}
           {summary.data.consistency && <ConsistencyCard data={summary.data.consistency} models={models} repeats={r.repeats} />}
         </div>
       )}
@@ -207,6 +208,7 @@ function Results({ runId, models, live }: { runId: string; models: string[]; liv
                     <span className="min-w-0">
                       <span className="text-sm font-medium text-slate-900">{x.task_id}</span>
                       <span className="ml-2 text-xs text-slate-500">{modelName(x.model)}</span>
+                      {x.level && <span className="ml-2 rounded bg-slate-100 px-1.5 py-0.5 text-xs text-slate-600">{x.level}</span>}
                       {x.attempt > 0 && <span className="ml-2 text-xs text-slate-400">ask {x.attempt + 1}</span>}
                       <span className="block truncate text-sm text-slate-600">{x.question}</span>
                     </span>
@@ -246,7 +248,7 @@ function Results({ runId, models, live }: { runId: string; models: string[]; liv
 
 function ConsistencyCard({ data, models, repeats }: { data: Consistency; models: string[]; repeats: number }) {
   const rows: [string, keyof Consistency[string], string][] = [
-    ["Right every time", "all_correct", `all ${repeats} asks graded correct`],
+    ["Right every time", "all_correct", `${repeats === 2 ? "both" : `all ${repeats}`} asks graded correct`],
     ["Right most times", "majority_correct", "more than half the asks correct"],
     ["Right at least once", "any_correct", "the model can do it, but not reliably"],
     ["Same answer every time", "same_answer", "right or wrong; a task with a failed request does not count"],
@@ -274,6 +276,50 @@ function ConsistencyCard({ data, models, repeats }: { data: Consistency; models:
           ))}
         </tbody>
       </table>
+    </Card>
+  );
+}
+
+function SweepCard({ sweep, models }: { sweep: SweepSummary; models: string[] }) {
+  const later = sweep.levels.filter((lv) => lv.vs_first);
+  const first = sweep.levels[0];
+  return (
+    <Card title={`Accuracy by ${sweep.label.toLowerCase()}`} className="lg:col-span-2">
+      <p className="mb-3 text-sm text-slate-600">
+        {sweep.paired
+          ? "The same tasks at every level: only this setting changes. Each bar's line is its 95% range."
+          : "This setting changes the content itself, so each level has different tasks from the same seeds. Each bar's line is its 95% range."}
+      </p>
+      <AccuracyChart models={models} height={280}
+        groups={sweep.levels.map((lv) => ({ name: levelLabel(lv.value, sweep.unit), results: lv.results }))} />
+      {later.length > 0 && first && (
+        <table className="mt-4 w-full text-sm">
+          <thead className="text-left text-xs text-slate-500">
+            <tr><th className="py-1.5 font-medium">Compared with {levelLabel(first.value, sweep.unit)}, task by task</th>
+              {models.map((m) => <th key={m} className="py-1.5 text-right font-medium">{modelName(m)}</th>)}</tr>
+          </thead>
+          <tbody className="divide-y divide-slate-100">
+            {later.map((lv) => (
+              <tr key={lv.level}>
+                <td className="py-1.5 text-slate-700">{levelLabel(lv.value, sweep.unit)}</td>
+                {models.map((m) => {
+                  const c = lv.vs_first?.[m];
+                  if (!c) return <td key={m} className="py-1.5 text-right">—</td>;
+                  const real = c.p < 0.05;
+                  return (
+                    <td key={m} className="py-1.5 text-right text-slate-700"
+                      title={`McNemar exact test, p = ${c.p}: ${real ? "unlikely to be chance" : "could be chance"}`}>
+                      {c.worse} worse, {c.better} better{" "}
+                      {real ? <Badge tone={c.worse > c.better ? "bad" : "good"}>real change</Badge>
+                        : <span className="text-xs text-slate-400">could be chance</span>}
+                    </td>
+                  );
+                })}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
     </Card>
   );
 }

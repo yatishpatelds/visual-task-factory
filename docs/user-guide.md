@@ -60,6 +60,17 @@ private addresses) unless your administrator has allowed them.
 - **Seed** (optional): the same seed, settings and generator version always
   produce exactly the same tasks, so a set can be rebuilt and compared later.
 
+**Sweeps.** To see exactly *where* a model starts to fail, choose a sweep
+under **Kind of set** instead of a mixed set. A sweep steps one setting through
+fixed levels, for example invoice blur at 0, 0.6, 1.2 and 1.5, and draws every
+base task once at each level. For settings that only change how the image looks
+(blur, noise, tilt, font size, bar label angle, value labels) the tasks at
+every level are the same invoice or chart with the same question, so accuracy
+is compared on identical content. For settings that change the content (number
+of bars, line items, shapes, graph nodes) each level has different tasks.
+*Tasks per family* becomes the number of base tasks: 50 base tasks at 4 levels
+make 200 tasks.
+
 The server draws every task and checks it five ways before saving it. A task
 that fails any check is discarded and never shown to a model. Building takes
 from seconds to a few minutes. Open a set to look through its tasks: each one
@@ -102,6 +113,11 @@ A finished run shows:
   number of rows), which shows *where* a model starts to fail;
 - every task with each model's reply, the correct answer and the grade. Filter
   by model, family or right and wrong.
+
+A run on a sweep set also shows **accuracy at each level**. For sweeps on
+identical content it compares each level with the first, task by task: how many
+tasks got worse and how many got better, and whether that change is real or
+could be chance (an exact McNemar test).
 
 **How sure are the numbers?** Each accuracy comes with a range, its 95%
 confidence interval: for example "75% (range 70–80%)" for 226 right out of 300.

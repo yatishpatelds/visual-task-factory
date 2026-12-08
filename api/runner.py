@@ -24,6 +24,8 @@ from api.models import Connection, Job, Run, RunResult, TaskSet
 from vtf.evaluate import Model, _ask
 from vtf.generate import build
 from vtf.grading import GRADER_VERSION, grade
+from vtf.sweeps import STRIDE
+from vtf.sweeps import get as get_sweep
 from vtf.validate import check
 
 WORKERS = int(os.environ.get("RUN_WORKERS", "6"))
@@ -85,6 +87,11 @@ def build_set(set_id: int, beat: Callable[[], None] = lambda: None) -> None:
         ts = s.get(TaskSet, set_id)
         if ts is None:
             raise JobFailed(f"task set {set_id} does not exist")
+        if ts.sweep:
+            items, checked, rejected = _build_sweep(ts, beat)
+            ts.items, ts.checked, ts.rejected, ts.status, ts.error = items, checked, rejected, "ready", None
+            s.commit()
+            return
         wanted = set(ts.kinds or [])
         items: list[list] = []
         checked = rejected = 0
@@ -114,6 +121,43 @@ def build_set(set_id: int, beat: Callable[[], None] = lambda: None) -> None:
         s.commit()
 
 
+def _build_sweep(ts: TaskSet, beat: Callable[[], None]) -> tuple[list[list], int, int]:
+    """A base task joins the set only if it passes every check at every level
+    (and, with question types chosen, is of one of them at every level), so
+    each level has the same base tasks."""
+    sweep = get_sweep(ts.sweep)
+    family, wanted = sweep.family, set(ts.kinds or [])
+    items: list[list] = []
+    checked = rejected = found = base = 0
+    while found < ts.per_family:
+        if base >= ts.per_family * SCAN_FACTOR:
+            raise JobFailed(f"could not find {ts.per_family} {family} tasks of the chosen question types "
+                            "that pass at every level")
+        level_items, ok, tested = [], True, False
+        for level in range(len(sweep.values)):
+            index = level * STRIDE + base
+            with DRAW_LOCK:
+                task = build(family, ts.set_seed, index, ts.generator, ts.profile, ts.sweep)
+            if wanted and task.kind not in wanted:
+                ok = False
+                break
+            tested = True
+            with DRAW_LOCK:
+                results = check(task, ts.set_seed, ts.generator, ts.profile, ts.sweep)
+            if not all(r.passed for r in results):
+                ok = False
+                rejected += 1
+                break
+            level_items.append([family, index, task.kind])
+        base += 1
+        checked += tested  # base tasks checked (at one level or more)
+        if ok:
+            items.extend(level_items)
+            found += 1
+        beat()
+    return items, checked, rejected
+
+
 # ----------------------------------------------------------------------- runs
 def execute_run(run_id: int, beat: Callable[[], None] = lambda: None) -> None:
     with session() as s:
@@ -133,7 +177,7 @@ def execute_run(run_id: int, beat: Callable[[], None] = lambda: None) -> None:
         done = {tuple(row) for row in s.execute(
             select(RunResult.connection_id, RunResult.family, RunResult.task_index, RunResult.attempt)
             .where(RunResult.run_id == run_id))}
-        items, set_seed, generator, profile = list(ts.items), ts.set_seed, ts.generator, ts.profile
+        items, set_seed, generator, profile, sweep = list(ts.items), ts.set_seed, ts.generator, ts.profile, ts.sweep
         repeats, temperature = max(1, run.repeats or 1), run.temperature
 
     try:
@@ -190,7 +234,7 @@ def execute_run(run_id: int, beat: Callable[[], None] = lambda: None) -> None:
         if not todo or should_stop():
             return
         with DRAW_LOCK:
-            task = build(family, set_seed, index, generator, profile)
+            task = build(family, set_seed, index, generator, profile, sweep)
         for cid, attempt in todo:
             if should_stop():
                 return

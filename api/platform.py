@@ -23,9 +23,10 @@ from api.auth import DB, Actor, Admin, Member, Viewer, audit
 from api.catalog import DRAW_LOCK, KINDS
 from api.db import utcnow
 from api.models import Connection, Run, RunResult, TaskSet
-from api.summary import consistency, summarize
+from api.summary import consistency, summarize, sweep_summary
 from vtf.generate import build
 from vtf.grading import GRADER_VERSION, grade
+from vtf.sweeps import STRIDE, SWEEPS
 from vtf.task import GENERATOR_VERSION
 
 MAX_PER_FAMILY = 500
@@ -144,6 +145,16 @@ class TaskSetIn(BaseModel):
     per_family: int = Field(ge=1, le=MAX_PER_FAMILY)
     set_seed: int | None = Field(default=None, ge=0, le=2**31 - 1)
     profile: str = Field(default="standard", pattern="^(standard|hard)$")
+    # A controlled sweep (see GET /api/meta "sweeps"): families must be the
+    # sweep's family, and per_family counts base tasks, each drawn at every level.
+    sweep: str | None = Field(default=None, max_length=40)
+
+    @field_validator("sweep")
+    @classmethod
+    def _sweep(cls, v: str | None) -> str | None:
+        if v and v not in SWEEPS:
+            raise ValueError(f"unknown sweep: choose from {', '.join(SWEEPS)}")
+        return v or None
 
     @field_validator("families")
     @classmethod
@@ -166,8 +177,28 @@ class TaskSetIn(BaseModel):
 def task_set_out(ts: TaskSet) -> dict:
     return {"id": ts.id, "name": ts.name, "set_seed": ts.set_seed, "generator": ts.generator, "profile": ts.profile,
             "families": ts.families, "kinds": ts.kinds, "per_family": ts.per_family, "status": ts.status,
+            "sweep": ts.sweep, "sweep_label": SWEEPS[ts.sweep].label if ts.sweep in SWEEPS else None,
             "tasks": len(ts.items or []), "checked": ts.checked, "rejected": ts.rejected, "error": ts.error,
             "created_at": _time(ts.created_at)}
+
+
+def _task_query(ts: TaskSet) -> str:
+    """The query string that rebuilds a set's tasks at /api/tasks/..."""
+    return f"generator={ts.generator}&profile={ts.profile}" + (f"&sweep={ts.sweep}" if ts.sweep else "")
+
+
+def _level_label(ts: TaskSet):
+    """For a sweep set: the dial and level of a task index, e.g. "blur 1.2"."""
+    sweep = SWEEPS.get(ts.sweep or "")
+
+    def label(index: int) -> str:
+        if sweep is None:
+            return ""
+        level = index // STRIDE
+        value = sweep.values[level] if level < len(sweep.values) else "?"
+        shown = ("on" if value else "off") if isinstance(value, bool) else f"{value}{sweep.unit}"
+        return f"{sweep.dial.replace('_', ' ')} {shown}"
+    return label
 
 
 @router.get("/task-sets")
@@ -178,12 +209,15 @@ def list_task_sets(actor: Viewer, db: DB):
 
 @router.post("/task-sets", status_code=201)
 def create_task_set(req: TaskSetIn, actor: Member, db: DB):
+    if req.sweep and req.families != [SWEEPS[req.sweep].family]:
+        raise HTTPException(422, f"A {req.sweep} sweep is drawn from {SWEEPS[req.sweep].family} only")
     if req.kinds and not any(set(req.kinds) & set(KINDS[f]) for f in req.families):
         raise HTTPException(422, "None of the chosen question types belongs to the chosen families")
     limits.check_new_set(db, actor.org_id)
     seed = req.set_seed if req.set_seed is not None else int.from_bytes(os.urandom(4), "big") % 2**31
     ts = TaskSet(org_id=actor.org_id, name=req.name.strip(), set_seed=seed, generator=GENERATOR_VERSION, profile=req.profile,
-                 families=req.families, kinds=req.kinds, per_family=req.per_family, created_by=actor.user_id)
+                 families=req.families, kinds=req.kinds, per_family=req.per_family, sweep=req.sweep,
+                 created_by=actor.user_id)
     db.add(ts)
     db.flush()
     runner.enqueue(db, "build_set", ts.id)
@@ -200,7 +234,7 @@ def get_task_set(set_id: int, actor: Viewer, db: DB):
 def task_set_tasks(set_id: int, actor: Viewer, db: DB, offset: int = Query(0, ge=0), limit: int = Query(50, ge=1, le=200)):
     ts = _own(db, actor, TaskSet, set_id)
     items = ts.items or []
-    q = f"generator={ts.generator}&profile={ts.profile}"
+    q = _task_query(ts)
     page = [{"family": f, "index": i, "kind": k, "task_id": f"{f}-{i:04d}",
              "image_url": f"/api/tasks/{f}/{ts.set_seed}/{i}/image.png?{q}",
              "detail_url": f"/api/tasks/{f}/{ts.set_seed}/{i}?{q}"} for f, i, k in items[offset:offset + limit]]
@@ -346,6 +380,10 @@ def run_summary(run_id: int, actor: Viewer, db: DB):
     rows = ({"model": x.model, "family": x.family, "kind": x.kind, "correct": x.correct, "error": x.error,
              "factors": x.factors} for x in results)
     out = {"run": run_out(r, db), **summarize(rows)}
+    ts = db.get(TaskSet, r.task_set_id)
+    if ts is not None and ts.sweep:
+        out["sweep"] = sweep_summary(({"model": x.model, "task_index": x.task_index, "attempt": x.attempt,
+                                       "correct": x.correct} for x in results), ts.sweep)
     if (r.repeats or 1) > 1:
         out["consistency"] = consistency({"model": x.model, "family": x.family, "task_index": x.task_index,
                                           "correct": x.correct, "parsed": x.parsed, "error": x.error} for x in results)
@@ -371,9 +409,10 @@ def run_results(run_id: int, actor: Viewer, db: DB, offset: int = Query(0, ge=0)
     total = db.scalar(select(func.count()).select_from(q.subquery()))
     rows = db.scalars(q.order_by(RunResult.family, RunResult.task_index, RunResult.model, RunResult.attempt)
                       .offset(offset).limit(limit))
-    gen = f"generator={ts.generator}&profile={ts.profile}"
+    gen = _task_query(ts)
+    level = _level_label(ts)
     items = [{"task_id": f"{x.family}-{x.task_index:04d}", "family": x.family, "kind": x.kind, "model": x.model,
-              "attempt": x.attempt,
+              "attempt": x.attempt, **({"level": level(x.task_index)} if ts.sweep else {}),
               "question": x.question, "answer": x.answer, "reply": x.reply, "parsed": x.parsed,
               "correct": x.correct, "error": x.error, "seconds": x.seconds, "input_tokens": x.input_tokens,
               "output_tokens": x.output_tokens, "grader": x.grader,
