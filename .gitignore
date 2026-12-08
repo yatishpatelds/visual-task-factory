@@ -12,3 +12,8 @@ __pycache__/
 !Visual Task Factory - Technical Explanation.pdf
 node_modules/
 .next/
+
+# Local platform database (SQLite)
+*.db
+*.db-wal
+*.db-shm

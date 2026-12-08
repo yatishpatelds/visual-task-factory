@@ -1,14 +1,56 @@
 # Next.js web app + FastAPI behind Caddy (automatic HTTPS).
-# Settings come from .env on the server: model settings (see .env.example),
-# APP_PASSWORD, MAX_MODEL_CALLS, and DOMAIN (e.g. vtf.example.com for HTTPS,
-# or ":80" to serve plain HTTP on the server's IP).
+# PostgreSQL holds the platform's data; the worker builds task sets and runs evaluations.
+# Settings come from .env on the server (see .env.example): model settings,
+# APP_PASSWORD, MAX_MODEL_CALLS, DOMAIN (e.g. vtf.example.com for HTTPS, or ":80"
+# for plain HTTP on the server's IP), and for the platform POSTGRES_PASSWORD,
+# VTF_ADMIN_TOKEN and VTF_SECRET_KEY.
+x-platform-env: &platform-env
+  DATABASE_URL: postgresql+psycopg://vtf:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}@db:5432/vtf
+  VTF_ADMIN_TOKEN: ${VTF_ADMIN_TOKEN:-}
+  VTF_SECRET_KEY: ${VTF_SECRET_KEY:-}
+  RUN_WORKERS: ${RUN_WORKERS:-6}
+
 services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: vtf
+      POSTGRES_DB: vtf
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U vtf -d vtf"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
   api:
     build: .
-    env_file: .env
+    env_file:
+      - path: .env
+        required: false
+    environment: *platform-env
     restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
     expose:
       - "8000"
+
+  worker:
+    build: .
+    command: ["python", "-m", "api.worker"]
+    env_file:
+      - path: .env
+        required: false
+    environment: *platform-env
+    restart: unless-stopped
+    stop_grace_period: 30s
+    depends_on:
+      api:
+        condition: service_healthy  # the API has run the migrations
 
   web:
     build:
@@ -38,5 +80,6 @@ services:
       - caddy_config:/config
 
 volumes:
+  pgdata:
   caddy_data:
   caddy_config:

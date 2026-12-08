@@ -12,6 +12,7 @@ const LINKS = [
   { href: "/results", label: "Results" },
   { href: "/explorer", label: "Explorer" },
   { href: "/how-it-works", label: "How it works" },
+  { href: "/console", label: "Console" },
 ];
 
 export function Logo() {
