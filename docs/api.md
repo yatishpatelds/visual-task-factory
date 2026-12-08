@@ -108,35 +108,31 @@ Other run actions (members): `POST /runs/41/cancel`, `/resume` (only the
 missing requests), `/retry-errors` (ask failed requests again), and
 `PATCH /runs/41` with `{"max_input_tokens": ...}` to change the budget.
 
-## Example: fail CI when accuracy drops
+## In CI: the client and GitHub Action
 
-```python
-"""Run the nightly set on one connection; exit 1 if accuracy is below the bar."""
-import json, os, sys, time, urllib.request
+The repository includes a Python client and command-line tool
+([sdk/python](../sdk/python/README.md), standard library only) and a GitHub
+Action built on it. The action starts a run, waits, and fails the job if a
+model is below a minimum accuracy or drops from a baseline run:
 
-VTF, TOKEN = os.environ["VTF"], os.environ["VTF_TOKEN"]
-SET_ID, CONNECTION_ID, MIN_ACCURACY = 12, 3, 0.90
-
-def call(method, path, body=None):
-    req = urllib.request.Request(VTF + path, method=method,
-        data=json.dumps(body).encode() if body is not None else None,
-        headers={"Authorization": f"Bearer {TOKEN}", "content-type": "application/json"})
-    with urllib.request.urlopen(req, timeout=60) as r:
-        return json.load(r)
-
-run = call("POST", "/runs", {"task_set_id": SET_ID, "connection_ids": [CONNECTION_ID],
-                             "name": f"CI {os.environ.get('GITHUB_SHA', '')[:7]}"})
-while (run := call("GET", f"/runs/{run['id']}"))["status"] in ("queued", "running"):
-    time.sleep(15)
-print(f"run {run['id']}: {run['status']}, {run['correct']}/{run['done']} correct, {run['errors']} failed requests")
-if run["status"] != "completed" or (run["accuracy"] or 0) < MIN_ACCURACY:
-    sys.exit(f"accuracy {run['accuracy']} is below {MIN_ACCURACY}")
+```yaml
+- uses: yatishpatelds/visual-task-factory/action@main
+  with:
+    url: https://vtf.example.com
+    token: ${{ secrets.VTF_TOKEN }}
+    task-set: Nightly regression
+    connections: Production model
+    min-accuracy: "0.90"
+    baseline: previous
+    max-drop: "0.03"
 ```
 
-In GitHub Actions, store the token as a secret (`VTF_TOKEN`) and run the script
-in a job step. A failed model request counts as wrong, so an outage at the
-provider also fails the check. Use `/retry-errors` and run again if that is not
-what you want.
+The report (accuracy with its 95% range, the change from the baseline and a
+task-by-task test) goes to the job summary. Outside GitHub, run
+`vtf-client run ...` with the same options; its exit status is 0 when every
+check passed and 1 when one failed. A failed model request counts as wrong, so
+an outage at the provider fails the check too; `retry-errors` (default 1) asks
+failed requests again first.
 
 ## Errors and limits
 

@@ -24,7 +24,7 @@ jobs:
           cache: pip
       - run: pip install -e ".[dev,api]"
       - name: Lint
-        run: ruff check vtf api tests loadtest
+        run: ruff check vtf api tests loadtest sdk
       - name: Tests
         run: pytest -q
       - name: The frozen sets rebuild and pass every check on Linux
@@ -100,6 +100,9 @@ jobs:
           curl -fs $B/runs -H "Authorization: Bearer $tok" >/dev/null
           test "$(curl -s -o /dev/null -w '%{http_code}' -X POST $B/task-sets -H "Authorization: Bearer $tok" -H "$J" \
             -d '{"name":"x","families":["charts"],"per_family":1}')" = 403
+          # The client package installs on its own and reads with the token.
+          python3 -m venv /tmp/sdk && /tmp/sdk/bin/pip install -q ./sdk/python
+          VTF_URL=http://localhost:8080 VTF_TOKEN=$tok /tmp/sdk/bin/vtf-client task-sets | tee /dev/stderr | grep -q ready
       - name: Ready, with a live worker; metrics behind their token
         run: |
           curl -fs localhost:8080/api/health/ready | tee /dev/stderr | grep -q '"status":"ok"'

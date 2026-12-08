@@ -1,0 +1,110 @@
+name: Visual Task Factory evaluation
+description: >
+  Run a vision-model evaluation on a Visual Task Factory server and fail the
+  job if accuracy is below a bar or drops from a baseline run.
+branding:
+  icon: check-circle
+  color: blue
+
+inputs:
+  url:
+    description: The server's address, e.g. https://vtf.example.com
+    required: true
+  token:
+    description: An API token with the member role (store it as a secret)
+    required: true
+  task-set:
+    description: Task set ID or exact name
+    required: true
+  connections:
+    description: Connection IDs or exact names, one per line
+    required: true
+  repeats:
+    description: Asks per task, 1-5
+    default: "1"
+  temperature:
+    description: 0-2, or "default" for the provider's default (blank - the server's default, 0)
+    default: ""
+  max-input-tokens:
+    description: Stop the run at this many input tokens (blank - no limit)
+    default: ""
+  min-accuracy:
+    description: Fail if any model's accuracy is below this, 0-1 (blank - no minimum)
+    default: ""
+  baseline:
+    description: Run ID to compare with, or "previous" for the latest earlier completed run on the same set and connections (blank - none)
+    default: ""
+  max-drop:
+    description: Largest accuracy drop from the baseline allowed, 0-1
+    default: "0"
+  require-significance:
+    description: '"true" - fail on a drop only if a task-by-task test says it is unlikely to be chance'
+    default: "false"
+  max-errors:
+    description: Fail if more model requests than this failed (blank - no limit; failed requests count as wrong anyway)
+    default: ""
+  retry-errors:
+    description: Ask failed requests again up to this many times before judging
+    default: "1"
+  timeout-minutes:
+    description: Cancel the run after this many minutes
+    default: "120"
+  name:
+    description: Run name (blank - "CI <branch> <commit>")
+    default: ""
+
+outputs:
+  run-id:
+    description: The run's ID
+    value: ${{ steps.run.outputs.run-id }}
+  accuracy:
+    description: Overall accuracy of the run, 0-1
+    value: ${{ steps.run.outputs.accuracy }}
+  passed:
+    description: '"true" if every check passed'
+    value: ${{ steps.run.outputs.passed }}
+  report:
+    description: The report, in Markdown
+    value: ${{ steps.run.outputs.report }}
+
+runs:
+  using: composite
+  steps:
+    - id: run
+      shell: bash
+      env:
+        PYTHONPATH: ${{ github.action_path }}/../sdk/python
+        VTF_URL: ${{ inputs.url }}
+        VTF_TOKEN: ${{ inputs.token }}
+        IN_TASK_SET: ${{ inputs.task-set }}
+        IN_CONNECTIONS: ${{ inputs.connections }}
+        IN_REPEATS: ${{ inputs.repeats }}
+        IN_TEMPERATURE: ${{ inputs.temperature }}
+        IN_MAX_INPUT_TOKENS: ${{ inputs.max-input-tokens }}
+        IN_MIN_ACCURACY: ${{ inputs.min-accuracy }}
+        IN_BASELINE: ${{ inputs.baseline }}
+        IN_MAX_DROP: ${{ inputs.max-drop }}
+        IN_REQUIRE_SIGNIFICANCE: ${{ inputs.require-significance }}
+        IN_MAX_ERRORS: ${{ inputs.max-errors }}
+        IN_RETRY_ERRORS: ${{ inputs.retry-errors }}
+        IN_TIMEOUT: ${{ inputs.timeout-minutes }}
+        IN_NAME: ${{ inputs.name }}
+      # Inputs reach the script as environment variables, never pasted into
+      # it, so no input can inject shell code.
+      run: |
+        set -euo pipefail
+        echo "::add-mask::$VTF_TOKEN"
+        args=(run --task-set "$IN_TASK_SET" --repeats "$IN_REPEATS" --retry-errors "$IN_RETRY_ERRORS"
+              --timeout-minutes "$IN_TIMEOUT" --max-drop "$IN_MAX_DROP")
+        while IFS= read -r c; do
+          c="${c#"${c%%[![:space:]]*}"}"; c="${c%"${c##*[![:space:]]}"}"
+          [ -n "$c" ] && args+=(--connection "$c")
+        done <<< "$IN_CONNECTIONS"
+        [ -n "$IN_TEMPERATURE" ] && args+=(--temperature "$IN_TEMPERATURE")
+        [ -n "$IN_MAX_INPUT_TOKENS" ] && args+=(--max-input-tokens "$IN_MAX_INPUT_TOKENS")
+        [ -n "$IN_MIN_ACCURACY" ] && args+=(--min-accuracy "$IN_MIN_ACCURACY")
+        [ -n "$IN_BASELINE" ] && args+=(--baseline "$IN_BASELINE")
+        [ "$IN_REQUIRE_SIGNIFICANCE" = "true" ] && args+=(--require-significance)
+        [ -n "$IN_MAX_ERRORS" ] && args+=(--max-errors "$IN_MAX_ERRORS")
+        [ -n "$IN_NAME" ] && args+=(--name "$IN_NAME")
+        python3 -m vtf_client "${args[@]}"

@@ -134,13 +134,21 @@ checked task sets:
   one known task.
 - **Task sets:** choose families, question types and tasks per family. A
   background worker builds the set and keeps only tasks that pass all five
-  checks.
+  checks. A **sweep** set steps one difficulty setting (blur, tilt, noise,
+  font size, label angle, number of bars...) through fixed levels on the same
+  base tasks, to show exactly where a model starts to fail.
 - **Runs:** every task asked of every chosen model, with a cost estimate first
   (when prices are set) and an optional input-token budget. Runs show live
   progress, can be cancelled and resumed, carry on after a restart without
   asking any task twice, and can retry failed requests. The run page shows
   accuracy by family and question type, every reply with its image, and a CSV
-  export.
+  export. Every accuracy carries its **95% confidence range**. A run can ask
+  each task up to 5 times at a chosen temperature and then shows how
+  **consistent** each model is; a sweep run shows accuracy at each level and
+  compares levels task by task.
+- **CI:** a Python client and command-line tool (`sdk/python`) and a **GitHub
+  Action** (`action/`) start a run, wait, and fail the build when a model falls
+  below a minimum accuracy or drops from a baseline run.
 
 - **Accounts and organisations:** people sign in with email and password and
   work in one or more organisations, whose data is kept apart. Roles: viewer
@@ -285,6 +293,7 @@ set `TRUSTED_PROXIES` to that address.
 | `web/` | Next.js front end (TypeScript, Tailwind, Recharts) |
 | `Dockerfile`, `docker-compose.yml`, `deploy/` | API image, the stack (PostgreSQL, API, worker, web, backups) behind Caddy (HTTPS), and the deploy, backup and restore scripts |
 | `docs/`, `SECURITY.md` | User, API and self-hosting guides, the security overview, and how to report a vulnerability |
+| `sdk/python/`, `action/` | The Python client and `vtf-client` command, and the GitHub Action built on it |
 | `loadtest/` | A fake model server and a load test of many organisations running at once, with its latest report |
 | `.github/workflows/` | CI (tests, lint, Docker stack, backup restore), security scans, and image releases with deploys |
 | `tests/` | Tests for the generators, the checks, the grading, the API and the platform |
