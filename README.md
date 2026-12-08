@@ -146,6 +146,10 @@ checked task sets:
   each task up to 5 times at a chosen temperature and then shows how
   **consistent** each model is; a sweep run shows accuracy at each level and
   compares levels task by task.
+- **Schedules and webhooks:** run a task set every hour, day or week with
+  checks (minimum accuracy, largest drop from the previous run), and send
+  signed events (run finished, checks failed, task set built) to your systems
+  or a Slack channel.
 - **CI:** a Python client and command-line tool (`sdk/python`) and a **GitHub
   Action** (`action/`) start a run, wait, and fail the build when a model falls
   below a minimum accuracy or drops from a baseline run.

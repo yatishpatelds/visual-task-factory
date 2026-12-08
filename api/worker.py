@@ -35,6 +35,7 @@ JOBS = max(1, int(os.environ.get("WORKER_JOBS", "3")))
 _claiming = threading.Lock()  # one claim at a time in this process (SQLite has no row locks)
 BEAT_SECONDS = 10.0
 HOUSEKEEPING_SECONDS = 3600.0
+AUTOMATION_SECONDS = 15.0  # how often due schedules start and webhooks are sent
 
 
 def claim() -> Job | None:
@@ -119,6 +120,14 @@ def main() -> None:
     last_housekeeping = 0.0
     beating = threading.Event()
 
+    def automate() -> None:  # schedules and webhook deliveries, apart from the job slots
+        from api import automation
+        while not stopping.wait(AUTOMATION_SECONDS):
+            try:
+                automation.tick()
+            except Exception:
+                log.exception("schedules or webhooks failed")
+
     def beat_forever() -> None:  # beats while a long job runs, too
         while not beating.wait(BEAT_SECONDS):
             try:
@@ -139,6 +148,7 @@ def main() -> None:
     threading.Thread(target=beat_forever, daemon=True).start()
     for _ in range(JOBS):
         threading.Thread(target=slot, daemon=True).start()
+    threading.Thread(target=automate, daemon=True).start()
     log.info("carrying out up to %d jobs at once", JOBS)
     while not stopping.is_set():
         if time.monotonic() - last_housekeeping > HOUSEKEEPING_SECONDS:

@@ -134,6 +134,46 @@ check passed and 1 when one failed. A failed model request counts as wrong, so
 an outage at the provider fails the check too; `retry-errors` (default 1) asks
 failed requests again first.
 
+## Schedules and webhooks
+
+```bash
+# Every day at 03:00 UTC; fail the checks below 90% or on a drop of more than 3 points
+curl -s -X POST "$VTF/schedules" -H "$AUTH" -H 'content-type: application/json' -d '{
+  "name": "Nightly", "task_set_id": 12, "connection_ids": [3], "every": "day", "hour": 3, "minute": 0,
+  "min_accuracy": 0.9, "max_drop": 0.03}'
+```
+
+`every` is `hour` (at `minute`), `day` (at `hour`:`minute`) or `week` (on
+`weekday`, 0 = Monday). Also `repeats`, `temperature`, `max_input_tokens` and
+`enabled`. `PATCH /schedules/{id}` changes any field, `POST
+/schedules/{id}/run-now` starts a run now (409 with the reason if it cannot),
+`DELETE` removes it (its runs stay). A scheduled run has `schedule_id`, and once
+finished `checks`: `{"passed": false, "checks": [{"name", "passed", "detail"}],
+"baseline_run_id": 40}`.
+
+Webhooks (admins): `POST /webhooks` with `name`, `url` (https), `events` (any
+of `run.finished`, `run.checks_failed`, `task_set.finished`) and `format`
+(`json` or `slack`). The answer includes the signing `secret`, shown only then
+(`POST /webhooks/{id}/rotate-secret` makes a new one). `POST
+/webhooks/{id}/test` sends a `ping` and returns what the address answered;
+`GET /webhooks/{id}/deliveries` lists the last 50.
+
+Each delivery is a POST with these headers:
+
+| Header | Value |
+|---|---|
+| `X-VTF-Event` | e.g. `run.finished` |
+| `X-VTF-Delivery` | the delivery's ID, the same on every retry (deliveries are at least once) |
+| `X-VTF-Timestamp` | Unix seconds when sent |
+| `X-VTF-Signature` | `sha256=` + hex HMAC-SHA256 of `<timestamp>.<raw body>` with the secret |
+
+The JSON body is `{"id", "event", "created_at", "organisation", "data", "text"}`;
+for runs `data` has `run` (with `url` when `PUBLIC_URL` is set), `models` (per
+model `correct`, `total`, `accuracy`, `low`, `high`) and `checks`. A delivery
+without a 2xx answer within 10 seconds is retried after 1, 5 and 30 minutes, 2
+and 6 hours. Redirects are not followed, and the address is checked before
+every attempt as model endpoints are.
+
 ## Errors and limits
 
 Errors are JSON: `{"detail": "a sentence saying what is wrong"}`.

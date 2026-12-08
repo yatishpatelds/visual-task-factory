@@ -28,6 +28,7 @@ from pydantic import BaseModel, Field
 
 from api import ops
 from api.auth import router as auth_router
+from api.automation_api import router as automation_router
 from api.catalog import CHECK_LABEL, DRAW_LOCK, FAMILY_BLURB, FAMILY_LABEL, HIDDEN_DIALS, KINDS
 from api.limits import Limiter
 from api.org import router as org_router
@@ -61,6 +62,7 @@ app = FastAPI(title="Visual Task Factory API", version="1.1.0", docs_url="/api/d
 app.include_router(auth_router)
 app.include_router(org_router)
 app.include_router(platform_router)
+app.include_router(automation_router)
 app.include_router(ops.router)
 app.middleware("http")(ops.metrics_middleware)
 
