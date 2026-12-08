@@ -17,3 +17,6 @@ node_modules/
 *.db
 *.db-wal
 *.db-shm
+
+# Database backups (deploy/backup.sh): they hold client data
+/backups/

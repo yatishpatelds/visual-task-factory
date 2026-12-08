@@ -61,7 +61,7 @@ export function Button({ children, onClick, disabled, variant = "primary", type 
   children: ReactNode;
   onClick?: () => void;
   disabled?: boolean;
-  variant?: "primary" | "secondary" | "ghost";
+  variant?: "primary" | "secondary" | "ghost" | "danger";
   type?: "button" | "submit";
   className?: string;
 }) {
@@ -69,6 +69,7 @@ export function Button({ children, onClick, disabled, variant = "primary", type 
     primary: "bg-brand text-white shadow-sm hover:bg-brand-dark focus-visible:outline-brand",
     secondary: "bg-white text-slate-800 ring-1 ring-inset ring-slate-300 hover:bg-slate-50",
     ghost: "text-slate-600 hover:bg-slate-100 hover:text-slate-900",
+    danger: "bg-red-600 text-white shadow-sm hover:bg-red-700 focus-visible:outline-red-600",
   }[variant];
   return (
     <button type={type} onClick={onClick} disabled={disabled}

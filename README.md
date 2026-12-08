@@ -232,6 +232,37 @@ set `TRUSTED_PROXIES` to that address.
   vulnerabilities reviewed as unreachable, and why: Pillow stays on 11.x so the
   frozen task sets rebuild byte for byte.
 
+### Operations: health, metrics, backups and data
+
+- **Health.** `/api/health` says the API process is up (Docker uses it).
+  `/api/health/ready` is for an uptime monitor such as UptimeRobot: it returns
+  200 only when the database answers, migrations are current, a worker is
+  alive and no job has waited over 10 minutes, and 503 with the reasons
+  otherwise.
+- **Metrics.** Set `METRICS_TOKEN` and scrape `/api/metrics` (Prometheus
+  format, `Authorization: Bearer <token>`). It covers requests and latency per
+  route, jobs and runs by status, the oldest queued job, live workers, model
+  replies, failed requests and tokens. Alert on `vtf_up == 0`,
+  `vtf_workers_alive == 0` and a rising `vtf_model_request_errors_total`.
+- **Errors.** Set `SENTRY_DSN` to send unexpected errors to Sentry or a
+  compatible service (GlitchTip). Cookies, auth headers, request bodies and
+  anything that looks like a key are removed before an error leaves.
+- **Backups.** The `backup` service writes a checked `pg_dump` to `./backups`
+  once a day and keeps 14 days (`BACKUP_DIR`, `BACKUP_KEEP_DAYS`). Copy that
+  folder off the server (e.g. with `rclone` or your provider's snapshots).
+  Back up now: `docker compose exec backup /backup.sh once`. Restore:
+  `./deploy/restore.sh backups/vtf-YYYYMMDD-HHMMSS.dump` (it asks first). CI
+  restores a backup on every change. Stored API keys stay encrypted in
+  backups: restoring them needs the same `VTF_SECRET_KEY`.
+- **Retention.** The worker removes expired sign-ins, used or expired links
+  after 30 days and finished jobs after 7 days. `RUN_RETENTION_DAYS` deletes
+  old runs and their replies (off by default); `AUDIT_RETENTION_DAYS` deletes
+  old audit events (365 days by default).
+- **Deleting an organisation.** An owner can delete theirs under Account,
+  typing its name to confirm. That deletes its runs, replies, task sets,
+  connections, tokens, links and audit log, and the accounts of members in no
+  other organisation. A record of the deletion is kept.
+
 ## What is in this repository
 
 | Path | What it is |

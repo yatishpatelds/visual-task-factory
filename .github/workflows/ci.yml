@@ -100,6 +100,20 @@ jobs:
           curl -fs $B/runs -H "Authorization: Bearer $tok" >/dev/null
           test "$(curl -s -o /dev/null -w '%{http_code}' -X POST $B/task-sets -H "Authorization: Bearer $tok" -H "$J" \
             -d '{"name":"x","families":["charts"],"per_family":1}')" = 403
+      - name: Ready, with a live worker; metrics behind their token
+        run: |
+          curl -fs localhost:8080/api/health/ready | tee /dev/stderr | grep -q '"status":"ok"'
+          test "$(curl -s -o /dev/null -w '%{http_code}' localhost:8080/api/metrics)" = 404  # off without METRICS_TOKEN
+      - name: A backup restores, and the data comes back
+        run: |
+          docker compose exec -T backup /backup.sh once
+          f=$(ls -1t backups/vtf-*.dump | head -1)
+          docker compose exec -T db psql -U vtf -d vtf -c 'DELETE FROM run_results; DELETE FROM runs; DELETE FROM task_sets;'
+          test "$(curl -fs localhost:8080/api/v1/task-sets -H "Authorization: Bearer $VTF_ADMIN_TOKEN")" = "[]"
+          YES=1 ./deploy/restore.sh "$f"
+          for i in $(seq 1 60); do curl -fs localhost:8080/api/health >/dev/null && break; sleep 2; done
+          curl -fs localhost:8080/api/v1/task-sets -H "Authorization: Bearer $VTF_ADMIN_TOKEN" | grep -q '"name":"CI"'
+          curl -fs localhost:8080/api/v1/connections -H "Authorization: Bearer $VTF_ADMIN_TOKEN" | grep -q '"key_hint":"…0000"'
       - name: Logs on failure
         if: failure()
         run: docker compose logs --no-color

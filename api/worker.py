@@ -17,7 +17,7 @@ from datetime import timedelta
 
 from sqlalchemy import and_, or_, select
 
-from api import runner
+from api import ops, runner
 from api.db import is_postgres, session, utcnow
 from api.models import Job
 
@@ -27,6 +27,8 @@ POLL_SECONDS = 2.0
 HEARTBEAT_SECONDS = 15.0
 STALE_AFTER = timedelta(seconds=90)
 MAX_ATTEMPTS = 3
+BEAT_SECONDS = 10.0
+HOUSEKEEPING_SECONDS = 3600.0
 
 
 def claim() -> Job | None:
@@ -104,14 +106,37 @@ def main() -> None:
     stopping = threading.Event()
     for sig in (signal.SIGTERM, signal.SIGINT):
         signal.signal(sig, lambda *_: stopping.set())
-    log.info("worker started")
+    ops.init_error_tracking("worker")
+    name = ops.worker_name()
+    log.info("worker %s started", name)
+    last_housekeeping = 0.0
+    beating = threading.Event()
+
+    def beat_forever() -> None:  # beats while a long job runs, too
+        while not beating.wait(BEAT_SECONDS):
+            try:
+                ops.beat(name)
+            except Exception:  # noqa: BLE001  the database may be restarting
+                log.warning("could not record the worker heartbeat")
+
+    ops.beat(name)
+    threading.Thread(target=beat_forever, daemon=True).start()
     while not stopping.is_set():
         try:
+            now = time.monotonic()
+            if now - last_housekeeping > HOUSEKEEPING_SECONDS:
+                last_housekeeping = now
+                ops.housekeeping()
             if not run_once():
                 stopping.wait(POLL_SECONDS)
         except Exception:  # e.g. the database restarting: wait and try again
             log.exception("worker loop error")
             time.sleep(POLL_SECONDS)
+    beating.set()
+    try:
+        ops.forget_worker(name)
+    except Exception:  # noqa: BLE001  it is forgotten after a day anyway
+        log.warning("could not remove the worker heartbeat")
     log.info("worker stopped")
 
 

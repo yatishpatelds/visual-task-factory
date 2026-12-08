@@ -68,6 +68,37 @@ def rename_org(req: OrgIn, actor: Owner, request: Request, db: DB):
     return {"id": org.id, "name": org.name}
 
 
+class DeleteOrgIn(BaseModel):
+    confirm: str = Field(max_length=200)
+
+
+@router.delete("/org")
+def delete_org(req: DeleteOrgIn, actor: Owner, request: Request, db: DB):
+    """Delete the organisation and everything it owns: runs and replies, task
+    sets, connections and their keys, tokens, links, the audit log, and the
+    accounts of people in no other organisation. It cannot be undone."""
+    from api import ops
+    from api.models import Run, TaskSet
+
+    if actor.user_id is None:
+        raise HTTPException(403, "Sign in as an owner to delete an organisation")
+    org = db.get(Organization, actor.org_id)
+    if req.confirm.strip() != org.name:
+        raise HTTPException(422, "Type the organisation's name exactly to confirm")
+    busy = db.scalar(select(func.count(Run.id)).where(Run.org_id == org.id, Run.status.in_(("queued", "running"))))
+    building = db.scalar(select(func.count(TaskSet.id)).where(TaskSet.org_id == org.id, TaskSet.status == "building"))
+    if busy or building:
+        raise HTTPException(409, "Cancel the runs in progress and wait for task sets to finish building first")
+    who = actor.label
+    counts = ops.purge_org(db, org.id)
+    # Kept outside the organisation, so the deletion itself stays on record.
+    audit(db, who, "org.deleted", f"{org.name} (#{org.id}): " + ", ".join(f"{v} {k}" for k, v in counts.items()),
+          org_id=None, request=request)
+    db.commit()
+    signed_in = db.scalar(select(func.count(UserSession.id)).where(UserSession.id == actor.session_id)) if actor.session_id else 0
+    return {"deleted": org.name, **counts, "signed_out": not signed_in}
+
+
 @router.post("/orgs", status_code=201)
 def create_org(req: OrgIn, actor: Viewer, request: Request, db: DB):
     """A signed-in person creates another organisation and becomes its owner."""

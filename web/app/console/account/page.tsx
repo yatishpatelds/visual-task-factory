@@ -49,6 +49,12 @@ export default function AccountPage() {
     window.location.assign("/console");
     return "Created.";
   });
+  const [confirmName, setConfirmName] = useState("");
+  const deleteOrg = useForm(async () => {
+    const r = await capi<{ deleted: string; signed_out: boolean }>("/org", { method: "DELETE", body: { confirm: confirmName } });
+    window.location.assign("/console");
+    return `${r.deleted} was deleted.`;
+  });
   const renameOrg = useForm(async () => {
     await capi("/org", { method: "PATCH", body: { name: rename } });
     await refresh();
@@ -110,6 +116,24 @@ export default function AccountPage() {
                 <Button type="submit" variant="secondary" disabled={renameOrg.busy}>Rename</Button>
               </form>
               {renameOrg.message && <div className="mt-3"><Alert tone={renameOrg.message.ok ? "info" : "bad"}>{renameOrg.message.text}</Alert></div>}
+            </Card>
+          )}
+          {isOwner && (
+            <Card title={`Delete ${me.org.name}`}>
+              <form onSubmit={deleteOrg.submit} className="space-y-3">
+                <p className="text-sm text-slate-600">
+                  Deletes everything this organisation owns: runs and every reply, task sets, model connections and their
+                  keys, API tokens, links and the audit log. Members who belong to no other organisation lose their
+                  accounts. Download any results you need first. This cannot be undone.
+                </p>
+                <Field label={`Type ${me.org.name} to confirm`}>
+                  <Input value={confirmName} onChange={(e) => setConfirmName(e.target.value)} autoComplete="off" required />
+                </Field>
+                <Button type="submit" variant="danger" disabled={deleteOrg.busy || confirmName !== me.org.name}>
+                  {deleteOrg.busy && <Spinner />} Delete organisation
+                </Button>
+                {deleteOrg.message && !deleteOrg.message.ok && <Alert tone="bad">{deleteOrg.message.text}</Alert>}
+              </form>
             </Card>
           )}
           <Card title="New organisation">
