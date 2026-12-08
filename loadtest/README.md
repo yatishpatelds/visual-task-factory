@@ -29,4 +29,8 @@ the stack's own network.
 
 ## Results
 
-Results of the latest run are in [report.md](report.md).
+[report.md](report.md): 10 organisations × 1,002 tasks × 3 models (30,060
+requests) on 4 workers finished in 443 s at 68 requests/s, with every reply
+recorded exactly once and the API at 15 ms p99. Before workers took several
+jobs at once, the same load took 1,312 s, and 6 of the 10 organisations waited
+up to 14½ minutes to start.
