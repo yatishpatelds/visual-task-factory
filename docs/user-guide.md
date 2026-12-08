@@ -157,7 +157,26 @@ your administrator. The defaults are: 3 runs going at once, 20,000 model
 requests per 24 hours, 50 new task sets per 24 hours and 600 API calls per
 minute, 20 schedules and 10 webhooks. Going over one shows a message saying which, and when you can carry on.
 
-## 9. Single sign-on (owners)
+## 9. Security: sessions, single sign-on, reviews
+
+**Your account > Where you are signed in** lists every browser signed in to
+your account. Sign out any you do not recognise, or all the others at once.
+
+Under **Security** (admins can see it, owners change it):
+
+- **Session policy**: sign people out after a period without activity, and
+  limit how long a session lasts. It applies at once, to everyone in this
+  organisation.
+- **Single sign-on**: see below.
+
+Admins also have, for reviews and incidents:
+
+- **Members > Sign out**: ends that member's sessions in this organisation.
+- **Members > Access review (CSV)**: everyone with access and every API
+  token, with roles and last activity.
+- **Audit log > Export**: the log for a date range, as CSV or JSON lines.
+
+### Single sign-on (owners)
 
 **Single sign-on** connects your organisation to your identity provider: any
 OpenID Connect provider, such as Okta, Microsoft Entra ID, Google Workspace or

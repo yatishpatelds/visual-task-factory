@@ -16,6 +16,11 @@ class Organization(Base):
     id: Mapped[int] = mapped_column(primary_key=True)
     name: Mapped[str] = mapped_column(String(200))
     created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+    # Security policy (owners): browser sessions in this organisation end after
+    # this long without activity, or this long after sign-in. None: no limit
+    # beyond the 14-day session.
+    session_idle_minutes: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    session_max_hours: Mapped[int | None] = mapped_column(Integer, nullable=True)
 
 
 ROLES = ("viewer", "member", "admin", "owner")  # each can do everything the ones before it can

@@ -21,7 +21,7 @@ type SsoSettings = { callback_url: string; sign_in_url: string; config: SsoConfi
 const EMPTY = { issuer: "", client_id: "", client_secret: "", domains: "", auto_join: false, default_role: "viewer",
   required: false, enabled: true };
 
-export default function SsoPage() {
+export default function SecurityPage() {
   const isOwner = useCan("owner");
   const { data, error, reload } = useLoad<SsoSettings>("/org/sso");
   const [f, setF] = useState(EMPTY);
@@ -69,10 +69,16 @@ export default function SsoPage() {
 
   return (
     <>
-      <PageHeader eyebrow="Console" title="Single sign-on">
+      <PageHeader eyebrow="Console" title="Security">
+        How long browser sessions last here, and single sign-on through your identity provider. Changes are recorded in
+        the audit log.
+      </PageHeader>
+      <div className="mb-6"><SessionPolicy canEdit={isOwner} /></div>
+      <h2 className="mb-1 text-lg font-semibold text-slate-900">Single sign-on</h2>
+      <p className="mb-4 text-sm text-slate-600">
         Let people sign in through your identity provider (Okta, Microsoft Entra ID, Google Workspace, Keycloak or any
         OpenID Connect provider). A browser signed in this way reaches this organisation only.
-      </PageHeader>
+      </p>
       {error && <Alert>{error}</Alert>}
       {!data ? <Skeleton className="h-64" /> : (
         <div className="grid gap-6 lg:grid-cols-[1fr_380px]">
@@ -131,5 +137,54 @@ export default function SsoPage() {
         </div>
       )}
     </>
+  );
+}
+
+type Policy = { session_idle_minutes: number | null; session_max_hours: number | null };
+
+function SessionPolicy({ canEdit }: { canEdit: boolean }) {
+  const { data, reload } = useLoad<Policy>("/org/security");
+  const [idle, setIdle] = useState("");
+  const [max, setMax] = useState("");
+  const [note, setNote] = useState<{ tone: "info" | "bad"; text: string } | null>(null);
+  useEffect(() => {
+    if (data) {
+      setIdle(data.session_idle_minutes ? String(data.session_idle_minutes) : "");
+      setMax(data.session_max_hours ? String(data.session_max_hours) : "");
+    }
+  }, [data]);
+
+  async function save(e: FormEvent) {
+    e.preventDefault();
+    setNote(null);
+    try {
+      await capi("/org/security", { method: "PUT", body: {
+        session_idle_minutes: idle ? Number(idle) : null, session_max_hours: max ? Number(max) : null } });
+      setNote({ tone: "info", text: "Saved. It applies to sessions already open, too." });
+      await reload();
+    } catch (err) {
+      setNote({ tone: "bad", text: err instanceof Error ? err.message : String(err) });
+    }
+  }
+
+  return (
+    <Card title="Session policy">
+      <form onSubmit={save} className="space-y-4">
+        <fieldset disabled={!canEdit} className="grid gap-4 sm:grid-cols-2">
+          <Field label="Sign out after inactivity (minutes)" hint="15 to 10080. Blank: no limit.">
+            <Input type="number" min={15} max={10080} value={idle} onChange={(e) => setIdle(e.target.value)} placeholder="e.g. 60" />
+          </Field>
+          <Field label="Longest session (hours)" hint="1 to 336. Blank: 14 days.">
+            <Input type="number" min={1} max={336} value={max} onChange={(e) => setMax(e.target.value)} placeholder="e.g. 12" />
+          </Field>
+        </fieldset>
+        {note && <Alert tone={note.tone}>{note.text}</Alert>}
+        {canEdit ? <Button type="submit">Save policy</Button> : <p className="text-xs text-slate-500">Only an owner can change the policy.</p>}
+        <p className="text-xs text-slate-500">
+          Each person can see and end their own sessions under Your account; admins can sign a member out under Members.
+          API tokens are not affected.
+        </p>
+      </form>
+    </Card>
   );
 }

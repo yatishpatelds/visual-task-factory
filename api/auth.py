@@ -176,6 +176,11 @@ def _resolve_actor(request: Request, db: DB) -> Actor:
             elif membership and not password_may_enter(db, membership):
                 membership = None
             if sess.expires_at > now and user.is_active and membership:
+                ended = _policy_ends(db.get(Organization, sess.org_id), sess, now)
+                if ended:
+                    db.delete(sess)
+                    db.commit()
+                    raise HTTPException(401, ended)
                 if request.method not in SAFE_METHODS and request.headers.get(CSRF_HEADER) != "1":
                     raise HTTPException(403, "Missing the X-VTF-CSRF header")
                 if now - sess.last_seen_at > timedelta(minutes=5):
@@ -192,6 +197,15 @@ def _resolve_actor(request: Request, db: DB) -> Actor:
                     db.commit()
                     return _resolve_actor(request, db)
     raise HTTPException(401, "Not signed in")
+
+
+def _policy_ends(org: Organization, sess: UserSession, now) -> str | None:
+    """Why the organisation's security policy ends this session, if it does."""
+    if org.session_idle_minutes and now - sess.last_seen_at > timedelta(minutes=org.session_idle_minutes):
+        return f"Signed out after {org.session_idle_minutes} minutes without activity: sign in again"
+    if org.session_max_hours and now - sess.created_at > timedelta(hours=org.session_max_hours):
+        return f"Signed out: sessions in this organisation last {org.session_max_hours} hours. Sign in again"
+    return None
 
 
 def _sso_enabled(db: Session, org_id: int) -> bool:

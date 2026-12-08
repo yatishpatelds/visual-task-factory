@@ -123,7 +123,26 @@ instead of being retried, and rate-limited ones back off as the provider asks.
 
 - The audit log records sign-ins, failed sign-ins, membership and role changes,
   links, API tokens, connections, runs, organisation changes and data deletion,
-  with the actor and IP address.
+  with the actor and IP address. Admins can export it for a date range as CSV
+  or JSON lines; each export is itself recorded.
+
+## Sessions and access reviews
+
+- **Session policy** (owners, per organisation): browser sessions end after a
+  set time without activity (15 minutes to 7 days) and/or a set time after
+  sign-in (1 hour to 14 days). It applies at once to sessions already open.
+- **Your sessions**: everyone can see where they are signed in (browser,
+  address, organisation, last activity) and sign out any other browser, or all
+  of them.
+- **Signing a member out**: admins can end a member's sessions in their
+  organisation (a lost laptop, a departure in progress); only owners can do it
+  to admins and owners. Sessions in other organisations are left alone.
+- **Access review**: admins can download every member (role, sign-in method,
+  last sign-in, open sessions) and every API token (role, last use, revoked)
+  as CSV, for periodic reviews.
+- Exports are made safe for spreadsheets: a cell that starts with `=`, `+`,
+  `-` or `@` is prefixed with `'`, so model replies and names cannot run as
+  formulas (this applies to run exports too).
 - Application logs contain no passwords, tokens or API keys.
 - Optional error reporting (Sentry) is off unless the operator sets
   `SENTRY_DSN`. Before an error is sent, cookies, auth headers, request bodies,

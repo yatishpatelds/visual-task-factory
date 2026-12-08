@@ -7,8 +7,6 @@ and test connections; admins can also add and remove connections.
 
 from __future__ import annotations
 
-import csv
-import io
 import os
 import time
 
@@ -436,13 +434,11 @@ def run_results(run_id: int, actor: Viewer, db: DB, offset: int = Query(0, ge=0)
 @router.get("/runs/{run_id}/export.csv")
 def export_csv(run_id: int, actor: Viewer, db: DB):
     r = _own(db, actor, Run, run_id)
-    out = io.StringIO()
-    w = csv.writer(out)
-    w.writerow(["task_id", "family", "kind", "model", "attempt", "question", "answer", "reply", "parsed", "correct",
-                "error", "seconds", "input_tokens", "output_tokens", "grader"])
-    for x in _result_rows(db, r.id):
-        w.writerow([f"{x.family}-{x.task_index:04d}", x.family, x.kind, x.model, x.attempt, x.question, x.answer,
-                    x.reply, x.parsed, x.correct, x.error or "", x.seconds, x.input_tokens, x.output_tokens,
-                    x.grader])
-    return Response(out.getvalue(), media_type="text/csv",
-                    headers={"Content-Disposition": f'attachment; filename="run-{r.id}.csv"'})
+    from api.controls import csv_response  # model replies may start with "=": they are made safe there
+
+    return csv_response(
+        ["task_id", "family", "kind", "model", "attempt", "question", "answer", "reply", "parsed", "correct",
+         "error", "seconds", "input_tokens", "output_tokens", "grader"],
+        ([f"{x.family}-{x.task_index:04d}", x.family, x.kind, x.model, x.attempt, x.question, x.answer,
+          x.reply, x.parsed, x.correct, x.error or "", x.seconds, x.input_tokens, x.output_tokens, x.grader]
+         for x in _result_rows(db, r.id)), f"run-{r.id}.csv")

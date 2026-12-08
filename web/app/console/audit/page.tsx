@@ -1,9 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { Empty } from "@/components/form";
+import { Empty, Input } from "@/components/form";
 import { Alert, Button, Card, PageHeader, Skeleton } from "@/components/ui";
-import { type AuditRow, type Page, useLoad, when } from "@/lib/console";
+import { type AuditRow, type Page, download, useLoad, when } from "@/lib/console";
 
 const ACTION_LABEL: Record<string, string> = {
   "account.setup": "Created the first account",
@@ -24,7 +24,43 @@ const ACTION_LABEL: Record<string, string> = {
   "run.cancelled": "Cancelled run",
   "org.created": "Created the organisation",
   "org.renamed": "Renamed the organisation to",
+  "auth.sso_login": "Signed in with single sign-on",
+  "auth.sso_failed": "Single sign-on failed:",
+  "member.joined_sso": "Joined through single sign-on",
+  "session.ended": "Signed out",
+  "session.ended_others": "Signed out other browsers:",
+  "member.signed_out": "Signed out",
+  "org.security_policy": "Changed the session policy:",
+  "audit.exported": "Exported the audit log:",
+  "access_review.exported": "Exported the access review:",
 };
+
+function Export() {
+  const [since, setSince] = useState("");
+  const [until, setUntil] = useState("");
+  const [error, setError] = useState<string | null>(null);
+  async function get(format: "csv" | "jsonl") {
+    setError(null);
+    const q = new URLSearchParams({ format, ...(since && { since }), ...(until && { until }) });
+    try {
+      await download(`/org/audit/export?${q}`, `audit-${since || "start"}-${until || "now"}.${format}`);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : String(err));
+    }
+  }
+  return (
+    <Card title="Export">
+      <div className="flex flex-wrap items-end gap-3">
+        <label className="text-xs text-slate-600">From (UTC)<Input type="date" value={since} onChange={(e) => setSince(e.target.value)} /></label>
+        <label className="text-xs text-slate-600">To<Input type="date" value={until} onChange={(e) => setUntil(e.target.value)} /></label>
+        <Button variant="secondary" onClick={() => void get("csv")}>CSV</Button>
+        <Button variant="secondary" onClick={() => void get("jsonl")}>JSON lines</Button>
+      </div>
+      <p className="mt-2 text-xs text-slate-500">Oldest first, both days included. Each export is itself recorded here.</p>
+      {error && <div className="mt-3"><Alert>{error}</Alert></div>}
+    </Card>
+  );
+}
 
 export default function AuditPage() {
   const [offset, setOffset] = useState(0);
@@ -34,6 +70,7 @@ export default function AuditPage() {
       <PageHeader eyebrow="Console" title="Audit log">
         Sign-ins, membership and role changes, API tokens, connections and runs in this organisation, newest first.
       </PageHeader>
+      <div className="mb-6"><Export /></div>
       <Card>
         {error && <Alert>{error}</Alert>}
         {!data ? <Skeleton className="h-40" /> : data.items.length === 0 ? <Empty>Nothing yet.</Empty> : (
