@@ -79,3 +79,19 @@ def test_a_product_is_not_scientific_notation(reply, value):
 @pytest.mark.parametrize("reply,value", [("1.5 × 10⁻²", 0.015), ("8 * 10**2", 800), ("8 x 10^-1", 0.8)])
 def test_scientific_notation_values(reply, value):
     assert grade(task(value, "number", tolerance=1e-6), reply)[0]
+
+
+@pytest.mark.parametrize("answer,reply,ok", [
+    ("INV-87344", "INV-87344", True),
+    ("INV-87344", "No.INV-87344", True),  # documents-0093: the label printed on the invoice, copied with it
+    ("INV-87344", "Invoice number: INV-87344", True),
+    ("INV-87344", "The answer is INV-87344", True),
+    ("INV-87344", "Looking at the header...\nNo. INV-87344", True),
+    ("INV-87344", "No.INV-87345", False),
+    ("INV-87344", "INV-87344 or INV-87345", False),
+    ("INV-87344", "Number", False),
+    ("Notebook", "Notebook", True),  # a word that starts like a label is not cut
+    ("Number 9", "Number 9", True),  # an answer that starts with a label word still matches whole
+])
+def test_text_answers_may_carry_a_label(answer, reply, ok):
+    assert grade(task(answer, "text"), reply)[0] is ok

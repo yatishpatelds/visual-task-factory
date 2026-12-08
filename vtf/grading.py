@@ -13,6 +13,11 @@ from datetime import date
 
 from vtf.task import Task
 
+# Bumped whenever a rule changes a verdict; every graded reply records it.
+#   1: the submitted results (results/v1)
+#   2: a text answer may carry the label printed before it ("No. INV-87344")
+GRADER_VERSION = 2
+
 _NUMBER = re.compile(r"[-+]?\d[\d,]*(?:\.\d+)?|[-+]?\.\d+")
 _MONTHS = {m: i for i, m in enumerate(
     ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"], start=1)}
@@ -77,6 +82,19 @@ def _norm(text: str) -> str:
     return re.sub(r"[\s\"'`*.:;]+", "", text).lower()
 
 
+# A label a model may copy from the page or add itself before a text answer.
+_TEXT_LABEL = re.compile(
+    r"^\s*(?:the\s+)?(?:(?:answer|invoice\s+(?:number|no)|number|no)\b|#)\s*(?:is\b)?\s*[.:#-]*\s*", re.IGNORECASE)
+
+
+def parse_text(reply: str) -> str:
+    """The final line, without a leading label such as "No." or "Invoice number:"."""
+    line = final_line(reply)
+    while (stripped := _TEXT_LABEL.sub("", line, count=1)) != line and stripped:
+        line = stripped
+    return line
+
+
 def parse_label(reply: str, options: list[str]) -> str | None:
     """The one option the reply names. Naming two or more options is no answer."""
     clean = _norm(reply)
@@ -120,6 +138,10 @@ def grade(task: Task, reply: str) -> tuple[bool, str | float | None]:
         value = parse_label(last, task.options) or parse_label(reply, task.options)
         return value == task.answer, value
     if t == "text":
-        value = _norm(last)
-        return value == _norm(str(task.answer)), last
+        # The whole final line counts as given, or without a leading label.
+        want = _norm(str(task.answer))
+        for value in (last, parse_text(reply)):
+            if _norm(value) == want:
+                return True, value
+        return False, parse_text(reply)
     raise ValueError(f"unknown answer type {t}")
