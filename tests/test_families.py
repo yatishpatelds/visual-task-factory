@@ -1,10 +1,13 @@
 """Every family: tasks rebuild byte for byte, answers follow from the data, and
 every generated task passes the deterministic checks."""
 
+from pathlib import Path
+
 import pytest
 
 from vtf.families import FAMILIES
 from vtf.generate import build, generate
+from vtf.task import load
 from vtf.validate import check, validate
 
 SEED = 7
@@ -52,3 +55,54 @@ def test_generate_refuses_to_overwrite_and_validate_reports(tmp_path):
         generate(out, ["charts"], 1, SEED)
     report = validate(out)
     assert report == {"checked": 6, "passed": 6, "failed": []}
+
+
+# --- generator versions -------------------------------------------------------
+V1 = Path(__file__).resolve().parent.parent / "sets" / "v1"
+
+
+def _horizontal_bars(generator, wanted=4):
+    found = []
+    for i in range(400):
+        t = build("charts", SEED, i, generator)
+        if t.factors.get("horizontal"):
+            found.append(t)
+        if len(found) == wanted:
+            return found
+    raise AssertionError("no horizontal bar charts found")
+
+
+def test_horizontal_bars_record_the_rotation_they_draw():
+    assert all(t.factors["label_rotation"] == 0 for t in _horizontal_bars(2))
+    # Generator 1, which made the submitted set, recorded the rotation it did not draw.
+    assert any(t.factors["label_rotation"] != 0 for t in _horizontal_bars(1, wanted=12))
+
+
+def test_submitted_tasks_still_rebuild_by_their_own_rules():
+    for task_id in ("charts-0000", "charts-0012", "documents-0093", "diagrams-0001"):
+        task = load(V1 / task_id)
+        failed = [r for r in check(task, 2026, generator=1) if not r.passed]
+        assert not failed, (task_id, failed)
+
+
+def test_a_few_shaded_pixels_pass_but_a_changed_drawing_fails():
+    import io
+
+    from PIL import Image
+
+    task = build("charts", SEED, 0)
+    img = Image.open(io.BytesIO(task.image))
+    colour = (1, 2, 3, 255) if img.mode == "RGBA" else (1, 2, 3)
+
+    def with_pixels_changed(n):
+        changed = img.copy()
+        for k in range(n):
+            changed.putpixel((k % img.width, k // img.width), colour)
+        buf = io.BytesIO()
+        changed.save(buf, format="PNG")
+        task.image = buf.getvalue()
+        return next(r for r in check(task, SEED) if r.name == "rebuilds_identically")
+
+    few = with_pixels_changed(70)
+    assert few.passed and "70 edge pixels" in few.detail
+    assert not with_pixels_changed(5000).passed

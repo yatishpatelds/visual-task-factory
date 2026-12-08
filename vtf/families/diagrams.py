@@ -14,7 +14,7 @@ import random
 
 from PIL import Image, ImageDraw, ImageFont
 
-from vtf.task import Task
+from vtf.task import GENERATOR_VERSION, Task
 
 FAMILY = "diagrams"
 COLOURS = {"red": (220, 50, 47), "blue": (38, 110, 210), "green": (60, 160, 70),
@@ -59,7 +59,7 @@ def _png(img: Image.Image) -> bytes:
     return buf.getvalue()
 
 
-def make(seed: int) -> Task:
+def make(seed: int, generator: int = GENERATOR_VERSION) -> Task:  # same rules in every version
     rng = random.Random(seed)
     return _shapes(rng, seed) if rng.random() < 0.6 else _graph(rng, seed)
 
