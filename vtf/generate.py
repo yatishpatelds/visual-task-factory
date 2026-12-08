@@ -14,7 +14,7 @@ import hashlib
 import json
 from pathlib import Path
 
-from vtf.families import FAMILIES
+from vtf.families import FAMILIES, FAMILY_SINCE
 from vtf.profiles import PROFILES
 from vtf.sweeps import get as get_sweep
 from vtf.sweeps import pins_for
@@ -34,6 +34,8 @@ def build(family: str, set_seed: int, index: int, generator: int = GENERATOR_VER
         raise ValueError(f"unknown profile {profile!r}")
     if profile != "standard" and generator < PROFILES_SINCE:
         raise ValueError(f"generator {generator} has only the standard profile")
+    if generator < FAMILY_SINCE.get(family, 1):
+        raise ValueError(f"generator {generator} has no {family} family")
     if sweep and generator < SWEEPS_SINCE:
         raise ValueError(f"generator {generator} has no sweeps")
     if sweep and get_sweep(sweep).family != family:

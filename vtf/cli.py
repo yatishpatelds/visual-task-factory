@@ -17,7 +17,9 @@ def main(argv: list[str] | None = None) -> int:
     g = sub.add_parser("generate", help="write a task set")
     g.add_argument("--out", type=Path, required=True)
     g.add_argument("--per-family", type=int, default=40)
-    g.add_argument("--families", default=",".join(FAMILIES))
+    # The submitted sets were made from these three; tables (generator 4) is opt-in here.
+    g.add_argument("--families", default="charts,documents,diagrams",
+                   help=f"comma-separated, from: {', '.join(FAMILIES)}")
     g.add_argument("--seed", type=int, default=2026)
     g.add_argument("--profile", default="standard", choices=["standard", "hard"],
                    help="difficulty profile (see vtf/profiles.py)")

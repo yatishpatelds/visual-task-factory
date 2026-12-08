@@ -50,6 +50,9 @@ SWEEPS: dict[str, Sweep] = {
     "invoice-lines": Sweep("documents", "line_items", "Invoice line items", (2, 6, 10, 14, 18), paired=False),
     "shape-count": Sweep("diagrams", "objects", "Shapes in a scene", (5, 10, 20, 30, 40),
                          {"scene": "shapes"}, paired=False),
+    "table-borders": Sweep("tables", "borders", "Table rules", ("full", "rows", "none")),
+    "table-font": Sweep("tables", "font_size", "Table font size", (12, 14, 16, 18), unit="px"),
+    "table-rows": Sweep("tables", "rows", "Rows in a table", (4, 8, 12, 16, 20), paired=False),
     "graph-nodes": Sweep("diagrams", "nodes", "Nodes in a graph", (4, 6, 8, 10, 12),
                          {"scene": "graph"}, paired=False),
 }
