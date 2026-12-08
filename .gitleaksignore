@@ -1,0 +1,3 @@
+# Findings reviewed as not secrets (gitleaks fingerprints: commit:file:rule:line).
+# A fake key in a test of error scrubbing, since replaced by an assembled string.
+178e87a2074c23826b0feaf8af2d5baf4804a5c0:tests/test_ops.py:generic-api-key:76

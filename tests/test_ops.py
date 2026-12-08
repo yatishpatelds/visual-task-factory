@@ -71,10 +71,12 @@ def test_metrics_report_requests_runs_and_jobs(client, monkeypatch):
 
 # ----------------------------------------------------------- error scrubbing
 def test_errors_leave_without_cookies_auth_or_keys(monkeypatch):
+    # Fake values, assembled here so secret scanners do not mistake them for real ones.
+    fake_key, fake_token = "sk-" + "x" * 16, "vtf_" + "y" * 12
     monkeypatch.setenv("SMTP_PASSWORD", "mail-password-123")
-    event = {"request": {"headers": {"Authorization": "Bearer vtf_abcdefghijkl", "User-Agent": "x"},
-                         "cookies": {"vtf_session": "s"}, "data": {"api_key": "sk-live-123456789"}},
-             "exception": {"values": [{"value": "failed with sk-abcdefghijklmnop and mail-password-123"}]}}
+    event = {"request": {"headers": {"Authorization": f"Bearer {fake_token}", "User-Agent": "x"},
+                         "cookies": {"vtf_session": "s"}, "data": {"key": fake_key}},
+             "exception": {"values": [{"value": f"failed with {fake_key} and mail-password-123"}]}}
     out = ops.scrub(event)
     assert "cookies" not in out["request"] and "data" not in out["request"]
     assert out["request"]["headers"]["Authorization"] == "[removed]" and out["request"]["headers"]["User-Agent"] == "x"
