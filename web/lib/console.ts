@@ -187,6 +187,8 @@ export type Run = {
   temperature: number | null;
   estimate: Estimate;
   grader: number;
+  schedule_id: number | null;
+  checks: RunChecks | null;
   cancel_requested: boolean;
   error: string | null;
   created_at: string;
@@ -244,3 +246,29 @@ export const when = (iso: string | null) =>
   iso ? new Date(iso).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" }) : "—";
 
 export const num = (n: number) => n.toLocaleString();
+
+export type RunChecks = { passed: boolean; checks: { name: string; passed: boolean; detail: string }[];
+  baseline_run_id: number | null };
+
+export type Schedule = {
+  id: number; name: string; task_set: { id: number; name: string | null };
+  connections: { id: number; name: string }[]; repeats: number; temperature: number | null;
+  max_input_tokens: number | null; every: "hour" | "day" | "week"; minute: number; hour: number; weekday: number;
+  /** e.g. "every day at 03:00 UTC" */
+  when: string; min_accuracy: number | null; max_drop: number | null; enabled: boolean;
+  next_run_at: string | null; last_run: Run | null; last_error: string | null; created_at: string;
+};
+
+export type Webhook = {
+  id: number; name: string; url_hint: string; events: string[]; format: "json" | "slack"; enabled: boolean;
+  last_status: "delivered" | "failed" | null; last_error: string | null; last_delivery_at: string | null;
+  created_at: string;
+  /** only when created or its secret rotated */
+  secret?: string;
+};
+
+export type Delivery = {
+  id: number; event: string; status: "pending" | "delivered" | "failed"; attempts: number;
+  response_code: number | null; error: string | null; created_at: string; delivered_at: string | null;
+  next_attempt_at: string | null;
+};

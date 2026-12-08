@@ -29,6 +29,7 @@ internal Docker network. The API and web containers run as non-root users.
 | Task sets | PostgreSQL | a seed and settings; images are redrawn from them, not stored |
 | Model replies, grades, token counts | PostgreSQL | per organisation (see Isolation) |
 | Audit log: who did what, from which IP | PostgreSQL | kept 365 days by default |
+| Webhook secrets and addresses | PostgreSQL | secrets encrypted as API keys are; deliveries (with their payloads) kept 30 days |
 
 **No client documents are uploaded or processed.** Every image is synthetic,
 drawn by the server from a seed. The only content sent to a client's model is
@@ -82,6 +83,12 @@ Known limit: the check and the request resolve the name separately, so a DNS
 server that changes its answer in between (DNS rebinding) could still direct a
 request inward. Operators who need to rule this out should also restrict the
 worker's outbound traffic with a firewall.
+
+Webhook deliveries go through the same check before every attempt, must use
+HTTPS (unless private addresses are allowed), do not follow redirects, time
+out after 10 seconds, and are signed (HMAC-SHA256 with a per-webhook secret,
+stored encrypted like API keys and shown once). After saving, a webhook's
+address is shown only up to its path, which can itself be a secret.
 
 Model errors shown to users are cut to 300 characters, with the API key and
 endpoint removed.

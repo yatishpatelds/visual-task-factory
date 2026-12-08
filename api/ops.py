@@ -45,9 +45,12 @@ from api.models import (
     Organization,
     Run,
     RunResult,
+    Schedule,
     TaskSet,
     User,
     UserSession,
+    Webhook,
+    WebhookDelivery,
     WorkerBeat,
 )
 
@@ -333,6 +336,8 @@ def housekeeping() -> dict[str, int]:
                 s.add(AuditEvent(org_id=org, actor="system", action="data.runs_expired",
                                  target=f"{n} runs finished over {days} days ago"))
             done["runs"] = len(old)
+        from api import automation
+        done["webhook_deliveries"] = automation.housekeeping(s, now)
         days = _int("AUDIT_RETENTION_DAYS", 365)
         done["audit_events"] = s.execute(delete(AuditEvent).where(
             AuditEvent.created_at < now - timedelta(days=days))).rowcount if days else 0
@@ -351,10 +356,16 @@ def purge_org(s: Session, org_id: int) -> dict[str, int]:
     member_ids = list(s.scalars(select(Membership.user_id).where(Membership.org_id == org_id)))
     out = {"runs": len(run_ids), "task_sets": len(set_ids)}
     _delete_runs(s, run_ids)
+    out["schedules"] = s.execute(delete(Schedule).where(Schedule.org_id == org_id)).rowcount  # before their sets
     s.execute(delete(Job).where(Job.kind == "build_set", Job.target_id.in_(set_ids)))
     s.execute(delete(TaskSet).where(TaskSet.org_id == org_id))
     out["connections"] = s.execute(delete(Connection).where(Connection.org_id == org_id)).rowcount
     s.execute(delete(ApiToken).where(ApiToken.org_id == org_id))
+    hooks = list(s.scalars(select(Webhook.id).where(Webhook.org_id == org_id)))
+    if hooks:
+        s.execute(delete(WebhookDelivery).where(WebhookDelivery.webhook_id.in_(hooks)))
+    out["webhooks"] = s.execute(delete(Webhook).where(Webhook.org_id == org_id)).rowcount
+
     s.execute(delete(Invitation).where(Invitation.org_id == org_id))
     s.execute(delete(AuditEvent).where(AuditEvent.org_id == org_id))
     s.execute(delete(Membership).where(Membership.org_id == org_id))

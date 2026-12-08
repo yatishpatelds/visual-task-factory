@@ -276,6 +276,7 @@ def run_out(r: Run, db: Session) -> dict:
             "input_tokens": r.input_tokens, "output_tokens": r.output_tokens,
             "max_input_tokens": r.max_input_tokens, "repeats": r.repeats, "temperature": r.temperature,
             "estimate": r.estimate, "grader": r.grader,
+            "schedule_id": r.schedule_id, "checks": r.checks,
             "cancel_requested": r.cancel_requested, "error": r.error, "created_at": _time(r.created_at),
             "started_at": _time(r.started_at), "finished_at": _time(r.finished_at)}
 
@@ -286,19 +287,28 @@ def estimate_run(req: EstimateIn, actor: Viewer, db: DB):
     return runner.estimate(len(ts.items) * req.repeats, conns)
 
 
-@router.post("/runs", status_code=201)
-def create_run(req: RunIn, actor: Member, request: Request, db: DB):
-    ts, conns = _run_inputs(req, actor, db)
-    asks = len(ts.items) * req.repeats
-    limits.check_new_run(db, actor.org_id, asks * len(conns))
-    run = Run(org_id=ts.org_id, task_set_id=ts.id, name=req.name.strip() or f"{ts.name} run",
-              connection_ids=[c.id for c in conns], total=asks * len(conns), repeats=req.repeats,
-              temperature=req.temperature, max_input_tokens=req.max_input_tokens,
+def launch_run(db: Session, ts: TaskSet, conns: list[Connection], name: str, repeats: int = 1,
+               temperature: float | None = 0.0, max_input_tokens: int | None = None,
+               created_by: int | None = None, schedule_id: int | None = None) -> Run:
+    """Check the organisation's limits, create the run and queue it. The caller
+    commits. Raises HTTPException (429) when a limit is reached."""
+    asks = len(ts.items or []) * repeats
+    limits.check_new_run(db, ts.org_id, asks * len(conns))
+    run = Run(org_id=ts.org_id, task_set_id=ts.id, name=name.strip() or f"{ts.name} run",
+              connection_ids=[c.id for c in conns], total=asks * len(conns), repeats=repeats,
+              temperature=temperature, max_input_tokens=max_input_tokens,
               estimate=runner.estimate(asks, conns),
-              grader=GRADER_VERSION, created_by=actor.user_id)
+              grader=GRADER_VERSION, created_by=created_by, schedule_id=schedule_id)
     db.add(run)
     db.flush()
     runner.enqueue(db, "run", run.id)
+    return run
+
+
+@router.post("/runs", status_code=201)
+def create_run(req: RunIn, actor: Member, request: Request, db: DB):
+    ts, conns = _run_inputs(req, actor, db)
+    run = launch_run(db, ts, conns, req.name, req.repeats, req.temperature, req.max_input_tokens, actor.user_id)
     audit(db, actor, "run.started", f"#{run.id} {run.name}", request=request)
     db.commit()
     return run_out(run, db)
@@ -318,11 +328,14 @@ def get_run(run_id: int, actor: Viewer, db: DB):
 @router.post("/runs/{run_id}/cancel")
 def cancel_run(run_id: int, actor: Member, request: Request, db: DB):
     r = _own(db, actor, Run, run_id)
-    if r.status == "queued":
+    stopped_now = r.status == "queued"
+    if stopped_now:
         r.status, r.finished_at = "cancelled", utcnow()
     r.cancel_requested = True
     audit(db, actor, "run.cancelled", f"#{r.id} {r.name}", request=request)
     db.commit()
+    if stopped_now:  # a running run sends its event when the worker stops it
+        runner._after("run_finished", r.id)
     return run_out(r, db)
 
 

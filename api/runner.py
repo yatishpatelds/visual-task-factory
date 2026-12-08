@@ -8,6 +8,7 @@ for twice. A failed request is stored and counted as wrong, as in the CLI.
 
 from __future__ import annotations
 
+import logging
 import os
 import threading
 import time
@@ -27,6 +28,8 @@ from vtf.grading import GRADER_VERSION, grade
 from vtf.sweeps import STRIDE
 from vtf.sweeps import get as get_sweep
 from vtf.validate import check
+
+log = logging.getLogger("vtf.runner")
 
 WORKERS = int(os.environ.get("RUN_WORKERS", "6"))
 SCAN_FACTOR = 80  # indices tried per wanted task before giving up on a question-type filter
@@ -83,6 +86,11 @@ def estimate(tasks: int, conns: list[Connection]) -> dict:
 
 # ------------------------------------------------------------------ task sets
 def build_set(set_id: int, beat: Callable[[], None] = lambda: None) -> None:
+    _build_set(set_id, beat)
+    _after("task_set_finished", set_id)
+
+
+def _build_set(set_id: int, beat: Callable[[], None]) -> None:
     with session() as s:
         ts = s.get(TaskSet, set_id)
         if ts is None:
@@ -257,6 +265,7 @@ def execute_run(run_id: int, beat: Callable[[], None] = lambda: None) -> None:
         run.status = state["reason"] or "completed"
         run.finished_at = utcnow()
         s.commit()
+    _after(automation_hook="run_finished", target_id=run_id)
 
 
 def mark_failed(job: Job, message: str) -> None:
@@ -268,3 +277,14 @@ def mark_failed(job: Job, message: str) -> None:
             if isinstance(target, Run):
                 target.finished_at = utcnow()
             s.commit()
+    _after("task_set_finished" if job.kind == "build_set" else "run_finished", job.target_id)
+
+
+def _after(automation_hook: str, target_id: int) -> None:
+    """Checks and webhook events once a set or run stops. Never fails the job."""
+    from api import automation
+
+    try:
+        getattr(automation, automation_hook)(target_id)
+    except Exception:
+        log.exception("%s for %s failed", automation_hook, target_id)

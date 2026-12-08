@@ -213,21 +213,30 @@ def test_organisations_never_see_each_others_data(app, monkeypatch):
     while worker.run_once():
         pass
     owner.post("/api/v1/org/api-tokens", headers=CSRF, json={"name": "Acme CI", "role": "viewer"})
+    sched = owner.post("/api/v1/schedules", headers=CSRF, json={
+        "name": "Acme nightly", "task_set_id": acme_set["id"], "connection_ids": [conn["id"]]}).json()
+    hook = owner.post("/api/v1/webhooks", headers=CSRF, json={
+        "name": "Acme hook", "url": "https://hooks.example.com/acme", "events": ["run.finished"]}).json()
 
     other = owner.post("/api/v1/orgs", headers=CSRF, json={"name": "Other"}).json()
     owner.post("/api/v1/auth/switch-org", headers=CSRF, json={"org_id": other["id"]})
-    for path in ("/connections", "/task-sets", "/runs", "/org/api-tokens"):
+    for path in ("/connections", "/task-sets", "/runs", "/org/api-tokens", "/schedules", "/webhooks"):
         assert owner.get(f"/api/v1{path}").json() == [], path
     assert all("Acme" not in (e["target"] or "") for e in owner.get("/api/v1/org/audit").json()["items"])
     for path in (f"/task-sets/{acme_set['id']}", f"/task-sets/{acme_set['id']}/tasks", f"/runs/{run['id']}",
-                 f"/runs/{run['id']}/summary", f"/runs/{run['id']}/results", f"/runs/{run['id']}/export.csv"):
+                 f"/runs/{run['id']}/summary", f"/runs/{run['id']}/results", f"/runs/{run['id']}/export.csv",
+                 f"/schedules/{sched['id']}", f"/webhooks/{hook['id']}/deliveries"):
         assert owner.get(f"/api/v1{path}").status_code == 404, path
     for method, path in (("POST", f"/connections/{conn['id']}/test"), ("DELETE", f"/connections/{conn['id']}"),
                          ("POST", f"/runs/{run['id']}/cancel"), ("POST", f"/runs/{run['id']}/resume"),
-                         ("POST", f"/runs/{run['id']}/retry-errors")):
+                         ("POST", f"/runs/{run['id']}/retry-errors"), ("POST", f"/schedules/{sched['id']}/run-now"),
+                         ("DELETE", f"/schedules/{sched['id']}"), ("POST", f"/webhooks/{hook['id']}/test"),
+                         ("POST", f"/webhooks/{hook['id']}/rotate-secret"), ("DELETE", f"/webhooks/{hook['id']}")):
         assert owner.request(method, f"/api/v1{path}", headers=CSRF).status_code == 404, path
     assert owner.post("/api/v1/runs", headers=CSRF, json={
         "task_set_id": acme_set["id"], "connection_ids": [conn["id"]]}).status_code == 404
+    assert owner.post("/api/v1/schedules", headers=CSRF, json={
+        "name": "x", "task_set_id": acme_set["id"], "connection_ids": [conn["id"]]}).status_code == 404
 
 
 # --------------------------------------------------------------- API tokens

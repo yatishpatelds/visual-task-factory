@@ -32,6 +32,8 @@ DEFAULTS = {
     "ORG_MAX_REQUESTS_PER_DAY": 20000,
     "ORG_MAX_SETS_PER_DAY": 50,
     "ORG_API_PER_MINUTE": 600,
+    "ORG_MAX_SCHEDULES": 20,
+    "ORG_MAX_WEBHOOKS": 10,
 }
 ACTIVE = ("queued", "running")
 

@@ -131,20 +131,39 @@ model or person judges the answers. **Download CSV** exports every reply.
 Results are only comparable between runs that used the same task set (or the
 same seed and settings) and the same grader version, which each run records.
 
-## 7. Limits
+## 7. Schedules and webhooks
+
+**Schedules** (members): run a task set on your models every hour, day or
+week, at a time in UTC. Each run can be checked: a **minimum accuracy** per
+model, and the **largest drop** allowed from the schedule's previous completed
+run, compared task by task. A run's page shows its checks. If a run is still
+going when the next is due, or your organisation is at a limit, that start is
+skipped and the schedule shows why. **Run now** starts one at once without
+changing the times.
+
+**Webhooks** (admins): your systems, or a chat channel, are told when a run
+finishes, when a scheduled run fails its checks, and when a task set is built.
+Choose *Slack* for a one-line message to a Slack incoming webhook, or *JSON* for
+the whole event. The address must use `https://`; after saving, only its start
+is shown, because the rest can be a secret. Each request is signed with a secret
+shown once when you add the webhook: the console shows how to check it.
+**Send test** tries it at once. A delivery that fails is tried again over about
+8 hours; the last 50 deliveries are listed with their result.
+
+## 8. Limits
 
 To keep the service fair for everyone, each organisation has limits, set by
 your administrator. The defaults are: 3 runs going at once, 20,000 model
 requests per 24 hours, 50 new task sets per 24 hours and 600 API calls per
-minute. Going over one shows a message saying which, and when you can carry on.
+minute, 20 schedules and 10 webhooks. Going over one shows a message saying which, and when you can carry on.
 
-## 8. API tokens (admins)
+## 9. API tokens (admins)
 
 For scripts and CI pipelines: **API tokens > New token**, with a name and a
 role. The token is shown once; store it in your CI's secrets. See the
 [API guide](api.md).
 
-## 9. Leaving, and deleting your data
+## 10. Leaving, and deleting your data
 
 - An admin can remove a member; their sign-ins to that organisation end at once.
 - An owner can delete the whole organisation under **Account**, typing its

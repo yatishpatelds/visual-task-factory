@@ -95,6 +95,26 @@ export default function RunPage() {
         {actionError && <div className="mt-4"><Alert>{actionError}</Alert></div>}
       </Card>
 
+      {r.checks && (
+        <Card title={r.checks.passed ? "Schedule checks passed" : "Schedule checks failed"} className="mb-6">
+          <ul className="space-y-1.5 text-sm">
+            {r.checks.checks.map((c) => (
+              <li key={c.name} className="flex gap-2">
+                <Badge tone={c.passed ? "good" : "bad"}>{c.passed ? "pass" : "fail"}</Badge>
+                <span><span className="font-medium text-slate-900">{c.name}</span>{" "}
+                  <span className="text-slate-600">{c.detail}</span></span>
+              </li>
+            ))}
+          </ul>
+          {r.checks.baseline_run_id && (
+            <p className="mt-3 text-xs text-slate-500">
+              Compared with <Link href={`/console/runs/${r.checks.baseline_run_id}`} className="text-brand hover:underline">
+                run #{r.checks.baseline_run_id}</Link>, the schedule&apos;s previous completed run.
+            </p>
+          )}
+        </Card>
+      )}
+
       <div className="mb-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <Stat label="Accuracy" value={r.accuracy === null ? "—" : `${Math.round(r.accuracy * 100)}%`} sub={`${num(r.correct)} correct`} />
         <Stat label="Failed requests" value={num(r.errors)} sub="counted as wrong" />
