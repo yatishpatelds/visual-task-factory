@@ -189,6 +189,28 @@ to Next.js, and gets an HTTPS certificate for `DOMAIN` automatically once the
 domain points at the server. `.env` stays on the server: it is never copied
 into an image. To use other host ports, set `HTTP_PORT` and `HTTPS_PORT`.
 
+#### Behind your own nginx (or another proxy)
+
+If your own nginx already maps the domain to `VM_IP:port` and handles HTTPS,
+Caddy stays inside as a plain-HTTP router on one port. In `.env`:
+
+```bash
+DOMAIN=:80                      # no certificate: nginx has it
+HTTP_PORT=8080                  # the port nginx proxies to
+HTTPS_PORT=8443                 # unused; only so it does not clash with nginx
+BIND_ADDRESS=127.0.0.1          # if nginx is on the same VM (otherwise firewall 8080 to nginx only)
+TRUSTED_PROXIES=10.0.0.5/32     # nginx's IP; default: any private address
+PUBLIC_URL=https://vtf.example.com
+```
+
+nginx must pass `Host`, `X-Forwarded-For` and `X-Forwarded-Proto` and allow
+three-minute reads; [deploy/nginx.conf.example](deploy/nginx.conf.example) is
+a complete server block. Caddy believes those headers only from
+`TRUSTED_PROXIES`, so the app sees the visitor's real address (sign-in
+throttling, the audit log) and that they used HTTPS (secure session cookie,
+`https://` links in emails). If nginx reaches the VM from a public address,
+set `TRUSTED_PROXIES` to that address.
+
 ## What is in this repository
 
 | Path | What it is |
