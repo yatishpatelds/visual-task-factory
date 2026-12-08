@@ -199,7 +199,7 @@ def test_organisations_never_see_each_others_data(app, monkeypatch):
     from api import runner, worker
 
     monkeypatch.setattr(runner, "make_client", lambda model: None)
-    monkeypatch.setattr(runner, "_ask", lambda client, model, task: {
+    monkeypatch.setattr(runner, "_ask", lambda client, model, task, temperature=0: {
         "reply": "Answer: 1", "error": None, "seconds": 0.1, "input_tokens": 1, "output_tokens": 1, "finish": "stop"})
     owner = setup_owner(app)
     conn = owner.post("/api/v1/connections", headers=CSRF, json={

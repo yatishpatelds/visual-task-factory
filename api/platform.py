@@ -23,7 +23,7 @@ from api.auth import DB, Actor, Admin, Member, Viewer, audit
 from api.catalog import DRAW_LOCK, KINDS
 from api.db import utcnow
 from api.models import Connection, Run, RunResult, TaskSet
-from api.summary import summarize
+from api.summary import consistency, summarize
 from vtf.generate import build
 from vtf.grading import GRADER_VERSION, grade
 from vtf.task import GENERATOR_VERSION
@@ -211,11 +211,15 @@ def task_set_tasks(set_id: int, actor: Viewer, db: DB, offset: int = Query(0, ge
 class EstimateIn(BaseModel):
     task_set_id: int
     connection_ids: list[int] = Field(min_length=1, max_length=10)
+    repeats: int = Field(default=1, ge=1, le=5)  # asks per task and model
 
 
 class RunIn(EstimateIn):
     name: str = Field(default="", max_length=200)
     max_input_tokens: int | None = Field(default=None, ge=1)
+    # 0 (the default) for the most repeatable answers; None leaves the
+    # provider's default, so repeated asks show how much the answers vary.
+    temperature: float | None = Field(default=0.0, ge=0, le=2)
 
 
 def _run_inputs(req: EstimateIn, actor: Actor, db: Session) -> tuple[TaskSet, list[Connection]]:
@@ -236,7 +240,8 @@ def run_out(r: Run, db: Session) -> dict:
             "total": r.total, "done": r.done, "correct": r.correct, "errors": r.errors,
             "accuracy": round(r.correct / r.done, 4) if r.done else None,
             "input_tokens": r.input_tokens, "output_tokens": r.output_tokens,
-            "max_input_tokens": r.max_input_tokens, "estimate": r.estimate, "grader": r.grader,
+            "max_input_tokens": r.max_input_tokens, "repeats": r.repeats, "temperature": r.temperature,
+            "estimate": r.estimate, "grader": r.grader,
             "cancel_requested": r.cancel_requested, "error": r.error, "created_at": _time(r.created_at),
             "started_at": _time(r.started_at), "finished_at": _time(r.finished_at)}
 
@@ -244,16 +249,18 @@ def run_out(r: Run, db: Session) -> dict:
 @router.post("/runs/estimate")
 def estimate_run(req: EstimateIn, actor: Viewer, db: DB):
     ts, conns = _run_inputs(req, actor, db)
-    return runner.estimate(len(ts.items), conns)
+    return runner.estimate(len(ts.items) * req.repeats, conns)
 
 
 @router.post("/runs", status_code=201)
 def create_run(req: RunIn, actor: Member, request: Request, db: DB):
     ts, conns = _run_inputs(req, actor, db)
-    limits.check_new_run(db, actor.org_id, len(ts.items) * len(conns))
+    asks = len(ts.items) * req.repeats
+    limits.check_new_run(db, actor.org_id, asks * len(conns))
     run = Run(org_id=ts.org_id, task_set_id=ts.id, name=req.name.strip() or f"{ts.name} run",
-              connection_ids=[c.id for c in conns], total=len(ts.items) * len(conns),
-              max_input_tokens=req.max_input_tokens, estimate=runner.estimate(len(ts.items), conns),
+              connection_ids=[c.id for c in conns], total=asks * len(conns), repeats=req.repeats,
+              temperature=req.temperature, max_input_tokens=req.max_input_tokens,
+              estimate=runner.estimate(asks, conns),
               grader=GRADER_VERSION, created_by=actor.user_id)
     db.add(run)
     db.flush()
@@ -335,9 +342,14 @@ def _result_rows(db: Session, run_id: int):
 @router.get("/runs/{run_id}/summary")
 def run_summary(run_id: int, actor: Viewer, db: DB):
     r = _own(db, actor, Run, run_id)
+    results = list(_result_rows(db, r.id))
     rows = ({"model": x.model, "family": x.family, "kind": x.kind, "correct": x.correct, "error": x.error,
-             "factors": x.factors} for x in _result_rows(db, r.id))
-    return {"run": run_out(r, db), **summarize(rows)}
+             "factors": x.factors} for x in results)
+    out = {"run": run_out(r, db), **summarize(rows)}
+    if (r.repeats or 1) > 1:
+        out["consistency"] = consistency({"model": x.model, "family": x.family, "task_index": x.task_index,
+                                          "correct": x.correct, "parsed": x.parsed, "error": x.error} for x in results)
+    return out
 
 
 @router.get("/runs/{run_id}/results")
@@ -357,9 +369,11 @@ def run_results(run_id: int, actor: Viewer, db: DB, offset: int = Query(0, ge=0)
     elif outcome == "error":
         q = q.where(RunResult.error.is_not(None))
     total = db.scalar(select(func.count()).select_from(q.subquery()))
-    rows = db.scalars(q.order_by(RunResult.family, RunResult.task_index, RunResult.model).offset(offset).limit(limit))
+    rows = db.scalars(q.order_by(RunResult.family, RunResult.task_index, RunResult.model, RunResult.attempt)
+                      .offset(offset).limit(limit))
     gen = f"generator={ts.generator}&profile={ts.profile}"
     items = [{"task_id": f"{x.family}-{x.task_index:04d}", "family": x.family, "kind": x.kind, "model": x.model,
+              "attempt": x.attempt,
               "question": x.question, "answer": x.answer, "reply": x.reply, "parsed": x.parsed,
               "correct": x.correct, "error": x.error, "seconds": x.seconds, "input_tokens": x.input_tokens,
               "output_tokens": x.output_tokens, "grader": x.grader,
@@ -372,10 +386,10 @@ def export_csv(run_id: int, actor: Viewer, db: DB):
     r = _own(db, actor, Run, run_id)
     out = io.StringIO()
     w = csv.writer(out)
-    w.writerow(["task_id", "family", "kind", "model", "question", "answer", "reply", "parsed", "correct",
+    w.writerow(["task_id", "family", "kind", "model", "attempt", "question", "answer", "reply", "parsed", "correct",
                 "error", "seconds", "input_tokens", "output_tokens", "grader"])
     for x in _result_rows(db, r.id):
-        w.writerow([f"{x.family}-{x.task_index:04d}", x.family, x.kind, x.model, x.question, x.answer,
+        w.writerow([f"{x.family}-{x.task_index:04d}", x.family, x.kind, x.model, x.attempt, x.question, x.answer,
                     x.reply, x.parsed, x.correct, x.error or "", x.seconds, x.input_tokens, x.output_tokens,
                     x.grader])
     return Response(out.getvalue(), media_type="text/csv",

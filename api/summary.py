@@ -1,7 +1,13 @@
-"""Accuracy tables from graded replies: by model, family, question type and dial."""
+"""Accuracy tables from graded replies: by model, family, question type and dial.
+
+Every cell carries a 95% confidence interval (Wilson score) as `low` and
+`high`, so small groups are read as the estimates they are: 11 of 12 correct
+is 92%, but anywhere from 65% to 99% is consistent with it.
+"""
 
 from __future__ import annotations
 
+import math
 from collections import defaultdict
 from collections.abc import Iterable
 
@@ -13,6 +19,23 @@ def _add(table: dict, key, model: str, correct: bool) -> None:
     cell = table.setdefault(key, {}).setdefault(model, {"correct": 0, "total": 0})
     cell["correct"] += bool(correct)
     cell["total"] += 1
+
+
+def wilson(correct: int, total: int, z: float = 1.959964) -> tuple[float, float]:
+    """95% Wilson score interval for a proportion, as fractions."""
+    if total == 0:
+        return 0.0, 1.0
+    p = correct / total
+    centre = (p + z * z / (2 * total)) / (1 + z * z / total)
+    half = z * math.sqrt(p * (1 - p) / total + z * z / (4 * total * total)) / (1 + z * z / total)
+    return round(max(0.0, centre - half), 4), round(min(1.0, centre + half), 4)
+
+
+def _with_intervals(table: dict) -> dict:
+    for cells in table.values():
+        for cell in cells.values():
+            cell["low"], cell["high"] = wilson(cell["correct"], cell["total"])
+    return table
 
 
 def summarize(rows: Iterable[dict]) -> dict:
@@ -31,6 +54,8 @@ def summarize(rows: Iterable[dict]) -> dict:
         for f, v in (r.get("factors") or {}).items():
             if f not in HIDDEN_DIALS:
                 _add(dials[(r["family"], f)], _band(f, v), r["model"], r["correct"])
+    for table in (overall, by_family, by_kind, *dials.values()):
+        _with_intervals(table)
     models = sorted({m for cells in by_family.values() for m in cells})
     return {
         "replies": n, "errors": errors, "models": models, "overall": overall.get("all", {}),
@@ -40,3 +65,23 @@ def summarize(rows: Iterable[dict]) -> dict:
                    "bands": [{"band": b, "results": bands[b]} for b in sorted(bands, key=_order)]}
                   for (fam, fac), bands in sorted(dials.items()) if len(bands) >= 2],
     }
+
+
+def consistency(rows: Iterable[dict]) -> dict:
+    """For runs that ask each task several times: per model, how many tasks
+    were right every time, at least once, by majority, and how often every
+    ask gave the same answer. rows: model, family, task_index, correct, parsed, error."""
+    asks: dict = defaultdict(list)
+    for r in rows:
+        asks[(r["model"], r["family"], r["task_index"])].append(r)
+    out: dict = {}
+    for (model, _f, _i), group in asks.items():
+        m = out.setdefault(model, {"tasks": 0, "all_correct": 0, "any_correct": 0, "majority_correct": 0, "same_answer": 0})
+        right = sum(bool(g["correct"]) for g in group)
+        answers = {repr(g["parsed"]) for g in group}
+        m["tasks"] += 1
+        m["all_correct"] += right == len(group)
+        m["any_correct"] += right > 0
+        m["majority_correct"] += right * 2 > len(group)
+        m["same_answer"] += len(answers) == 1 and not any(g["error"] for g in group)
+    return out

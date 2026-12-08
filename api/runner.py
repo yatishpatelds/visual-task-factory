@@ -131,8 +131,10 @@ def execute_run(run_id: int, beat: Callable[[], None] = lambda: None) -> None:
         run.status, run.started_at = "running", run.started_at or utcnow()
         s.commit()
         done = {tuple(row) for row in s.execute(
-            select(RunResult.connection_id, RunResult.family, RunResult.task_index).where(RunResult.run_id == run_id))}
+            select(RunResult.connection_id, RunResult.family, RunResult.task_index, RunResult.attempt)
+            .where(RunResult.run_id == run_id))}
         items, set_seed, generator, profile = list(ts.items), ts.set_seed, ts.generator, ts.profile
+        repeats, temperature = max(1, run.repeats or 1), run.temperature
 
     try:
         for c in conns:
@@ -162,10 +164,10 @@ def execute_run(run_id: int, beat: Callable[[], None] = lambda: None) -> None:
             stop.set()
         return stop.is_set()
 
-    def record(cid: int, task, answer: dict, correct: bool, parsed) -> None:
+    def record(cid: int, attempt: int, task, answer: dict, correct: bool, parsed) -> None:
         row = RunResult(
             run_id=run_id, connection_id=cid, model=models[cid].name, family=task.family, kind=task.kind,
-            task_index=int(task.task_id.rsplit("-", 1)[1]), question=task.question, answer=task.answer,
+            task_index=int(task.task_id.rsplit("-", 1)[1]), attempt=attempt, question=task.question, answer=task.answer,
             reply=answer["reply"], parsed=parsed, correct=correct, error=answer["error"],
             seconds=answer["seconds"], input_tokens=answer["input_tokens"], output_tokens=answer["output_tokens"],
             grader=GRADER_VERSION, factors=task.factors)
@@ -184,17 +186,17 @@ def execute_run(run_id: int, beat: Callable[[], None] = lambda: None) -> None:
 
     def work(item: list) -> None:
         family, index, _kind = item
-        todo = [cid for cid in models if (cid, family, index) not in done]
+        todo = [(cid, a) for a in range(repeats) for cid in models if (cid, family, index, a) not in done]
         if not todo or should_stop():
             return
         with DRAW_LOCK:
             task = build(family, set_seed, index, generator, profile)
-        for cid in todo:
+        for cid, attempt in todo:
             if should_stop():
                 return
-            answer = _ask(clients[cid], models[cid], task)
+            answer = _ask(clients[cid], models[cid], task, temperature)
             correct, parsed = (False, None) if answer["error"] else grade(task, answer["reply"])
-            record(cid, task, answer, correct, parsed)
+            record(cid, attempt, task, answer, correct, parsed)
         beat()
 
     with ThreadPoolExecutor(max_workers=WORKERS) as pool:

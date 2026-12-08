@@ -179,6 +179,9 @@ export type Run = {
   input_tokens: number;
   output_tokens: number;
   max_input_tokens: number | null;
+  repeats: number;
+  /** null: the provider's default */
+  temperature: number | null;
   estimate: Estimate;
   grader: number;
   cancel_requested: boolean;
@@ -188,13 +191,18 @@ export type Run = {
   finished_at: string | null;
 };
 
-export type RunSummary = Omit<Summary, "tasks"> & { run: Run; overall: ByModel };
+/** Per model, over tasks asked more than once: how many it got right every time, at least once, mostly, and how many got the same answer every time. */
+export type Consistency = Record<string, { tasks: number; all_correct: number; any_correct: number; majority_correct: number; same_answer: number }>;
+
+export type RunSummary = Omit<Summary, "tasks"> & { run: Run; overall: ByModel; consistency?: Consistency };
 
 export type ResultRow = {
   task_id: string;
   family: string;
   kind: string;
   model: string;
+  /** 0 for the first ask of a task, 1 for the second... */
+  attempt: number;
   question: string;
   answer: string | number;
   reply: string;

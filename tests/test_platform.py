@@ -41,7 +41,7 @@ class FakeModels:
     def __init__(self, fail=lambda n, model: False, on_call=lambda n: None):
         self.calls, self.fail, self.on_call, self.lock = [], fail, on_call, threading.Lock()
 
-    def __call__(self, client, model, task):
+    def __call__(self, client, model, task, temperature=0):
         with self.lock:
             self.calls.append((model.name, task.task_id))
             n = len(self.calls)
@@ -183,7 +183,8 @@ def test_a_run_asks_every_task_of_every_model_and_grades_it(client, monkeypatch)
     assert len(fake.calls) == 12
 
     s = client.get(f"/api/v1/runs/{run['id']}/summary", headers=AUTH).json()
-    assert s["overall"] == {"good-model": {"correct": 6, "total": 6}, "bad-model": {"correct": 0, "total": 6}}
+    assert {m: (c["correct"], c["total"]) for m, c in s["overall"].items()} == {"good-model": (6, 6), "bad-model": (0, 6)}
+    assert s["overall"]["good-model"]["low"] == 0.6097 and s["overall"]["bad-model"]["high"] == 0.3903
 
     wrong = client.get(f"/api/v1/runs/{run['id']}/results?outcome=wrong", headers=AUTH).json()
     assert wrong["total"] == 6 and {x["model"] for x in wrong["items"]} == {"bad-model"}

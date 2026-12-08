@@ -7,9 +7,9 @@ import { AccuracyChart } from "@/components/AccuracyChart";
 import { useCan } from "@/components/ConsoleContext";
 import { Empty } from "@/components/form";
 import { Alert, Badge, Button, Card, PageHeader, Select, Skeleton, Stat, cx, scoreTone } from "@/components/ui";
-import { FAMILY_LABEL, kindLabel, modelName, pct } from "@/lib/api";
+import { FAMILY_LABEL, interval, kindLabel, modelName, pct } from "@/lib/api";
 import {
-  type Page, type ResultRow, type Run, type RunSummary, RUN_STATUS, capi, download, isActive, num, useLoad, when,
+  type Consistency, type Page, type ResultRow, type Run, type RunSummary, RUN_STATUS, capi, download, isActive, num, useLoad, when,
 } from "@/lib/console";
 
 export default function RunPage() {
@@ -57,8 +57,9 @@ export default function RunPage() {
     <>
       <p className="mb-3 text-sm"><Link href="/console" className="text-slate-500 hover:text-slate-800">← All runs</Link></p>
       <PageHeader eyebrow={`Run #${r.id}`} title={r.name}>
-        {r.connections.map((c) => c.name).join(" vs ")} · task set #{r.task_set_id} · grader {r.grader} · started{" "}
-        {when(r.started_at)}
+        {r.connections.map((c) => c.name).join(" vs ")} · task set #{r.task_set_id} · grader {r.grader}
+        {r.repeats > 1 && <> · each task asked {r.repeats} times</>}
+        {" "}· temperature {r.temperature === null ? "provider default" : r.temperature} · started {when(r.started_at)}
       </PageHeader>
 
       <Card className="mb-6">
@@ -123,7 +124,11 @@ export default function RunPage() {
                       <td className="py-1.5 text-slate-700">{kindLabel(k.kind)}</td>
                       {models.map((m) => (
                         <td key={m} className="py-1.5 text-right">
-                          {k.results[m] ? <Badge tone={scoreTone(pct(k.results[m]))}>{pct(k.results[m])}%</Badge> : "—"}
+                          {k.results[m] ? (
+                            <span title={`95% interval: ${interval(k.results[m])} (${k.results[m].correct} of ${k.results[m].total})`}>
+                              <Badge tone={scoreTone(pct(k.results[m]))}>{pct(k.results[m])}%</Badge>
+                            </span>
+                          ) : "—"}
                         </td>
                       ))}
                     </tr>
@@ -132,6 +137,23 @@ export default function RunPage() {
               </table>
             </div>
           </Card>
+          <Card title="How sure are these numbers?" className="lg:col-span-2">
+            <p className="mb-3 text-sm text-slate-600">
+              Each accuracy is measured on a sample of tasks. The range is where the model&apos;s true accuracy on
+              tasks like these lies, with 95% confidence. When two models&apos; ranges overlap, this run does not
+              show which is better: use more tasks.
+            </p>
+            <div className="flex flex-wrap gap-x-8 gap-y-2 text-sm">
+              {models.map((m) => (
+                <span key={m}>
+                  <span className="font-medium text-slate-900">{modelName(m)}</span>{" "}
+                  <span className="text-slate-700">{pct(summary.data!.overall[m])}%</span>{" "}
+                  <span className="text-slate-500">(range {interval(summary.data!.overall[m])})</span>
+                </span>
+              ))}
+            </div>
+          </Card>
+          {summary.data.consistency && <ConsistencyCard data={summary.data.consistency} models={models} repeats={r.repeats} />}
         </div>
       )}
 
@@ -178,13 +200,14 @@ function Results({ runId, models, live }: { runId: string; models: string[]; liv
         <>
           <ul className="divide-y divide-slate-100">
             {data.items.map((x) => {
-              const key = `${x.task_id}-${x.model}`;
+              const key = `${x.task_id}-${x.model}-${x.attempt}`;
               return (
                 <li key={key} className="py-3">
                   <button className="flex w-full items-start justify-between gap-4 text-left" onClick={() => setOpen(open === key ? null : key)}>
                     <span className="min-w-0">
                       <span className="text-sm font-medium text-slate-900">{x.task_id}</span>
                       <span className="ml-2 text-xs text-slate-500">{modelName(x.model)}</span>
+                      {x.attempt > 0 && <span className="ml-2 text-xs text-slate-400">ask {x.attempt + 1}</span>}
                       <span className="block truncate text-sm text-slate-600">{x.question}</span>
                     </span>
                     <span className="shrink-0">
@@ -217,6 +240,40 @@ function Results({ runId, models, live }: { runId: string; models: string[]; liv
           </div>
         </>
       )}
+    </Card>
+  );
+}
+
+function ConsistencyCard({ data, models, repeats }: { data: Consistency; models: string[]; repeats: number }) {
+  const rows: [string, keyof Consistency[string], string][] = [
+    ["Right every time", "all_correct", `all ${repeats} asks graded correct`],
+    ["Right most times", "majority_correct", "more than half the asks correct"],
+    ["Right at least once", "any_correct", "the model can do it, but not reliably"],
+    ["Same answer every time", "same_answer", "right or wrong; a task with a failed request does not count"],
+  ];
+  return (
+    <Card title={`Consistency over ${repeats} asks`} className="lg:col-span-2">
+      <table className="w-full text-sm">
+        <thead className="text-left text-xs text-slate-500">
+          <tr><th className="py-1.5 font-medium">Of the tasks…</th>
+            {models.map((m) => <th key={m} className="py-1.5 text-right font-medium">{modelName(m)}</th>)}</tr>
+        </thead>
+        <tbody className="divide-y divide-slate-100">
+          {rows.map(([label, field, hint]) => (
+            <tr key={field}>
+              <td className="py-1.5 text-slate-700">{label} <span className="text-xs text-slate-400">· {hint}</span></td>
+              {models.map((m) => {
+                const c = data[m];
+                return (
+                  <td key={m} className="py-1.5 text-right text-slate-700">
+                    {c && c.tasks ? <>{Math.round((100 * c[field]) / c.tasks)}% <span className="text-xs text-slate-400">({num(c[field])}/{num(c.tasks)})</span></> : "—"}
+                  </td>
+                );
+              })}
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </Card>
   );
 }

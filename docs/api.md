@@ -66,7 +66,14 @@ curl -s -X POST "$VTF/runs" -H "$AUTH" -H 'content-type: application/json' \
 # {"id": 41, "status": "queued", "total": 300, ...}
 ```
 
-`max_input_tokens` (optional) stops the run when it is reached.
+Optional fields:
+
+- `max_input_tokens`: stops the run when it is reached.
+- `repeats` (1 to 5, default 1): how many times each task is asked of each
+  model. Also give it to `/runs/estimate`.
+- `temperature` (0 to 2, default 0): sent to models that accept it. `null`
+  leaves the provider's default, which with `repeats` shows how much a model's
+  answers vary.
 
 ### 4. Wait, then read the results
 
@@ -75,10 +82,16 @@ curl -s -X POST "$VTF/runs" -H "$AUTH" -H 'content-type: application/json' \
 `errors` and `accuracy`.
 
 - `GET $VTF/runs/41/summary`: accuracy overall, per family, per question type
-  and per difficulty setting, per model.
+  and per difficulty setting, per model. Each figure is
+  `{"correct": 226, "total": 300, "low": 0.7016, "high": 0.7987}`: `low` and
+  `high` are the 95% confidence interval (Wilson) for the accuracy. With
+  `repeats` above 1 it also has `consistency`: per model, the number of
+  `tasks`, and how many were `all_correct`, `majority_correct`, `any_correct`
+  and gave the `same_answer` every time.
 - `GET $VTF/runs/41/results?model=&family=&outcome=wrong&offset=0&limit=200`:
-  each reply with the correct answer and grade.
-- `GET $VTF/runs/41/export.csv`: every reply.
+  each reply with the correct answer and grade, and `attempt` (0 for the
+  first ask of a task, 1 for the second, ...).
+- `GET $VTF/runs/41/export.csv`: every reply, with an `attempt` column.
 
 Other run actions (members): `POST /runs/41/cancel`, `/resume` (only the
 missing requests), `/retry-errors` (ask failed requests again), and

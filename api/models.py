@@ -168,6 +168,10 @@ class Run(Base):
     input_tokens: Mapped[int] = mapped_column(Integer, default=0)
     output_tokens: Mapped[int] = mapped_column(Integer, default=0)
     max_input_tokens: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    # How many times each task is asked of each model, and the sampling
+    # temperature sent (None: the provider's default).
+    repeats: Mapped[int] = mapped_column(Integer, default=1, server_default="1")
+    temperature: Mapped[float | None] = mapped_column(Float, nullable=True)  # always set when a run is made
     estimate: Mapped[dict] = mapped_column(JSON, default=dict)
     grader: Mapped[int] = mapped_column(Integer)
     cancel_requested: Mapped[bool] = mapped_column(Boolean, default=False)
@@ -183,7 +187,7 @@ class RunResult(Base):
 
     __tablename__ = "run_results"
     __table_args__ = (
-        UniqueConstraint("run_id", "connection_id", "family", "task_index", name="uq_result_per_task_and_model"),
+        UniqueConstraint("run_id", "connection_id", "family", "task_index", "attempt", name="uq_result_per_ask"),
         Index("ix_run_results_run_model", "run_id", "model"),
     )
     id: Mapped[int] = mapped_column(primary_key=True)
@@ -193,6 +197,7 @@ class RunResult(Base):
     family: Mapped[str] = mapped_column(String(40))
     kind: Mapped[str] = mapped_column(String(60))
     task_index: Mapped[int] = mapped_column(Integer)
+    attempt: Mapped[int] = mapped_column(Integer, default=0, server_default="0")  # 0 .. run.repeats - 1
     question: Mapped[str] = mapped_column(Text)
     answer: Mapped[object] = mapped_column(JSON)
     reply: Mapped[str] = mapped_column(Text, default="")
