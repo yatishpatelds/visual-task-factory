@@ -4,7 +4,10 @@ import { type FormEvent, useState } from "react";
 import { useCan, useMe } from "@/components/ConsoleContext";
 import { Field, Input } from "@/components/form";
 import { Alert, Button, Card, PageHeader, Spinner } from "@/components/ui";
-import { ROLE_LABEL, capi } from "@/lib/console";
+import { ROLE_LABEL, capi, useLoad, when } from "@/lib/console";
+
+type SessionRow = { id: number; organisation: string | null; ip: string | null; user_agent: string | null;
+  signed_in_at: string; last_seen_at: string; sso: boolean; current: boolean };
 
 function useForm(action: () => Promise<string>) {
   const [message, setMessage] = useState<{ ok: boolean; text: string } | null>(null);
@@ -89,6 +92,7 @@ export default function AccountPage() {
         </Card>
 
         <div className="space-y-6">
+          <Sessions />
           <Card title="Your organisations">
             <ul className="space-y-1 text-sm">
               {me.user.orgs.map((o) => (
@@ -153,5 +157,52 @@ export default function AccountPage() {
         </div>
       </div>
     </>
+  );
+}
+
+function browserName(ua: string | null) {
+  if (!ua) return "Unknown browser";
+  const b = /Edg\//.test(ua) ? "Edge" : /Firefox\//.test(ua) ? "Firefox" : /Chrome\//.test(ua) ? "Chrome" : /Safari\//.test(ua) ? "Safari" : "Browser";
+  const os = /Windows/.test(ua) ? "Windows" : /Mac OS X/.test(ua) ? "macOS" : /Android/.test(ua) ? "Android" : /iPhone|iPad/.test(ua) ? "iOS" : /Linux/.test(ua) ? "Linux" : "";
+  return os ? `${b} on ${os}` : b;
+}
+
+function Sessions() {
+  const { data, error, reload } = useLoad<SessionRow[]>("/auth/sessions");
+  const [note, setNote] = useState<string | null>(null);
+  async function act(path: string, method: "POST" | "DELETE") {
+    setNote(null);
+    try {
+      const out = await capi<{ ended?: number } | null>(path, { method });
+      if (out?.ended !== undefined) setNote(`Signed out ${out.ended} other browser${out.ended === 1 ? "" : "s"}.`);
+      await reload();
+    } catch (err) {
+      setNote(err instanceof Error ? err.message : String(err));
+    }
+  }
+  const others = (data ?? []).filter((s) => !s.current).length;
+  return (
+    <Card title="Where you are signed in">
+      {error && <Alert>{error}</Alert>}
+      <ul className="divide-y divide-slate-100 text-sm">
+        {(data ?? []).map((s) => (
+          <li key={s.id} className="flex items-center justify-between gap-3 py-2 first:pt-0">
+            <div className="min-w-0">
+              <p className="text-slate-900">
+                {browserName(s.user_agent)} {s.current && <span className="text-xs text-emerald-700">(this browser)</span>}
+              </p>
+              <p className="truncate text-xs text-slate-500">
+                {s.organisation}{s.sso && " · single sign-on"} · {s.ip ?? "unknown address"} · active {when(s.last_seen_at)}
+              </p>
+            </div>
+            {!s.current && <Button variant="ghost" onClick={() => void act(`/auth/sessions/${s.id}`, "DELETE")}>Sign out</Button>}
+          </li>
+        ))}
+      </ul>
+      {others > 0 && (
+        <div className="mt-3"><Button variant="secondary" onClick={() => void act("/auth/sessions/end-others", "POST")}>Sign out everywhere else</Button></div>
+      )}
+      {note && <div className="mt-3"><Alert tone="info">{note}</Alert></div>}
+    </Card>
   );
 }

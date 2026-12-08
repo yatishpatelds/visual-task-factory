@@ -173,7 +173,10 @@ checked task sets:
 - **API tokens** (`vtf_…`) let scripts and CI call `/api/v1` with a fixed role;
   the API reference is at `/api/docs`.
 - **Audit log:** sign-ins, membership and role changes, tokens, connections and
-  runs, with who and from where.
+  runs, with who and from where; exportable as CSV or JSON lines.
+- **Security controls:** a session policy per organisation (inactivity and
+  maximum length), everyone's list of signed-in browsers with sign-out, admins
+  signing a member out, and an access-review export of members and tokens.
 - **Email (optional):** with `SMTP_HOST`, `SMTP_USER` and `SMTP_PASSWORD` set
   (and `SMTP_PORT`, `SMTP_FROM`, `PUBLIC_URL` if needed; see `.env.example`),
   invitation and password-reset links are also emailed, and admins can send

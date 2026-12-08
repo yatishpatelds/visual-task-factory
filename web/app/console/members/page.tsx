@@ -6,7 +6,7 @@ import { ShowOnce, absolute } from "@/components/CopyLink";
 import { Field, Input } from "@/components/form";
 import { Alert, Badge, Button, Card, PageHeader, Select, Skeleton, Spinner } from "@/components/ui";
 import {
-  type Link, type Member, ROLES, ROLE_BLURB, ROLE_LABEL, type Role, capi, linkNote, useLoad, when,
+  type Link, type Member, ROLES, ROLE_BLURB, ROLE_LABEL, type Role, capi, download, linkNote, useLoad, when,
 } from "@/lib/console";
 
 export default function MembersPage() {
@@ -44,7 +44,11 @@ export default function MembersPage() {
 
       <div className="grid gap-6 lg:grid-cols-[1fr_380px]">
         <div className="space-y-6">
-          <Card title="Members">
+          <Card title="Members" action={isAdmin && (
+            <Button variant="secondary" onClick={() => void run(() => download("/org/access-review.csv", "access-review.csv"))}>
+              Access review (CSV)
+            </Button>
+          )}>
             {!members.data ? <Skeleton className="h-32" /> : (
               <ul className="divide-y divide-slate-100">
                 {members.data.map((m) => (
@@ -67,6 +71,14 @@ export default function MembersPage() {
                             setShown({ label: `Password reset link for ${m.email}`, url: link.url!,
                               note: linkNote(link, "Valid for 24 hours and works once."), tone: link.email_error ? "warn" : "info" });
                           })}>Reset link</Button>
+                          <Button variant="ghost" onClick={() => {
+                            if (confirm(`Sign ${m.name} out of every browser in ${me?.org.name}?`))
+                              void run(async () => {
+                                const out = await capi<{ ended: number }>(`/org/members/${m.user_id}/sign-out`, { method: "POST" });
+                                setError(null);
+                                alert(`${m.name}: ${out.ended} session${out.ended === 1 ? "" : "s"} ended.`);
+                              });
+                          }}>Sign out</Button>
                           <Button variant="ghost" onClick={() => {
                             if (confirm(`Remove ${m.name} from ${me?.org.name}?`))
                               void run(() => capi(`/org/members/${m.user_id}`, { method: "DELETE" }));
