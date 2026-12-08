@@ -74,7 +74,8 @@ block. It must pass `Host`, `X-Forwarded-For $remote_addr` and
 ## Upgrades and rollbacks
 
 Each version is published as two images,
-`ghcr.io/yatishpatelds/visual-task-factory-api` and `-web`. A commit on main
+`ghcr.io/yatishpatelds/visual-task-factory-api` and `-web`, for x86-64 and
+ARM64 servers. A commit on main
 gets the tag `sha-<12 hex>`; a release gets `vX.Y.Z` (and `latest`).
 
 ```bash
@@ -189,7 +190,12 @@ day, checks that it can be read, and deletes ones older than
 - **The API** is one process by default (`API_PROCESSES`), which keeps
   per-minute limits and metrics exact.
 
-How capacity was measured: [loadtest/README.md](../loadtest/README.md).
+**Measured** ([loadtest/report.md](../loadtest/report.md)): 4 workers with
+the defaults ran 10 organisations' evaluations at once, 30,060 model
+requests against a model answering in about 0.8 s, in 7½ minutes
+(68 requests/s). Every reply was recorded exactly once, and the API answered
+in 15 ms or less (p99) throughout. As a starting point, use 1 worker per 3
+runs you expect at the same time.
 
 ## Rotating secrets
 
