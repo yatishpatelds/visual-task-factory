@@ -18,7 +18,7 @@ from pydantic import BaseModel, Field, field_validator
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
-from api import crypto, limits, runner
+from api import crypto, limits, netcheck, runner
 from api.auth import DB, Actor, Admin, Member, Viewer, audit
 from api.catalog import DRAW_LOCK, KINDS
 from api.db import utcnow
@@ -80,6 +80,10 @@ def list_connections(actor: Viewer, db: DB):
 @router.post("/connections", status_code=201)
 def create_connection(req: ConnectionIn, actor: Admin, request: Request, db: DB):
     try:
+        netcheck.check_endpoint(req.endpoint)
+    except netcheck.EndpointBlocked as exc:
+        raise HTTPException(422, str(exc)) from exc
+    try:
         encrypted = crypto.encrypt(req.api_key.strip())
     except crypto.SecretKeyMissing as exc:
         raise HTTPException(503, str(exc)) from exc
@@ -107,6 +111,10 @@ def archive_connection(conn_id: int, actor: Admin, request: Request, db: DB):
 def test_connection(conn_id: int, actor: Member, db: DB):
     """Ask one known task and report whether the model answered, and correctly."""
     c = _own(db, actor, Connection, conn_id)
+    try:
+        netcheck.check_endpoint(c.endpoint)
+    except netcheck.EndpointBlocked as exc:
+        raise HTTPException(422, str(exc)) from exc
     try:
         model = runner.model_for(c)
     except crypto.SecretKeyMissing as exc:

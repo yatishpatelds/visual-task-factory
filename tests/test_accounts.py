@@ -195,17 +195,39 @@ def test_a_reset_link_sets_a_new_password(app):
 
 
 # --------------------------------------------------------------- isolation
-def test_organisations_never_see_each_others_data(app):
+def test_organisations_never_see_each_others_data(app, monkeypatch):
+    from api import runner, worker
+
+    monkeypatch.setattr(runner, "make_client", lambda model: None)
+    monkeypatch.setattr(runner, "_ask", lambda client, model, task: {
+        "reply": "Answer: 1", "error": None, "seconds": 0.1, "input_tokens": 1, "output_tokens": 1, "finish": "stop"})
     owner = setup_owner(app)
-    owner.post("/api/v1/connections", headers=CSRF,
-               json={"name": "Acme model", "endpoint": "https://e.example.com", "model": "m", "api_key": "sk-1234567"})
+    conn = owner.post("/api/v1/connections", headers=CSRF, json={
+        "name": "Acme model", "endpoint": "https://e.example.com", "model": "m", "api_key": "sk-1234567"}).json()
     acme_set = owner.post("/api/v1/task-sets", headers=CSRF, json={"name": "Acme set", "families": ["charts"],
                                                                     "per_family": 1}).json()
+    while worker.run_once():
+        pass
+    run = owner.post("/api/v1/runs", headers=CSRF,
+                     json={"task_set_id": acme_set["id"], "connection_ids": [conn["id"]]}).json()
+    while worker.run_once():
+        pass
+    owner.post("/api/v1/org/api-tokens", headers=CSRF, json={"name": "Acme CI", "role": "viewer"})
+
     other = owner.post("/api/v1/orgs", headers=CSRF, json={"name": "Other"}).json()
     owner.post("/api/v1/auth/switch-org", headers=CSRF, json={"org_id": other["id"]})
-    assert owner.get("/api/v1/connections").json() == []
-    assert owner.get("/api/v1/task-sets").json() == []
-    assert owner.get(f"/api/v1/task-sets/{acme_set['id']}").status_code == 404
+    for path in ("/connections", "/task-sets", "/runs", "/org/api-tokens"):
+        assert owner.get(f"/api/v1{path}").json() == [], path
+    assert all("Acme" not in (e["target"] or "") for e in owner.get("/api/v1/org/audit").json()["items"])
+    for path in (f"/task-sets/{acme_set['id']}", f"/task-sets/{acme_set['id']}/tasks", f"/runs/{run['id']}",
+                 f"/runs/{run['id']}/summary", f"/runs/{run['id']}/results", f"/runs/{run['id']}/export.csv"):
+        assert owner.get(f"/api/v1{path}").status_code == 404, path
+    for method, path in (("POST", f"/connections/{conn['id']}/test"), ("DELETE", f"/connections/{conn['id']}"),
+                         ("POST", f"/runs/{run['id']}/cancel"), ("POST", f"/runs/{run['id']}/resume"),
+                         ("POST", f"/runs/{run['id']}/retry-errors")):
+        assert owner.request(method, f"/api/v1{path}", headers=CSRF).status_code == 404, path
+    assert owner.post("/api/v1/runs", headers=CSRF, json={
+        "task_set_id": acme_set["id"], "connection_ids": [conn["id"]]}).status_code == 404
 
 
 # --------------------------------------------------------------- API tokens

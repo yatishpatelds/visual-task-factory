@@ -27,6 +27,8 @@ services:
       retries: 20
 
   api:
+    # Built here, or pulled from the registry when deploy.sh is given VTF_VERSION.
+    image: ${VTF_API_IMAGE:-vtf-api:local}
     build: .
     env_file:
       - path: .env
@@ -40,6 +42,7 @@ services:
       - "8000"
 
   worker:
+    image: ${VTF_API_IMAGE:-vtf-api:local}
     build: .
     command: ["python", "-m", "api.worker"]
     env_file:
@@ -70,6 +73,7 @@ services:
         condition: service_healthy
 
   web:
+    image: ${VTF_WEB_IMAGE:-vtf-web:local}
     build:
       context: ./web
       args:

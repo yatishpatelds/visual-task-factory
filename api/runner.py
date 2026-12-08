@@ -17,7 +17,7 @@ from concurrent.futures import ThreadPoolExecutor
 from sqlalchemy import case, func, select, update
 from sqlalchemy.exc import IntegrityError
 
-from api import crypto
+from api import crypto, netcheck
 from api.catalog import DRAW_LOCK, KINDS
 from api.db import session, utcnow
 from api.models import Connection, Job, Run, RunResult, TaskSet
@@ -135,8 +135,10 @@ def execute_run(run_id: int, beat: Callable[[], None] = lambda: None) -> None:
         items, set_seed, generator, profile = list(ts.items), ts.set_seed, ts.generator, ts.profile
 
     try:
+        for c in conns:
+            netcheck.check_endpoint(c.endpoint)
         models = {c.id: model_for(c) for c in conns}
-    except crypto.SecretKeyMissing as exc:
+    except (crypto.SecretKeyMissing, netcheck.EndpointBlocked) as exc:
         raise JobFailed(str(exc)) from exc
     clients = {cid: make_client(m) for cid, m in models.items()}
 
