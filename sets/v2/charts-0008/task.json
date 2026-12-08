@@ -1,0 +1,65 @@
+{
+ "answer": "North",
+ "answer_type": "label",
+ "factors": {
+  "categories": 11,
+  "chart": "pie",
+  "percent_labels": true,
+  "profile": "hard",
+  "question": "max",
+  "top_gap_pct": 4.2
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "pie-max",
+ "options": [
+  "Harbor",
+  "Island",
+  "Canyon",
+  "Alpine",
+  "Plains",
+  "East",
+  "Glacier",
+  "Valley",
+  "Central",
+  "North",
+  "Lakes"
+ ],
+ "prompt": "Which category has the largest share of the pie?\nOptions: Harbor, Island, Canyon, Alpine, Plains, East, Glacier, Valley, Central, North, Lakes\nAnswer with only one of the options given, and nothing else.",
+ "question": "Which category has the largest share of the pie?",
+ "seed": 30167348429916,
+ "source": {
+  "chart": "pie",
+  "labels": [
+   "Harbor",
+   "Island",
+   "Canyon",
+   "Alpine",
+   "Plains",
+   "East",
+   "Glacier",
+   "Valley",
+   "Central",
+   "North",
+   "Lakes"
+  ],
+  "values": [
+   53,
+   41,
+   21,
+   7,
+   23,
+   43,
+   12,
+   17,
+   40,
+   55,
+   29
+  ]
+ },
+ "spec": {
+  "q": "max"
+ },
+ "task_id": "charts-0008",
+ "tolerance": 0.0
+}

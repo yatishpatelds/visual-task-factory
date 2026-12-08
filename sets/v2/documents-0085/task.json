@@ -1,0 +1,130 @@
+{
+ "answer": 20746.91,
+ "answer_type": "number",
+ "factors": {
+  "blur": 0,
+  "date_format": "long",
+  "faded": true,
+  "font_size": 16,
+  "line_items": 19,
+  "noise": 0,
+  "profile": "hard",
+  "question": "total",
+  "rotation_deg": 0
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-total",
+ "options": [],
+ "prompt": "What is the total amount due on this invoice?\nAnswer with only a number, and nothing else.",
+ "question": "What is the total amount due on this invoice?",
+ "seed": 220179374418868,
+ "source": {
+  "date": "2025-04-04",
+  "items": [
+   {
+    "desc": "Desk lamp",
+    "price": 110.02,
+    "qty": 16
+   },
+   {
+    "desc": "First aid kit",
+    "price": 18.34,
+    "qty": 5
+   },
+   {
+    "desc": "Toner cartridge",
+    "price": 134.27,
+    "qty": 5
+   },
+   {
+    "desc": "Safety gloves (pair)",
+    "price": 95.48,
+    "qty": 8
+   },
+   {
+    "desc": "Copy paper (box)",
+    "price": 163.5,
+    "qty": 12
+   },
+   {
+    "desc": "Cable ties (bag)",
+    "price": 89.42,
+    "qty": 20
+   },
+   {
+    "desc": "Label printer roll",
+    "price": 34.97,
+    "qty": 2
+   },
+   {
+    "desc": "Bin liners (roll)",
+    "price": 101.24,
+    "qty": 14
+   },
+   {
+    "desc": "Wireless keyboard",
+    "price": 29.9,
+    "qty": 5
+   },
+   {
+    "desc": "Envelopes (pack)",
+    "price": 3.66,
+    "qty": 18
+   },
+   {
+    "desc": "Whiteboard markers",
+    "price": 13.82,
+    "qty": 7
+   },
+   {
+    "desc": "Filing cabinet key",
+    "price": 88.86,
+    "qty": 24
+   },
+   {
+    "desc": "Mouse pad",
+    "price": 96.01,
+    "qty": 10
+   },
+   {
+    "desc": "Ballpoint pens (box)",
+    "price": 102.92,
+    "qty": 6
+   },
+   {
+    "desc": "Binder clips (box)",
+    "price": 76.37,
+    "qty": 19
+   },
+   {
+    "desc": "Calculator",
+    "price": 126.45,
+    "qty": 15
+   },
+   {
+    "desc": "Cleaning wipes",
+    "price": 53.28,
+    "qty": 20
+   },
+   {
+    "desc": "HDMI adapter",
+    "price": 89.16,
+    "qty": 18
+   },
+   {
+    "desc": "Monitor stand",
+    "price": 42.97,
+    "qty": 15
+   }
+  ],
+  "number": "INV-68749",
+  "tax_rate": 8,
+  "vendor": "Harbor Office Goods"
+ },
+ "spec": {
+  "q": "total"
+ },
+ "task_id": "documents-0085",
+ "tolerance": 0.005
+}

@@ -1,0 +1,61 @@
+{
+ "answer": 592,
+ "answer_type": "number",
+ "factors": {
+  "categories": 12,
+  "chart": "bar",
+  "gridlines": false,
+  "horizontal": false,
+  "label_rotation": 45,
+  "log_scale": true,
+  "profile": "hard",
+  "question": "diff",
+  "value_labels": false
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "bar-diff",
+ "options": [],
+ "prompt": "In the chart \"Output by plant\", what is the value for Forest minus the value for Valley?\nAnswer with only a number, and nothing else.",
+ "question": "In the chart \"Output by plant\", what is the value for Forest minus the value for Valley?",
+ "seed": 220706110963398,
+ "source": {
+  "chart": "bar",
+  "labels": [
+   "West",
+   "Coastal",
+   "Plains",
+   "South",
+   "Valley",
+   "Lakes",
+   "Delta",
+   "Highland",
+   "East",
+   "Summit",
+   "Forest",
+   "Ridge"
+  ],
+  "title": "Output by plant",
+  "values": [
+   1827,
+   1727,
+   531,
+   1461,
+   1361,
+   412,
+   1375,
+   1531,
+   1544,
+   1886,
+   1953,
+   46
+  ]
+ },
+ "spec": {
+  "a": "Forest",
+  "b": "Valley",
+  "q": "diff"
+ },
+ "task_id": "charts-0045",
+ "tolerance": 117.18
+}

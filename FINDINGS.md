@@ -1,5 +1,7 @@
 # Findings: where vision models misread charts, invoices and diagrams
 
+> A harder follow-up set, v2, is in [FINDINGS-v2.md](FINDINGS-v2.md): Sonnet 5.5 97%, Haiku 4.5 37%.
+
 **Set:** `sets/v1`, 300 tasks (100 per family, seed 2026). All 300 passed
 the five deterministic checks before any model saw them.
 

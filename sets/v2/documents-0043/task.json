@@ -1,0 +1,95 @@
+{
+ "answer": 9584.54,
+ "answer_type": "number",
+ "factors": {
+  "blur": 0,
+  "date_format": "iso",
+  "faded": true,
+  "font_size": 14,
+  "line_items": 12,
+  "noise": 0.07,
+  "profile": "hard",
+  "question": "subtotal",
+  "rotation_deg": 8
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-subtotal",
+ "options": [],
+ "prompt": "What is the subtotal on this invoice, before tax?\nAnswer with only a number, and nothing else.",
+ "question": "What is the subtotal on this invoice, before tax?",
+ "seed": 16447730750309,
+ "source": {
+  "date": "2025-10-19",
+  "items": [
+   {
+    "desc": "Shelf bracket",
+    "price": 2.99,
+    "qty": 2
+   },
+   {
+    "desc": "Stapler, heavy duty",
+    "price": 73.21,
+    "qty": 20
+   },
+   {
+    "desc": "Extension lead",
+    "price": 49.23,
+    "qty": 9
+   },
+   {
+    "desc": "Cable ties (bag)",
+    "price": 147.0,
+    "qty": 21
+   },
+   {
+    "desc": "Whiteboard markers",
+    "price": 6.28,
+    "qty": 20
+   },
+   {
+    "desc": "USB-C cable",
+    "price": 143.42,
+    "qty": 5
+   },
+   {
+    "desc": "First aid kit",
+    "price": 1.3,
+    "qty": 17
+   },
+   {
+    "desc": "Sticky notes (pack)",
+    "price": 68.86,
+    "qty": 6
+   },
+   {
+    "desc": "Monitor stand",
+    "price": 84.34,
+    "qty": 16
+   },
+   {
+    "desc": "Notebook, ruled",
+    "price": 113.05,
+    "qty": 9
+   },
+   {
+    "desc": "Calculator",
+    "price": 1.54,
+    "qty": 20
+   },
+   {
+    "desc": "Desk lamp",
+    "price": 56.79,
+    "qty": 16
+   }
+  ],
+  "number": "INV-49243",
+  "tax_rate": 10,
+  "vendor": "Summit Lab Supply"
+ },
+ "spec": {
+  "q": "subtotal"
+ },
+ "task_id": "documents-0043",
+ "tolerance": 0.005
+}

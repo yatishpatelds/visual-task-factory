@@ -1,0 +1,125 @@
+{
+ "answer": 18,
+ "answer_type": "integer",
+ "factors": {
+  "blur": 0.8,
+  "date_format": "long",
+  "faded": true,
+  "font_size": 14,
+  "line_items": 18,
+  "noise": 0.05,
+  "profile": "hard",
+  "question": "lines",
+  "rotation_deg": 3
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-lines",
+ "options": [],
+ "prompt": "How many line items does this invoice list?\nAnswer with only a whole number, and nothing else.",
+ "question": "How many line items does this invoice list?",
+ "seed": 245094008445722,
+ "source": {
+  "date": "2025-06-06",
+  "items": [
+   {
+    "desc": "Safety gloves (pair)",
+    "price": 25.5,
+    "qty": 1
+   },
+   {
+    "desc": "Filing cabinet key",
+    "price": 58.91,
+    "qty": 16
+   },
+   {
+    "desc": "Desk organiser",
+    "price": 131.34,
+    "qty": 13
+   },
+   {
+    "desc": "First aid kit",
+    "price": 131.69,
+    "qty": 17
+   },
+   {
+    "desc": "Bin liners (roll)",
+    "price": 76.71,
+    "qty": 8
+   },
+   {
+    "desc": "Printer paper (ream)",
+    "price": 114.08,
+    "qty": 17
+   },
+   {
+    "desc": "Notebook, ruled",
+    "price": 102.36,
+    "qty": 2
+   },
+   {
+    "desc": "Extension lead",
+    "price": 36.23,
+    "qty": 19
+   },
+   {
+    "desc": "Desk lamp",
+    "price": 140.58,
+    "qty": 21
+   },
+   {
+    "desc": "Binder clips (box)",
+    "price": 130.02,
+    "qty": 4
+   },
+   {
+    "desc": "Whiteboard markers",
+    "price": 79.29,
+    "qty": 19
+   },
+   {
+    "desc": "Wireless keyboard",
+    "price": 123.39,
+    "qty": 2
+   },
+   {
+    "desc": "Toner cartridge",
+    "price": 176.65,
+    "qty": 21
+   },
+   {
+    "desc": "Envelopes (pack)",
+    "price": 55.48,
+    "qty": 13
+   },
+   {
+    "desc": "Sticky notes (pack)",
+    "price": 47.56,
+    "qty": 24
+   },
+   {
+    "desc": "HDMI adapter",
+    "price": 125.89,
+    "qty": 18
+   },
+   {
+    "desc": "Packing tape",
+    "price": 165.14,
+    "qty": 10
+   },
+   {
+    "desc": "Cable ties (bag)",
+    "price": 1.28,
+    "qty": 23
+   }
+  ],
+  "number": "INV-45850",
+  "tax_rate": 5,
+  "vendor": "Orchard Packaging"
+ },
+ "spec": {
+  "q": "lines"
+ },
+ "task_id": "documents-0087",
+ "tolerance": 0.0
+}

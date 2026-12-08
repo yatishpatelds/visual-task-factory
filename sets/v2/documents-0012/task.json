@@ -1,0 +1,100 @@
+{
+ "answer": 13,
+ "answer_type": "integer",
+ "factors": {
+  "blur": 1.2,
+  "date_format": "us_text",
+  "faded": false,
+  "font_size": 14,
+  "line_items": 13,
+  "noise": 0.07,
+  "profile": "hard",
+  "question": "lines",
+  "rotation_deg": 5
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-lines",
+ "options": [],
+ "prompt": "How many line items does this invoice list?\nAnswer with only a whole number, and nothing else.",
+ "question": "How many line items does this invoice list?",
+ "seed": 204886089006543,
+ "source": {
+  "date": "2025-09-09",
+  "items": [
+   {
+    "desc": "Mouse pad",
+    "price": 83.29,
+    "qty": 4
+   },
+   {
+    "desc": "Binder clips (box)",
+    "price": 151.94,
+    "qty": 4
+   },
+   {
+    "desc": "Extension lead",
+    "price": 162.65,
+    "qty": 24
+   },
+   {
+    "desc": "Cleaning wipes",
+    "price": 2.36,
+    "qty": 6
+   },
+   {
+    "desc": "HDMI adapter",
+    "price": 149.98,
+    "qty": 20
+   },
+   {
+    "desc": "Notebook, ruled",
+    "price": 121.46,
+    "qty": 2
+   },
+   {
+    "desc": "Ballpoint pens (box)",
+    "price": 153.98,
+    "qty": 3
+   },
+   {
+    "desc": "Calculator",
+    "price": 67.92,
+    "qty": 17
+   },
+   {
+    "desc": "Stapler, heavy duty",
+    "price": 56.3,
+    "qty": 15
+   },
+   {
+    "desc": "Filing cabinet key",
+    "price": 118.62,
+    "qty": 10
+   },
+   {
+    "desc": "Desk organiser",
+    "price": 160.44,
+    "qty": 5
+   },
+   {
+    "desc": "Printer paper (ream)",
+    "price": 121.67,
+    "qty": 24
+   },
+   {
+    "desc": "USB-C cable",
+    "price": 58.16,
+    "qty": 12
+   }
+  ],
+  "number": "INV-57793",
+  "tax_rate": 10,
+  "vendor": "Orchard Packaging"
+ },
+ "spec": {
+  "q": "lines"
+ },
+ "task_id": "documents-0012",
+ "tolerance": 0.0
+}

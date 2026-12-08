@@ -1,0 +1,45 @@
+{
+ "answer": 2.8,
+ "answer_type": "number",
+ "factors": {
+  "categories": 7,
+  "chart": "pie",
+  "percent_labels": true,
+  "profile": "hard",
+  "question": "share"
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "pie-share",
+ "options": [],
+ "prompt": "What percentage of the total is Highland?\nAnswer with only a number, and nothing else.",
+ "question": "What percentage of the total is Highland?",
+ "seed": 235163720420667,
+ "source": {
+  "chart": "pie",
+  "labels": [
+   "Orchard",
+   "Highland",
+   "Bay",
+   "South",
+   "Meadow",
+   "West",
+   "Prairie"
+  ],
+  "values": [
+   8,
+   5,
+   15,
+   4,
+   35,
+   59,
+   54
+  ]
+ },
+ "spec": {
+  "label": "Highland",
+  "q": "share"
+ },
+ "task_id": "charts-0037",
+ "tolerance": 3.0
+}

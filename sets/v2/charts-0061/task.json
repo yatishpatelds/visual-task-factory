@@ -1,0 +1,73 @@
+{
+ "answer": 19,
+ "answer_type": "integer",
+ "factors": {
+  "categories": 19,
+  "chart": "bar",
+  "gridlines": true,
+  "horizontal": false,
+  "label_rotation": 0,
+  "log_scale": true,
+  "profile": "hard",
+  "question": "count",
+  "value_labels": false
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "bar-count",
+ "options": [],
+ "prompt": "How many bars are in the chart \"Orders by store\"?\nAnswer with only a whole number, and nothing else.",
+ "question": "How many bars are in the chart \"Orders by store\"?",
+ "seed": 226641875755773,
+ "source": {
+  "chart": "bar",
+  "labels": [
+   "East",
+   "Alpine",
+   "Island",
+   "Prairie",
+   "Harbor",
+   "Forest",
+   "Delta",
+   "Highland",
+   "Orchard",
+   "Valley",
+   "Glacier",
+   "Canyon",
+   "Central",
+   "South",
+   "West",
+   "North",
+   "Plains",
+   "Bay",
+   "Summit"
+  ],
+  "title": "Orders by store",
+  "values": [
+   365,
+   556,
+   1764,
+   822,
+   617,
+   1030,
+   725,
+   145,
+   1115,
+   1980,
+   1297,
+   1281,
+   701,
+   1430,
+   1256,
+   1803,
+   93,
+   534,
+   1375
+  ]
+ },
+ "spec": {
+  "q": "count"
+ },
+ "task_id": "charts-0061",
+ "tolerance": 0.0
+}

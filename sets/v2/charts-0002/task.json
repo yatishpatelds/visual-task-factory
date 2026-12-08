@@ -1,0 +1,59 @@
+{
+ "answer": 29,
+ "answer_type": "number",
+ "factors": {
+  "categories": 11,
+  "chart": "bar",
+  "gridlines": true,
+  "horizontal": false,
+  "label_rotation": 0,
+  "log_scale": false,
+  "profile": "hard",
+  "question": "diff",
+  "value_labels": false
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "bar-diff",
+ "options": [],
+ "prompt": "In the chart \"Sales by region\", what is the value for Highland minus the value for Island?\nAnswer with only a number, and nothing else.",
+ "question": "In the chart \"Sales by region\", what is the value for Highland minus the value for Island?",
+ "seed": 149311769563076,
+ "source": {
+  "chart": "bar",
+  "labels": [
+   "Ridge",
+   "East",
+   "Plains",
+   "West",
+   "Island",
+   "Alpine",
+   "North",
+   "Harbor",
+   "Highland",
+   "Lakes",
+   "South"
+  ],
+  "title": "Sales by region",
+  "values": [
+   97,
+   61,
+   71,
+   77,
+   21,
+   31,
+   37,
+   96,
+   50,
+   13,
+   68
+  ]
+ },
+ "spec": {
+  "a": "Highland",
+  "b": "Island",
+  "q": "diff"
+ },
+ "task_id": "charts-0002",
+ "tolerance": 5.82
+}

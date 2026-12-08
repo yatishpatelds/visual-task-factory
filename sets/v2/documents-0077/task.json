@@ -1,0 +1,120 @@
+{
+ "answer": "Filing cabinet key",
+ "answer_type": "label",
+ "factors": {
+  "blur": 1.5,
+  "date_format": "long",
+  "faded": false,
+  "font_size": 12,
+  "line_items": 14,
+  "noise": 0,
+  "profile": "hard",
+  "question": "priciest",
+  "rotation_deg": 8
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-priciest",
+ "options": [
+  "Wireless keyboard",
+  "Label printer roll",
+  "Copy paper (box)",
+  "Stapler, heavy duty",
+  "Binder clips (box)",
+  "Packing tape",
+  "Filing cabinet key",
+  "Shelf bracket",
+  "First aid kit",
+  "Desk organiser",
+  "Ballpoint pens (box)",
+  "Printer paper (ream)",
+  "Extension lead",
+  "USB-C cable"
+ ],
+ "prompt": "Which line item has the highest line total?\nOptions: Wireless keyboard, Label printer roll, Copy paper (box), Stapler, heavy duty, Binder clips (box), Packing tape, Filing cabinet key, Shelf bracket, First aid kit, Desk organiser, Ballpoint pens (box), Printer paper (ream), Extension lead, USB-C cable\nAnswer with only one of the options given, and nothing else.",
+ "question": "Which line item has the highest line total?",
+ "seed": 66199371901682,
+ "source": {
+  "date": "2025-05-20",
+  "items": [
+   {
+    "desc": "Wireless keyboard",
+    "price": 172.34,
+    "qty": 14
+   },
+   {
+    "desc": "Label printer roll",
+    "price": 73.01,
+    "qty": 20
+   },
+   {
+    "desc": "Copy paper (box)",
+    "price": 9.91,
+    "qty": 9
+   },
+   {
+    "desc": "Stapler, heavy duty",
+    "price": 135.06,
+    "qty": 16
+   },
+   {
+    "desc": "Binder clips (box)",
+    "price": 90.68,
+    "qty": 24
+   },
+   {
+    "desc": "Packing tape",
+    "price": 102.48,
+    "qty": 7
+   },
+   {
+    "desc": "Filing cabinet key",
+    "price": 142.56,
+    "qty": 22
+   },
+   {
+    "desc": "Shelf bracket",
+    "price": 57.98,
+    "qty": 17
+   },
+   {
+    "desc": "First aid kit",
+    "price": 162.07,
+    "qty": 13
+   },
+   {
+    "desc": "Desk organiser",
+    "price": 91.61,
+    "qty": 7
+   },
+   {
+    "desc": "Ballpoint pens (box)",
+    "price": 164.36,
+    "qty": 15
+   },
+   {
+    "desc": "Printer paper (ream)",
+    "price": 13.39,
+    "qty": 19
+   },
+   {
+    "desc": "Extension lead",
+    "price": 124.69,
+    "qty": 12
+   },
+   {
+    "desc": "USB-C cable",
+    "price": 2.42,
+    "qty": 2
+   }
+  ],
+  "number": "INV-34272",
+  "tax_rate": 10,
+  "vendor": "Kestrel Electrical"
+ },
+ "spec": {
+  "q": "priciest"
+ },
+ "task_id": "documents-0077",
+ "tolerance": 0.0
+}

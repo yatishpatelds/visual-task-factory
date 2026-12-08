@@ -1,0 +1,51 @@
+{
+ "answer": 18.9,
+ "answer_type": "number",
+ "factors": {
+  "categories": 10,
+  "chart": "pie",
+  "percent_labels": true,
+  "profile": "hard",
+  "question": "share"
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "pie-share",
+ "options": [],
+ "prompt": "What percentage of the total is Summit?\nAnswer with only a number, and nothing else.",
+ "question": "What percentage of the total is Summit?",
+ "seed": 199149754007690,
+ "source": {
+  "chart": "pie",
+  "labels": [
+   "Central",
+   "Canyon",
+   "Summit",
+   "Mesa",
+   "Lakes",
+   "Ridge",
+   "Prairie",
+   "Island",
+   "Alpine",
+   "South"
+  ],
+  "values": [
+   51,
+   8,
+   60,
+   53,
+   10,
+   11,
+   21,
+   20,
+   26,
+   57
+  ]
+ },
+ "spec": {
+  "label": "Summit",
+  "q": "share"
+ },
+ "task_id": "charts-0079",
+ "tolerance": 3.0
+}

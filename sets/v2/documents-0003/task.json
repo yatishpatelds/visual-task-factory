@@ -1,0 +1,120 @@
+{
+ "answer": 23352.2,
+ "answer_type": "number",
+ "factors": {
+  "blur": 0.8,
+  "date_format": "us_text",
+  "faded": false,
+  "font_size": 12,
+  "line_items": 17,
+  "noise": 0.07,
+  "profile": "hard",
+  "question": "subtotal",
+  "rotation_deg": 5
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-subtotal",
+ "options": [],
+ "prompt": "What is the subtotal on this invoice, before tax?\nAnswer with only a number, and nothing else.",
+ "question": "What is the subtotal on this invoice, before tax?",
+ "seed": 274263242880354,
+ "source": {
+  "date": "2025-04-19",
+  "items": [
+   {
+    "desc": "Whiteboard markers",
+    "price": 108.29,
+    "qty": 22
+   },
+   {
+    "desc": "Calculator",
+    "price": 9.76,
+    "qty": 3
+   },
+   {
+    "desc": "First aid kit",
+    "price": 118.64,
+    "qty": 24
+   },
+   {
+    "desc": "Toner cartridge",
+    "price": 106.24,
+    "qty": 7
+   },
+   {
+    "desc": "HDMI adapter",
+    "price": 157.53,
+    "qty": 5
+   },
+   {
+    "desc": "Printer paper (ream)",
+    "price": 86.64,
+    "qty": 19
+   },
+   {
+    "desc": "Binder clips (box)",
+    "price": 109.81,
+    "qty": 10
+   },
+   {
+    "desc": "Monitor stand",
+    "price": 77.72,
+    "qty": 1
+   },
+   {
+    "desc": "Bin liners (roll)",
+    "price": 118.66,
+    "qty": 17
+   },
+   {
+    "desc": "Shelf bracket",
+    "price": 146.73,
+    "qty": 4
+   },
+   {
+    "desc": "Desk organiser",
+    "price": 114.22,
+    "qty": 17
+   },
+   {
+    "desc": "Stapler, heavy duty",
+    "price": 135.34,
+    "qty": 14
+   },
+   {
+    "desc": "Cleaning wipes",
+    "price": 0.59,
+    "qty": 3
+   },
+   {
+    "desc": "Extension lead",
+    "price": 111.69,
+    "qty": 19
+   },
+   {
+    "desc": "Notebook, ruled",
+    "price": 9.99,
+    "qty": 20
+   },
+   {
+    "desc": "Sticky notes (pack)",
+    "price": 94.45,
+    "qty": 23
+   },
+   {
+    "desc": "Filing cabinet key",
+    "price": 116.8,
+    "qty": 24
+   }
+  ],
+  "number": "INV-36580",
+  "tax_rate": 8,
+  "vendor": "Summit Lab Supply"
+ },
+ "spec": {
+  "q": "subtotal"
+ },
+ "task_id": "documents-0003",
+ "tolerance": 0.005
+}

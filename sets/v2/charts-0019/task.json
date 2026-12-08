@@ -1,0 +1,79 @@
+{
+ "answer": "Forest",
+ "answer_type": "label",
+ "factors": {
+  "categories": 14,
+  "chart": "bar",
+  "gridlines": false,
+  "horizontal": false,
+  "label_rotation": 90,
+  "log_scale": false,
+  "profile": "hard",
+  "question": "min",
+  "top_gap_pct": 3.4,
+  "value_labels": false
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "bar-min",
+ "options": [
+  "Lakes",
+  "Ridge",
+  "Bay",
+  "Forest",
+  "Summit",
+  "East",
+  "Island",
+  "North",
+  "Central",
+  "Valley",
+  "Meadow",
+  "Orchard",
+  "Prairie",
+  "Delta"
+ ],
+ "prompt": "In the chart \"Output by plant\", which category has the lowest value?\nOptions: Lakes, Ridge, Bay, Forest, Summit, East, Island, North, Central, Valley, Meadow, Orchard, Prairie, Delta\nAnswer with only one of the options given, and nothing else.",
+ "question": "In the chart \"Output by plant\", which category has the lowest value?",
+ "seed": 241243846424211,
+ "source": {
+  "chart": "bar",
+  "labels": [
+   "Lakes",
+   "Ridge",
+   "Bay",
+   "Forest",
+   "Summit",
+   "East",
+   "Island",
+   "North",
+   "Central",
+   "Valley",
+   "Meadow",
+   "Orchard",
+   "Prairie",
+   "Delta"
+  ],
+  "title": "Output by plant",
+  "values": [
+   50,
+   89,
+   61,
+   3,
+   35,
+   62,
+   38,
+   21,
+   77,
+   44,
+   90,
+   6,
+   15,
+   34
+  ]
+ },
+ "spec": {
+  "q": "min"
+ },
+ "task_id": "charts-0019",
+ "tolerance": 0.0
+}

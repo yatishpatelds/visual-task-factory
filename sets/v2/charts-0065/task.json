@@ -1,0 +1,53 @@
+{
+ "answer": 16.8,
+ "answer_type": "number",
+ "factors": {
+  "categories": 11,
+  "chart": "pie",
+  "percent_labels": false,
+  "profile": "hard",
+  "question": "share"
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "pie-share",
+ "options": [],
+ "prompt": "What percentage of the total is Lakes?\nAnswer with only a number, and nothing else.",
+ "question": "What percentage of the total is Lakes?",
+ "seed": 213509590225143,
+ "source": {
+  "chart": "pie",
+  "labels": [
+   "West",
+   "Glacier",
+   "Lakes",
+   "Highland",
+   "Ridge",
+   "East",
+   "Forest",
+   "Plains",
+   "Alpine",
+   "Meadow",
+   "Valley"
+  ],
+  "values": [
+   30,
+   44,
+   58,
+   26,
+   12,
+   19,
+   28,
+   53,
+   35,
+   36,
+   5
+  ]
+ },
+ "spec": {
+  "label": "Lakes",
+  "q": "share"
+ },
+ "task_id": "charts-0065",
+ "tolerance": 3.0
+}

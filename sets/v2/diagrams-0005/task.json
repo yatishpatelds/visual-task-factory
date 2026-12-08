@@ -1,0 +1,256 @@
+{
+ "answer": 1,
+ "answer_type": "integer",
+ "factors": {
+  "least_visible_pct": 85.0,
+  "objects": 32,
+  "overlap": true,
+  "profile": "hard",
+  "question": "count_kind",
+  "scene": "shapes",
+  "similar_colours": true
+ },
+ "family": "diagrams",
+ "format_version": 1,
+ "kind": "shapes-count_kind",
+ "options": [],
+ "prompt": "How many pink squares are in the picture?\nAnswer with only a whole number, and nothing else.",
+ "question": "How many pink squares are in the picture?",
+ "seed": 46295539736397,
+ "source": {
+  "objects": [
+   {
+    "colour": "teal",
+    "r": 12,
+    "shape": "triangle",
+    "x": 221,
+    "y": 399
+   },
+   {
+    "colour": "purple",
+    "r": 27,
+    "shape": "triangle",
+    "x": 99,
+    "y": 300
+   },
+   {
+    "colour": "orange",
+    "r": 17,
+    "shape": "square",
+    "x": 332,
+    "y": 235
+   },
+   {
+    "colour": "blue",
+    "r": 21,
+    "shape": "triangle",
+    "x": 715,
+    "y": 228
+   },
+   {
+    "colour": "green",
+    "r": 14,
+    "shape": "triangle",
+    "x": 255,
+    "y": 68
+   },
+   {
+    "colour": "purple",
+    "r": 15,
+    "shape": "square",
+    "x": 630,
+    "y": 101
+   },
+   {
+    "colour": "red",
+    "r": 17,
+    "shape": "square",
+    "x": 592,
+    "y": 139
+   },
+   {
+    "colour": "navy",
+    "r": 15,
+    "shape": "circle",
+    "x": 518,
+    "y": 471
+   },
+   {
+    "colour": "orange",
+    "r": 23,
+    "shape": "triangle",
+    "x": 417,
+    "y": 495
+   },
+   {
+    "colour": "red",
+    "r": 14,
+    "shape": "circle",
+    "x": 462,
+    "y": 345
+   },
+   {
+    "colour": "blue",
+    "r": 24,
+    "shape": "triangle",
+    "x": 380,
+    "y": 380
+   },
+   {
+    "colour": "purple",
+    "r": 19,
+    "shape": "square",
+    "x": 503,
+    "y": 316
+   },
+   {
+    "colour": "purple",
+    "r": 27,
+    "shape": "square",
+    "x": 197,
+    "y": 576
+   },
+   {
+    "colour": "green",
+    "r": 26,
+    "shape": "square",
+    "x": 232,
+    "y": 185
+   },
+   {
+    "colour": "green",
+    "r": 16,
+    "shape": "triangle",
+    "x": 212,
+    "y": 217
+   },
+   {
+    "colour": "blue",
+    "r": 27,
+    "shape": "square",
+    "x": 88,
+    "y": 108
+   },
+   {
+    "colour": "blue",
+    "r": 25,
+    "shape": "triangle",
+    "x": 698,
+    "y": 141
+   },
+   {
+    "colour": "green",
+    "r": 27,
+    "shape": "square",
+    "x": 751,
+    "y": 262
+   },
+   {
+    "colour": "lime",
+    "r": 18,
+    "shape": "circle",
+    "x": 533,
+    "y": 379
+   },
+   {
+    "colour": "navy",
+    "r": 17,
+    "shape": "triangle",
+    "x": 375,
+    "y": 317
+   },
+   {
+    "colour": "pink",
+    "r": 14,
+    "shape": "triangle",
+    "x": 291,
+    "y": 377
+   },
+   {
+    "colour": "pink",
+    "r": 22,
+    "shape": "square",
+    "x": 304,
+    "y": 442
+   },
+   {
+    "colour": "navy",
+    "r": 20,
+    "shape": "square",
+    "x": 190,
+    "y": 323
+   },
+   {
+    "colour": "pink",
+    "r": 12,
+    "shape": "triangle",
+    "x": 449,
+    "y": 555
+   },
+   {
+    "colour": "lime",
+    "r": 23,
+    "shape": "square",
+    "x": 486,
+    "y": 409
+   },
+   {
+    "colour": "teal",
+    "r": 25,
+    "shape": "triangle",
+    "x": 467,
+    "y": 571
+   },
+   {
+    "colour": "blue",
+    "r": 24,
+    "shape": "circle",
+    "x": 41,
+    "y": 116
+   },
+   {
+    "colour": "orange",
+    "r": 13,
+    "shape": "square",
+    "x": 588,
+    "y": 297
+   },
+   {
+    "colour": "green",
+    "r": 25,
+    "shape": "triangle",
+    "x": 394,
+    "y": 139
+   },
+   {
+    "colour": "navy",
+    "r": 22,
+    "shape": "square",
+    "x": 175,
+    "y": 132
+   },
+   {
+    "colour": "red",
+    "r": 14,
+    "shape": "triangle",
+    "x": 768,
+    "y": 140
+   },
+   {
+    "colour": "pink",
+    "r": 21,
+    "shape": "triangle",
+    "x": 176,
+    "y": 434
+   }
+  ],
+  "scene": "shapes"
+ },
+ "spec": {
+  "colour": "pink",
+  "q": "count_kind",
+  "shape": "square"
+ },
+ "task_id": "diagrams-0005",
+ "tolerance": 0.0
+}

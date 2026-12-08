@@ -1,0 +1,88 @@
+{
+ "answer": 61,
+ "answer_type": "number",
+ "factors": {
+  "chart": "line",
+  "gridlines": false,
+  "markers": false,
+  "points": 12,
+  "profile": "hard",
+  "question": "value",
+  "series": 3
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "line-value",
+ "options": [],
+ "prompt": "What is the value of the line for series Alpha in Sep?\nAnswer with only a number, and nothing else.",
+ "question": "What is the value of the line for series Alpha in Sep?",
+ "seed": 194255473269878,
+ "source": {
+  "chart": "line",
+  "series": {
+   "Alpha": [
+    27,
+    45,
+    13,
+    53,
+    38,
+    58,
+    73,
+    36,
+    61,
+    41,
+    56,
+    47
+   ],
+   "Bravo": [
+    40,
+    41,
+    69,
+    49,
+    76,
+    66,
+    53,
+    38,
+    39,
+    65,
+    68,
+    89
+   ],
+   "Cedar": [
+    36,
+    39,
+    81,
+    17,
+    51,
+    36,
+    75,
+    49,
+    14,
+    65,
+    63,
+    58
+   ]
+  },
+  "x": [
+   "Jan",
+   "Feb",
+   "Mar",
+   "Apr",
+   "May",
+   "Jun",
+   "Jul",
+   "Aug",
+   "Sep",
+   "Oct",
+   "Nov",
+   "Dec"
+  ]
+ },
+ "spec": {
+  "q": "value",
+  "series": "Alpha",
+  "x": "Sep"
+ },
+ "task_id": "charts-0081",
+ "tolerance": 4.0
+}

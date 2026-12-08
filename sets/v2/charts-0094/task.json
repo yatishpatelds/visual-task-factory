@@ -1,0 +1,82 @@
+{
+ "answer": "Canyon",
+ "answer_type": "label",
+ "factors": {
+  "categories": 15,
+  "chart": "bar",
+  "gridlines": true,
+  "horizontal": true,
+  "label_rotation": 0,
+  "log_scale": false,
+  "profile": "hard",
+  "question": "min",
+  "top_gap_pct": 1.2,
+  "value_labels": false
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "bar-min",
+ "options": [
+  "Valley",
+  "West",
+  "Delta",
+  "Alpine",
+  "South",
+  "Ridge",
+  "Orchard",
+  "Harbor",
+  "North",
+  "Canyon",
+  "Lakes",
+  "Mesa",
+  "Forest",
+  "Meadow",
+  "Prairie"
+ ],
+ "prompt": "In the chart \"Orders by store\", which category has the lowest value?\nOptions: Valley, West, Delta, Alpine, South, Ridge, Orchard, Harbor, North, Canyon, Lakes, Mesa, Forest, Meadow, Prairie\nAnswer with only one of the options given, and nothing else.",
+ "question": "In the chart \"Orders by store\", which category has the lowest value?",
+ "seed": 151273731149827,
+ "source": {
+  "chart": "bar",
+  "labels": [
+   "Valley",
+   "West",
+   "Delta",
+   "Alpine",
+   "South",
+   "Ridge",
+   "Orchard",
+   "Harbor",
+   "North",
+   "Canyon",
+   "Lakes",
+   "Mesa",
+   "Forest",
+   "Meadow",
+   "Prairie"
+  ],
+  "title": "Orders by store",
+  "values": [
+   92,
+   33,
+   27,
+   41,
+   68,
+   66,
+   44,
+   54,
+   26,
+   10,
+   20,
+   90,
+   11,
+   71,
+   72
+  ]
+ },
+ "spec": {
+  "q": "min"
+ },
+ "task_id": "charts-0094",
+ "tolerance": 0.0
+}

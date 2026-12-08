@@ -1,0 +1,125 @@
+{
+ "answer": 18,
+ "answer_type": "integer",
+ "factors": {
+  "blur": 0,
+  "date_format": "us_text",
+  "faded": false,
+  "font_size": 16,
+  "line_items": 18,
+  "noise": 0,
+  "profile": "hard",
+  "question": "lines",
+  "rotation_deg": 8
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-lines",
+ "options": [],
+ "prompt": "How many line items does this invoice list?\nAnswer with only a whole number, and nothing else.",
+ "question": "How many line items does this invoice list?",
+ "seed": 78320446526870,
+ "source": {
+  "date": "2025-06-28",
+  "items": [
+   {
+    "desc": "USB-C cable",
+    "price": 114.16,
+    "qty": 10
+   },
+   {
+    "desc": "Envelopes (pack)",
+    "price": 123.92,
+    "qty": 8
+   },
+   {
+    "desc": "Extension lead",
+    "price": 14.01,
+    "qty": 4
+   },
+   {
+    "desc": "Stapler, heavy duty",
+    "price": 119.37,
+    "qty": 2
+   },
+   {
+    "desc": "Cleaning wipes",
+    "price": 178.5,
+    "qty": 16
+   },
+   {
+    "desc": "Monitor stand",
+    "price": 30.66,
+    "qty": 20
+   },
+   {
+    "desc": "Whiteboard markers",
+    "price": 85.01,
+    "qty": 4
+   },
+   {
+    "desc": "Bin liners (roll)",
+    "price": 74.51,
+    "qty": 11
+   },
+   {
+    "desc": "Calculator",
+    "price": 81.75,
+    "qty": 8
+   },
+   {
+    "desc": "Desk lamp",
+    "price": 0.6,
+    "qty": 2
+   },
+   {
+    "desc": "Label printer roll",
+    "price": 85.38,
+    "qty": 17
+   },
+   {
+    "desc": "HDMI adapter",
+    "price": 89.06,
+    "qty": 23
+   },
+   {
+    "desc": "Binder clips (box)",
+    "price": 31.09,
+    "qty": 20
+   },
+   {
+    "desc": "Copy paper (box)",
+    "price": 31.15,
+    "qty": 18
+   },
+   {
+    "desc": "Packing tape",
+    "price": 91.35,
+    "qty": 24
+   },
+   {
+    "desc": "Cable ties (bag)",
+    "price": 4.6,
+    "qty": 15
+   },
+   {
+    "desc": "Sticky notes (pack)",
+    "price": 152.57,
+    "qty": 4
+   },
+   {
+    "desc": "Printer paper (ream)",
+    "price": 64.64,
+    "qty": 13
+   }
+  ],
+  "number": "INV-84133",
+  "tax_rate": 0,
+  "vendor": "Bluefield Paper Co."
+ },
+ "spec": {
+  "q": "lines"
+ },
+ "task_id": "documents-0011",
+ "tolerance": 0.0
+}

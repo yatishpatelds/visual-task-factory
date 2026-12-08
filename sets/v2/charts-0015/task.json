@@ -1,0 +1,65 @@
+{
+ "answer": "Mesa",
+ "answer_type": "label",
+ "factors": {
+  "categories": 11,
+  "chart": "pie",
+  "percent_labels": true,
+  "profile": "hard",
+  "question": "max",
+  "top_gap_pct": 9.3
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "pie-max",
+ "options": [
+  "Meadow",
+  "Canyon",
+  "Mesa",
+  "Valley",
+  "Prairie",
+  "Delta",
+  "Summit",
+  "Ridge",
+  "Coastal",
+  "Bay",
+  "Highland"
+ ],
+ "prompt": "Which category has the largest share of the pie?\nOptions: Meadow, Canyon, Mesa, Valley, Prairie, Delta, Summit, Ridge, Coastal, Bay, Highland\nAnswer with only one of the options given, and nothing else.",
+ "question": "Which category has the largest share of the pie?",
+ "seed": 277307564509773,
+ "source": {
+  "chart": "pie",
+  "labels": [
+   "Meadow",
+   "Canyon",
+   "Mesa",
+   "Valley",
+   "Prairie",
+   "Delta",
+   "Summit",
+   "Ridge",
+   "Coastal",
+   "Bay",
+   "Highland"
+  ],
+  "values": [
+   10,
+   30,
+   57,
+   52,
+   50,
+   36,
+   16,
+   3,
+   9,
+   39,
+   8
+  ]
+ },
+ "spec": {
+  "q": "max"
+ },
+ "task_id": "charts-0015",
+ "tolerance": 0.0
+}

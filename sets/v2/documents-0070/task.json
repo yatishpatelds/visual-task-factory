@@ -1,0 +1,131 @@
+{
+ "answer": 11,
+ "answer_type": "integer",
+ "factors": {
+  "blur": 0,
+  "date_format": "iso",
+  "faded": true,
+  "font_size": 12,
+  "line_items": 19,
+  "noise": 0.03,
+  "profile": "hard",
+  "question": "qty",
+  "rotation_deg": 8
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-qty",
+ "options": [],
+ "prompt": "What quantity of \"Mouse pad\" is invoiced?\nAnswer with only a whole number, and nothing else.",
+ "question": "What quantity of \"Mouse pad\" is invoiced?",
+ "seed": 226426119805045,
+ "source": {
+  "date": "2025-09-29",
+  "items": [
+   {
+    "desc": "Packing tape",
+    "price": 119.38,
+    "qty": 16
+   },
+   {
+    "desc": "Printer paper (ream)",
+    "price": 26.09,
+    "qty": 2
+   },
+   {
+    "desc": "USB-C cable",
+    "price": 121.65,
+    "qty": 6
+   },
+   {
+    "desc": "Desk lamp",
+    "price": 22.24,
+    "qty": 6
+   },
+   {
+    "desc": "Envelopes (pack)",
+    "price": 32.04,
+    "qty": 10
+   },
+   {
+    "desc": "Cable ties (bag)",
+    "price": 66.42,
+    "qty": 15
+   },
+   {
+    "desc": "Label printer roll",
+    "price": 164.62,
+    "qty": 20
+   },
+   {
+    "desc": "Shelf bracket",
+    "price": 53.86,
+    "qty": 21
+   },
+   {
+    "desc": "Calculator",
+    "price": 155.97,
+    "qty": 21
+   },
+   {
+    "desc": "Notebook, ruled",
+    "price": 9.4,
+    "qty": 8
+   },
+   {
+    "desc": "First aid kit",
+    "price": 149.51,
+    "qty": 1
+   },
+   {
+    "desc": "Mouse pad",
+    "price": 17.88,
+    "qty": 11
+   },
+   {
+    "desc": "Copy paper (box)",
+    "price": 16.27,
+    "qty": 8
+   },
+   {
+    "desc": "Desk organiser",
+    "price": 62.59,
+    "qty": 1
+   },
+   {
+    "desc": "Cleaning wipes",
+    "price": 60.19,
+    "qty": 10
+   },
+   {
+    "desc": "Stapler, heavy duty",
+    "price": 146.17,
+    "qty": 3
+   },
+   {
+    "desc": "Extension lead",
+    "price": 57.45,
+    "qty": 4
+   },
+   {
+    "desc": "Ballpoint pens (box)",
+    "price": 29.01,
+    "qty": 10
+   },
+   {
+    "desc": "Bin liners (roll)",
+    "price": 89.43,
+    "qty": 6
+   }
+  ],
+  "number": "INV-67164",
+  "tax_rate": 8,
+  "vendor": "Kestrel Electrical"
+ },
+ "spec": {
+  "item": "Mouse pad",
+  "q": "qty"
+ },
+ "task_id": "documents-0070",
+ "tolerance": 0.0
+}

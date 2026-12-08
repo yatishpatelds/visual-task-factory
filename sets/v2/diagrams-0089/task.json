@@ -1,0 +1,196 @@
+{
+ "answer": "yes",
+ "answer_type": "label",
+ "factors": {
+  "edges": 37,
+  "layout": "circle",
+  "nodes": 11,
+  "profile": "hard",
+  "question": "linked",
+  "scene": "graph"
+ },
+ "family": "diagrams",
+ "format_version": 1,
+ "kind": "graph-linked",
+ "options": [
+  "yes",
+  "no"
+ ],
+ "prompt": "Is node J directly connected to node C by a line?\nOptions: yes, no\nAnswer with only one of the options given, and nothing else.",
+ "question": "Is node J directly connected to node C by a line?",
+ "seed": 112862031905934,
+ "source": {
+  "edges": [
+   [
+    "A",
+    "C"
+   ],
+   [
+    "A",
+    "D"
+   ],
+   [
+    "A",
+    "E"
+   ],
+   [
+    "A",
+    "G"
+   ],
+   [
+    "A",
+    "H"
+   ],
+   [
+    "A",
+    "J"
+   ],
+   [
+    "B",
+    "C"
+   ],
+   [
+    "B",
+    "F"
+   ],
+   [
+    "B",
+    "G"
+   ],
+   [
+    "B",
+    "H"
+   ],
+   [
+    "B",
+    "K"
+   ],
+   [
+    "C",
+    "D"
+   ],
+   [
+    "C",
+    "E"
+   ],
+   [
+    "C",
+    "F"
+   ],
+   [
+    "C",
+    "H"
+   ],
+   [
+    "C",
+    "I"
+   ],
+   [
+    "C",
+    "J"
+   ],
+   [
+    "D",
+    "E"
+   ],
+   [
+    "D",
+    "F"
+   ],
+   [
+    "D",
+    "G"
+   ],
+   [
+    "D",
+    "H"
+   ],
+   [
+    "D",
+    "J"
+   ],
+   [
+    "D",
+    "K"
+   ],
+   [
+    "E",
+    "G"
+   ],
+   [
+    "E",
+    "H"
+   ],
+   [
+    "E",
+    "I"
+   ],
+   [
+    "E",
+    "J"
+   ],
+   [
+    "E",
+    "K"
+   ],
+   [
+    "F",
+    "H"
+   ],
+   [
+    "F",
+    "J"
+   ],
+   [
+    "F",
+    "K"
+   ],
+   [
+    "G",
+    "J"
+   ],
+   [
+    "G",
+    "K"
+   ],
+   [
+    "H",
+    "J"
+   ],
+   [
+    "H",
+    "K"
+   ],
+   [
+    "I",
+    "J"
+   ],
+   [
+    "J",
+    "K"
+   ]
+  ],
+  "layout": "circle",
+  "nodes": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F",
+   "G",
+   "H",
+   "I",
+   "J",
+   "K"
+  ],
+  "scene": "graph"
+ },
+ "spec": {
+  "a": "J",
+  "b": "C",
+  "q": "linked"
+ },
+ "task_id": "diagrams-0089",
+ "tolerance": 0.0
+}

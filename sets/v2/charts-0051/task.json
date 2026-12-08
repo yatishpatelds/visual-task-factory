@@ -1,0 +1,57 @@
+{
+ "answer": -967,
+ "answer_type": "number",
+ "factors": {
+  "categories": 10,
+  "chart": "bar",
+  "gridlines": true,
+  "horizontal": false,
+  "label_rotation": 90,
+  "log_scale": true,
+  "profile": "hard",
+  "question": "diff",
+  "value_labels": false
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "bar-diff",
+ "options": [],
+ "prompt": "In the chart \"Orders by store\", what is the value for South minus the value for Mesa?\nAnswer with only a number, and nothing else.",
+ "question": "In the chart \"Orders by store\", what is the value for South minus the value for Mesa?",
+ "seed": 221839071110001,
+ "source": {
+  "chart": "bar",
+  "labels": [
+   "South",
+   "Prairie",
+   "Ridge",
+   "Alpine",
+   "Summit",
+   "East",
+   "North",
+   "West",
+   "Mesa",
+   "Plains"
+  ],
+  "title": "Orders by store",
+  "values": [
+   703,
+   1423,
+   175,
+   1741,
+   1911,
+   255,
+   1896,
+   1406,
+   1670,
+   1809
+  ]
+ },
+ "spec": {
+  "a": "South",
+  "b": "Mesa",
+  "q": "diff"
+ },
+ "task_id": "charts-0051",
+ "tolerance": 114.66
+}

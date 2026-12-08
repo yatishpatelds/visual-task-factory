@@ -1,0 +1,69 @@
+{
+ "answer": 423,
+ "answer_type": "number",
+ "factors": {
+  "categories": 16,
+  "chart": "bar",
+  "gridlines": false,
+  "horizontal": true,
+  "label_rotation": 0,
+  "log_scale": true,
+  "profile": "hard",
+  "question": "diff",
+  "value_labels": false
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "bar-diff",
+ "options": [],
+ "prompt": "In the chart \"Incidents by area\", what is the value for Valley minus the value for Summit?\nAnswer with only a number, and nothing else.",
+ "question": "In the chart \"Incidents by area\", what is the value for Valley minus the value for Summit?",
+ "seed": 3114766912789,
+ "source": {
+  "chart": "bar",
+  "labels": [
+   "Delta",
+   "Meadow",
+   "Coastal",
+   "West",
+   "Summit",
+   "Mesa",
+   "Highland",
+   "Ridge",
+   "Orchard",
+   "North",
+   "Central",
+   "South",
+   "Valley",
+   "Prairie",
+   "Canyon",
+   "Alpine"
+  ],
+  "title": "Incidents by area",
+  "values": [
+   1051,
+   1967,
+   181,
+   1912,
+   690,
+   1900,
+   468,
+   1677,
+   713,
+   1819,
+   1667,
+   1937,
+   1113,
+   348,
+   1337,
+   1795
+  ]
+ },
+ "spec": {
+  "a": "Valley",
+  "b": "Summit",
+  "q": "diff"
+ },
+ "task_id": "charts-0023",
+ "tolerance": 118.02
+}

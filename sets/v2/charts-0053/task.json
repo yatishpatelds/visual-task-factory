@@ -1,0 +1,73 @@
+{
+ "answer": -255,
+ "answer_type": "number",
+ "factors": {
+  "categories": 18,
+  "chart": "bar",
+  "gridlines": false,
+  "horizontal": false,
+  "label_rotation": 90,
+  "log_scale": true,
+  "profile": "hard",
+  "question": "diff",
+  "value_labels": false
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "bar-diff",
+ "options": [],
+ "prompt": "In the chart \"Incidents by area\", what is the value for North minus the value for Canyon?\nAnswer with only a number, and nothing else.",
+ "question": "In the chart \"Incidents by area\", what is the value for North minus the value for Canyon?",
+ "seed": 170273013006133,
+ "source": {
+  "chart": "bar",
+  "labels": [
+   "South",
+   "Highland",
+   "Glacier",
+   "Canyon",
+   "West",
+   "North",
+   "Alpine",
+   "Bay",
+   "Orchard",
+   "Valley",
+   "Mesa",
+   "Coastal",
+   "Summit",
+   "East",
+   "Harbor",
+   "Delta",
+   "Forest",
+   "Meadow"
+  ],
+  "title": "Incidents by area",
+  "values": [
+   1952,
+   1626,
+   1757,
+   600,
+   164,
+   345,
+   441,
+   1378,
+   1708,
+   422,
+   954,
+   623,
+   101,
+   965,
+   1767,
+   1317,
+   1324,
+   1232
+  ]
+ },
+ "spec": {
+  "a": "North",
+  "b": "Canyon",
+  "q": "diff"
+ },
+ "task_id": "charts-0053",
+ "tolerance": 117.12
+}

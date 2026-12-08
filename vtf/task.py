@@ -18,7 +18,9 @@ FORMAT_VERSION = 1
 # alters any image or task bumps it; older sets keep rebuilding by their own rules.
 #   1: the submitted set (sets/v1, whose manifest predates this field)
 #   2: horizontal bar charts record label_rotation 0, since their labels are drawn level
-GENERATOR_VERSION = 2
+#   3: adds difficulty profiles (vtf/profiles.py); the standard profile draws exactly as 2
+GENERATOR_VERSION = 3
+PROFILES_SINCE = 3  # the first generator version with a profile other than "standard"
 
 # How an answer is graded. Every type is graded by code, never by a model.
 ANSWER_TYPES = {

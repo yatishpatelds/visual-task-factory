@@ -1,0 +1,125 @@
+{
+ "answer": "2025-07-23",
+ "answer_type": "date",
+ "factors": {
+  "blur": 0,
+  "date_format": "us_text",
+  "faded": true,
+  "font_size": 16,
+  "line_items": 18,
+  "noise": 0.07,
+  "profile": "hard",
+  "question": "date",
+  "rotation_deg": 0
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-date",
+ "options": [],
+ "prompt": "What is the invoice date?\nAnswer with only a date written as YYYY-MM-DD, and nothing else.",
+ "question": "What is the invoice date?",
+ "seed": 6198325790554,
+ "source": {
+  "date": "2025-07-23",
+  "items": [
+   {
+    "desc": "Calculator",
+    "price": 112.37,
+    "qty": 7
+   },
+   {
+    "desc": "Packing tape",
+    "price": 175.94,
+    "qty": 9
+   },
+   {
+    "desc": "Whiteboard markers",
+    "price": 139.68,
+    "qty": 19
+   },
+   {
+    "desc": "Stapler, heavy duty",
+    "price": 88.87,
+    "qty": 4
+   },
+   {
+    "desc": "Desk lamp",
+    "price": 23.46,
+    "qty": 20
+   },
+   {
+    "desc": "First aid kit",
+    "price": 46.62,
+    "qty": 3
+   },
+   {
+    "desc": "Monitor stand",
+    "price": 65.73,
+    "qty": 4
+   },
+   {
+    "desc": "Safety gloves (pair)",
+    "price": 43.35,
+    "qty": 8
+   },
+   {
+    "desc": "Ballpoint pens (box)",
+    "price": 142.25,
+    "qty": 1
+   },
+   {
+    "desc": "Toner cartridge",
+    "price": 37.36,
+    "qty": 9
+   },
+   {
+    "desc": "Label printer roll",
+    "price": 144.88,
+    "qty": 3
+   },
+   {
+    "desc": "USB-C cable",
+    "price": 118.54,
+    "qty": 7
+   },
+   {
+    "desc": "Notebook, ruled",
+    "price": 177.93,
+    "qty": 9
+   },
+   {
+    "desc": "Mouse pad",
+    "price": 118.3,
+    "qty": 2
+   },
+   {
+    "desc": "Wireless keyboard",
+    "price": 92.05,
+    "qty": 3
+   },
+   {
+    "desc": "Sticky notes (pack)",
+    "price": 51.43,
+    "qty": 23
+   },
+   {
+    "desc": "Shelf bracket",
+    "price": 127.32,
+    "qty": 15
+   },
+   {
+    "desc": "Copy paper (box)",
+    "price": 148.41,
+    "qty": 6
+   }
+  ],
+  "number": "INV-78756",
+  "tax_rate": 0,
+  "vendor": "Orchard Packaging"
+ },
+ "spec": {
+  "q": "date"
+ },
+ "task_id": "documents-0009",
+ "tolerance": 0.0
+}

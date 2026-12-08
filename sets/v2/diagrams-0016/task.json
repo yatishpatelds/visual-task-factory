@@ -1,0 +1,267 @@
+{
+ "answer": 34,
+ "answer_type": "integer",
+ "factors": {
+  "objects": 34,
+  "overlap": false,
+  "profile": "hard",
+  "question": "count_all",
+  "scene": "shapes",
+  "similar_colours": true
+ },
+ "family": "diagrams",
+ "format_version": 1,
+ "kind": "shapes-count_all",
+ "options": [],
+ "prompt": "How many shapes are in the picture in total?\nAnswer with only a whole number, and nothing else.",
+ "question": "How many shapes are in the picture in total?",
+ "seed": 278715734948414,
+ "source": {
+  "objects": [
+   {
+    "colour": "red",
+    "r": 14,
+    "shape": "circle",
+    "x": 92,
+    "y": 212
+   },
+   {
+    "colour": "green",
+    "r": 14,
+    "shape": "square",
+    "x": 872,
+    "y": 563
+   },
+   {
+    "colour": "green",
+    "r": 16,
+    "shape": "triangle",
+    "x": 502,
+    "y": 581
+   },
+   {
+    "colour": "navy",
+    "r": 24,
+    "shape": "triangle",
+    "x": 383,
+    "y": 296
+   },
+   {
+    "colour": "purple",
+    "r": 27,
+    "shape": "square",
+    "x": 650,
+    "y": 584
+   },
+   {
+    "colour": "lime",
+    "r": 28,
+    "shape": "triangle",
+    "x": 412,
+    "y": 502
+   },
+   {
+    "colour": "orange",
+    "r": 15,
+    "shape": "circle",
+    "x": 517,
+    "y": 61
+   },
+   {
+    "colour": "red",
+    "r": 13,
+    "shape": "triangle",
+    "x": 622,
+    "y": 421
+   },
+   {
+    "colour": "orange",
+    "r": 26,
+    "shape": "square",
+    "x": 283,
+    "y": 127
+   },
+   {
+    "colour": "red",
+    "r": 17,
+    "shape": "circle",
+    "x": 35,
+    "y": 124
+   },
+   {
+    "colour": "blue",
+    "r": 22,
+    "shape": "triangle",
+    "x": 311,
+    "y": 435
+   },
+   {
+    "colour": "red",
+    "r": 13,
+    "shape": "triangle",
+    "x": 814,
+    "y": 48
+   },
+   {
+    "colour": "navy",
+    "r": 18,
+    "shape": "triangle",
+    "x": 695,
+    "y": 397
+   },
+   {
+    "colour": "navy",
+    "r": 24,
+    "shape": "square",
+    "x": 106,
+    "y": 384
+   },
+   {
+    "colour": "green",
+    "r": 17,
+    "shape": "square",
+    "x": 431,
+    "y": 362
+   },
+   {
+    "colour": "orange",
+    "r": 24,
+    "shape": "triangle",
+    "x": 546,
+    "y": 139
+   },
+   {
+    "colour": "teal",
+    "r": 16,
+    "shape": "triangle",
+    "x": 765,
+    "y": 509
+   },
+   {
+    "colour": "green",
+    "r": 23,
+    "shape": "square",
+    "x": 443,
+    "y": 39
+   },
+   {
+    "colour": "orange",
+    "r": 12,
+    "shape": "circle",
+    "x": 84,
+    "y": 599
+   },
+   {
+    "colour": "purple",
+    "r": 21,
+    "shape": "circle",
+    "x": 799,
+    "y": 93
+   },
+   {
+    "colour": "orange",
+    "r": 12,
+    "shape": "square",
+    "x": 97,
+    "y": 97
+   },
+   {
+    "colour": "red",
+    "r": 21,
+    "shape": "triangle",
+    "x": 692,
+    "y": 480
+   },
+   {
+    "colour": "orange",
+    "r": 15,
+    "shape": "square",
+    "x": 861,
+    "y": 37
+   },
+   {
+    "colour": "navy",
+    "r": 16,
+    "shape": "square",
+    "x": 721,
+    "y": 585
+   },
+   {
+    "colour": "lime",
+    "r": 18,
+    "shape": "square",
+    "x": 793,
+    "y": 376
+   },
+   {
+    "colour": "purple",
+    "r": 26,
+    "shape": "triangle",
+    "x": 398,
+    "y": 418
+   },
+   {
+    "colour": "teal",
+    "r": 28,
+    "shape": "square",
+    "x": 556,
+    "y": 358
+   },
+   {
+    "colour": "navy",
+    "r": 26,
+    "shape": "circle",
+    "x": 794,
+    "y": 564
+   },
+   {
+    "colour": "navy",
+    "r": 20,
+    "shape": "square",
+    "x": 72,
+    "y": 339
+   },
+   {
+    "colour": "navy",
+    "r": 14,
+    "shape": "square",
+    "x": 221,
+    "y": 126
+   },
+   {
+    "colour": "lime",
+    "r": 25,
+    "shape": "square",
+    "x": 159,
+    "y": 502
+   },
+   {
+    "colour": "orange",
+    "r": 22,
+    "shape": "triangle",
+    "x": 619,
+    "y": 334
+   },
+   {
+    "colour": "lime",
+    "r": 22,
+    "shape": "square",
+    "x": 570,
+    "y": 595
+   },
+   {
+    "colour": "navy",
+    "r": 22,
+    "shape": "triangle",
+    "x": 247,
+    "y": 509
+   }
+  ],
+  "scene": "shapes"
+ },
+ "spec": {
+  "q": "count_all"
+ },
+ "task_id": "diagrams-0016",
+ "tolerance": 0.0
+}

@@ -1,0 +1,130 @@
+{
+ "answer": 22660.33,
+ "answer_type": "number",
+ "factors": {
+  "blur": 1.2,
+  "date_format": "iso",
+  "faded": false,
+  "font_size": 14,
+  "line_items": 19,
+  "noise": 0.05,
+  "profile": "hard",
+  "question": "total",
+  "rotation_deg": 3
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-total",
+ "options": [],
+ "prompt": "What is the total amount due on this invoice?\nAnswer with only a number, and nothing else.",
+ "question": "What is the total amount due on this invoice?",
+ "seed": 170378896538818,
+ "source": {
+  "date": "2025-12-31",
+  "items": [
+   {
+    "desc": "Mouse pad",
+    "price": 54.16,
+    "qty": 15
+   },
+   {
+    "desc": "Shelf bracket",
+    "price": 102.62,
+    "qty": 7
+   },
+   {
+    "desc": "Notebook, ruled",
+    "price": 160.61,
+    "qty": 6
+   },
+   {
+    "desc": "Extension lead",
+    "price": 150.2,
+    "qty": 1
+   },
+   {
+    "desc": "Cleaning wipes",
+    "price": 138.91,
+    "qty": 23
+   },
+   {
+    "desc": "Wireless keyboard",
+    "price": 47.51,
+    "qty": 20
+   },
+   {
+    "desc": "First aid kit",
+    "price": 141.24,
+    "qty": 24
+   },
+   {
+    "desc": "Packing tape",
+    "price": 3.51,
+    "qty": 1
+   },
+   {
+    "desc": "Printer paper (ream)",
+    "price": 102.41,
+    "qty": 2
+   },
+   {
+    "desc": "Label printer roll",
+    "price": 163.3,
+    "qty": 3
+   },
+   {
+    "desc": "Ballpoint pens (box)",
+    "price": 179.36,
+    "qty": 19
+   },
+   {
+    "desc": "Whiteboard markers",
+    "price": 78.8,
+    "qty": 12
+   },
+   {
+    "desc": "Calculator",
+    "price": 46.15,
+    "qty": 16
+   },
+   {
+    "desc": "Filing cabinet key",
+    "price": 93.24,
+    "qty": 8
+   },
+   {
+    "desc": "Monitor stand",
+    "price": 42.75,
+    "qty": 21
+   },
+   {
+    "desc": "Binder clips (box)",
+    "price": 87.49,
+    "qty": 18
+   },
+   {
+    "desc": "Desk organiser",
+    "price": 23.55,
+    "qty": 18
+   },
+   {
+    "desc": "Safety gloves (pair)",
+    "price": 48.8,
+    "qty": 22
+   },
+   {
+    "desc": "Sticky notes (pack)",
+    "price": 127.96,
+    "qty": 7
+   }
+  ],
+  "number": "INV-36116",
+  "tax_rate": 5,
+  "vendor": "Lumen Print House"
+ },
+ "spec": {
+  "q": "total"
+ },
+ "task_id": "documents-0037",
+ "tolerance": 0.005
+}

@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { AccuracyChart } from "@/components/AccuracyChart";
+import { ReleasePicker, useRelease } from "@/components/ReleasePicker";
 import { Alert, Badge, Card, PageHeader, Select, Skeleton, Stat, cx, scoreTone } from "@/components/ui";
 import {
   FAMILY_LABEL, api, dialLabel, errorMessage, kindLabel, modelColor, modelName, orderModels, pct, type Summary,
@@ -13,9 +14,11 @@ export default function ResultsPage() {
   const [dialFamily, setDialFamily] = useState("charts");
   const [dial, setDial] = useState("");
 
+  const release = useRelease();
   useEffect(() => {
-    api<Summary>("/api/results/summary").then(setS).catch((e) => setError(errorMessage(e)));
-  }, []);
+    setS(null);
+    api<Summary>(`/api/results/summary?set=${release.set}`).then(setS).catch((e) => setError(errorMessage(e)));
+  }, [release.set]);
 
   const models = useMemo(() => (s ? orderModels(s.models) : []), [s]);
   const dials = useMemo(() => s?.dials.filter((d) => d.family === dialFamily) ?? [], [s, dialFamily]);
@@ -26,9 +29,12 @@ export default function ResultsPage() {
   return (
     <>
       <PageHeader eyebrow="Results" title="Where the models were right and wrong">
-        The submitted run: every task asked once per model, every reply graded by code against the value the image
-        was drawn from. A failed request would count as wrong; none failed.
+        {release.set === "v1" ? "The submitted run" : `The ${release.set} run`}: every task asked once per model, every
+        reply graded by code against the value the image was drawn from. A failed request counts as wrong
+        {s ? (s.errors ? `; ${s.errors} failed.` : "; none failed.") : "."}
       </PageHeader>
+      <ReleasePicker {...release} />
+      {release.current && release.set !== "v1" && <p className="-mt-3 mb-6 text-sm text-slate-600">{release.current.blurb}</p>}
 
       {!s ? (
         <div className="grid gap-4 md:grid-cols-4">{[0, 1, 2, 3].map((i) => <Skeleton key={i} className="h-28" />)}</div>
@@ -39,7 +45,7 @@ export default function ResultsPage() {
               <Stat key={m} label={modelName(m)} value={`${pct(s.overall[m])}%`} color={modelColor(m, models)}
                 sub={`${s.overall[m].correct} of ${s.overall[m].total} correct`} />
             ))}
-            <Stat label="Tasks" value={s.tasks} sub="100 per family, all passing 5 checks" />
+            <Stat label="Tasks" value={s.tasks} sub={`${Math.round(s.tasks / 3)} per family, all passing 5 checks`} />
             <Stat label="Replies graded" value={s.replies} sub={`${s.errors} failed requests`} />
           </div>
 

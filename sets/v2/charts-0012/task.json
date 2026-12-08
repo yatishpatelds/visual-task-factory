@@ -1,0 +1,82 @@
+{
+ "answer": "Lakes",
+ "answer_type": "label",
+ "factors": {
+  "categories": 15,
+  "chart": "bar",
+  "gridlines": false,
+  "horizontal": true,
+  "label_rotation": 0,
+  "log_scale": false,
+  "profile": "hard",
+  "question": "max",
+  "top_gap_pct": 2.5,
+  "value_labels": true
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "bar-max",
+ "options": [
+  "Summit",
+  "Coastal",
+  "Plains",
+  "Valley",
+  "Ridge",
+  "Bay",
+  "West",
+  "Prairie",
+  "Island",
+  "Central",
+  "Highland",
+  "Lakes",
+  "Forest",
+  "Meadow",
+  "South"
+ ],
+ "prompt": "In the chart \"Sales by region\", which category has the highest value?\nOptions: Summit, Coastal, Plains, Valley, Ridge, Bay, West, Prairie, Island, Central, Highland, Lakes, Forest, Meadow, South\nAnswer with only one of the options given, and nothing else.",
+ "question": "In the chart \"Sales by region\", which category has the highest value?",
+ "seed": 261739205838824,
+ "source": {
+  "chart": "bar",
+  "labels": [
+   "Summit",
+   "Coastal",
+   "Plains",
+   "Valley",
+   "Ridge",
+   "Bay",
+   "West",
+   "Prairie",
+   "Island",
+   "Central",
+   "Highland",
+   "Lakes",
+   "Forest",
+   "Meadow",
+   "South"
+  ],
+  "title": "Sales by region",
+  "values": [
+   45,
+   74,
+   24,
+   66,
+   75,
+   68,
+   61,
+   54,
+   50,
+   32,
+   81,
+   96,
+   92,
+   94,
+   17
+  ]
+ },
+ "spec": {
+  "q": "max"
+ },
+ "task_id": "charts-0012",
+ "tolerance": 0.0
+}

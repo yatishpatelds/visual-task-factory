@@ -1,0 +1,120 @@
+{
+ "answer": 18083.97,
+ "answer_type": "number",
+ "factors": {
+  "blur": 1.5,
+  "date_format": "long",
+  "faded": false,
+  "font_size": 16,
+  "line_items": 17,
+  "noise": 0,
+  "profile": "hard",
+  "question": "subtotal",
+  "rotation_deg": 8
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-subtotal",
+ "options": [],
+ "prompt": "What is the subtotal on this invoice, before tax?\nAnswer with only a number, and nothing else.",
+ "question": "What is the subtotal on this invoice, before tax?",
+ "seed": 198552833116570,
+ "source": {
+  "date": "2025-03-17",
+  "items": [
+   {
+    "desc": "Desk lamp",
+    "price": 132.1,
+    "qty": 17
+   },
+   {
+    "desc": "Ballpoint pens (box)",
+    "price": 15.69,
+    "qty": 17
+   },
+   {
+    "desc": "Toner cartridge",
+    "price": 121.98,
+    "qty": 2
+   },
+   {
+    "desc": "Calculator",
+    "price": 130.58,
+    "qty": 2
+   },
+   {
+    "desc": "Bin liners (roll)",
+    "price": 131.67,
+    "qty": 13
+   },
+   {
+    "desc": "Filing cabinet key",
+    "price": 144.12,
+    "qty": 24
+   },
+   {
+    "desc": "Monitor stand",
+    "price": 81.41,
+    "qty": 13
+   },
+   {
+    "desc": "Copy paper (box)",
+    "price": 77.22,
+    "qty": 13
+   },
+   {
+    "desc": "Cleaning wipes",
+    "price": 61.3,
+    "qty": 8
+   },
+   {
+    "desc": "HDMI adapter",
+    "price": 86.62,
+    "qty": 8
+   },
+   {
+    "desc": "Extension lead",
+    "price": 88.32,
+    "qty": 11
+   },
+   {
+    "desc": "Notebook, ruled",
+    "price": 2.24,
+    "qty": 20
+   },
+   {
+    "desc": "Envelopes (pack)",
+    "price": 99.62,
+    "qty": 18
+   },
+   {
+    "desc": "Desk organiser",
+    "price": 9.49,
+    "qty": 4
+   },
+   {
+    "desc": "Safety gloves (pair)",
+    "price": 59.71,
+    "qty": 8
+   },
+   {
+    "desc": "Label printer roll",
+    "price": 115.62,
+    "qty": 22
+   },
+   {
+    "desc": "Whiteboard markers",
+    "price": 97.69,
+    "qty": 8
+   }
+  ],
+  "number": "INV-36733",
+  "tax_rate": 8,
+  "vendor": "Lumen Print House"
+ },
+ "spec": {
+  "q": "subtotal"
+ },
+ "task_id": "documents-0008",
+ "tolerance": 0.005
+}

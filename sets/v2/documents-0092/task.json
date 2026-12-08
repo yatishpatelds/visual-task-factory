@@ -1,0 +1,126 @@
+{
+ "answer": 6,
+ "answer_type": "integer",
+ "factors": {
+  "blur": 0.8,
+  "date_format": "iso",
+  "faded": true,
+  "font_size": 16,
+  "line_items": 18,
+  "noise": 0.05,
+  "profile": "hard",
+  "question": "qty",
+  "rotation_deg": 8
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-qty",
+ "options": [],
+ "prompt": "What quantity of \"Bin liners (roll)\" is invoiced?\nAnswer with only a whole number, and nothing else.",
+ "question": "What quantity of \"Bin liners (roll)\" is invoiced?",
+ "seed": 186936490836330,
+ "source": {
+  "date": "2025-05-03",
+  "items": [
+   {
+    "desc": "Filing cabinet key",
+    "price": 62.31,
+    "qty": 9
+   },
+   {
+    "desc": "Shelf bracket",
+    "price": 108.43,
+    "qty": 7
+   },
+   {
+    "desc": "Cleaning wipes",
+    "price": 114.32,
+    "qty": 15
+   },
+   {
+    "desc": "Bin liners (roll)",
+    "price": 134.1,
+    "qty": 6
+   },
+   {
+    "desc": "HDMI adapter",
+    "price": 126.37,
+    "qty": 15
+   },
+   {
+    "desc": "Calculator",
+    "price": 12.54,
+    "qty": 9
+   },
+   {
+    "desc": "Whiteboard markers",
+    "price": 78.49,
+    "qty": 21
+   },
+   {
+    "desc": "Ballpoint pens (box)",
+    "price": 114.03,
+    "qty": 19
+   },
+   {
+    "desc": "Packing tape",
+    "price": 77.24,
+    "qty": 7
+   },
+   {
+    "desc": "Desk lamp",
+    "price": 124.53,
+    "qty": 16
+   },
+   {
+    "desc": "Desk organiser",
+    "price": 46.13,
+    "qty": 4
+   },
+   {
+    "desc": "Notebook, ruled",
+    "price": 64.46,
+    "qty": 1
+   },
+   {
+    "desc": "Toner cartridge",
+    "price": 154.02,
+    "qty": 3
+   },
+   {
+    "desc": "Envelopes (pack)",
+    "price": 111.91,
+    "qty": 5
+   },
+   {
+    "desc": "Monitor stand",
+    "price": 171.34,
+    "qty": 12
+   },
+   {
+    "desc": "Binder clips (box)",
+    "price": 172.71,
+    "qty": 18
+   },
+   {
+    "desc": "Copy paper (box)",
+    "price": 106.37,
+    "qty": 20
+   },
+   {
+    "desc": "Mouse pad",
+    "price": 169.79,
+    "qty": 11
+   }
+  ],
+  "number": "INV-78499",
+  "tax_rate": 20,
+  "vendor": "Bluefield Paper Co."
+ },
+ "spec": {
+  "item": "Bin liners (roll)",
+  "q": "qty"
+ },
+ "task_id": "documents-0092",
+ "tolerance": 0.0
+}

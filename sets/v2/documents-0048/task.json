@@ -1,0 +1,135 @@
+{
+ "answer": 23869.32,
+ "answer_type": "number",
+ "factors": {
+  "blur": 1.5,
+  "date_format": "us_text",
+  "faded": false,
+  "font_size": 14,
+  "line_items": 20,
+  "noise": 0.03,
+  "profile": "hard",
+  "question": "subtotal",
+  "rotation_deg": 8
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-subtotal",
+ "options": [],
+ "prompt": "What is the subtotal on this invoice, before tax?\nAnswer with only a number, and nothing else.",
+ "question": "What is the subtotal on this invoice, before tax?",
+ "seed": 137469226355828,
+ "source": {
+  "date": "2025-03-16",
+  "items": [
+   {
+    "desc": "Printer paper (ream)",
+    "price": 127.2,
+    "qty": 13
+   },
+   {
+    "desc": "Extension lead",
+    "price": 86.13,
+    "qty": 5
+   },
+   {
+    "desc": "Packing tape",
+    "price": 91.84,
+    "qty": 17
+   },
+   {
+    "desc": "Mouse pad",
+    "price": 1.17,
+    "qty": 17
+   },
+   {
+    "desc": "Monitor stand",
+    "price": 149.4,
+    "qty": 22
+   },
+   {
+    "desc": "Cable ties (bag)",
+    "price": 70.43,
+    "qty": 14
+   },
+   {
+    "desc": "Copy paper (box)",
+    "price": 44.32,
+    "qty": 17
+   },
+   {
+    "desc": "Sticky notes (pack)",
+    "price": 87.82,
+    "qty": 9
+   },
+   {
+    "desc": "Desk organiser",
+    "price": 145.72,
+    "qty": 19
+   },
+   {
+    "desc": "Envelopes (pack)",
+    "price": 151.54,
+    "qty": 2
+   },
+   {
+    "desc": "Shelf bracket",
+    "price": 139.27,
+    "qty": 8
+   },
+   {
+    "desc": "Label printer roll",
+    "price": 158.29,
+    "qty": 5
+   },
+   {
+    "desc": "Bin liners (roll)",
+    "price": 90.07,
+    "qty": 24
+   },
+   {
+    "desc": "Notebook, ruled",
+    "price": 39.6,
+    "qty": 15
+   },
+   {
+    "desc": "Stapler, heavy duty",
+    "price": 161.21,
+    "qty": 24
+   },
+   {
+    "desc": "First aid kit",
+    "price": 37.19,
+    "qty": 18
+   },
+   {
+    "desc": "Safety gloves (pair)",
+    "price": 151.79,
+    "qty": 1
+   },
+   {
+    "desc": "Ballpoint pens (box)",
+    "price": 105.35,
+    "qty": 11
+   },
+   {
+    "desc": "Calculator",
+    "price": 33.91,
+    "qty": 21
+   },
+   {
+    "desc": "Filing cabinet key",
+    "price": 9.3,
+    "qty": 10
+   }
+  ],
+  "number": "INV-10254",
+  "tax_rate": 20,
+  "vendor": "Harbor Office Goods"
+ },
+ "spec": {
+  "q": "subtotal"
+ },
+ "task_id": "documents-0048",
+ "tolerance": 0.005
+}

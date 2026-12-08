@@ -1,0 +1,64 @@
+{
+ "answer": 71,
+ "answer_type": "number",
+ "factors": {
+  "categories": 14,
+  "chart": "bar",
+  "gridlines": true,
+  "horizontal": true,
+  "label_rotation": 0,
+  "log_scale": false,
+  "profile": "hard",
+  "question": "value",
+  "value_labels": false
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "bar-value",
+ "options": [],
+ "prompt": "In the chart \"Orders by store\", what is the value for Mesa?\nAnswer with only a number, and nothing else.",
+ "question": "In the chart \"Orders by store\", what is the value for Mesa?",
+ "seed": 106035245670099,
+ "source": {
+  "chart": "bar",
+  "labels": [
+   "North",
+   "Bay",
+   "South",
+   "Alpine",
+   "Mesa",
+   "Delta",
+   "Lakes",
+   "Prairie",
+   "Central",
+   "Canyon",
+   "Plains",
+   "Forest",
+   "Valley",
+   "Glacier"
+  ],
+  "title": "Orders by store",
+  "values": [
+   7,
+   30,
+   31,
+   33,
+   71,
+   56,
+   46,
+   64,
+   23,
+   57,
+   24,
+   22,
+   85,
+   94
+  ]
+ },
+ "spec": {
+  "label": "Mesa",
+  "q": "value"
+ },
+ "task_id": "charts-0025",
+ "tolerance": 2.82
+}

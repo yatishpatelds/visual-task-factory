@@ -1,0 +1,206 @@
+{
+ "answer": 8,
+ "answer_type": "integer",
+ "factors": {
+  "edges": 40,
+  "layout": "circle",
+  "nodes": 13,
+  "profile": "hard",
+  "question": "degree",
+  "scene": "graph"
+ },
+ "family": "diagrams",
+ "format_version": 1,
+ "kind": "graph-degree",
+ "options": [],
+ "prompt": "How many lines connect directly to node A?\nAnswer with only a whole number, and nothing else.",
+ "question": "How many lines connect directly to node A?",
+ "seed": 109489674345927,
+ "source": {
+  "edges": [
+   [
+    "A",
+    "D"
+   ],
+   [
+    "A",
+    "E"
+   ],
+   [
+    "A",
+    "F"
+   ],
+   [
+    "A",
+    "G"
+   ],
+   [
+    "A",
+    "H"
+   ],
+   [
+    "A",
+    "I"
+   ],
+   [
+    "A",
+    "K"
+   ],
+   [
+    "A",
+    "M"
+   ],
+   [
+    "B",
+    "F"
+   ],
+   [
+    "B",
+    "H"
+   ],
+   [
+    "B",
+    "J"
+   ],
+   [
+    "B",
+    "L"
+   ],
+   [
+    "C",
+    "D"
+   ],
+   [
+    "C",
+    "F"
+   ],
+   [
+    "C",
+    "H"
+   ],
+   [
+    "C",
+    "I"
+   ],
+   [
+    "C",
+    "K"
+   ],
+   [
+    "D",
+    "G"
+   ],
+   [
+    "D",
+    "H"
+   ],
+   [
+    "D",
+    "I"
+   ],
+   [
+    "D",
+    "J"
+   ],
+   [
+    "D",
+    "L"
+   ],
+   [
+    "D",
+    "M"
+   ],
+   [
+    "E",
+    "H"
+   ],
+   [
+    "E",
+    "I"
+   ],
+   [
+    "E",
+    "K"
+   ],
+   [
+    "E",
+    "L"
+   ],
+   [
+    "E",
+    "M"
+   ],
+   [
+    "F",
+    "G"
+   ],
+   [
+    "F",
+    "I"
+   ],
+   [
+    "F",
+    "K"
+   ],
+   [
+    "F",
+    "L"
+   ],
+   [
+    "G",
+    "J"
+   ],
+   [
+    "G",
+    "K"
+   ],
+   [
+    "G",
+    "L"
+   ],
+   [
+    "H",
+    "I"
+   ],
+   [
+    "H",
+    "L"
+   ],
+   [
+    "I",
+    "L"
+   ],
+   [
+    "I",
+    "M"
+   ],
+   [
+    "J",
+    "M"
+   ]
+  ],
+  "layout": "circle",
+  "nodes": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F",
+   "G",
+   "H",
+   "I",
+   "J",
+   "K",
+   "L",
+   "M"
+  ],
+  "scene": "graph"
+ },
+ "spec": {
+  "node": "A",
+  "q": "degree"
+ },
+ "task_id": "diagrams-0001",
+ "tolerance": 0.0
+}

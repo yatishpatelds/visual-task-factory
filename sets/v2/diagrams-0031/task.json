@@ -1,0 +1,304 @@
+{
+ "answer": 4,
+ "answer_type": "integer",
+ "factors": {
+  "objects": 39,
+  "overlap": false,
+  "profile": "hard",
+  "question": "count_kind",
+  "scene": "shapes",
+  "similar_colours": true
+ },
+ "family": "diagrams",
+ "format_version": 1,
+ "kind": "shapes-count_kind",
+ "options": [],
+ "prompt": "How many green triangles are in the picture?\nAnswer with only a whole number, and nothing else.",
+ "question": "How many green triangles are in the picture?",
+ "seed": 252445966015195,
+ "source": {
+  "objects": [
+   {
+    "colour": "orange",
+    "r": 17,
+    "shape": "circle",
+    "x": 679,
+    "y": 66
+   },
+   {
+    "colour": "green",
+    "r": 18,
+    "shape": "square",
+    "x": 817,
+    "y": 411
+   },
+   {
+    "colour": "navy",
+    "r": 22,
+    "shape": "triangle",
+    "x": 804,
+    "y": 176
+   },
+   {
+    "colour": "pink",
+    "r": 28,
+    "shape": "circle",
+    "x": 296,
+    "y": 590
+   },
+   {
+    "colour": "lime",
+    "r": 20,
+    "shape": "square",
+    "x": 99,
+    "y": 52
+   },
+   {
+    "colour": "pink",
+    "r": 28,
+    "shape": "triangle",
+    "x": 325,
+    "y": 323
+   },
+   {
+    "colour": "orange",
+    "r": 12,
+    "shape": "triangle",
+    "x": 839,
+    "y": 269
+   },
+   {
+    "colour": "green",
+    "r": 17,
+    "shape": "circle",
+    "x": 326,
+    "y": 158
+   },
+   {
+    "colour": "purple",
+    "r": 17,
+    "shape": "triangle",
+    "x": 217,
+    "y": 167
+   },
+   {
+    "colour": "purple",
+    "r": 18,
+    "shape": "circle",
+    "x": 839,
+    "y": 535
+   },
+   {
+    "colour": "purple",
+    "r": 17,
+    "shape": "triangle",
+    "x": 113,
+    "y": 133
+   },
+   {
+    "colour": "purple",
+    "r": 18,
+    "shape": "triangle",
+    "x": 443,
+    "y": 72
+   },
+   {
+    "colour": "green",
+    "r": 16,
+    "shape": "square",
+    "x": 221,
+    "y": 405
+   },
+   {
+    "colour": "purple",
+    "r": 18,
+    "shape": "triangle",
+    "x": 468,
+    "y": 512
+   },
+   {
+    "colour": "red",
+    "r": 20,
+    "shape": "square",
+    "x": 610,
+    "y": 78
+   },
+   {
+    "colour": "lime",
+    "r": 23,
+    "shape": "square",
+    "x": 281,
+    "y": 72
+   },
+   {
+    "colour": "orange",
+    "r": 24,
+    "shape": "circle",
+    "x": 449,
+    "y": 144
+   },
+   {
+    "colour": "green",
+    "r": 15,
+    "shape": "triangle",
+    "x": 114,
+    "y": 307
+   },
+   {
+    "colour": "lime",
+    "r": 20,
+    "shape": "triangle",
+    "x": 616,
+    "y": 501
+   },
+   {
+    "colour": "navy",
+    "r": 21,
+    "shape": "triangle",
+    "x": 514,
+    "y": 51
+   },
+   {
+    "colour": "teal",
+    "r": 15,
+    "shape": "square",
+    "x": 539,
+    "y": 507
+   },
+   {
+    "colour": "teal",
+    "r": 15,
+    "shape": "circle",
+    "x": 176,
+    "y": 94
+   },
+   {
+    "colour": "lime",
+    "r": 19,
+    "shape": "triangle",
+    "x": 672,
+    "y": 371
+   },
+   {
+    "colour": "red",
+    "r": 14,
+    "shape": "triangle",
+    "x": 330,
+    "y": 204
+   },
+   {
+    "colour": "green",
+    "r": 14,
+    "shape": "triangle",
+    "x": 501,
+    "y": 332
+   },
+   {
+    "colour": "teal",
+    "r": 13,
+    "shape": "triangle",
+    "x": 566,
+    "y": 381
+   },
+   {
+    "colour": "red",
+    "r": 16,
+    "shape": "triangle",
+    "x": 547,
+    "y": 465
+   },
+   {
+    "colour": "green",
+    "r": 16,
+    "shape": "circle",
+    "x": 281,
+    "y": 248
+   },
+   {
+    "colour": "green",
+    "r": 23,
+    "shape": "circle",
+    "x": 707,
+    "y": 498
+   },
+   {
+    "colour": "green",
+    "r": 25,
+    "shape": "triangle",
+    "x": 117,
+    "y": 557
+   },
+   {
+    "colour": "green",
+    "r": 18,
+    "shape": "circle",
+    "x": 203,
+    "y": 451
+   },
+   {
+    "colour": "lime",
+    "r": 25,
+    "shape": "square",
+    "x": 351,
+    "y": 532
+   },
+   {
+    "colour": "lime",
+    "r": 20,
+    "shape": "circle",
+    "x": 35,
+    "y": 485
+   },
+   {
+    "colour": "teal",
+    "r": 24,
+    "shape": "square",
+    "x": 395,
+    "y": 275
+   },
+   {
+    "colour": "pink",
+    "r": 15,
+    "shape": "square",
+    "x": 717,
+    "y": 422
+   },
+   {
+    "colour": "green",
+    "r": 21,
+    "shape": "triangle",
+    "x": 609,
+    "y": 157
+   },
+   {
+    "colour": "orange",
+    "r": 12,
+    "shape": "square",
+    "x": 348,
+    "y": 416
+   },
+   {
+    "colour": "lime",
+    "r": 24,
+    "shape": "circle",
+    "x": 379,
+    "y": 69
+   },
+   {
+    "colour": "teal",
+    "r": 16,
+    "shape": "circle",
+    "x": 730,
+    "y": 252
+   }
+  ],
+  "scene": "shapes"
+ },
+ "spec": {
+  "colour": "green",
+  "q": "count_kind",
+  "shape": "triangle"
+ },
+ "task_id": "diagrams-0031",
+ "tolerance": 0.0
+}

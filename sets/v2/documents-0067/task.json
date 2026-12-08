@@ -1,0 +1,120 @@
+{
+ "answer": 17,
+ "answer_type": "integer",
+ "factors": {
+  "blur": 1.2,
+  "date_format": "iso",
+  "faded": false,
+  "font_size": 16,
+  "line_items": 17,
+  "noise": 0,
+  "profile": "hard",
+  "question": "lines",
+  "rotation_deg": 5
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-lines",
+ "options": [],
+ "prompt": "How many line items does this invoice list?\nAnswer with only a whole number, and nothing else.",
+ "question": "How many line items does this invoice list?",
+ "seed": 150980528065273,
+ "source": {
+  "date": "2025-03-06",
+  "items": [
+   {
+    "desc": "Printer paper (ream)",
+    "price": 138.61,
+    "qty": 20
+   },
+   {
+    "desc": "Sticky notes (pack)",
+    "price": 27.25,
+    "qty": 23
+   },
+   {
+    "desc": "HDMI adapter",
+    "price": 101.07,
+    "qty": 6
+   },
+   {
+    "desc": "First aid kit",
+    "price": 6.7,
+    "qty": 15
+   },
+   {
+    "desc": "Ballpoint pens (box)",
+    "price": 162.53,
+    "qty": 18
+   },
+   {
+    "desc": "Filing cabinet key",
+    "price": 72.59,
+    "qty": 20
+   },
+   {
+    "desc": "Cleaning wipes",
+    "price": 93.18,
+    "qty": 7
+   },
+   {
+    "desc": "Shelf bracket",
+    "price": 117.06,
+    "qty": 8
+   },
+   {
+    "desc": "Toner cartridge",
+    "price": 163.71,
+    "qty": 23
+   },
+   {
+    "desc": "Desk lamp",
+    "price": 99.7,
+    "qty": 13
+   },
+   {
+    "desc": "Extension lead",
+    "price": 173.35,
+    "qty": 8
+   },
+   {
+    "desc": "Binder clips (box)",
+    "price": 22.88,
+    "qty": 15
+   },
+   {
+    "desc": "Copy paper (box)",
+    "price": 142.74,
+    "qty": 5
+   },
+   {
+    "desc": "Stapler, heavy duty",
+    "price": 168.8,
+    "qty": 2
+   },
+   {
+    "desc": "Desk organiser",
+    "price": 50.19,
+    "qty": 24
+   },
+   {
+    "desc": "USB-C cable",
+    "price": 22.98,
+    "qty": 24
+   },
+   {
+    "desc": "Safety gloves (pair)",
+    "price": 176.34,
+    "qty": 21
+   }
+  ],
+  "number": "INV-98399",
+  "tax_rate": 10,
+  "vendor": "Lumen Print House"
+ },
+ "spec": {
+  "q": "lines"
+ },
+ "task_id": "documents-0067",
+ "tolerance": 0.0
+}

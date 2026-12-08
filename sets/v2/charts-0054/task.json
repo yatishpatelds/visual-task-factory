@@ -1,0 +1,59 @@
+{
+ "answer": "Canyon",
+ "answer_type": "label",
+ "factors": {
+  "categories": 9,
+  "chart": "pie",
+  "percent_labels": false,
+  "profile": "hard",
+  "question": "max",
+  "top_gap_pct": 9.5
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "pie-max",
+ "options": [
+  "Central",
+  "Canyon",
+  "Ridge",
+  "Glacier",
+  "Island",
+  "Forest",
+  "Harbor",
+  "Summit",
+  "Prairie"
+ ],
+ "prompt": "Which category has the largest share of the pie?\nOptions: Central, Canyon, Ridge, Glacier, Island, Forest, Harbor, Summit, Prairie\nAnswer with only one of the options given, and nothing else.",
+ "question": "Which category has the largest share of the pie?",
+ "seed": 196413643459007,
+ "source": {
+  "chart": "pie",
+  "labels": [
+   "Central",
+   "Canyon",
+   "Ridge",
+   "Glacier",
+   "Island",
+   "Forest",
+   "Harbor",
+   "Summit",
+   "Prairie"
+  ],
+  "values": [
+   12,
+   48,
+   6,
+   7,
+   16,
+   44,
+   39,
+   26,
+   43
+  ]
+ },
+ "spec": {
+  "q": "max"
+ },
+ "task_id": "charts-0054",
+ "tolerance": 0.0
+}

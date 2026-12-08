@@ -1,0 +1,108 @@
+{
+ "answer": "Toner cartridge",
+ "answer_type": "label",
+ "factors": {
+  "blur": 1.5,
+  "date_format": "iso",
+  "faded": false,
+  "font_size": 14,
+  "line_items": 12,
+  "noise": 0.03,
+  "profile": "hard",
+  "question": "priciest",
+  "rotation_deg": 5
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-priciest",
+ "options": [
+  "Sticky notes (pack)",
+  "Copy paper (box)",
+  "Mouse pad",
+  "Toner cartridge",
+  "Label printer roll",
+  "Stapler, heavy duty",
+  "Safety gloves (pair)",
+  "Packing tape",
+  "Monitor stand",
+  "Notebook, ruled",
+  "Calculator",
+  "Envelopes (pack)"
+ ],
+ "prompt": "Which line item has the highest line total?\nOptions: Sticky notes (pack), Copy paper (box), Mouse pad, Toner cartridge, Label printer roll, Stapler, heavy duty, Safety gloves (pair), Packing tape, Monitor stand, Notebook, ruled, Calculator, Envelopes (pack)\nAnswer with only one of the options given, and nothing else.",
+ "question": "Which line item has the highest line total?",
+ "seed": 36233595227909,
+ "source": {
+  "date": "2025-01-29",
+  "items": [
+   {
+    "desc": "Sticky notes (pack)",
+    "price": 152.53,
+    "qty": 2
+   },
+   {
+    "desc": "Copy paper (box)",
+    "price": 46.14,
+    "qty": 9
+   },
+   {
+    "desc": "Mouse pad",
+    "price": 32.44,
+    "qty": 15
+   },
+   {
+    "desc": "Toner cartridge",
+    "price": 175.98,
+    "qty": 21
+   },
+   {
+    "desc": "Label printer roll",
+    "price": 103.27,
+    "qty": 11
+   },
+   {
+    "desc": "Stapler, heavy duty",
+    "price": 179.74,
+    "qty": 16
+   },
+   {
+    "desc": "Safety gloves (pair)",
+    "price": 167.85,
+    "qty": 6
+   },
+   {
+    "desc": "Packing tape",
+    "price": 140.09,
+    "qty": 8
+   },
+   {
+    "desc": "Monitor stand",
+    "price": 43.12,
+    "qty": 19
+   },
+   {
+    "desc": "Notebook, ruled",
+    "price": 152.37,
+    "qty": 17
+   },
+   {
+    "desc": "Calculator",
+    "price": 136.44,
+    "qty": 14
+   },
+   {
+    "desc": "Envelopes (pack)",
+    "price": 105.49,
+    "qty": 16
+   }
+  ],
+  "number": "INV-88416",
+  "tax_rate": 10,
+  "vendor": "Granite Tools Ltd"
+ },
+ "spec": {
+  "q": "priciest"
+ },
+ "task_id": "documents-0097",
+ "tolerance": 0.0
+}

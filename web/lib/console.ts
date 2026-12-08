@@ -123,6 +123,7 @@ export type TaskSet = {
   name: string;
   set_seed: number;
   generator: number;
+  profile: "standard" | "hard";
   families: string[];
   kinds: string[];
   per_family: number;

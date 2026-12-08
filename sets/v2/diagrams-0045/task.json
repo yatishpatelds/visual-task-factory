@@ -1,0 +1,240 @@
+{
+ "answer": 30,
+ "answer_type": "integer",
+ "factors": {
+  "least_visible_pct": 80.4,
+  "objects": 30,
+  "overlap": true,
+  "profile": "hard",
+  "question": "count_all",
+  "scene": "shapes",
+  "similar_colours": false
+ },
+ "family": "diagrams",
+ "format_version": 1,
+ "kind": "shapes-count_all",
+ "options": [],
+ "prompt": "How many shapes are in the picture in total?\nAnswer with only a whole number, and nothing else.",
+ "question": "How many shapes are in the picture in total?",
+ "seed": 247134894532430,
+ "source": {
+  "objects": [
+   {
+    "colour": "purple",
+    "r": 28,
+    "shape": "square",
+    "x": 503,
+    "y": 80
+   },
+   {
+    "colour": "red",
+    "r": 24,
+    "shape": "circle",
+    "x": 350,
+    "y": 258
+   },
+   {
+    "colour": "orange",
+    "r": 20,
+    "shape": "circle",
+    "x": 745,
+    "y": 387
+   },
+   {
+    "colour": "orange",
+    "r": 23,
+    "shape": "triangle",
+    "x": 550,
+    "y": 406
+   },
+   {
+    "colour": "green",
+    "r": 15,
+    "shape": "square",
+    "x": 268,
+    "y": 167
+   },
+   {
+    "colour": "blue",
+    "r": 23,
+    "shape": "square",
+    "x": 742,
+    "y": 465
+   },
+   {
+    "colour": "green",
+    "r": 20,
+    "shape": "circle",
+    "x": 610,
+    "y": 106
+   },
+   {
+    "colour": "purple",
+    "r": 15,
+    "shape": "circle",
+    "x": 808,
+    "y": 26
+   },
+   {
+    "colour": "purple",
+    "r": 25,
+    "shape": "square",
+    "x": 380,
+    "y": 550
+   },
+   {
+    "colour": "purple",
+    "r": 17,
+    "shape": "circle",
+    "x": 789,
+    "y": 147
+   },
+   {
+    "colour": "red",
+    "r": 27,
+    "shape": "circle",
+    "x": 662,
+    "y": 511
+   },
+   {
+    "colour": "blue",
+    "r": 28,
+    "shape": "triangle",
+    "x": 351,
+    "y": 179
+   },
+   {
+    "colour": "purple",
+    "r": 20,
+    "shape": "circle",
+    "x": 722,
+    "y": 134
+   },
+   {
+    "colour": "green",
+    "r": 20,
+    "shape": "triangle",
+    "x": 451,
+    "y": 563
+   },
+   {
+    "colour": "red",
+    "r": 21,
+    "shape": "square",
+    "x": 183,
+    "y": 580
+   },
+   {
+    "colour": "blue",
+    "r": 23,
+    "shape": "square",
+    "x": 567,
+    "y": 75
+   },
+   {
+    "colour": "blue",
+    "r": 16,
+    "shape": "triangle",
+    "x": 306,
+    "y": 361
+   },
+   {
+    "colour": "blue",
+    "r": 26,
+    "shape": "square",
+    "x": 849,
+    "y": 462
+   },
+   {
+    "colour": "purple",
+    "r": 16,
+    "shape": "triangle",
+    "x": 537,
+    "y": 612
+   },
+   {
+    "colour": "green",
+    "r": 22,
+    "shape": "square",
+    "x": 179,
+    "y": 270
+   },
+   {
+    "colour": "green",
+    "r": 20,
+    "shape": "circle",
+    "x": 331,
+    "y": 131
+   },
+   {
+    "colour": "orange",
+    "r": 28,
+    "shape": "square",
+    "x": 265,
+    "y": 91
+   },
+   {
+    "colour": "orange",
+    "r": 21,
+    "shape": "square",
+    "x": 252,
+    "y": 224
+   },
+   {
+    "colour": "purple",
+    "r": 20,
+    "shape": "circle",
+    "x": 303,
+    "y": 127
+   },
+   {
+    "colour": "purple",
+    "r": 27,
+    "shape": "circle",
+    "x": 763,
+    "y": 277
+   },
+   {
+    "colour": "blue",
+    "r": 22,
+    "shape": "triangle",
+    "x": 458,
+    "y": 218
+   },
+   {
+    "colour": "blue",
+    "r": 25,
+    "shape": "triangle",
+    "x": 407,
+    "y": 512
+   },
+   {
+    "colour": "purple",
+    "r": 15,
+    "shape": "square",
+    "x": 394,
+    "y": 405
+   },
+   {
+    "colour": "orange",
+    "r": 12,
+    "shape": "square",
+    "x": 707,
+    "y": 513
+   },
+   {
+    "colour": "blue",
+    "r": 18,
+    "shape": "circle",
+    "x": 602,
+    "y": 482
+   }
+  ],
+  "scene": "shapes"
+ },
+ "spec": {
+  "q": "count_all"
+ },
+ "task_id": "diagrams-0045",
+ "tolerance": 0.0
+}

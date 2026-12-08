@@ -79,3 +79,25 @@ def test_results_match_the_submitted_run(client):
     assert sum(not t["replies"]["claude-haiku-4-5"]["correct"] for t in tasks) == 74
     assert client.get(tasks[0]["image_url"]).status_code == 200
     assert client.get("/api/results/tasks/..%2F..%2Fpyproject.toml/image.png").status_code == 404
+
+
+def test_a_hard_task_can_be_generated_and_linked(client):
+    t = client.post("/api/tasks", json={"family": "documents", "set_seed": 2026, "profile": "hard"}).json()
+    assert t["profile"] == "hard" and t["factors"]["line_items"] >= 12
+    assert t["image_url"].endswith("?profile=hard")
+    again = client.get(f"/api/tasks/documents/2026/{t['index']}?profile=hard").json()
+    assert again["answer"] == t["answer"]
+    assert client.get("/api/tasks/documents/2026/1?profile=hard&generator=2").status_code == 422
+    assert client.get("/api/tasks/documents/2026/1?profile=extreme").status_code == 422
+
+
+def test_results_can_be_shown_for_each_frozen_set(client):
+    sets = [s["id"] for s in client.get("/api/results/sets").json()]
+    assert sets[:2] == ["v1", "v2"]
+    v2 = client.get("/api/results/summary?set=v2").json()
+    assert v2["tasks"] == 300 and v2["set"] == "v2" and v2["replies"] == 600
+    assert "profile" not in {d["factor"] for d in v2["dials"]}
+    task = client.get("/api/results/tasks?set=v2").json()[0]
+    assert task["image_url"].endswith("?set=v2")
+    assert client.get(task["image_url"]).content[:4] == b"\x89PNG"
+    assert client.get("/api/results/summary?set=v9").status_code == 404

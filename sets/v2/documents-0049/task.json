@@ -1,0 +1,105 @@
+{
+ "answer": 20608.44,
+ "answer_type": "number",
+ "factors": {
+  "blur": 1.5,
+  "date_format": "long",
+  "faded": false,
+  "font_size": 12,
+  "line_items": 14,
+  "noise": 0,
+  "profile": "hard",
+  "question": "total",
+  "rotation_deg": 0
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-total",
+ "options": [],
+ "prompt": "What is the total amount due on this invoice?\nAnswer with only a number, and nothing else.",
+ "question": "What is the total amount due on this invoice?",
+ "seed": 13059270105025,
+ "source": {
+  "date": "2025-09-11",
+  "items": [
+   {
+    "desc": "Calculator",
+    "price": 159.89,
+    "qty": 12
+   },
+   {
+    "desc": "Safety gloves (pair)",
+    "price": 97.43,
+    "qty": 23
+   },
+   {
+    "desc": "Bin liners (roll)",
+    "price": 46.72,
+    "qty": 7
+   },
+   {
+    "desc": "First aid kit",
+    "price": 116.73,
+    "qty": 15
+   },
+   {
+    "desc": "Wireless keyboard",
+    "price": 164.59,
+    "qty": 12
+   },
+   {
+    "desc": "HDMI adapter",
+    "price": 15.91,
+    "qty": 18
+   },
+   {
+    "desc": "Desk organiser",
+    "price": 145.61,
+    "qty": 22
+   },
+   {
+    "desc": "USB-C cable",
+    "price": 60.37,
+    "qty": 21
+   },
+   {
+    "desc": "Envelopes (pack)",
+    "price": 150.66,
+    "qty": 15
+   },
+   {
+    "desc": "Binder clips (box)",
+    "price": 122.32,
+    "qty": 6
+   },
+   {
+    "desc": "Mouse pad",
+    "price": 111.86,
+    "qty": 1
+   },
+   {
+    "desc": "Copy paper (box)",
+    "price": 5.38,
+    "qty": 24
+   },
+   {
+    "desc": "Filing cabinet key",
+    "price": 132.58,
+    "qty": 12
+   },
+   {
+    "desc": "Desk lamp",
+    "price": 160.74,
+    "qty": 8
+   }
+  ],
+  "number": "INV-26396",
+  "tax_rate": 8,
+  "vendor": "Lumen Print House"
+ },
+ "spec": {
+  "q": "total"
+ },
+ "task_id": "documents-0049",
+ "tolerance": 0.005
+}

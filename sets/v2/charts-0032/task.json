@@ -1,0 +1,82 @@
+{
+ "answer": "Canyon",
+ "answer_type": "label",
+ "factors": {
+  "categories": 15,
+  "chart": "bar",
+  "gridlines": false,
+  "horizontal": false,
+  "label_rotation": 45,
+  "log_scale": false,
+  "profile": "hard",
+  "question": "min",
+  "top_gap_pct": 2.4,
+  "value_labels": false
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "bar-min",
+ "options": [
+  "Bay",
+  "Glacier",
+  "Plains",
+  "East",
+  "Harbor",
+  "Canyon",
+  "Coastal",
+  "Delta",
+  "Orchard",
+  "Mesa",
+  "Island",
+  "North",
+  "Highland",
+  "Central",
+  "Meadow"
+ ],
+ "prompt": "In the chart \"Sales by region\", which category has the lowest value?\nOptions: Bay, Glacier, Plains, East, Harbor, Canyon, Coastal, Delta, Orchard, Mesa, Island, North, Highland, Central, Meadow\nAnswer with only one of the options given, and nothing else.",
+ "question": "In the chart \"Sales by region\", which category has the lowest value?",
+ "seed": 181472897147371,
+ "source": {
+  "chart": "bar",
+  "labels": [
+   "Bay",
+   "Glacier",
+   "Plains",
+   "East",
+   "Harbor",
+   "Canyon",
+   "Coastal",
+   "Delta",
+   "Orchard",
+   "Mesa",
+   "Island",
+   "North",
+   "Highland",
+   "Central",
+   "Meadow"
+  ],
+  "title": "Sales by region",
+  "values": [
+   71,
+   29,
+   21,
+   66,
+   18,
+   16,
+   100,
+   43,
+   34,
+   60,
+   84,
+   50,
+   22,
+   33,
+   45
+  ]
+ },
+ "spec": {
+  "q": "min"
+ },
+ "task_id": "charts-0032",
+ "tolerance": 0.0
+}

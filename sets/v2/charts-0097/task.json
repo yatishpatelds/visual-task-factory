@@ -1,0 +1,100 @@
+{
+ "answer": "Sep",
+ "answer_type": "label",
+ "factors": {
+  "chart": "line",
+  "gridlines": false,
+  "markers": true,
+  "points": 12,
+  "profile": "hard",
+  "question": "peak",
+  "series": 3
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "line-peak",
+ "options": [
+  "Jan",
+  "Feb",
+  "Mar",
+  "Apr",
+  "May",
+  "Jun",
+  "Jul",
+  "Aug",
+  "Sep",
+  "Oct",
+  "Nov",
+  "Dec"
+ ],
+ "prompt": "In which month is the line for series Cedar at its highest?\nOptions: Jan, Feb, Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov, Dec\nAnswer with only one of the options given, and nothing else.",
+ "question": "In which month is the line for series Cedar at its highest?",
+ "seed": 224352125786332,
+ "source": {
+  "chart": "line",
+  "series": {
+   "Alpha": [
+    46,
+    39,
+    69,
+    26,
+    90,
+    34,
+    78,
+    55,
+    44,
+    51,
+    34,
+    77
+   ],
+   "Bravo": [
+    47,
+    49,
+    56,
+    16,
+    24,
+    28,
+    67,
+    52,
+    88,
+    31,
+    67,
+    86
+   ],
+   "Cedar": [
+    30,
+    38,
+    47,
+    20,
+    64,
+    49,
+    59,
+    54,
+    90,
+    34,
+    63,
+    85
+   ]
+  },
+  "x": [
+   "Jan",
+   "Feb",
+   "Mar",
+   "Apr",
+   "May",
+   "Jun",
+   "Jul",
+   "Aug",
+   "Sep",
+   "Oct",
+   "Nov",
+   "Dec"
+  ]
+ },
+ "spec": {
+  "q": "peak",
+  "series": "Cedar"
+ },
+ "task_id": "charts-0097",
+ "tolerance": 0.0
+}

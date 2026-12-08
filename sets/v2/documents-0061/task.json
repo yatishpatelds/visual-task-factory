@@ -1,0 +1,138 @@
+{
+ "answer": "HDMI adapter",
+ "answer_type": "label",
+ "factors": {
+  "blur": 0.8,
+  "date_format": "iso",
+  "faded": true,
+  "font_size": 12,
+  "line_items": 17,
+  "noise": 0.03,
+  "profile": "hard",
+  "question": "priciest",
+  "rotation_deg": 3
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-priciest",
+ "options": [
+  "Bin liners (roll)",
+  "Wireless keyboard",
+  "Sticky notes (pack)",
+  "Envelopes (pack)",
+  "USB-C cable",
+  "Toner cartridge",
+  "Filing cabinet key",
+  "Cleaning wipes",
+  "Desk organiser",
+  "Ballpoint pens (box)",
+  "Extension lead",
+  "Desk lamp",
+  "HDMI adapter",
+  "Safety gloves (pair)",
+  "Packing tape",
+  "Shelf bracket",
+  "Printer paper (ream)"
+ ],
+ "prompt": "Which line item has the highest line total?\nOptions: Bin liners (roll), Wireless keyboard, Sticky notes (pack), Envelopes (pack), USB-C cable, Toner cartridge, Filing cabinet key, Cleaning wipes, Desk organiser, Ballpoint pens (box), Extension lead, Desk lamp, HDMI adapter, Safety gloves (pair), Packing tape, Shelf bracket, Printer paper (ream)\nAnswer with only one of the options given, and nothing else.",
+ "question": "Which line item has the highest line total?",
+ "seed": 22450629753425,
+ "source": {
+  "date": "2025-09-17",
+  "items": [
+   {
+    "desc": "Bin liners (roll)",
+    "price": 118.8,
+    "qty": 12
+   },
+   {
+    "desc": "Wireless keyboard",
+    "price": 38.97,
+    "qty": 20
+   },
+   {
+    "desc": "Sticky notes (pack)",
+    "price": 10.51,
+    "qty": 17
+   },
+   {
+    "desc": "Envelopes (pack)",
+    "price": 47.79,
+    "qty": 1
+   },
+   {
+    "desc": "USB-C cable",
+    "price": 142.72,
+    "qty": 11
+   },
+   {
+    "desc": "Toner cartridge",
+    "price": 120.33,
+    "qty": 7
+   },
+   {
+    "desc": "Filing cabinet key",
+    "price": 55.4,
+    "qty": 12
+   },
+   {
+    "desc": "Cleaning wipes",
+    "price": 137.62,
+    "qty": 16
+   },
+   {
+    "desc": "Desk organiser",
+    "price": 126.08,
+    "qty": 19
+   },
+   {
+    "desc": "Ballpoint pens (box)",
+    "price": 153.12,
+    "qty": 6
+   },
+   {
+    "desc": "Extension lead",
+    "price": 45.35,
+    "qty": 24
+   },
+   {
+    "desc": "Desk lamp",
+    "price": 114.45,
+    "qty": 4
+   },
+   {
+    "desc": "HDMI adapter",
+    "price": 108.25,
+    "qty": 23
+   },
+   {
+    "desc": "Safety gloves (pair)",
+    "price": 40.21,
+    "qty": 21
+   },
+   {
+    "desc": "Packing tape",
+    "price": 3.1,
+    "qty": 2
+   },
+   {
+    "desc": "Shelf bracket",
+    "price": 11.25,
+    "qty": 21
+   },
+   {
+    "desc": "Printer paper (ream)",
+    "price": 160.12,
+    "qty": 2
+   }
+  ],
+  "number": "INV-29862",
+  "tax_rate": 10,
+  "vendor": "Granite Tools Ltd"
+ },
+ "spec": {
+  "q": "priciest"
+ },
+ "task_id": "documents-0061",
+ "tolerance": 0.0
+}

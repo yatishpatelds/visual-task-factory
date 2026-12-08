@@ -14,6 +14,7 @@ from datetime import date, timedelta
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
+from vtf.profiles import ranges
 from vtf.task import GENERATOR_VERSION, Task
 
 FAMILY = "documents"
@@ -23,6 +24,10 @@ ITEMS = ["Copy paper (box)", "Stapler, heavy duty", "Toner cartridge", "Ballpoin
          "Desk lamp", "USB-C cable", "Whiteboard markers", "Filing cabinet key", "Label printer roll",
          "Safety gloves (pair)", "Extension lead", "Packing tape", "Notebook, ruled", "Monitor stand",
          "Cleaning wipes", "Envelopes (pack)", "Calculator", "Shelf bracket", "Cable ties (bag)", "Mouse pad"]
+# The hard profile lists up to 20 rows: more names to draw from (appended, so the
+# standard profile's draws are unchanged).
+ITEMS_HARD = ITEMS + ["Printer paper (ream)", "Desk organiser", "Wireless keyboard", "Binder clips (box)",
+                      "Sticky notes (pack)", "HDMI adapter", "First aid kit", "Bin liners (roll)"]
 DATE_FORMATS = {"iso": "%Y-%m-%d", "long": "%-d %B %Y", "us_text": "%b %-d, %Y"}
 
 
@@ -53,12 +58,14 @@ def derive(source: dict, spec: dict):
     raise ValueError(f"cannot derive {spec}")
 
 
-def make(seed: int, generator: int = GENERATOR_VERSION) -> Task:  # same rules in every version
+def make(seed: int, generator: int = GENERATOR_VERSION, profile: str = "standard") -> Task:
     rng = random.Random(seed)
+    R = ranges(FAMILY, profile)
+    names = ITEMS if profile == "standard" else ITEMS_HARD
     while True:
-        n = rng.randint(2, 12)
+        n = rng.randint(*R["line_items"])
         items = [{"desc": d, "qty": rng.randint(1, 24), "price": round(rng.uniform(0.5, 180), 2)}
-                 for d in rng.sample(ITEMS, n)]
+                 for d in rng.sample(names, n)]
         totals = sorted((i["qty"] * i["price"] for i in items), reverse=True)
         if n == 1 or totals[0] - totals[1] >= 1.0:
             break
@@ -70,11 +77,13 @@ def make(seed: int, generator: int = GENERATOR_VERSION) -> Task:  # same rules i
     source = {"vendor": vendor, "number": number, "date": day.isoformat(), "tax_rate": tax_rate,
               "items": items}
 
-    font_size = rng.choice([14, 16, 18, 22])
-    rotation = rng.choice([0, 0, 0, 1.5, 3, 5])
-    blur = rng.choice([0, 0, 0.6, 1.2])
-    noise = rng.choice([0, 0, 0.02, 0.05])
-    faded = rng.random() < 0.25
+    font_size = rng.choice(R["font_size"])
+    rotation = rng.choice(R["rotation_deg"])
+    blur = rng.choice(R["blur"])
+    noise = rng.choice(R["noise"])
+    faded = rng.random() < R["faded_p"]
+    if faded and R["max_blur_if_faded"] is not None and blur > R["max_blur_if_faded"]:
+        blur = rng.choice([b for b in R["blur"] if b <= R["max_blur_if_faded"]])
     image = _draw(source, date_format, font_size, rotation, blur, noise, faded, rng)
 
     q = rng.choice(["total", "subtotal", "number", "date", "lines", "qty", "priciest"])
@@ -99,6 +108,8 @@ def make(seed: int, generator: int = GENERATOR_VERSION) -> Task:  # same rules i
         options = [i["desc"] for i in items]
     factors = {"question": q, "line_items": n, "font_size": font_size, "rotation_deg": rotation,
                "blur": blur, "noise": noise, "faded": faded, "date_format": date_format}
+    if profile != "standard":
+        factors["profile"] = profile
     return Task(
         task_id="", family=FAMILY, kind=f"invoice-{q}", question=question,
         answer=derive(source, spec), answer_type=answer_type, seed=seed, factors=factors,

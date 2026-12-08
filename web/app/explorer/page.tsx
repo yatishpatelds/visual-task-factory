@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { ReleasePicker, useRelease } from "@/components/ReleasePicker";
 import { Alert, Badge, Card, Factors, PageHeader, Select, Skeleton, TaskImage, cx } from "@/components/ui";
 import {
   FAMILY_LABEL, api, errorMessage, kindLabel, modelColor, modelName, orderModels, type SubmittedTask,
@@ -14,9 +15,12 @@ export default function ExplorerPage() {
   const [outcome, setOutcome] = useState("all");
   const [selected, setSelected] = useState<string | null>(null);
 
+  const release = useRelease();
   useEffect(() => {
-    api<SubmittedTask[]>("/api/results/tasks").then(setTasks).catch((e) => setError(errorMessage(e)));
-  }, []);
+    setTasks(null);
+    setSelected(null);
+    api<SubmittedTask[]>(`/api/results/tasks?set=${release.set}`).then(setTasks).catch((e) => setError(errorMessage(e)));
+  }, [release.set]);
 
   const models = useMemo(() => orderModels([...new Set((tasks ?? []).flatMap((t) => Object.keys(t.replies)))]), [tasks]);
   const kinds = useMemo(
@@ -43,6 +47,7 @@ export default function ExplorerPage() {
         Filter the 300 tasks of the submitted set by family, question type and outcome, and read exactly what each
         model answered.
       </PageHeader>
+      <ReleasePicker {...release} />
 
       <div className="mb-6 grid gap-4 sm:grid-cols-3">
         <Select id="family" label="Family" value={family} onChange={(v) => { setFamily(v); setKind("all"); setSelected(null); }}>

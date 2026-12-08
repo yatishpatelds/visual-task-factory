@@ -1,0 +1,67 @@
+{
+ "answer": "Prairie",
+ "answer_type": "label",
+ "factors": {
+  "categories": 10,
+  "chart": "bar",
+  "gridlines": false,
+  "horizontal": true,
+  "label_rotation": 0,
+  "log_scale": true,
+  "profile": "hard",
+  "question": "max",
+  "top_gap_pct": 5.5,
+  "value_labels": false
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "bar-max",
+ "options": [
+  "Prairie",
+  "Orchard",
+  "Island",
+  "Coastal",
+  "Alpine",
+  "Glacier",
+  "Valley",
+  "Highland",
+  "Forest",
+  "Lakes"
+ ],
+ "prompt": "In the chart \"Orders by store\", which category has the highest value?\nOptions: Prairie, Orchard, Island, Coastal, Alpine, Glacier, Valley, Highland, Forest, Lakes\nAnswer with only one of the options given, and nothing else.",
+ "question": "In the chart \"Orders by store\", which category has the highest value?",
+ "seed": 63259267367241,
+ "source": {
+  "chart": "bar",
+  "labels": [
+   "Prairie",
+   "Orchard",
+   "Island",
+   "Coastal",
+   "Alpine",
+   "Glacier",
+   "Valley",
+   "Highland",
+   "Forest",
+   "Lakes"
+  ],
+  "title": "Orders by store",
+  "values": [
+   1651,
+   1213,
+   898,
+   816,
+   731,
+   1565,
+   165,
+   1530,
+   81,
+   1441
+  ]
+ },
+ "spec": {
+  "q": "max"
+ },
+ "task_id": "charts-0091",
+ "tolerance": 0.0
+}

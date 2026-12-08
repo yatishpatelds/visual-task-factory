@@ -1,0 +1,105 @@
+{
+ "answer": 14,
+ "answer_type": "integer",
+ "factors": {
+  "blur": 0.8,
+  "date_format": "long",
+  "faded": false,
+  "font_size": 12,
+  "line_items": 14,
+  "noise": 0.07,
+  "profile": "hard",
+  "question": "lines",
+  "rotation_deg": 3
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-lines",
+ "options": [],
+ "prompt": "How many line items does this invoice list?\nAnswer with only a whole number, and nothing else.",
+ "question": "How many line items does this invoice list?",
+ "seed": 10748973924947,
+ "source": {
+  "date": "2025-04-28",
+  "items": [
+   {
+    "desc": "Toner cartridge",
+    "price": 115.18,
+    "qty": 2
+   },
+   {
+    "desc": "Extension lead",
+    "price": 47.63,
+    "qty": 7
+   },
+   {
+    "desc": "Safety gloves (pair)",
+    "price": 12.29,
+    "qty": 13
+   },
+   {
+    "desc": "Shelf bracket",
+    "price": 26.93,
+    "qty": 21
+   },
+   {
+    "desc": "First aid kit",
+    "price": 122.53,
+    "qty": 10
+   },
+   {
+    "desc": "Stapler, heavy duty",
+    "price": 2.78,
+    "qty": 2
+   },
+   {
+    "desc": "Calculator",
+    "price": 81.56,
+    "qty": 5
+   },
+   {
+    "desc": "Desk lamp",
+    "price": 24.12,
+    "qty": 5
+   },
+   {
+    "desc": "Binder clips (box)",
+    "price": 46.18,
+    "qty": 13
+   },
+   {
+    "desc": "Label printer roll",
+    "price": 109.5,
+    "qty": 19
+   },
+   {
+    "desc": "Monitor stand",
+    "price": 22.9,
+    "qty": 21
+   },
+   {
+    "desc": "Packing tape",
+    "price": 97.96,
+    "qty": 20
+   },
+   {
+    "desc": "Whiteboard markers",
+    "price": 10.8,
+    "qty": 9
+   },
+   {
+    "desc": "Cleaning wipes",
+    "price": 117.59,
+    "qty": 10
+   }
+  ],
+  "number": "INV-39550",
+  "tax_rate": 8,
+  "vendor": "Lumen Print House"
+ },
+ "spec": {
+  "q": "lines"
+ },
+ "task_id": "documents-0063",
+ "tolerance": 0.0
+}

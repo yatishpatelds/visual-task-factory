@@ -1,0 +1,130 @@
+{
+ "answer": "INV-32118",
+ "answer_type": "text",
+ "factors": {
+  "blur": 0.8,
+  "date_format": "long",
+  "faded": true,
+  "font_size": 14,
+  "line_items": 19,
+  "noise": 0.03,
+  "profile": "hard",
+  "question": "number",
+  "rotation_deg": 3
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-number",
+ "options": [],
+ "prompt": "What is the invoice number?\nAnswer with only the exact text as printed, and nothing else.",
+ "question": "What is the invoice number?",
+ "seed": 44127181100,
+ "source": {
+  "date": "2025-06-26",
+  "items": [
+   {
+    "desc": "Wireless keyboard",
+    "price": 78.0,
+    "qty": 8
+   },
+   {
+    "desc": "Bin liners (roll)",
+    "price": 179.5,
+    "qty": 19
+   },
+   {
+    "desc": "Envelopes (pack)",
+    "price": 28.04,
+    "qty": 21
+   },
+   {
+    "desc": "Cleaning wipes",
+    "price": 18.45,
+    "qty": 22
+   },
+   {
+    "desc": "Binder clips (box)",
+    "price": 70.81,
+    "qty": 14
+   },
+   {
+    "desc": "Cable ties (bag)",
+    "price": 126.16,
+    "qty": 16
+   },
+   {
+    "desc": "Printer paper (ream)",
+    "price": 43.3,
+    "qty": 13
+   },
+   {
+    "desc": "Monitor stand",
+    "price": 37.86,
+    "qty": 17
+   },
+   {
+    "desc": "Whiteboard markers",
+    "price": 77.89,
+    "qty": 8
+   },
+   {
+    "desc": "Mouse pad",
+    "price": 152.8,
+    "qty": 15
+   },
+   {
+    "desc": "Extension lead",
+    "price": 105.49,
+    "qty": 2
+   },
+   {
+    "desc": "Desk organiser",
+    "price": 30.58,
+    "qty": 20
+   },
+   {
+    "desc": "Label printer roll",
+    "price": 166.0,
+    "qty": 9
+   },
+   {
+    "desc": "Stapler, heavy duty",
+    "price": 136.36,
+    "qty": 23
+   },
+   {
+    "desc": "Packing tape",
+    "price": 41.23,
+    "qty": 16
+   },
+   {
+    "desc": "Ballpoint pens (box)",
+    "price": 5.36,
+    "qty": 4
+   },
+   {
+    "desc": "Filing cabinet key",
+    "price": 48.23,
+    "qty": 7
+   },
+   {
+    "desc": "Calculator",
+    "price": 25.1,
+    "qty": 8
+   },
+   {
+    "desc": "Shelf bracket",
+    "price": 133.32,
+    "qty": 2
+   }
+  ],
+  "number": "INV-32118",
+  "tax_rate": 20,
+  "vendor": "Harbor Office Goods"
+ },
+ "spec": {
+  "q": "number"
+ },
+ "task_id": "documents-0059",
+ "tolerance": 0.0
+}

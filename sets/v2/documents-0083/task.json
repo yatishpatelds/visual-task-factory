@@ -1,0 +1,115 @@
+{
+ "answer": 22191.36,
+ "answer_type": "number",
+ "factors": {
+  "blur": 1.2,
+  "date_format": "long",
+  "faded": false,
+  "font_size": 12,
+  "line_items": 16,
+  "noise": 0,
+  "profile": "hard",
+  "question": "subtotal",
+  "rotation_deg": 0
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-subtotal",
+ "options": [],
+ "prompt": "What is the subtotal on this invoice, before tax?\nAnswer with only a number, and nothing else.",
+ "question": "What is the subtotal on this invoice, before tax?",
+ "seed": 94418301971265,
+ "source": {
+  "date": "2025-12-13",
+  "items": [
+   {
+    "desc": "Binder clips (box)",
+    "price": 119.4,
+    "qty": 24
+   },
+   {
+    "desc": "Notebook, ruled",
+    "price": 159.78,
+    "qty": 24
+   },
+   {
+    "desc": "Mouse pad",
+    "price": 74.91,
+    "qty": 18
+   },
+   {
+    "desc": "Toner cartridge",
+    "price": 115.1,
+    "qty": 21
+   },
+   {
+    "desc": "Desk organiser",
+    "price": 43.52,
+    "qty": 24
+   },
+   {
+    "desc": "Shelf bracket",
+    "price": 149.54,
+    "qty": 2
+   },
+   {
+    "desc": "Calculator",
+    "price": 14.41,
+    "qty": 18
+   },
+   {
+    "desc": "Ballpoint pens (box)",
+    "price": 178.75,
+    "qty": 13
+   },
+   {
+    "desc": "Desk lamp",
+    "price": 51.14,
+    "qty": 12
+   },
+   {
+    "desc": "Whiteboard markers",
+    "price": 135.85,
+    "qty": 19
+   },
+   {
+    "desc": "Safety gloves (pair)",
+    "price": 19.28,
+    "qty": 1
+   },
+   {
+    "desc": "Stapler, heavy duty",
+    "price": 138.9,
+    "qty": 8
+   },
+   {
+    "desc": "First aid kit",
+    "price": 41.51,
+    "qty": 8
+   },
+   {
+    "desc": "USB-C cable",
+    "price": 170.27,
+    "qty": 14
+   },
+   {
+    "desc": "HDMI adapter",
+    "price": 33.48,
+    "qty": 5
+   },
+   {
+    "desc": "Monitor stand",
+    "price": 59.03,
+    "qty": 10
+   }
+  ],
+  "number": "INV-57340",
+  "tax_rate": 20,
+  "vendor": "Bluefield Paper Co."
+ },
+ "spec": {
+  "q": "subtotal"
+ },
+ "task_id": "documents-0083",
+ "tolerance": 0.005
+}

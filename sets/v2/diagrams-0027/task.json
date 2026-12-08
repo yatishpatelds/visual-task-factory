@@ -1,0 +1,262 @@
+{
+ "answer": 3,
+ "answer_type": "integer",
+ "factors": {
+  "objects": 33,
+  "overlap": false,
+  "profile": "hard",
+  "question": "count_kind",
+  "scene": "shapes",
+  "similar_colours": false
+ },
+ "family": "diagrams",
+ "format_version": 1,
+ "kind": "shapes-count_kind",
+ "options": [],
+ "prompt": "How many red triangles are in the picture?\nAnswer with only a whole number, and nothing else.",
+ "question": "How many red triangles are in the picture?",
+ "seed": 13580604724534,
+ "source": {
+  "objects": [
+   {
+    "colour": "orange",
+    "r": 18,
+    "shape": "triangle",
+    "x": 86,
+    "y": 451
+   },
+   {
+    "colour": "green",
+    "r": 24,
+    "shape": "triangle",
+    "x": 692,
+    "y": 398
+   },
+   {
+    "colour": "blue",
+    "r": 28,
+    "shape": "circle",
+    "x": 159,
+    "y": 156
+   },
+   {
+    "colour": "red",
+    "r": 15,
+    "shape": "triangle",
+    "x": 331,
+    "y": 342
+   },
+   {
+    "colour": "red",
+    "r": 24,
+    "shape": "square",
+    "x": 612,
+    "y": 186
+   },
+   {
+    "colour": "green",
+    "r": 19,
+    "shape": "circle",
+    "x": 655,
+    "y": 482
+   },
+   {
+    "colour": "red",
+    "r": 26,
+    "shape": "square",
+    "x": 347,
+    "y": 604
+   },
+   {
+    "colour": "orange",
+    "r": 19,
+    "shape": "square",
+    "x": 180,
+    "y": 436
+   },
+   {
+    "colour": "green",
+    "r": 27,
+    "shape": "square",
+    "x": 148,
+    "y": 76
+   },
+   {
+    "colour": "green",
+    "r": 25,
+    "shape": "triangle",
+    "x": 123,
+    "y": 570
+   },
+   {
+    "colour": "red",
+    "r": 21,
+    "shape": "circle",
+    "x": 844,
+    "y": 139
+   },
+   {
+    "colour": "red",
+    "r": 23,
+    "shape": "square",
+    "x": 677,
+    "y": 561
+   },
+   {
+    "colour": "orange",
+    "r": 26,
+    "shape": "circle",
+    "x": 87,
+    "y": 99
+   },
+   {
+    "colour": "red",
+    "r": 26,
+    "shape": "triangle",
+    "x": 713,
+    "y": 99
+   },
+   {
+    "colour": "blue",
+    "r": 20,
+    "shape": "square",
+    "x": 209,
+    "y": 261
+   },
+   {
+    "colour": "blue",
+    "r": 18,
+    "shape": "square",
+    "x": 802,
+    "y": 563
+   },
+   {
+    "colour": "purple",
+    "r": 27,
+    "shape": "square",
+    "x": 629,
+    "y": 290
+   },
+   {
+    "colour": "purple",
+    "r": 13,
+    "shape": "circle",
+    "x": 756,
+    "y": 336
+   },
+   {
+    "colour": "green",
+    "r": 24,
+    "shape": "triangle",
+    "x": 790,
+    "y": 158
+   },
+   {
+    "colour": "purple",
+    "r": 16,
+    "shape": "triangle",
+    "x": 251,
+    "y": 221
+   },
+   {
+    "colour": "blue",
+    "r": 16,
+    "shape": "circle",
+    "x": 413,
+    "y": 333
+   },
+   {
+    "colour": "orange",
+    "r": 18,
+    "shape": "square",
+    "x": 101,
+    "y": 311
+   },
+   {
+    "colour": "green",
+    "r": 16,
+    "shape": "triangle",
+    "x": 267,
+    "y": 189
+   },
+   {
+    "colour": "blue",
+    "r": 28,
+    "shape": "square",
+    "x": 380,
+    "y": 504
+   },
+   {
+    "colour": "green",
+    "r": 22,
+    "shape": "triangle",
+    "x": 319,
+    "y": 237
+   },
+   {
+    "colour": "orange",
+    "r": 26,
+    "shape": "square",
+    "x": 848,
+    "y": 396
+   },
+   {
+    "colour": "blue",
+    "r": 26,
+    "shape": "triangle",
+    "x": 374,
+    "y": 426
+   },
+   {
+    "colour": "blue",
+    "r": 17,
+    "shape": "triangle",
+    "x": 816,
+    "y": 510
+   },
+   {
+    "colour": "blue",
+    "r": 20,
+    "shape": "triangle",
+    "x": 842,
+    "y": 61
+   },
+   {
+    "colour": "red",
+    "r": 25,
+    "shape": "triangle",
+    "x": 567,
+    "y": 571
+   },
+   {
+    "colour": "red",
+    "r": 12,
+    "shape": "square",
+    "x": 758,
+    "y": 48
+   },
+   {
+    "colour": "red",
+    "r": 15,
+    "shape": "circle",
+    "x": 628,
+    "y": 417
+   },
+   {
+    "colour": "blue",
+    "r": 26,
+    "shape": "circle",
+    "x": 384,
+    "y": 220
+   }
+  ],
+  "scene": "shapes"
+ },
+ "spec": {
+  "colour": "red",
+  "q": "count_kind",
+  "shape": "triangle"
+ },
+ "task_id": "diagrams-0027",
+ "tolerance": 0.0
+}

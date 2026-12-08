@@ -1,0 +1,261 @@
+{
+ "answer": 33,
+ "answer_type": "integer",
+ "factors": {
+  "least_visible_pct": 94.6,
+  "objects": 33,
+  "overlap": true,
+  "profile": "hard",
+  "question": "count_all",
+  "scene": "shapes",
+  "similar_colours": false
+ },
+ "family": "diagrams",
+ "format_version": 1,
+ "kind": "shapes-count_all",
+ "options": [],
+ "prompt": "How many shapes are in the picture in total?\nAnswer with only a whole number, and nothing else.",
+ "question": "How many shapes are in the picture in total?",
+ "seed": 180552793343280,
+ "source": {
+  "objects": [
+   {
+    "colour": "red",
+    "r": 23,
+    "shape": "triangle",
+    "x": 664,
+    "y": 116
+   },
+   {
+    "colour": "orange",
+    "r": 23,
+    "shape": "circle",
+    "x": 648,
+    "y": 561
+   },
+   {
+    "colour": "green",
+    "r": 15,
+    "shape": "square",
+    "x": 334,
+    "y": 588
+   },
+   {
+    "colour": "red",
+    "r": 24,
+    "shape": "triangle",
+    "x": 511,
+    "y": 242
+   },
+   {
+    "colour": "blue",
+    "r": 19,
+    "shape": "square",
+    "x": 273,
+    "y": 282
+   },
+   {
+    "colour": "blue",
+    "r": 16,
+    "shape": "circle",
+    "x": 255,
+    "y": 612
+   },
+   {
+    "colour": "orange",
+    "r": 24,
+    "shape": "circle",
+    "x": 333,
+    "y": 124
+   },
+   {
+    "colour": "orange",
+    "r": 21,
+    "shape": "square",
+    "x": 415,
+    "y": 424
+   },
+   {
+    "colour": "red",
+    "r": 15,
+    "shape": "square",
+    "x": 145,
+    "y": 46
+   },
+   {
+    "colour": "red",
+    "r": 19,
+    "shape": "circle",
+    "x": 798,
+    "y": 108
+   },
+   {
+    "colour": "purple",
+    "r": 18,
+    "shape": "triangle",
+    "x": 487,
+    "y": 567
+   },
+   {
+    "colour": "green",
+    "r": 24,
+    "shape": "triangle",
+    "x": 306,
+    "y": 538
+   },
+   {
+    "colour": "blue",
+    "r": 28,
+    "shape": "circle",
+    "x": 527,
+    "y": 337
+   },
+   {
+    "colour": "red",
+    "r": 15,
+    "shape": "square",
+    "x": 491,
+    "y": 64
+   },
+   {
+    "colour": "blue",
+    "r": 21,
+    "shape": "square",
+    "x": 241,
+    "y": 506
+   },
+   {
+    "colour": "blue",
+    "r": 15,
+    "shape": "square",
+    "x": 119,
+    "y": 434
+   },
+   {
+    "colour": "blue",
+    "r": 27,
+    "shape": "circle",
+    "x": 708,
+    "y": 276
+   },
+   {
+    "colour": "green",
+    "r": 23,
+    "shape": "square",
+    "x": 486,
+    "y": 525
+   },
+   {
+    "colour": "purple",
+    "r": 16,
+    "shape": "square",
+    "x": 469,
+    "y": 380
+   },
+   {
+    "colour": "orange",
+    "r": 17,
+    "shape": "circle",
+    "x": 841,
+    "y": 330
+   },
+   {
+    "colour": "orange",
+    "r": 27,
+    "shape": "square",
+    "x": 45,
+    "y": 74
+   },
+   {
+    "colour": "orange",
+    "r": 24,
+    "shape": "triangle",
+    "x": 580,
+    "y": 442
+   },
+   {
+    "colour": "red",
+    "r": 26,
+    "shape": "triangle",
+    "x": 381,
+    "y": 353
+   },
+   {
+    "colour": "purple",
+    "r": 12,
+    "shape": "triangle",
+    "x": 608,
+    "y": 301
+   },
+   {
+    "colour": "orange",
+    "r": 12,
+    "shape": "triangle",
+    "x": 33,
+    "y": 593
+   },
+   {
+    "colour": "red",
+    "r": 18,
+    "shape": "square",
+    "x": 79,
+    "y": 392
+   },
+   {
+    "colour": "orange",
+    "r": 17,
+    "shape": "circle",
+    "x": 589,
+    "y": 265
+   },
+   {
+    "colour": "green",
+    "r": 12,
+    "shape": "square",
+    "x": 82,
+    "y": 311
+   },
+   {
+    "colour": "red",
+    "r": 23,
+    "shape": "triangle",
+    "x": 613,
+    "y": 360
+   },
+   {
+    "colour": "purple",
+    "r": 16,
+    "shape": "circle",
+    "x": 825,
+    "y": 35
+   },
+   {
+    "colour": "purple",
+    "r": 18,
+    "shape": "square",
+    "x": 46,
+    "y": 474
+   },
+   {
+    "colour": "red",
+    "r": 28,
+    "shape": "triangle",
+    "x": 843,
+    "y": 573
+   },
+   {
+    "colour": "red",
+    "r": 12,
+    "shape": "square",
+    "x": 134,
+    "y": 410
+   }
+  ],
+  "scene": "shapes"
+ },
+ "spec": {
+  "q": "count_all"
+ },
+ "task_id": "diagrams-0003",
+ "tolerance": 0.0
+}

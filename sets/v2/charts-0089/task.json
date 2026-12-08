@@ -1,0 +1,57 @@
+{
+ "answer": 843,
+ "answer_type": "number",
+ "factors": {
+  "categories": 10,
+  "chart": "bar",
+  "gridlines": false,
+  "horizontal": true,
+  "label_rotation": 0,
+  "log_scale": true,
+  "profile": "hard",
+  "question": "diff",
+  "value_labels": false
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "bar-diff",
+ "options": [],
+ "prompt": "In the chart \"Sales by region\", what is the value for Highland minus the value for Mesa?\nAnswer with only a number, and nothing else.",
+ "question": "In the chart \"Sales by region\", what is the value for Highland minus the value for Mesa?",
+ "seed": 218516255299867,
+ "source": {
+  "chart": "bar",
+  "labels": [
+   "Central",
+   "Meadow",
+   "Mesa",
+   "Coastal",
+   "Highland",
+   "Delta",
+   "Orchard",
+   "Ridge",
+   "North",
+   "Harbor"
+  ],
+  "title": "Sales by region",
+  "values": [
+   1230,
+   362,
+   379,
+   451,
+   1222,
+   225,
+   1539,
+   1313,
+   107,
+   1270
+  ]
+ },
+ "spec": {
+  "a": "Highland",
+  "b": "Mesa",
+  "q": "diff"
+ },
+ "task_id": "charts-0089",
+ "tolerance": 92.34
+}

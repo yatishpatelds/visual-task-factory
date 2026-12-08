@@ -1,0 +1,120 @@
+{
+ "answer": "Label printer roll",
+ "answer_type": "label",
+ "factors": {
+  "blur": 1.5,
+  "date_format": "iso",
+  "faded": false,
+  "font_size": 14,
+  "line_items": 14,
+  "noise": 0,
+  "profile": "hard",
+  "question": "priciest",
+  "rotation_deg": 3
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-priciest",
+ "options": [
+  "Monitor stand",
+  "Envelopes (pack)",
+  "Filing cabinet key",
+  "Safety gloves (pair)",
+  "USB-C cable",
+  "Cleaning wipes",
+  "Extension lead",
+  "Calculator",
+  "Wireless keyboard",
+  "Bin liners (roll)",
+  "Cable ties (bag)",
+  "HDMI adapter",
+  "Label printer roll",
+  "Toner cartridge"
+ ],
+ "prompt": "Which line item has the highest line total?\nOptions: Monitor stand, Envelopes (pack), Filing cabinet key, Safety gloves (pair), USB-C cable, Cleaning wipes, Extension lead, Calculator, Wireless keyboard, Bin liners (roll), Cable ties (bag), HDMI adapter, Label printer roll, Toner cartridge\nAnswer with only one of the options given, and nothing else.",
+ "question": "Which line item has the highest line total?",
+ "seed": 148575771291027,
+ "source": {
+  "date": "2025-06-03",
+  "items": [
+   {
+    "desc": "Monitor stand",
+    "price": 10.06,
+    "qty": 22
+   },
+   {
+    "desc": "Envelopes (pack)",
+    "price": 115.98,
+    "qty": 2
+   },
+   {
+    "desc": "Filing cabinet key",
+    "price": 103.63,
+    "qty": 10
+   },
+   {
+    "desc": "Safety gloves (pair)",
+    "price": 32.35,
+    "qty": 10
+   },
+   {
+    "desc": "USB-C cable",
+    "price": 152.27,
+    "qty": 3
+   },
+   {
+    "desc": "Cleaning wipes",
+    "price": 123.08,
+    "qty": 5
+   },
+   {
+    "desc": "Extension lead",
+    "price": 125.05,
+    "qty": 14
+   },
+   {
+    "desc": "Calculator",
+    "price": 175.65,
+    "qty": 5
+   },
+   {
+    "desc": "Wireless keyboard",
+    "price": 131.73,
+    "qty": 1
+   },
+   {
+    "desc": "Bin liners (roll)",
+    "price": 155.18,
+    "qty": 20
+   },
+   {
+    "desc": "Cable ties (bag)",
+    "price": 89.37,
+    "qty": 19
+   },
+   {
+    "desc": "HDMI adapter",
+    "price": 14.58,
+    "qty": 5
+   },
+   {
+    "desc": "Label printer roll",
+    "price": 169.86,
+    "qty": 21
+   },
+   {
+    "desc": "Toner cartridge",
+    "price": 121.53,
+    "qty": 8
+   }
+  ],
+  "number": "INV-96846",
+  "tax_rate": 0,
+  "vendor": "Bluefield Paper Co."
+ },
+ "spec": {
+  "q": "priciest"
+ },
+ "task_id": "documents-0056",
+ "tolerance": 0.0
+}

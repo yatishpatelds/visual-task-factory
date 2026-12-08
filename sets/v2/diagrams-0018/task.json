@@ -1,0 +1,82 @@
+{
+ "answer": 3,
+ "answer_type": "integer",
+ "factors": {
+  "edges": 10,
+  "layout": "circle",
+  "nodes": 9,
+  "profile": "hard",
+  "question": "degree",
+  "scene": "graph"
+ },
+ "family": "diagrams",
+ "format_version": 1,
+ "kind": "graph-degree",
+ "options": [],
+ "prompt": "How many lines connect directly to node G?\nAnswer with only a whole number, and nothing else.",
+ "question": "How many lines connect directly to node G?",
+ "seed": 162070560933648,
+ "source": {
+  "edges": [
+   [
+    "A",
+    "B"
+   ],
+   [
+    "A",
+    "G"
+   ],
+   [
+    "A",
+    "H"
+   ],
+   [
+    "B",
+    "E"
+   ],
+   [
+    "B",
+    "H"
+   ],
+   [
+    "B",
+    "I"
+   ],
+   [
+    "C",
+    "D"
+   ],
+   [
+    "C",
+    "G"
+   ],
+   [
+    "D",
+    "I"
+   ],
+   [
+    "F",
+    "G"
+   ]
+  ],
+  "layout": "circle",
+  "nodes": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F",
+   "G",
+   "H",
+   "I"
+  ],
+  "scene": "graph"
+ },
+ "spec": {
+  "node": "G",
+  "q": "degree"
+ },
+ "task_id": "diagrams-0018",
+ "tolerance": 0.0
+}

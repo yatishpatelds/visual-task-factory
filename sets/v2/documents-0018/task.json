@@ -1,0 +1,110 @@
+{
+ "answer": "INV-10222",
+ "answer_type": "text",
+ "factors": {
+  "blur": 0.8,
+  "date_format": "long",
+  "faded": true,
+  "font_size": 12,
+  "line_items": 15,
+  "noise": 0.07,
+  "profile": "hard",
+  "question": "number",
+  "rotation_deg": 0
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-number",
+ "options": [],
+ "prompt": "What is the invoice number?\nAnswer with only the exact text as printed, and nothing else.",
+ "question": "What is the invoice number?",
+ "seed": 197509595417783,
+ "source": {
+  "date": "2025-08-27",
+  "items": [
+   {
+    "desc": "Sticky notes (pack)",
+    "price": 84.22,
+    "qty": 3
+   },
+   {
+    "desc": "Safety gloves (pair)",
+    "price": 54.94,
+    "qty": 7
+   },
+   {
+    "desc": "Stapler, heavy duty",
+    "price": 175.51,
+    "qty": 10
+   },
+   {
+    "desc": "Cable ties (bag)",
+    "price": 121.95,
+    "qty": 1
+   },
+   {
+    "desc": "Mouse pad",
+    "price": 126.48,
+    "qty": 16
+   },
+   {
+    "desc": "Bin liners (roll)",
+    "price": 100.52,
+    "qty": 21
+   },
+   {
+    "desc": "Shelf bracket",
+    "price": 25.91,
+    "qty": 17
+   },
+   {
+    "desc": "Calculator",
+    "price": 148.87,
+    "qty": 3
+   },
+   {
+    "desc": "First aid kit",
+    "price": 64.33,
+    "qty": 6
+   },
+   {
+    "desc": "Desk organiser",
+    "price": 120.88,
+    "qty": 16
+   },
+   {
+    "desc": "Envelopes (pack)",
+    "price": 75.15,
+    "qty": 24
+   },
+   {
+    "desc": "Ballpoint pens (box)",
+    "price": 38.5,
+    "qty": 6
+   },
+   {
+    "desc": "Notebook, ruled",
+    "price": 130.53,
+    "qty": 15
+   },
+   {
+    "desc": "Toner cartridge",
+    "price": 146.76,
+    "qty": 12
+   },
+   {
+    "desc": "HDMI adapter",
+    "price": 147.09,
+    "qty": 22
+   }
+  ],
+  "number": "INV-10222",
+  "tax_rate": 20,
+  "vendor": "Northwind Supplies"
+ },
+ "spec": {
+  "q": "number"
+ },
+ "task_id": "documents-0018",
+ "tolerance": 0.0
+}

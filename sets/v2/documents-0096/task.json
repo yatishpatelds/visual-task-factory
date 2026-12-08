@@ -1,0 +1,100 @@
+{
+ "answer": 13,
+ "answer_type": "integer",
+ "factors": {
+  "blur": 0.8,
+  "date_format": "iso",
+  "faded": false,
+  "font_size": 14,
+  "line_items": 13,
+  "noise": 0.05,
+  "profile": "hard",
+  "question": "lines",
+  "rotation_deg": 8
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-lines",
+ "options": [],
+ "prompt": "How many line items does this invoice list?\nAnswer with only a whole number, and nothing else.",
+ "question": "How many line items does this invoice list?",
+ "seed": 266577487365441,
+ "source": {
+  "date": "2025-11-08",
+  "items": [
+   {
+    "desc": "Bin liners (roll)",
+    "price": 104.51,
+    "qty": 20
+   },
+   {
+    "desc": "Cable ties (bag)",
+    "price": 141.58,
+    "qty": 3
+   },
+   {
+    "desc": "Printer paper (ream)",
+    "price": 46.69,
+    "qty": 16
+   },
+   {
+    "desc": "Extension lead",
+    "price": 20.73,
+    "qty": 23
+   },
+   {
+    "desc": "Calculator",
+    "price": 110.27,
+    "qty": 20
+   },
+   {
+    "desc": "Binder clips (box)",
+    "price": 42.5,
+    "qty": 10
+   },
+   {
+    "desc": "Envelopes (pack)",
+    "price": 172.22,
+    "qty": 23
+   },
+   {
+    "desc": "Desk organiser",
+    "price": 22.68,
+    "qty": 3
+   },
+   {
+    "desc": "Copy paper (box)",
+    "price": 74.36,
+    "qty": 14
+   },
+   {
+    "desc": "Label printer roll",
+    "price": 157.57,
+    "qty": 15
+   },
+   {
+    "desc": "Mouse pad",
+    "price": 103.48,
+    "qty": 15
+   },
+   {
+    "desc": "Wireless keyboard",
+    "price": 134.55,
+    "qty": 13
+   },
+   {
+    "desc": "Notebook, ruled",
+    "price": 173.21,
+    "qty": 9
+   }
+  ],
+  "number": "INV-47518",
+  "tax_rate": 0,
+  "vendor": "Kestrel Electrical"
+ },
+ "spec": {
+  "q": "lines"
+ },
+ "task_id": "documents-0096",
+ "tolerance": 0.0
+}

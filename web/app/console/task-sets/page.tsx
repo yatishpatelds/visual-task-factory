@@ -3,7 +3,7 @@
 import { type FormEvent, useEffect, useState } from "react";
 import { useCan } from "@/components/ConsoleContext";
 import { Check, Empty, Field, Input } from "@/components/form";
-import { Alert, Badge, Button, Card, PageHeader, Skeleton, Spinner } from "@/components/ui";
+import { Alert, Badge, Button, Card, PageHeader, Select, Skeleton, Spinner } from "@/components/ui";
 import { FAMILY_LABEL, api, kindLabel, type Meta } from "@/lib/api";
 import { type Page, type SetTask, type TaskSet, capi, useLoad, when } from "@/lib/console";
 
@@ -36,6 +36,7 @@ export default function TaskSetsPage() {
                         {s.kinds.length > 0 && ` · ${s.kinds.length} question types`}
                       </p>
                       <p className="mt-1 text-xs text-slate-500">
+                        {s.profile === "hard" && <Badge tone="accent" className="mr-1.5">Hard</Badge>}
                         Seed {s.set_seed} · generator {s.generator} · {when(s.created_at)}
                         {s.status === "ready" && ` · ${s.checked} checked, ${s.rejected} rejected`}
                       </p>
@@ -99,6 +100,7 @@ function NewSet({ onCreated }: { onCreated: () => void }) {
   const [kinds, setKinds] = useState<string[]>([]);
   const [perFamily, setPerFamily] = useState("50");
   const [seed, setSeed] = useState("");
+  const [profile, setProfile] = useState("standard");
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
@@ -114,7 +116,7 @@ function NewSet({ onCreated }: { onCreated: () => void }) {
     setError(null);
     try {
       await capi("/task-sets", {
-        body: { name, families, kinds, per_family: Number(perFamily), set_seed: seed === "" ? null : Number(seed) },
+        body: { name, families, kinds, per_family: Number(perFamily), set_seed: seed === "" ? null : Number(seed), profile },
       });
       setName("");
       onCreated();
@@ -151,6 +153,10 @@ function NewSet({ onCreated }: { onCreated: () => void }) {
             ))}
           </div>
         </details>
+        <Select id="set-profile" label="Difficulty" value={profile} onChange={setProfile}>
+          <option value="standard">Standard: the submitted set&apos;s rules</option>
+          <option value="hard">Hard: longer charts and invoices, tilt, noise, crowded scenes</option>
+        </Select>
         <div className="grid grid-cols-2 gap-3">
           <Field label="Tasks per family">
             <Input type="number" min="1" max="500" value={perFamily} onChange={(e) => setPerFamily(e.target.value)} required />

@@ -1,0 +1,100 @@
+{
+ "answer": "INV-31559",
+ "answer_type": "text",
+ "factors": {
+  "blur": 0.8,
+  "date_format": "iso",
+  "faded": true,
+  "font_size": 14,
+  "line_items": 13,
+  "noise": 0.07,
+  "profile": "hard",
+  "question": "number",
+  "rotation_deg": 0
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-number",
+ "options": [],
+ "prompt": "What is the invoice number?\nAnswer with only the exact text as printed, and nothing else.",
+ "question": "What is the invoice number?",
+ "seed": 35566942286622,
+ "source": {
+  "date": "2025-04-04",
+  "items": [
+   {
+    "desc": "Monitor stand",
+    "price": 81.66,
+    "qty": 8
+   },
+   {
+    "desc": "HDMI adapter",
+    "price": 74.22,
+    "qty": 5
+   },
+   {
+    "desc": "Binder clips (box)",
+    "price": 176.47,
+    "qty": 19
+   },
+   {
+    "desc": "Copy paper (box)",
+    "price": 91.22,
+    "qty": 23
+   },
+   {
+    "desc": "Envelopes (pack)",
+    "price": 172.43,
+    "qty": 24
+   },
+   {
+    "desc": "Filing cabinet key",
+    "price": 86.04,
+    "qty": 4
+   },
+   {
+    "desc": "First aid kit",
+    "price": 52.51,
+    "qty": 22
+   },
+   {
+    "desc": "Ballpoint pens (box)",
+    "price": 31.12,
+    "qty": 1
+   },
+   {
+    "desc": "Desk organiser",
+    "price": 25.63,
+    "qty": 13
+   },
+   {
+    "desc": "Bin liners (roll)",
+    "price": 140.89,
+    "qty": 19
+   },
+   {
+    "desc": "Stapler, heavy duty",
+    "price": 126.8,
+    "qty": 16
+   },
+   {
+    "desc": "Mouse pad",
+    "price": 68.02,
+    "qty": 10
+   },
+   {
+    "desc": "Printer paper (ream)",
+    "price": 115.03,
+    "qty": 11
+   }
+  ],
+  "number": "INV-31559",
+  "tax_rate": 8,
+  "vendor": "Northwind Supplies"
+ },
+ "spec": {
+  "q": "number"
+ },
+ "task_id": "documents-0099",
+ "tolerance": 0.0
+}

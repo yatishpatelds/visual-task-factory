@@ -1,0 +1,100 @@
+{
+ "answer": "INV-72978",
+ "answer_type": "text",
+ "factors": {
+  "blur": 0.8,
+  "date_format": "iso",
+  "faded": true,
+  "font_size": 12,
+  "line_items": 13,
+  "noise": 0.05,
+  "profile": "hard",
+  "question": "number",
+  "rotation_deg": 0
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-number",
+ "options": [],
+ "prompt": "What is the invoice number?\nAnswer with only the exact text as printed, and nothing else.",
+ "question": "What is the invoice number?",
+ "seed": 207345472999809,
+ "source": {
+  "date": "2025-06-21",
+  "items": [
+   {
+    "desc": "First aid kit",
+    "price": 148.61,
+    "qty": 16
+   },
+   {
+    "desc": "Filing cabinet key",
+    "price": 112.83,
+    "qty": 3
+   },
+   {
+    "desc": "Mouse pad",
+    "price": 95.01,
+    "qty": 11
+   },
+   {
+    "desc": "Extension lead",
+    "price": 85.65,
+    "qty": 8
+   },
+   {
+    "desc": "Binder clips (box)",
+    "price": 12.89,
+    "qty": 11
+   },
+   {
+    "desc": "Notebook, ruled",
+    "price": 17.2,
+    "qty": 5
+   },
+   {
+    "desc": "Copy paper (box)",
+    "price": 89.35,
+    "qty": 13
+   },
+   {
+    "desc": "HDMI adapter",
+    "price": 173.91,
+    "qty": 1
+   },
+   {
+    "desc": "Ballpoint pens (box)",
+    "price": 26.83,
+    "qty": 23
+   },
+   {
+    "desc": "Cable ties (bag)",
+    "price": 113.09,
+    "qty": 6
+   },
+   {
+    "desc": "Printer paper (ream)",
+    "price": 15.66,
+    "qty": 19
+   },
+   {
+    "desc": "Desk lamp",
+    "price": 178.14,
+    "qty": 7
+   },
+   {
+    "desc": "Whiteboard markers",
+    "price": 99.67,
+    "qty": 2
+   }
+  ],
+  "number": "INV-72978",
+  "tax_rate": 10,
+  "vendor": "Bluefield Paper Co."
+ },
+ "spec": {
+  "q": "number"
+ },
+ "task_id": "documents-0002",
+ "tolerance": 0.0
+}

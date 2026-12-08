@@ -1,0 +1,115 @@
+{
+ "answer": 15624.94,
+ "answer_type": "number",
+ "factors": {
+  "blur": 0.8,
+  "date_format": "us_text",
+  "faded": true,
+  "font_size": 16,
+  "line_items": 16,
+  "noise": 0,
+  "profile": "hard",
+  "question": "subtotal",
+  "rotation_deg": 5
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-subtotal",
+ "options": [],
+ "prompt": "What is the subtotal on this invoice, before tax?\nAnswer with only a number, and nothing else.",
+ "question": "What is the subtotal on this invoice, before tax?",
+ "seed": 762196508462,
+ "source": {
+  "date": "2025-02-23",
+  "items": [
+   {
+    "desc": "Shelf bracket",
+    "price": 39.92,
+    "qty": 7
+   },
+   {
+    "desc": "Notebook, ruled",
+    "price": 135.49,
+    "qty": 10
+   },
+   {
+    "desc": "Ballpoint pens (box)",
+    "price": 69.88,
+    "qty": 14
+   },
+   {
+    "desc": "Filing cabinet key",
+    "price": 32.9,
+    "qty": 23
+   },
+   {
+    "desc": "Monitor stand",
+    "price": 171.9,
+    "qty": 6
+   },
+   {
+    "desc": "Calculator",
+    "price": 121.85,
+    "qty": 5
+   },
+   {
+    "desc": "Sticky notes (pack)",
+    "price": 110.35,
+    "qty": 17
+   },
+   {
+    "desc": "Toner cartridge",
+    "price": 23.48,
+    "qty": 12
+   },
+   {
+    "desc": "Desk lamp",
+    "price": 104.94,
+    "qty": 16
+   },
+   {
+    "desc": "Extension lead",
+    "price": 103.57,
+    "qty": 12
+   },
+   {
+    "desc": "Printer paper (ream)",
+    "price": 33.12,
+    "qty": 3
+   },
+   {
+    "desc": "USB-C cable",
+    "price": 47.68,
+    "qty": 6
+   },
+   {
+    "desc": "Envelopes (pack)",
+    "price": 55.1,
+    "qty": 9
+   },
+   {
+    "desc": "Bin liners (roll)",
+    "price": 64.15,
+    "qty": 13
+   },
+   {
+    "desc": "Wireless keyboard",
+    "price": 134.35,
+    "qty": 15
+   },
+   {
+    "desc": "Packing tape",
+    "price": 75.2,
+    "qty": 24
+   }
+  ],
+  "number": "INV-94100",
+  "tax_rate": 10,
+  "vendor": "Harbor Office Goods"
+ },
+ "spec": {
+  "q": "subtotal"
+ },
+ "task_id": "documents-0098",
+ "tolerance": 0.005
+}

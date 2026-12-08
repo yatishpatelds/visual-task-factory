@@ -56,9 +56,9 @@ def _differing_pixels(a: bytes, b: bytes) -> tuple[int, int] | None:
     return total - largest.histogram()[0], total
 
 
-def _rebuild(task: Task, set_seed: int, generator: int) -> Result:
+def _rebuild(task: Task, set_seed: int, generator: int, profile: str) -> Result:
     index = int(task.task_id.rsplit("-", 1)[1])
-    again = build(task.family, set_seed, index, generator)
+    again = build(task.family, set_seed, index, generator, profile)
     if again.meta() != task.meta():
         return Result("rebuilds_identically", False, "The rebuilt task differs: question, answer or data.")
     pixels = _differing_pixels(again.image, task.image)
@@ -74,8 +74,8 @@ def _rebuild(task: Task, set_seed: int, generator: int) -> Result:
     return Result("rebuilds_identically", False, f"The rebuilt image differs in {n} of {total} pixels.")
 
 
-def check(task: Task, set_seed: int, generator: int = GENERATOR_VERSION) -> list[Result]:
-    out = [_rebuild(task, set_seed, generator)]
+def check(task: Task, set_seed: int, generator: int = GENERATOR_VERSION, profile: str = "standard") -> list[Result]:
+    out = [_rebuild(task, set_seed, generator, profile)]
 
     derived = FAMILIES[task.family].derive(task.source, task.spec)
     ok = derived == task.answer
@@ -111,9 +111,10 @@ def check(task: Task, set_seed: int, generator: int = GENERATOR_VERSION) -> list
 def validate(root: Path) -> dict:
     manifest = json.loads((root / "manifest.json").read_text())
     generator = manifest.get("generator", 1)  # the submitted set predates the field
+    profile = manifest.get("profile", "standard")
     report = {"checked": 0, "passed": 0, "failed": []}
     for task in load_all(root):
-        results = check(task, manifest["set_seed"], generator)
+        results = check(task, manifest["set_seed"], generator, profile)
         report["checked"] += 1
         if all(r.passed for r in results):
             report["passed"] += 1

@@ -4,7 +4,7 @@ Innodata AI Hackathon, Track 2 (Visual Problem & Model Evaluation).
 
 **Author:** Yatish Patel ([@yatishpatelds](https://github.com/yatishpatelds))
 
-**Hackathon reviewers:** the walkthrough video is [video/visual-task-factory-walkthrough.mp4](video/visual-task-factory-walkthrough.mp4) (3 min 26 s, captions in the `.srt` beside it), and the technical explanation is [Visual Task Factory - Technical Explanation.pdf](Visual%20Task%20Factory%20-%20Technical%20Explanation.pdf). Results and findings are in [FINDINGS.md](FINDINGS.md).
+**Hackathon reviewers:** the walkthrough video is [video/visual-task-factory-walkthrough.mp4](video/visual-task-factory-walkthrough.mp4) (3 min 26 s, captions in the `.srt` beside it), and the technical explanation is [Visual Task Factory - Technical Explanation.pdf](Visual%20Task%20Factory%20-%20Technical%20Explanation.pdf). Results and findings are in [FINDINGS.md](FINDINGS.md); a harder follow-up set is in [FINDINGS-v2.md](FINDINGS-v2.md).
 
 Visual Task Factory generates visual question tasks whose correct answer is
 known by construction, then measures where vision models fail. Each image is
@@ -63,14 +63,30 @@ uv run vtf evaluate sets/v1 --out results/v1
 uv run vtf report sets/v1 --results results/v1/results.jsonl --out results/v1/report
 ```
 
+The harder v2 set is made the same way with the hard difficulty profile:
+
+```bash
+uv run vtf generate --out sets/v2 --per-family 100 --seed 2027 --profile hard
+```
+
+**Difficulty profiles** ([vtf/profiles.py](vtf/profiles.py)) hold every
+generator's ranges in one place. `standard` is the submitted set's rules.
+`hard` pushes the dials where v1 showed models failing: 10–20 bars with close
+top values and more log scales, 12–20 invoice rows with smaller type, more
+tilt, blur, noise and faded ink, 25–50 smaller shapes with more overlap and
+look-alike colours, and graphs of 9–16 nodes. In hard shape scenes every shape
+stays at least half visible, and hard graphs leave out any line that would
+pass under another node, so crowding makes a task harder, not unfair.
+
 `generate` refuses to write into a folder that is not empty. `evaluate`
 resumes where it stopped if interrupted. After a change to the grading code,
 `uv run vtf regrade sets/v1 --results results/v1/results.jsonl` grades the
 stored replies again without asking any model. Tests: `uv run pytest`.
 
 Sets and results are versioned: a set's `manifest.json` records the generator
-version it was made with (the submitted `sets/v1` predates the field and is
-version 1), and every graded reply records the grader version. CI on GitHub
+version and difficulty profile it was made with (the submitted `sets/v1`
+predates both fields: version 1, standard), and every graded reply records the
+grader version. CI on GitHub
 Actions runs the tests, rebuilds and checks the submitted set on Linux, builds
 the web app, and smoke-tests the Docker stack on every push.
 
@@ -176,6 +192,7 @@ into an image. To use other host ports, set `HTTP_PORT` and `HTTPS_PORT`.
 | `sets/v1/` | The submitted task set: 300 tasks, 100 per family, seed 2026, each with its `checks.json` |
 | `results/v1/` | Every graded reply (`results.jsonl`), and the report tables and charts |
 | `FINDINGS.md` | What the results show about each model's strengths and weaknesses |
+| `sets/v2/`, `results/v2/`, `FINDINGS-v2.md` | The harder v2 set (hard profile, seed 2027), its graded replies and report, and what they show |
 | `api/` | FastAPI service: the demo API (`main.py`), the platform API (`platform.py`), database models and migrations, and the background worker (`runner.py`, `worker.py`) |
 | `web/` | Next.js front end (TypeScript, Tailwind, Recharts) |
 | `Dockerfile`, `docker-compose.yml`, `deploy/` | API image, the stack (PostgreSQL, API, worker, web) behind Caddy (HTTPS), and the deploy script |

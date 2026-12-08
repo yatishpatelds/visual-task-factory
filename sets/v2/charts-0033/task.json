@@ -1,0 +1,67 @@
+{
+ "answer": 16,
+ "answer_type": "integer",
+ "factors": {
+  "categories": 16,
+  "chart": "bar",
+  "gridlines": false,
+  "horizontal": true,
+  "label_rotation": 0,
+  "log_scale": true,
+  "profile": "hard",
+  "question": "count",
+  "value_labels": false
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "bar-count",
+ "options": [],
+ "prompt": "How many bars are in the chart \"Output by plant\"?\nAnswer with only a whole number, and nothing else.",
+ "question": "How many bars are in the chart \"Output by plant\"?",
+ "seed": 59245940969473,
+ "source": {
+  "chart": "bar",
+  "labels": [
+   "East",
+   "Harbor",
+   "Canyon",
+   "North",
+   "Central",
+   "South",
+   "Island",
+   "Delta",
+   "Bay",
+   "Lakes",
+   "Meadow",
+   "Plains",
+   "Glacier",
+   "Highland",
+   "Forest",
+   "Ridge"
+  ],
+  "title": "Output by plant",
+  "values": [
+   1480,
+   1636,
+   599,
+   1098,
+   190,
+   1358,
+   1967,
+   965,
+   72,
+   743,
+   1717,
+   848,
+   1094,
+   401,
+   1933,
+   424
+  ]
+ },
+ "spec": {
+  "q": "count"
+ },
+ "task_id": "charts-0033",
+ "tolerance": 0.0
+}

@@ -10,8 +10,8 @@ RUN pip install ".[api]"
 
 COPY alembic.ini ./
 COPY api ./api
-COPY sets/v1 ./sets/v1
-COPY results/v1 ./results/v1
+COPY sets ./sets
+COPY results ./results
 
 RUN useradd --create-home --uid 10001 vtf
 USER vtf

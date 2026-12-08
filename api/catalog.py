@@ -23,7 +23,7 @@ CHECK_LABEL = {
 }
 # Not shown as difficulty dials: they name the question or chart type, and
 # label_rotation was recorded but not drawn on horizontal charts in generator 1.
-HIDDEN_DIALS = {"question", "chart", "scene", "label_rotation"}
+HIDDEN_DIALS = {"question", "chart", "scene", "label_rotation", "profile"}
 
 
 def family_of(kind: str) -> str:

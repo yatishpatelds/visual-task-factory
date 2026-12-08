@@ -1,0 +1,284 @@
+{
+ "answer": 3,
+ "answer_type": "integer",
+ "factors": {
+  "least_visible_pct": 69.1,
+  "objects": 36,
+  "overlap": true,
+  "profile": "hard",
+  "question": "count_kind",
+  "scene": "shapes",
+  "similar_colours": true
+ },
+ "family": "diagrams",
+ "format_version": 1,
+ "kind": "shapes-count_kind",
+ "options": [],
+ "prompt": "How many lime circles are in the picture?\nAnswer with only a whole number, and nothing else.",
+ "question": "How many lime circles are in the picture?",
+ "seed": 128928130283859,
+ "source": {
+  "objects": [
+   {
+    "colour": "purple",
+    "r": 24,
+    "shape": "square",
+    "x": 600,
+    "y": 82
+   },
+   {
+    "colour": "orange",
+    "r": 28,
+    "shape": "circle",
+    "x": 545,
+    "y": 155
+   },
+   {
+    "colour": "teal",
+    "r": 25,
+    "shape": "square",
+    "x": 539,
+    "y": 359
+   },
+   {
+    "colour": "pink",
+    "r": 24,
+    "shape": "circle",
+    "x": 579,
+    "y": 249
+   },
+   {
+    "colour": "pink",
+    "r": 28,
+    "shape": "circle",
+    "x": 188,
+    "y": 75
+   },
+   {
+    "colour": "navy",
+    "r": 19,
+    "shape": "square",
+    "x": 52,
+    "y": 398
+   },
+   {
+    "colour": "green",
+    "r": 28,
+    "shape": "triangle",
+    "x": 94,
+    "y": 214
+   },
+   {
+    "colour": "teal",
+    "r": 23,
+    "shape": "square",
+    "x": 114,
+    "y": 438
+   },
+   {
+    "colour": "blue",
+    "r": 14,
+    "shape": "square",
+    "x": 418,
+    "y": 367
+   },
+   {
+    "colour": "red",
+    "r": 28,
+    "shape": "circle",
+    "x": 253,
+    "y": 495
+   },
+   {
+    "colour": "navy",
+    "r": 15,
+    "shape": "square",
+    "x": 245,
+    "y": 613
+   },
+   {
+    "colour": "red",
+    "r": 27,
+    "shape": "triangle",
+    "x": 450,
+    "y": 281
+   },
+   {
+    "colour": "green",
+    "r": 13,
+    "shape": "square",
+    "x": 35,
+    "y": 236
+   },
+   {
+    "colour": "pink",
+    "r": 12,
+    "shape": "circle",
+    "x": 256,
+    "y": 385
+   },
+   {
+    "colour": "navy",
+    "r": 18,
+    "shape": "square",
+    "x": 687,
+    "y": 520
+   },
+   {
+    "colour": "lime",
+    "r": 27,
+    "shape": "circle",
+    "x": 757,
+    "y": 498
+   },
+   {
+    "colour": "red",
+    "r": 26,
+    "shape": "square",
+    "x": 387,
+    "y": 201
+   },
+   {
+    "colour": "lime",
+    "r": 16,
+    "shape": "circle",
+    "x": 608,
+    "y": 31
+   },
+   {
+    "colour": "navy",
+    "r": 27,
+    "shape": "circle",
+    "x": 144,
+    "y": 324
+   },
+   {
+    "colour": "navy",
+    "r": 25,
+    "shape": "square",
+    "x": 344,
+    "y": 321
+   },
+   {
+    "colour": "red",
+    "r": 28,
+    "shape": "square",
+    "x": 614,
+    "y": 319
+   },
+   {
+    "colour": "navy",
+    "r": 24,
+    "shape": "square",
+    "x": 447,
+    "y": 585
+   },
+   {
+    "colour": "pink",
+    "r": 14,
+    "shape": "circle",
+    "x": 629,
+    "y": 191
+   },
+   {
+    "colour": "lime",
+    "r": 15,
+    "shape": "circle",
+    "x": 273,
+    "y": 380
+   },
+   {
+    "colour": "navy",
+    "r": 16,
+    "shape": "triangle",
+    "x": 500,
+    "y": 498
+   },
+   {
+    "colour": "orange",
+    "r": 26,
+    "shape": "triangle",
+    "x": 656,
+    "y": 311
+   },
+   {
+    "colour": "red",
+    "r": 21,
+    "shape": "triangle",
+    "x": 752,
+    "y": 135
+   },
+   {
+    "colour": "teal",
+    "r": 17,
+    "shape": "circle",
+    "x": 813,
+    "y": 363
+   },
+   {
+    "colour": "blue",
+    "r": 25,
+    "shape": "square",
+    "x": 833,
+    "y": 472
+   },
+   {
+    "colour": "red",
+    "r": 22,
+    "shape": "square",
+    "x": 126,
+    "y": 194
+   },
+   {
+    "colour": "green",
+    "r": 28,
+    "shape": "square",
+    "x": 832,
+    "y": 271
+   },
+   {
+    "colour": "green",
+    "r": 24,
+    "shape": "triangle",
+    "x": 337,
+    "y": 257
+   },
+   {
+    "colour": "green",
+    "r": 17,
+    "shape": "triangle",
+    "x": 120,
+    "y": 234
+   },
+   {
+    "colour": "blue",
+    "r": 27,
+    "shape": "square",
+    "x": 745,
+    "y": 326
+   },
+   {
+    "colour": "navy",
+    "r": 20,
+    "shape": "circle",
+    "x": 98,
+    "y": 299
+   },
+   {
+    "colour": "teal",
+    "r": 26,
+    "shape": "circle",
+    "x": 849,
+    "y": 332
+   }
+  ],
+  "scene": "shapes"
+ },
+ "spec": {
+  "colour": "lime",
+  "q": "count_kind",
+  "shape": "circle"
+ },
+ "task_id": "diagrams-0020",
+ "tolerance": 0.0
+}

@@ -1,0 +1,95 @@
+{
+ "answer": "INV-42453",
+ "answer_type": "text",
+ "factors": {
+  "blur": 0.8,
+  "date_format": "long",
+  "faded": false,
+  "font_size": 16,
+  "line_items": 12,
+  "noise": 0.03,
+  "profile": "hard",
+  "question": "number",
+  "rotation_deg": 0
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-number",
+ "options": [],
+ "prompt": "What is the invoice number?\nAnswer with only the exact text as printed, and nothing else.",
+ "question": "What is the invoice number?",
+ "seed": 87476860247664,
+ "source": {
+  "date": "2025-01-18",
+  "items": [
+   {
+    "desc": "Desk organiser",
+    "price": 172.68,
+    "qty": 14
+   },
+   {
+    "desc": "Copy paper (box)",
+    "price": 170.1,
+    "qty": 11
+   },
+   {
+    "desc": "Printer paper (ream)",
+    "price": 179.76,
+    "qty": 19
+   },
+   {
+    "desc": "Safety gloves (pair)",
+    "price": 86.19,
+    "qty": 19
+   },
+   {
+    "desc": "Wireless keyboard",
+    "price": 105.15,
+    "qty": 9
+   },
+   {
+    "desc": "HDMI adapter",
+    "price": 136.72,
+    "qty": 20
+   },
+   {
+    "desc": "Whiteboard markers",
+    "price": 95.02,
+    "qty": 7
+   },
+   {
+    "desc": "Toner cartridge",
+    "price": 172.28,
+    "qty": 8
+   },
+   {
+    "desc": "Bin liners (roll)",
+    "price": 162.47,
+    "qty": 12
+   },
+   {
+    "desc": "Envelopes (pack)",
+    "price": 163.44,
+    "qty": 7
+   },
+   {
+    "desc": "Filing cabinet key",
+    "price": 108.52,
+    "qty": 24
+   },
+   {
+    "desc": "Ballpoint pens (box)",
+    "price": 55.94,
+    "qty": 10
+   }
+  ],
+  "number": "INV-42453",
+  "tax_rate": 20,
+  "vendor": "Harbor Office Goods"
+ },
+ "spec": {
+  "q": "number"
+ },
+ "task_id": "documents-0038",
+ "tolerance": 0.0
+}

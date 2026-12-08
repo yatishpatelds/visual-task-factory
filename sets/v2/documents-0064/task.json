@@ -1,0 +1,125 @@
+{
+ "answer": 18,
+ "answer_type": "integer",
+ "factors": {
+  "blur": 0,
+  "date_format": "long",
+  "faded": true,
+  "font_size": 16,
+  "line_items": 18,
+  "noise": 0.03,
+  "profile": "hard",
+  "question": "lines",
+  "rotation_deg": 5
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-lines",
+ "options": [],
+ "prompt": "How many line items does this invoice list?\nAnswer with only a whole number, and nothing else.",
+ "question": "How many line items does this invoice list?",
+ "seed": 237488135535216,
+ "source": {
+  "date": "2025-11-12",
+  "items": [
+   {
+    "desc": "Ballpoint pens (box)",
+    "price": 95.92,
+    "qty": 2
+   },
+   {
+    "desc": "HDMI adapter",
+    "price": 69.5,
+    "qty": 8
+   },
+   {
+    "desc": "Filing cabinet key",
+    "price": 111.84,
+    "qty": 10
+   },
+   {
+    "desc": "USB-C cable",
+    "price": 143.46,
+    "qty": 14
+   },
+   {
+    "desc": "Extension lead",
+    "price": 24.52,
+    "qty": 24
+   },
+   {
+    "desc": "Desk lamp",
+    "price": 130.5,
+    "qty": 14
+   },
+   {
+    "desc": "Toner cartridge",
+    "price": 24.57,
+    "qty": 3
+   },
+   {
+    "desc": "Envelopes (pack)",
+    "price": 135.19,
+    "qty": 7
+   },
+   {
+    "desc": "Calculator",
+    "price": 56.57,
+    "qty": 24
+   },
+   {
+    "desc": "Bin liners (roll)",
+    "price": 118.64,
+    "qty": 5
+   },
+   {
+    "desc": "Sticky notes (pack)",
+    "price": 93.53,
+    "qty": 5
+   },
+   {
+    "desc": "Monitor stand",
+    "price": 104.3,
+    "qty": 1
+   },
+   {
+    "desc": "Wireless keyboard",
+    "price": 64.2,
+    "qty": 12
+   },
+   {
+    "desc": "Stapler, heavy duty",
+    "price": 168.14,
+    "qty": 23
+   },
+   {
+    "desc": "Cleaning wipes",
+    "price": 151.86,
+    "qty": 3
+   },
+   {
+    "desc": "Mouse pad",
+    "price": 65.28,
+    "qty": 6
+   },
+   {
+    "desc": "Shelf bracket",
+    "price": 3.71,
+    "qty": 7
+   },
+   {
+    "desc": "Packing tape",
+    "price": 151.68,
+    "qty": 3
+   }
+  ],
+  "number": "INV-86303",
+  "tax_rate": 0,
+  "vendor": "Northwind Supplies"
+ },
+ "spec": {
+  "q": "lines"
+ },
+ "task_id": "documents-0064",
+ "tolerance": 0.0
+}

@@ -1,0 +1,110 @@
+{
+ "answer": "2025-01-26",
+ "answer_type": "date",
+ "factors": {
+  "blur": 0.8,
+  "date_format": "iso",
+  "faded": false,
+  "font_size": 12,
+  "line_items": 15,
+  "noise": 0.03,
+  "profile": "hard",
+  "question": "date",
+  "rotation_deg": 3
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-date",
+ "options": [],
+ "prompt": "What is the invoice date?\nAnswer with only a date written as YYYY-MM-DD, and nothing else.",
+ "question": "What is the invoice date?",
+ "seed": 65120568627094,
+ "source": {
+  "date": "2025-01-26",
+  "items": [
+   {
+    "desc": "Filing cabinet key",
+    "price": 66.29,
+    "qty": 1
+   },
+   {
+    "desc": "Desk lamp",
+    "price": 81.41,
+    "qty": 22
+   },
+   {
+    "desc": "Safety gloves (pair)",
+    "price": 158.46,
+    "qty": 6
+   },
+   {
+    "desc": "Stapler, heavy duty",
+    "price": 16.14,
+    "qty": 4
+   },
+   {
+    "desc": "Packing tape",
+    "price": 139.93,
+    "qty": 6
+   },
+   {
+    "desc": "Copy paper (box)",
+    "price": 19.57,
+    "qty": 10
+   },
+   {
+    "desc": "Cleaning wipes",
+    "price": 162.5,
+    "qty": 12
+   },
+   {
+    "desc": "Label printer roll",
+    "price": 147.84,
+    "qty": 24
+   },
+   {
+    "desc": "Whiteboard markers",
+    "price": 132.33,
+    "qty": 22
+   },
+   {
+    "desc": "Monitor stand",
+    "price": 158.58,
+    "qty": 3
+   },
+   {
+    "desc": "Desk organiser",
+    "price": 135.81,
+    "qty": 23
+   },
+   {
+    "desc": "Envelopes (pack)",
+    "price": 24.99,
+    "qty": 2
+   },
+   {
+    "desc": "Extension lead",
+    "price": 41.54,
+    "qty": 12
+   },
+   {
+    "desc": "Toner cartridge",
+    "price": 39.9,
+    "qty": 24
+   },
+   {
+    "desc": "HDMI adapter",
+    "price": 140.58,
+    "qty": 19
+   }
+  ],
+  "number": "INV-17384",
+  "tax_rate": 8,
+  "vendor": "Orchard Packaging"
+ },
+ "spec": {
+  "q": "date"
+ },
+ "task_id": "documents-0090",
+ "tolerance": 0.0
+}

@@ -1,0 +1,125 @@
+{
+ "answer": 18,
+ "answer_type": "integer",
+ "factors": {
+  "blur": 1.2,
+  "date_format": "iso",
+  "faded": false,
+  "font_size": 16,
+  "line_items": 18,
+  "noise": 0.07,
+  "profile": "hard",
+  "question": "lines",
+  "rotation_deg": 0
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-lines",
+ "options": [],
+ "prompt": "How many line items does this invoice list?\nAnswer with only a whole number, and nothing else.",
+ "question": "How many line items does this invoice list?",
+ "seed": 275481864396595,
+ "source": {
+  "date": "2025-07-13",
+  "items": [
+   {
+    "desc": "Binder clips (box)",
+    "price": 85.05,
+    "qty": 9
+   },
+   {
+    "desc": "Filing cabinet key",
+    "price": 23.19,
+    "qty": 1
+   },
+   {
+    "desc": "Desk organiser",
+    "price": 168.44,
+    "qty": 1
+   },
+   {
+    "desc": "Notebook, ruled",
+    "price": 13.26,
+    "qty": 18
+   },
+   {
+    "desc": "Sticky notes (pack)",
+    "price": 117.28,
+    "qty": 2
+   },
+   {
+    "desc": "Desk lamp",
+    "price": 146.67,
+    "qty": 20
+   },
+   {
+    "desc": "Stapler, heavy duty",
+    "price": 165.97,
+    "qty": 4
+   },
+   {
+    "desc": "Cleaning wipes",
+    "price": 125.11,
+    "qty": 7
+   },
+   {
+    "desc": "Shelf bracket",
+    "price": 22.97,
+    "qty": 10
+   },
+   {
+    "desc": "Monitor stand",
+    "price": 28.1,
+    "qty": 4
+   },
+   {
+    "desc": "First aid kit",
+    "price": 15.28,
+    "qty": 23
+   },
+   {
+    "desc": "Cable ties (bag)",
+    "price": 47.24,
+    "qty": 3
+   },
+   {
+    "desc": "Extension lead",
+    "price": 97.18,
+    "qty": 9
+   },
+   {
+    "desc": "Bin liners (roll)",
+    "price": 74.95,
+    "qty": 10
+   },
+   {
+    "desc": "Safety gloves (pair)",
+    "price": 20.97,
+    "qty": 20
+   },
+   {
+    "desc": "Toner cartridge",
+    "price": 76.48,
+    "qty": 19
+   },
+   {
+    "desc": "HDMI adapter",
+    "price": 63.43,
+    "qty": 13
+   },
+   {
+    "desc": "Packing tape",
+    "price": 49.94,
+    "qty": 7
+   }
+  ],
+  "number": "INV-34953",
+  "tax_rate": 8,
+  "vendor": "Northwind Supplies"
+ },
+ "spec": {
+  "q": "lines"
+ },
+ "task_id": "documents-0060",
+ "tolerance": 0.0
+}

@@ -1,0 +1,68 @@
+{
+ "answer": 565,
+ "answer_type": "number",
+ "factors": {
+  "categories": 16,
+  "chart": "bar",
+  "gridlines": false,
+  "horizontal": true,
+  "label_rotation": 0,
+  "log_scale": true,
+  "profile": "hard",
+  "question": "value",
+  "value_labels": false
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "bar-value",
+ "options": [],
+ "prompt": "In the chart \"Sales by region\", what is the value for Plains?\nAnswer with only a number, and nothing else.",
+ "question": "In the chart \"Sales by region\", what is the value for Plains?",
+ "seed": 261250109950452,
+ "source": {
+  "chart": "bar",
+  "labels": [
+   "Mesa",
+   "Bay",
+   "Alpine",
+   "Meadow",
+   "Forest",
+   "Orchard",
+   "Plains",
+   "Harbor",
+   "Lakes",
+   "Prairie",
+   "Ridge",
+   "Coastal",
+   "West",
+   "South",
+   "Canyon",
+   "East"
+  ],
+  "title": "Sales by region",
+  "values": [
+   175,
+   1207,
+   1907,
+   826,
+   1970,
+   1488,
+   565,
+   1987,
+   145,
+   361,
+   1426,
+   44,
+   698,
+   409,
+   1122,
+   1499
+  ]
+ },
+ "spec": {
+  "label": "Plains",
+  "q": "value"
+ },
+ "task_id": "charts-0029",
+ "tolerance": 45.2
+}

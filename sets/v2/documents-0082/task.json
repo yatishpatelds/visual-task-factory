@@ -1,0 +1,95 @@
+{
+ "answer": 12,
+ "answer_type": "integer",
+ "factors": {
+  "blur": 0.8,
+  "date_format": "iso",
+  "faded": false,
+  "font_size": 14,
+  "line_items": 12,
+  "noise": 0.05,
+  "profile": "hard",
+  "question": "lines",
+  "rotation_deg": 0
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-lines",
+ "options": [],
+ "prompt": "How many line items does this invoice list?\nAnswer with only a whole number, and nothing else.",
+ "question": "How many line items does this invoice list?",
+ "seed": 105570897631304,
+ "source": {
+  "date": "2025-05-26",
+  "items": [
+   {
+    "desc": "Envelopes (pack)",
+    "price": 64.42,
+    "qty": 1
+   },
+   {
+    "desc": "Monitor stand",
+    "price": 48.48,
+    "qty": 14
+   },
+   {
+    "desc": "Shelf bracket",
+    "price": 68.56,
+    "qty": 13
+   },
+   {
+    "desc": "Cable ties (bag)",
+    "price": 123.55,
+    "qty": 4
+   },
+   {
+    "desc": "Notebook, ruled",
+    "price": 42.48,
+    "qty": 16
+   },
+   {
+    "desc": "Whiteboard markers",
+    "price": 26.96,
+    "qty": 10
+   },
+   {
+    "desc": "Safety gloves (pair)",
+    "price": 108.61,
+    "qty": 15
+   },
+   {
+    "desc": "Packing tape",
+    "price": 13.49,
+    "qty": 11
+   },
+   {
+    "desc": "Calculator",
+    "price": 51.63,
+    "qty": 18
+   },
+   {
+    "desc": "Sticky notes (pack)",
+    "price": 35.62,
+    "qty": 19
+   },
+   {
+    "desc": "Wireless keyboard",
+    "price": 64.12,
+    "qty": 5
+   },
+   {
+    "desc": "Copy paper (box)",
+    "price": 149.43,
+    "qty": 13
+   }
+  ],
+  "number": "INV-40803",
+  "tax_rate": 0,
+  "vendor": "Kestrel Electrical"
+ },
+ "spec": {
+  "q": "lines"
+ },
+ "task_id": "documents-0082",
+ "tolerance": 0.0
+}

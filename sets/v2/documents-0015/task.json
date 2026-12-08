@@ -1,0 +1,100 @@
+{
+ "answer": "2025-10-18",
+ "answer_type": "date",
+ "factors": {
+  "blur": 0,
+  "date_format": "long",
+  "faded": false,
+  "font_size": 16,
+  "line_items": 13,
+  "noise": 0,
+  "profile": "hard",
+  "question": "date",
+  "rotation_deg": 8
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-date",
+ "options": [],
+ "prompt": "What is the invoice date?\nAnswer with only a date written as YYYY-MM-DD, and nothing else.",
+ "question": "What is the invoice date?",
+ "seed": 201765132322973,
+ "source": {
+  "date": "2025-10-18",
+  "items": [
+   {
+    "desc": "Extension lead",
+    "price": 126.83,
+    "qty": 20
+   },
+   {
+    "desc": "Cable ties (bag)",
+    "price": 50.08,
+    "qty": 23
+   },
+   {
+    "desc": "Monitor stand",
+    "price": 52.01,
+    "qty": 8
+   },
+   {
+    "desc": "Sticky notes (pack)",
+    "price": 145.77,
+    "qty": 15
+   },
+   {
+    "desc": "Desk organiser",
+    "price": 77.16,
+    "qty": 1
+   },
+   {
+    "desc": "Label printer roll",
+    "price": 124.18,
+    "qty": 12
+   },
+   {
+    "desc": "Shelf bracket",
+    "price": 129.76,
+    "qty": 15
+   },
+   {
+    "desc": "HDMI adapter",
+    "price": 23.61,
+    "qty": 6
+   },
+   {
+    "desc": "USB-C cable",
+    "price": 176.97,
+    "qty": 7
+   },
+   {
+    "desc": "Toner cartridge",
+    "price": 101.81,
+    "qty": 9
+   },
+   {
+    "desc": "Safety gloves (pair)",
+    "price": 126.26,
+    "qty": 6
+   },
+   {
+    "desc": "Notebook, ruled",
+    "price": 153.52,
+    "qty": 9
+   },
+   {
+    "desc": "Stapler, heavy duty",
+    "price": 17.52,
+    "qty": 6
+   }
+  ],
+  "number": "INV-16694",
+  "tax_rate": 10,
+  "vendor": "Northwind Supplies"
+ },
+ "spec": {
+  "q": "date"
+ },
+ "task_id": "documents-0015",
+ "tolerance": 0.0
+}

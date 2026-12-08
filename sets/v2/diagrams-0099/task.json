@@ -1,0 +1,235 @@
+{
+ "answer": 9,
+ "answer_type": "integer",
+ "factors": {
+  "edges": 47,
+  "layout": "circle",
+  "nodes": 14,
+  "profile": "hard",
+  "question": "degree",
+  "scene": "graph"
+ },
+ "family": "diagrams",
+ "format_version": 1,
+ "kind": "graph-degree",
+ "options": [],
+ "prompt": "How many lines connect directly to node K?\nAnswer with only a whole number, and nothing else.",
+ "question": "How many lines connect directly to node K?",
+ "seed": 181829299113663,
+ "source": {
+  "edges": [
+   [
+    "A",
+    "B"
+   ],
+   [
+    "A",
+    "D"
+   ],
+   [
+    "A",
+    "H"
+   ],
+   [
+    "A",
+    "K"
+   ],
+   [
+    "A",
+    "L"
+   ],
+   [
+    "A",
+    "N"
+   ],
+   [
+    "B",
+    "C"
+   ],
+   [
+    "B",
+    "F"
+   ],
+   [
+    "B",
+    "G"
+   ],
+   [
+    "B",
+    "I"
+   ],
+   [
+    "B",
+    "J"
+   ],
+   [
+    "B",
+    "K"
+   ],
+   [
+    "B",
+    "L"
+   ],
+   [
+    "C",
+    "D"
+   ],
+   [
+    "C",
+    "F"
+   ],
+   [
+    "C",
+    "G"
+   ],
+   [
+    "C",
+    "H"
+   ],
+   [
+    "C",
+    "K"
+   ],
+   [
+    "C",
+    "L"
+   ],
+   [
+    "C",
+    "M"
+   ],
+   [
+    "D",
+    "E"
+   ],
+   [
+    "D",
+    "H"
+   ],
+   [
+    "D",
+    "J"
+   ],
+   [
+    "D",
+    "K"
+   ],
+   [
+    "D",
+    "L"
+   ],
+   [
+    "D",
+    "N"
+   ],
+   [
+    "E",
+    "F"
+   ],
+   [
+    "E",
+    "H"
+   ],
+   [
+    "E",
+    "I"
+   ],
+   [
+    "E",
+    "J"
+   ],
+   [
+    "E",
+    "L"
+   ],
+   [
+    "E",
+    "M"
+   ],
+   [
+    "E",
+    "N"
+   ],
+   [
+    "F",
+    "J"
+   ],
+   [
+    "F",
+    "K"
+   ],
+   [
+    "F",
+    "L"
+   ],
+   [
+    "F",
+    "N"
+   ],
+   [
+    "G",
+    "H"
+   ],
+   [
+    "G",
+    "K"
+   ],
+   [
+    "G",
+    "M"
+   ],
+   [
+    "H",
+    "K"
+   ],
+   [
+    "H",
+    "M"
+   ],
+   [
+    "I",
+    "J"
+   ],
+   [
+    "I",
+    "L"
+   ],
+   [
+    "K",
+    "L"
+   ],
+   [
+    "K",
+    "N"
+   ],
+   [
+    "M",
+    "N"
+   ]
+  ],
+  "layout": "circle",
+  "nodes": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F",
+   "G",
+   "H",
+   "I",
+   "J",
+   "K",
+   "L",
+   "M",
+   "N"
+  ],
+  "scene": "graph"
+ },
+ "spec": {
+  "node": "K",
+  "q": "degree"
+ },
+ "task_id": "diagrams-0099",
+ "tolerance": 0.0
+}

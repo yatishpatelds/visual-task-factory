@@ -1,0 +1,138 @@
+{
+ "answer": "Cleaning wipes",
+ "answer_type": "label",
+ "factors": {
+  "blur": 0,
+  "date_format": "iso",
+  "faded": false,
+  "font_size": 12,
+  "line_items": 17,
+  "noise": 0.05,
+  "profile": "hard",
+  "question": "priciest",
+  "rotation_deg": 8
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-priciest",
+ "options": [
+  "Binder clips (box)",
+  "Filing cabinet key",
+  "Ballpoint pens (box)",
+  "Notebook, ruled",
+  "Envelopes (pack)",
+  "Copy paper (box)",
+  "Extension lead",
+  "Mouse pad",
+  "Monitor stand",
+  "USB-C cable",
+  "Whiteboard markers",
+  "Stapler, heavy duty",
+  "Cleaning wipes",
+  "Label printer roll",
+  "Calculator",
+  "Safety gloves (pair)",
+  "Packing tape"
+ ],
+ "prompt": "Which line item has the highest line total?\nOptions: Binder clips (box), Filing cabinet key, Ballpoint pens (box), Notebook, ruled, Envelopes (pack), Copy paper (box), Extension lead, Mouse pad, Monitor stand, USB-C cable, Whiteboard markers, Stapler, heavy duty, Cleaning wipes, Label printer roll, Calculator, Safety gloves (pair), Packing tape\nAnswer with only one of the options given, and nothing else.",
+ "question": "Which line item has the highest line total?",
+ "seed": 182204543606172,
+ "source": {
+  "date": "2025-04-01",
+  "items": [
+   {
+    "desc": "Binder clips (box)",
+    "price": 55.33,
+    "qty": 10
+   },
+   {
+    "desc": "Filing cabinet key",
+    "price": 18.32,
+    "qty": 12
+   },
+   {
+    "desc": "Ballpoint pens (box)",
+    "price": 62.62,
+    "qty": 15
+   },
+   {
+    "desc": "Notebook, ruled",
+    "price": 133.8,
+    "qty": 18
+   },
+   {
+    "desc": "Envelopes (pack)",
+    "price": 1.24,
+    "qty": 18
+   },
+   {
+    "desc": "Copy paper (box)",
+    "price": 94.88,
+    "qty": 11
+   },
+   {
+    "desc": "Extension lead",
+    "price": 117.61,
+    "qty": 12
+   },
+   {
+    "desc": "Mouse pad",
+    "price": 77.5,
+    "qty": 17
+   },
+   {
+    "desc": "Monitor stand",
+    "price": 83.45,
+    "qty": 4
+   },
+   {
+    "desc": "USB-C cable",
+    "price": 145.21,
+    "qty": 12
+   },
+   {
+    "desc": "Whiteboard markers",
+    "price": 50.62,
+    "qty": 20
+   },
+   {
+    "desc": "Stapler, heavy duty",
+    "price": 67.21,
+    "qty": 5
+   },
+   {
+    "desc": "Cleaning wipes",
+    "price": 155.55,
+    "qty": 19
+   },
+   {
+    "desc": "Label printer roll",
+    "price": 99.96,
+    "qty": 3
+   },
+   {
+    "desc": "Calculator",
+    "price": 136.88,
+    "qty": 1
+   },
+   {
+    "desc": "Safety gloves (pair)",
+    "price": 35.39,
+    "qty": 7
+   },
+   {
+    "desc": "Packing tape",
+    "price": 145.11,
+    "qty": 13
+   }
+  ],
+  "number": "INV-27638",
+  "tax_rate": 0,
+  "vendor": "Summit Lab Supply"
+ },
+ "spec": {
+  "q": "priciest"
+ },
+ "task_id": "documents-0051",
+ "tolerance": 0.0
+}

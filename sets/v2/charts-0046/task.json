@@ -1,0 +1,64 @@
+{
+ "answer": 1742,
+ "answer_type": "number",
+ "factors": {
+  "categories": 14,
+  "chart": "bar",
+  "gridlines": false,
+  "horizontal": false,
+  "label_rotation": 0,
+  "log_scale": true,
+  "profile": "hard",
+  "question": "value",
+  "value_labels": false
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "bar-value",
+ "options": [],
+ "prompt": "In the chart \"Incidents by area\", what is the value for North?\nAnswer with only a number, and nothing else.",
+ "question": "In the chart \"Incidents by area\", what is the value for North?",
+ "seed": 237749534328928,
+ "source": {
+  "chart": "bar",
+  "labels": [
+   "West",
+   "Harbor",
+   "Alpine",
+   "Mesa",
+   "Summit",
+   "East",
+   "South",
+   "Plains",
+   "North",
+   "Island",
+   "Delta",
+   "Lakes",
+   "Coastal",
+   "Highland"
+  ],
+  "title": "Incidents by area",
+  "values": [
+   547,
+   665,
+   1953,
+   498,
+   542,
+   1315,
+   731,
+   257,
+   1742,
+   653,
+   307,
+   1594,
+   137,
+   1110
+  ]
+ },
+ "spec": {
+  "label": "North",
+  "q": "value"
+ },
+ "task_id": "charts-0046",
+ "tolerance": 139.36
+}

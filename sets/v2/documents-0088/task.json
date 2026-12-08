@@ -1,0 +1,130 @@
+{
+ "answer": "INV-48113",
+ "answer_type": "text",
+ "factors": {
+  "blur": 0,
+  "date_format": "iso",
+  "faded": false,
+  "font_size": 12,
+  "line_items": 19,
+  "noise": 0.05,
+  "profile": "hard",
+  "question": "number",
+  "rotation_deg": 3
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-number",
+ "options": [],
+ "prompt": "What is the invoice number?\nAnswer with only the exact text as printed, and nothing else.",
+ "question": "What is the invoice number?",
+ "seed": 22828033298959,
+ "source": {
+  "date": "2025-11-25",
+  "items": [
+   {
+    "desc": "First aid kit",
+    "price": 174.54,
+    "qty": 20
+   },
+   {
+    "desc": "Packing tape",
+    "price": 172.78,
+    "qty": 4
+   },
+   {
+    "desc": "Desk organiser",
+    "price": 118.9,
+    "qty": 9
+   },
+   {
+    "desc": "Monitor stand",
+    "price": 15.42,
+    "qty": 4
+   },
+   {
+    "desc": "Notebook, ruled",
+    "price": 36.86,
+    "qty": 21
+   },
+   {
+    "desc": "Stapler, heavy duty",
+    "price": 103.64,
+    "qty": 12
+   },
+   {
+    "desc": "Wireless keyboard",
+    "price": 47.65,
+    "qty": 2
+   },
+   {
+    "desc": "Shelf bracket",
+    "price": 136.53,
+    "qty": 3
+   },
+   {
+    "desc": "Safety gloves (pair)",
+    "price": 18.38,
+    "qty": 8
+   },
+   {
+    "desc": "USB-C cable",
+    "price": 34.8,
+    "qty": 2
+   },
+   {
+    "desc": "Label printer roll",
+    "price": 29.66,
+    "qty": 21
+   },
+   {
+    "desc": "Mouse pad",
+    "price": 3.78,
+    "qty": 21
+   },
+   {
+    "desc": "Copy paper (box)",
+    "price": 12.25,
+    "qty": 20
+   },
+   {
+    "desc": "Filing cabinet key",
+    "price": 148.83,
+    "qty": 22
+   },
+   {
+    "desc": "HDMI adapter",
+    "price": 136.89,
+    "qty": 17
+   },
+   {
+    "desc": "Sticky notes (pack)",
+    "price": 18.1,
+    "qty": 8
+   },
+   {
+    "desc": "Printer paper (ream)",
+    "price": 130.76,
+    "qty": 16
+   },
+   {
+    "desc": "Envelopes (pack)",
+    "price": 50.37,
+    "qty": 7
+   },
+   {
+    "desc": "Cable ties (bag)",
+    "price": 43.89,
+    "qty": 2
+   }
+  ],
+  "number": "INV-48113",
+  "tax_rate": 20,
+  "vendor": "Kestrel Electrical"
+ },
+ "spec": {
+  "q": "number"
+ },
+ "task_id": "documents-0088",
+ "tolerance": 0.0
+}

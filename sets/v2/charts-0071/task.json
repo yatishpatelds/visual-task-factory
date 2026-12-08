@@ -1,0 +1,65 @@
+{
+ "answer": "Coastal",
+ "answer_type": "label",
+ "factors": {
+  "categories": 11,
+  "chart": "pie",
+  "percent_labels": true,
+  "profile": "hard",
+  "question": "max",
+  "top_gap_pct": 9.6
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "pie-max",
+ "options": [
+  "Meadow",
+  "Ridge",
+  "East",
+  "Bay",
+  "Alpine",
+  "Coastal",
+  "South",
+  "Island",
+  "Forest",
+  "Canyon",
+  "Prairie"
+ ],
+ "prompt": "Which category has the largest share of the pie?\nOptions: Meadow, Ridge, East, Bay, Alpine, Coastal, South, Island, Forest, Canyon, Prairie\nAnswer with only one of the options given, and nothing else.",
+ "question": "Which category has the largest share of the pie?",
+ "seed": 63469170156060,
+ "source": {
+  "chart": "pie",
+  "labels": [
+   "Meadow",
+   "Ridge",
+   "East",
+   "Bay",
+   "Alpine",
+   "Coastal",
+   "South",
+   "Island",
+   "Forest",
+   "Canyon",
+   "Prairie"
+  ],
+  "values": [
+   28,
+   33,
+   8,
+   55,
+   26,
+   60,
+   30,
+   25,
+   48,
+   47,
+   34
+  ]
+ },
+ "spec": {
+  "q": "max"
+ },
+ "task_id": "charts-0071",
+ "tolerance": 0.0
+}

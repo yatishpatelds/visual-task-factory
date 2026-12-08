@@ -1,0 +1,105 @@
+{
+ "answer": 15240.72,
+ "answer_type": "number",
+ "factors": {
+  "blur": 1.5,
+  "date_format": "iso",
+  "faded": false,
+  "font_size": 14,
+  "line_items": 14,
+  "noise": 0.05,
+  "profile": "hard",
+  "question": "subtotal",
+  "rotation_deg": 3
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-subtotal",
+ "options": [],
+ "prompt": "What is the subtotal on this invoice, before tax?\nAnswer with only a number, and nothing else.",
+ "question": "What is the subtotal on this invoice, before tax?",
+ "seed": 42605645354888,
+ "source": {
+  "date": "2025-12-31",
+  "items": [
+   {
+    "desc": "Cleaning wipes",
+    "price": 165.11,
+    "qty": 11
+   },
+   {
+    "desc": "Desk organiser",
+    "price": 43.55,
+    "qty": 2
+   },
+   {
+    "desc": "Toner cartridge",
+    "price": 21.29,
+    "qty": 3
+   },
+   {
+    "desc": "Packing tape",
+    "price": 120.35,
+    "qty": 15
+   },
+   {
+    "desc": "Label printer roll",
+    "price": 177.63,
+    "qty": 22
+   },
+   {
+    "desc": "HDMI adapter",
+    "price": 4.63,
+    "qty": 20
+   },
+   {
+    "desc": "Wireless keyboard",
+    "price": 2.62,
+    "qty": 20
+   },
+   {
+    "desc": "Shelf bracket",
+    "price": 53.43,
+    "qty": 21
+   },
+   {
+    "desc": "Bin liners (roll)",
+    "price": 93.38,
+    "qty": 10
+   },
+   {
+    "desc": "Sticky notes (pack)",
+    "price": 64.69,
+    "qty": 1
+   },
+   {
+    "desc": "Whiteboard markers",
+    "price": 161.28,
+    "qty": 7
+   },
+   {
+    "desc": "Stapler, heavy duty",
+    "price": 15.87,
+    "qty": 9
+   },
+   {
+    "desc": "Copy paper (box)",
+    "price": 167.38,
+    "qty": 13
+   },
+   {
+    "desc": "First aid kit",
+    "price": 97.22,
+    "qty": 19
+   }
+  ],
+  "number": "INV-63505",
+  "tax_rate": 5,
+  "vendor": "Kestrel Electrical"
+ },
+ "spec": {
+  "q": "subtotal"
+ },
+ "task_id": "documents-0025",
+ "tolerance": 0.005
+}

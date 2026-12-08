@@ -1,0 +1,125 @@
+{
+ "answer": 18,
+ "answer_type": "integer",
+ "factors": {
+  "blur": 0,
+  "date_format": "us_text",
+  "faded": false,
+  "font_size": 16,
+  "line_items": 18,
+  "noise": 0.05,
+  "profile": "hard",
+  "question": "lines",
+  "rotation_deg": 8
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-lines",
+ "options": [],
+ "prompt": "How many line items does this invoice list?\nAnswer with only a whole number, and nothing else.",
+ "question": "How many line items does this invoice list?",
+ "seed": 153922271328156,
+ "source": {
+  "date": "2025-10-17",
+  "items": [
+   {
+    "desc": "Sticky notes (pack)",
+    "price": 149.25,
+    "qty": 7
+   },
+   {
+    "desc": "Safety gloves (pair)",
+    "price": 80.9,
+    "qty": 4
+   },
+   {
+    "desc": "Bin liners (roll)",
+    "price": 16.2,
+    "qty": 15
+   },
+   {
+    "desc": "Ballpoint pens (box)",
+    "price": 119.09,
+    "qty": 23
+   },
+   {
+    "desc": "Desk lamp",
+    "price": 60.9,
+    "qty": 20
+   },
+   {
+    "desc": "First aid kit",
+    "price": 4.0,
+    "qty": 11
+   },
+   {
+    "desc": "Wireless keyboard",
+    "price": 138.44,
+    "qty": 17
+   },
+   {
+    "desc": "Label printer roll",
+    "price": 61.3,
+    "qty": 23
+   },
+   {
+    "desc": "Binder clips (box)",
+    "price": 156.84,
+    "qty": 21
+   },
+   {
+    "desc": "Shelf bracket",
+    "price": 128.07,
+    "qty": 18
+   },
+   {
+    "desc": "Packing tape",
+    "price": 47.31,
+    "qty": 21
+   },
+   {
+    "desc": "HDMI adapter",
+    "price": 45.55,
+    "qty": 16
+   },
+   {
+    "desc": "Extension lead",
+    "price": 164.16,
+    "qty": 3
+   },
+   {
+    "desc": "Copy paper (box)",
+    "price": 0.97,
+    "qty": 21
+   },
+   {
+    "desc": "Monitor stand",
+    "price": 111.66,
+    "qty": 8
+   },
+   {
+    "desc": "Mouse pad",
+    "price": 87.74,
+    "qty": 12
+   },
+   {
+    "desc": "Cable ties (bag)",
+    "price": 69.49,
+    "qty": 18
+   },
+   {
+    "desc": "Desk organiser",
+    "price": 119.45,
+    "qty": 19
+   }
+  ],
+  "number": "INV-85659",
+  "tax_rate": 0,
+  "vendor": "Lumen Print House"
+ },
+ "spec": {
+  "q": "lines"
+ },
+ "task_id": "documents-0042",
+ "tolerance": 0.0
+}

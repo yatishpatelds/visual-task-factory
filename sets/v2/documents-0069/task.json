@@ -1,0 +1,130 @@
+{
+ "answer": "2025-06-07",
+ "answer_type": "date",
+ "factors": {
+  "blur": 0.8,
+  "date_format": "long",
+  "faded": true,
+  "font_size": 12,
+  "line_items": 19,
+  "noise": 0.05,
+  "profile": "hard",
+  "question": "date",
+  "rotation_deg": 8
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-date",
+ "options": [],
+ "prompt": "What is the invoice date?\nAnswer with only a date written as YYYY-MM-DD, and nothing else.",
+ "question": "What is the invoice date?",
+ "seed": 158044150763165,
+ "source": {
+  "date": "2025-06-07",
+  "items": [
+   {
+    "desc": "Binder clips (box)",
+    "price": 153.43,
+    "qty": 18
+   },
+   {
+    "desc": "Ballpoint pens (box)",
+    "price": 1.54,
+    "qty": 21
+   },
+   {
+    "desc": "Stapler, heavy duty",
+    "price": 132.71,
+    "qty": 20
+   },
+   {
+    "desc": "First aid kit",
+    "price": 132.39,
+    "qty": 18
+   },
+   {
+    "desc": "Mouse pad",
+    "price": 98.4,
+    "qty": 8
+   },
+   {
+    "desc": "Sticky notes (pack)",
+    "price": 159.24,
+    "qty": 12
+   },
+   {
+    "desc": "Whiteboard markers",
+    "price": 37.87,
+    "qty": 12
+   },
+   {
+    "desc": "Notebook, ruled",
+    "price": 72.82,
+    "qty": 6
+   },
+   {
+    "desc": "Label printer roll",
+    "price": 178.49,
+    "qty": 22
+   },
+   {
+    "desc": "Wireless keyboard",
+    "price": 25.44,
+    "qty": 3
+   },
+   {
+    "desc": "Bin liners (roll)",
+    "price": 73.81,
+    "qty": 4
+   },
+   {
+    "desc": "Shelf bracket",
+    "price": 60.53,
+    "qty": 19
+   },
+   {
+    "desc": "USB-C cable",
+    "price": 62.68,
+    "qty": 3
+   },
+   {
+    "desc": "Copy paper (box)",
+    "price": 1.76,
+    "qty": 21
+   },
+   {
+    "desc": "Desk lamp",
+    "price": 159.82,
+    "qty": 24
+   },
+   {
+    "desc": "Cleaning wipes",
+    "price": 102.37,
+    "qty": 1
+   },
+   {
+    "desc": "Desk organiser",
+    "price": 165.33,
+    "qty": 1
+   },
+   {
+    "desc": "Packing tape",
+    "price": 154.06,
+    "qty": 3
+   },
+   {
+    "desc": "Safety gloves (pair)",
+    "price": 172.81,
+    "qty": 21
+   }
+  ],
+  "number": "INV-90268",
+  "tax_rate": 0,
+  "vendor": "Harbor Office Goods"
+ },
+ "spec": {
+  "q": "date"
+ },
+ "task_id": "documents-0069",
+ "tolerance": 0.0
+}

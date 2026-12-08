@@ -1,0 +1,125 @@
+{
+ "answer": "2025-01-20",
+ "answer_type": "date",
+ "factors": {
+  "blur": 0.8,
+  "date_format": "us_text",
+  "faded": false,
+  "font_size": 16,
+  "line_items": 18,
+  "noise": 0,
+  "profile": "hard",
+  "question": "date",
+  "rotation_deg": 3
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-date",
+ "options": [],
+ "prompt": "What is the invoice date?\nAnswer with only a date written as YYYY-MM-DD, and nothing else.",
+ "question": "What is the invoice date?",
+ "seed": 187973812660591,
+ "source": {
+  "date": "2025-01-20",
+  "items": [
+   {
+    "desc": "Envelopes (pack)",
+    "price": 37.8,
+    "qty": 5
+   },
+   {
+    "desc": "Cleaning wipes",
+    "price": 91.45,
+    "qty": 8
+   },
+   {
+    "desc": "Printer paper (ream)",
+    "price": 96.89,
+    "qty": 21
+   },
+   {
+    "desc": "Monitor stand",
+    "price": 84.65,
+    "qty": 24
+   },
+   {
+    "desc": "First aid kit",
+    "price": 107.9,
+    "qty": 14
+   },
+   {
+    "desc": "Toner cartridge",
+    "price": 78.69,
+    "qty": 10
+   },
+   {
+    "desc": "Ballpoint pens (box)",
+    "price": 82.18,
+    "qty": 4
+   },
+   {
+    "desc": "Label printer roll",
+    "price": 27.37,
+    "qty": 14
+   },
+   {
+    "desc": "Notebook, ruled",
+    "price": 102.62,
+    "qty": 22
+   },
+   {
+    "desc": "Wireless keyboard",
+    "price": 165.12,
+    "qty": 13
+   },
+   {
+    "desc": "Desk lamp",
+    "price": 50.03,
+    "qty": 8
+   },
+   {
+    "desc": "USB-C cable",
+    "price": 12.96,
+    "qty": 20
+   },
+   {
+    "desc": "Desk organiser",
+    "price": 16.32,
+    "qty": 21
+   },
+   {
+    "desc": "Cable ties (bag)",
+    "price": 66.87,
+    "qty": 18
+   },
+   {
+    "desc": "Sticky notes (pack)",
+    "price": 69.77,
+    "qty": 1
+   },
+   {
+    "desc": "Bin liners (roll)",
+    "price": 52.76,
+    "qty": 18
+   },
+   {
+    "desc": "Extension lead",
+    "price": 52.98,
+    "qty": 14
+   },
+   {
+    "desc": "Whiteboard markers",
+    "price": 162.77,
+    "qty": 13
+   }
+  ],
+  "number": "INV-67237",
+  "tax_rate": 0,
+  "vendor": "Lumen Print House"
+ },
+ "spec": {
+  "q": "date"
+ },
+ "task_id": "documents-0023",
+ "tolerance": 0.0
+}

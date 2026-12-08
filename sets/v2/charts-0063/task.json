@@ -1,0 +1,53 @@
+{
+ "answer": 2.4,
+ "answer_type": "number",
+ "factors": {
+  "categories": 11,
+  "chart": "pie",
+  "percent_labels": false,
+  "profile": "hard",
+  "question": "share"
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "pie-share",
+ "options": [],
+ "prompt": "What percentage of the total is West?\nAnswer with only a number, and nothing else.",
+ "question": "What percentage of the total is West?",
+ "seed": 6611978491632,
+ "source": {
+  "chart": "pie",
+  "labels": [
+   "Bay",
+   "Valley",
+   "West",
+   "Highland",
+   "Glacier",
+   "Prairie",
+   "Ridge",
+   "Plains",
+   "Island",
+   "Central",
+   "Canyon"
+  ],
+  "values": [
+   36,
+   13,
+   9,
+   44,
+   55,
+   59,
+   24,
+   38,
+   41,
+   34,
+   27
+  ]
+ },
+ "spec": {
+  "label": "West",
+  "q": "share"
+ },
+ "task_id": "charts-0063",
+ "tolerance": 3.0
+}

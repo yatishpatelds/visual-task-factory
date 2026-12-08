@@ -1,0 +1,114 @@
+{
+ "answer": "Monitor stand",
+ "answer_type": "label",
+ "factors": {
+  "blur": 0,
+  "date_format": "iso",
+  "faded": true,
+  "font_size": 16,
+  "line_items": 13,
+  "noise": 0.05,
+  "profile": "hard",
+  "question": "priciest",
+  "rotation_deg": 8
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-priciest",
+ "options": [
+  "Shelf bracket",
+  "Notebook, ruled",
+  "Copy paper (box)",
+  "HDMI adapter",
+  "Sticky notes (pack)",
+  "Desk lamp",
+  "Binder clips (box)",
+  "Stapler, heavy duty",
+  "Cleaning wipes",
+  "Bin liners (roll)",
+  "Monitor stand",
+  "Calculator",
+  "Mouse pad"
+ ],
+ "prompt": "Which line item has the highest line total?\nOptions: Shelf bracket, Notebook, ruled, Copy paper (box), HDMI adapter, Sticky notes (pack), Desk lamp, Binder clips (box), Stapler, heavy duty, Cleaning wipes, Bin liners (roll), Monitor stand, Calculator, Mouse pad\nAnswer with only one of the options given, and nothing else.",
+ "question": "Which line item has the highest line total?",
+ "seed": 257570021483696,
+ "source": {
+  "date": "2025-04-21",
+  "items": [
+   {
+    "desc": "Shelf bracket",
+    "price": 97.37,
+    "qty": 17
+   },
+   {
+    "desc": "Notebook, ruled",
+    "price": 129.99,
+    "qty": 4
+   },
+   {
+    "desc": "Copy paper (box)",
+    "price": 124.95,
+    "qty": 13
+   },
+   {
+    "desc": "HDMI adapter",
+    "price": 65.57,
+    "qty": 8
+   },
+   {
+    "desc": "Sticky notes (pack)",
+    "price": 94.13,
+    "qty": 1
+   },
+   {
+    "desc": "Desk lamp",
+    "price": 138.88,
+    "qty": 23
+   },
+   {
+    "desc": "Binder clips (box)",
+    "price": 25.54,
+    "qty": 11
+   },
+   {
+    "desc": "Stapler, heavy duty",
+    "price": 59.06,
+    "qty": 21
+   },
+   {
+    "desc": "Cleaning wipes",
+    "price": 134.76,
+    "qty": 17
+   },
+   {
+    "desc": "Bin liners (roll)",
+    "price": 178.63,
+    "qty": 8
+   },
+   {
+    "desc": "Monitor stand",
+    "price": 172.6,
+    "qty": 23
+   },
+   {
+    "desc": "Calculator",
+    "price": 3.59,
+    "qty": 9
+   },
+   {
+    "desc": "Mouse pad",
+    "price": 107.49,
+    "qty": 22
+   }
+  ],
+  "number": "INV-11650",
+  "tax_rate": 5,
+  "vendor": "Harbor Office Goods"
+ },
+ "spec": {
+  "q": "priciest"
+ },
+ "task_id": "documents-0079",
+ "tolerance": 0.0
+}

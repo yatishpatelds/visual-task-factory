@@ -1,0 +1,110 @@
+{
+ "answer": 31,
+ "answer_type": "number",
+ "factors": {
+  "chart": "line",
+  "gridlines": false,
+  "markers": false,
+  "points": 11,
+  "profile": "hard",
+  "question": "value",
+  "series": 5
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "line-value",
+ "options": [],
+ "prompt": "What is the value of the line for series Cedar in Nov?\nAnswer with only a number, and nothing else.",
+ "question": "What is the value of the line for series Cedar in Nov?",
+ "seed": 64678956895474,
+ "source": {
+  "chart": "line",
+  "series": {
+   "Alpha": [
+    81,
+    24,
+    73,
+    27,
+    60,
+    68,
+    59,
+    28,
+    77,
+    22,
+    79
+   ],
+   "Bravo": [
+    37,
+    45,
+    89,
+    20,
+    47,
+    46,
+    48,
+    46,
+    88,
+    90,
+    77
+   ],
+   "Cedar": [
+    61,
+    49,
+    13,
+    19,
+    41,
+    35,
+    36,
+    63,
+    33,
+    81,
+    31
+   ],
+   "Dune": [
+    59,
+    46,
+    40,
+    67,
+    49,
+    75,
+    63,
+    71,
+    76,
+    79,
+    83
+   ],
+   "Ember": [
+    28,
+    79,
+    16,
+    82,
+    63,
+    11,
+    46,
+    48,
+    12,
+    56,
+    37
+   ]
+  },
+  "x": [
+   "Jan",
+   "Feb",
+   "Mar",
+   "Apr",
+   "May",
+   "Jun",
+   "Jul",
+   "Aug",
+   "Sep",
+   "Oct",
+   "Nov"
+  ]
+ },
+ "spec": {
+  "q": "value",
+  "series": "Cedar",
+  "x": "Nov"
+ },
+ "task_id": "charts-0021",
+ "tolerance": 4.0
+}
