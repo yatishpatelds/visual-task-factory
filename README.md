@@ -102,6 +102,38 @@ used for grading never comes from the browser. Optional settings:
 `APP_PASSWORD` (asking a model then needs this password) and
 `MAX_MODEL_CALLS` (model requests per client IP per hour, default 30).
 
+### Console: evaluate your own models
+
+The console (`/console`, API under `/api/v1`) turns the pipeline into a
+service. A client adds their own vision models and runs evaluations on fresh,
+checked task sets:
+
+- **Model connections:** any OpenAI-compatible endpoint. API keys are
+  encrypted at rest (`VTF_SECRET_KEY`) and never returned; a "Test" button asks
+  one known task.
+- **Task sets:** choose families, question types and tasks per family. A
+  background worker builds the set and keeps only tasks that pass all five
+  checks.
+- **Runs:** every task asked of every chosen model, with a cost estimate first
+  (when prices are set) and an optional input-token budget. Runs show live
+  progress, can be cancelled and resumed, carry on after a restart without
+  asking any task twice, and can retry failed requests. The run page shows
+  accuracy by family and question type, every reply with its image, and a CSV
+  export.
+
+Data lives in PostgreSQL (SQLite when `DATABASE_URL` is unset, for local use);
+the schema is managed by Alembic (`alembic upgrade head`). Until user accounts
+arrive, the console is opened with one access token, `VTF_ADMIN_TOKEN`;
+without it the platform is off. To run the platform locally:
+
+```bash
+export VTF_ADMIN_TOKEN=some-long-random-string
+export VTF_SECRET_KEY=$(python -m api.crypto)
+alembic upgrade head                # creates ./vtf.db
+uvicorn api.main:app --reload       # in one terminal
+python -m api.worker                # in another: builds task sets, carries out runs
+```
+
 ### Deploy on a server
 
 With Docker and Docker Compose on the server:
@@ -109,8 +141,13 @@ With Docker and Docker Compose on the server:
 ```bash
 git clone https://github.com/yatishpatelds/visual-task-factory.git && cd visual-task-factory
 cp .env.example .env    # model settings, plus DOMAIN=demo.example.com (or DOMAIN=:80 for plain HTTP)
-./deploy/deploy.sh      # git pull, then build and start api, web and Caddy
+./deploy/deploy.sh      # git pull, then build and start db, api, worker, web and Caddy
 ```
+
+On its first run `deploy.sh` generates `POSTGRES_PASSWORD`, `VTF_ADMIN_TOKEN`
+and `VTF_SECRET_KEY` in `.env` if they are empty. Sign in to the console with
+`VTF_ADMIN_TOKEN`. Back up the `pgdata` volume, and keep `VTF_SECRET_KEY`: if
+it is lost, saved connections must be entered again.
 
 Caddy serves ports 80 and 443, sends `/api/*` to FastAPI and everything else
 to Next.js, and gets an HTTPS certificate for `DOMAIN` automatically once the
@@ -125,10 +162,10 @@ into an image. To use other host ports, set `HTTP_PORT` and `HTTPS_PORT`.
 | `sets/v1/` | The submitted task set: 300 tasks, 100 per family, seed 2026, each with its `checks.json` |
 | `results/v1/` | Every graded reply (`results.jsonl`), and the report tables and charts |
 | `FINDINGS.md` | What the results show about each model's strengths and weaknesses |
-| `api/` | FastAPI service for the web app |
+| `api/` | FastAPI service: the demo API (`main.py`), the platform API (`platform.py`), database models and migrations, and the background worker (`runner.py`, `worker.py`) |
 | `web/` | Next.js front end (TypeScript, Tailwind, Recharts) |
-| `Dockerfile`, `docker-compose.yml`, `deploy/` | API image, the three-service stack behind Caddy (HTTPS), and the deploy script |
-| `tests/` | Tests for the generators, the checks, the grading and the API |
+| `Dockerfile`, `docker-compose.yml`, `deploy/` | API image, the stack (PostgreSQL, API, worker, web) behind Caddy (HTTPS), and the deploy script |
+| `tests/` | Tests for the generators, the checks, the grading, the API and the platform |
 
 ## Models
 

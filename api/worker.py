@@ -1,0 +1,119 @@
+"""The background worker: claims jobs from the database and carries them out.
+
+Run with:  python -m api.worker
+
+Several workers can run at once: on PostgreSQL each claim locks its job row
+(FOR UPDATE SKIP LOCKED). A running job sends a heartbeat; a job whose
+heartbeat stops (its worker died) is claimed again and resumes.
+"""
+
+from __future__ import annotations
+
+import logging
+import signal
+import threading
+import time
+from datetime import timedelta
+
+from sqlalchemy import and_, or_, select
+
+from api import runner
+from api.db import is_postgres, session, utcnow
+from api.models import Job
+
+log = logging.getLogger("vtf.worker")
+
+POLL_SECONDS = 2.0
+HEARTBEAT_SECONDS = 15.0
+STALE_AFTER = timedelta(seconds=90)
+MAX_ATTEMPTS = 3
+
+
+def claim() -> Job | None:
+    with session() as s:
+        q = (select(Job)
+             .where(or_(Job.status == "queued",
+                        and_(Job.status == "running", Job.heartbeat_at < utcnow() - STALE_AFTER)))
+             .order_by(Job.id).limit(1))
+        if is_postgres():
+            q = q.with_for_update(skip_locked=True)
+        job = s.scalars(q).first()
+        if job is None:
+            return None
+        job.status, job.attempts, job.heartbeat_at = "running", job.attempts + 1, utcnow()
+        s.commit()
+        return job
+
+
+def _heartbeat(job_id: int, finished: threading.Event) -> None:
+    while not finished.wait(HEARTBEAT_SECONDS):
+        with session() as s:
+            job = s.get(Job, job_id)
+            if job is not None and job.status == "running":
+                job.heartbeat_at = utcnow()
+                s.commit()
+
+
+def _finish(job_id: int, status: str, error: str | None = None) -> None:
+    with session() as s:
+        job = s.get(Job, job_id)
+        job.status, job.error = status, error
+        s.commit()
+
+
+def run_job(job: Job) -> None:
+    finished = threading.Event()
+    beat = threading.Thread(target=_heartbeat, args=(job.id, finished), daemon=True)
+    beat.start()
+    try:
+        if job.kind == "build_set":
+            runner.build_set(job.target_id)
+        elif job.kind == "run":
+            runner.execute_run(job.target_id)
+        else:
+            raise runner.JobFailed(f"unknown job kind {job.kind!r}")
+        _finish(job.id, "done")
+        log.info("job %s (%s %s) done", job.id, job.kind, job.target_id)
+    except runner.JobFailed as exc:
+        _finish(job.id, "failed", str(exc))
+        runner.mark_failed(job, str(exc))
+        log.warning("job %s failed: %s", job.id, exc)
+    except Exception as exc:  # logged and retried, never crashes the worker
+        message = f"{type(exc).__name__}: {exc}"
+        log.exception("job %s attempt %s: %s", job.id, job.attempts, message)
+        if job.attempts >= MAX_ATTEMPTS:
+            _finish(job.id, "failed", message)
+            runner.mark_failed(job, message)
+        else:
+            _finish(job.id, "queued", message)
+    finally:
+        finished.set()
+
+
+def run_once() -> bool:
+    """Carry out one job if there is one. Returns whether there was."""
+    job = claim()
+    if job is None:
+        return False
+    run_job(job)
+    return True
+
+
+def main() -> None:
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
+    stopping = threading.Event()
+    for sig in (signal.SIGTERM, signal.SIGINT):
+        signal.signal(sig, lambda *_: stopping.set())
+    log.info("worker started")
+    while not stopping.is_set():
+        try:
+            if not run_once():
+                stopping.wait(POLL_SECONDS)
+        except Exception:  # e.g. the database restarting: wait and try again
+            log.exception("worker loop error")
+            time.sleep(POLL_SECONDS)
+    log.info("worker stopped")
+
+
+if __name__ == "__main__":
+    main()

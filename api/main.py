@@ -28,11 +28,13 @@ from fastapi import FastAPI, Header, HTTPException, Request
 from fastapi.responses import FileResponse, Response
 from pydantic import BaseModel, Field
 
+from api.catalog import CHECK_LABEL, DRAW_LOCK, FAMILY_BLURB, FAMILY_LABEL, HIDDEN_DIALS, KINDS
+from api.platform import router as platform_router
+from api.summary import summarize
 from vtf.evaluate import _ask, models_from_env, read_env
 from vtf.generate import build
 from vtf.grading import grade
-from vtf.report import _band, _order
-from vtf.task import Task, load_all
+from vtf.task import GENERATOR_VERSION, Task, load_all
 from vtf.validate import check
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -40,31 +42,8 @@ SETS = ROOT / "sets" / "v1"
 RESULTS = ROOT / "results" / "v1"
 REPO_URL = "https://github.com/yatishpatelds/visual-task-factory"
 
-KINDS = {
-    "charts": ["bar-value", "bar-max", "bar-min", "bar-count", "bar-diff", "line-peak", "line-value",
-               "pie-share", "pie-max"],
-    "documents": ["invoice-total", "invoice-subtotal", "invoice-number", "invoice-date", "invoice-lines",
-                  "invoice-qty", "invoice-priciest"],
-    "diagrams": ["shapes-count_all", "shapes-count_kind", "shapes-leftmost", "graph-degree", "graph-linked"],
-}
-FAMILY_LABEL = {"charts": "Charts", "documents": "Invoices", "diagrams": "Diagrams"}
-FAMILY_BLURB = {"charts": "Bar, line and pie charts", "documents": "Invoices, upright or tilted, clean or noisy",
-                "diagrams": "Shape scenes and node-link graphs"}
-CHECK_LABEL = {
-    "rebuilds_identically": "Rebuilds identically from its seed",
-    "answer_derived_from_data": "Answer re-derived from the data",
-    "answer_well_formed": "Answer has the declared type",
-    "answer_not_in_question": "Question does not give the answer away",
-    "image_usable": "Image has a sensible size and contrast",
-}
-# Recorded on every bar chart but drawn only on vertical ones (see FINDINGS.md), so not shown as a dial.
-HIDDEN_DIALS = {"question", "chart", "scene", "label_rotation"}
-
-app = FastAPI(title="Visual Task Factory API", version="1.0.0", docs_url="/api/docs", openapi_url="/api/openapi.json")
-
-# matplotlib's pyplot keeps global state: draw one image at a time.
-_draw = threading.Lock()
-
+app = FastAPI(title="Visual Task Factory API", version="1.1.0", docs_url="/api/docs", openapi_url="/api/openapi.json")
+app.include_router(platform_router)
 
 # ----------------------------------------------------------------- settings
 @lru_cache
@@ -114,16 +93,21 @@ limiter = Limiter()
 
 # -------------------------------------------------------------------- tasks
 @lru_cache(maxsize=512)
-def task_at(family: str, set_seed: int, index: int) -> Task:
-    with _draw:
-        return build(family, set_seed, index)
+def task_at(family: str, set_seed: int, index: int, generator: int = GENERATOR_VERSION) -> Task:
+    with DRAW_LOCK:
+        return build(family, set_seed, index, generator)
 
 
 @lru_cache(maxsize=512)
-def checks_for(family: str, set_seed: int, index: int) -> tuple:
-    task = task_at(family, set_seed, index)
-    with _draw:
-        return tuple(check(task, set_seed))
+def checks_for(family: str, set_seed: int, index: int, generator: int = GENERATOR_VERSION) -> tuple:
+    task = task_at(family, set_seed, index, generator)
+    with DRAW_LOCK:
+        return tuple(check(task, set_seed, generator))
+
+
+def _valid_generator(generator: int) -> None:
+    if not 1 <= generator <= GENERATOR_VERSION:
+        raise HTTPException(422, f"generator must be between 1 and {GENERATOR_VERSION}")
 
 
 def _valid(family: str, set_seed: int, index: int) -> None:
@@ -133,17 +117,22 @@ def _valid(family: str, set_seed: int, index: int) -> None:
         raise HTTPException(422, "set seed or index out of range")
 
 
-def task_payload(family: str, set_seed: int, index: int) -> dict:
-    t = task_at(family, set_seed, index)
+def image_url(family: str, set_seed: int, index: int, generator: int = GENERATOR_VERSION) -> str:
+    url = f"/api/tasks/{family}/{set_seed}/{index}/image.png"
+    return url if generator == GENERATOR_VERSION else f"{url}?generator={generator}"
+
+
+def task_payload(family: str, set_seed: int, index: int, generator: int = GENERATOR_VERSION) -> dict:
+    t = task_at(family, set_seed, index, generator)
     return {
         "id": t.task_id, "family": family, "family_label": FAMILY_LABEL[family], "kind": t.kind,
-        "set_seed": set_seed, "index": index, "seed": t.seed,
+        "set_seed": set_seed, "index": index, "seed": t.seed, "generator": generator,
         "question": t.question, "options": t.options, "prompt": t.prompt(),
         "answer": t.answer, "answer_type": t.answer_type, "tolerance": t.tolerance,
         "factors": {k: v for k, v in t.factors.items() if k not in HIDDEN_DIALS},
-        "image_url": f"/api/tasks/{family}/{set_seed}/{index}/image.png",
+        "image_url": image_url(family, set_seed, index, generator),
         "checks": [{"name": r.name, "label": CHECK_LABEL.get(r.name, r.name), "passed": r.passed, "detail": r.detail}
-                   for r in checks_for(family, set_seed, index)],
+                   for r in checks_for(family, set_seed, index, generator)],
     }
 
 
@@ -190,15 +179,17 @@ def generate(req: GenerateRequest):
 
 
 @app.get("/api/tasks/{family}/{set_seed}/{index}")
-def get_task(family: str, set_seed: int, index: int):
+def get_task(family: str, set_seed: int, index: int, generator: int = GENERATOR_VERSION):
     _valid(family, set_seed, index)
-    return task_payload(family, set_seed, index)
+    _valid_generator(generator)
+    return task_payload(family, set_seed, index, generator)
 
 
 @app.get("/api/tasks/{family}/{set_seed}/{index}/image.png")
-def task_image(family: str, set_seed: int, index: int):
+def task_image(family: str, set_seed: int, index: int, generator: int = GENERATOR_VERSION):
     _valid(family, set_seed, index)
-    return Response(task_at(family, set_seed, index).image, media_type="image/png",
+    _valid_generator(generator)
+    return Response(task_at(family, set_seed, index, generator).image, media_type="image/png",
                     headers={"Cache-Control": "public, max-age=86400, immutable"})
 
 
@@ -242,45 +233,11 @@ def submitted():
     return tasks, rows
 
 
-def _tally(rows, key):
-    out: dict = {}
-    for r in rows:
-        cell = out.setdefault(key(r), {}).setdefault(r["model"], {"correct": 0, "total": 0})
-        cell["correct"] += r["correct"]
-        cell["total"] += 1
-    return out
-
-
 @app.get("/api/results/summary")
 def results_summary():
     tasks, rows = submitted()
-    models = sorted({r["model"] for r in rows})
-    overall = _tally(rows, lambda r: "all")["all"]
-    by_family = _tally(rows, lambda r: r["family"])
-    by_kind = _tally(rows, lambda r: r["kind"])
-    dials = defaultdict(lambda: defaultdict(dict))
-    for r in rows:
-        t = tasks[r["task_id"]]
-        for f, v in t.factors.items():
-            if f in HIDDEN_DIALS:
-                continue
-            cell = dials[(t.family, f)][_band(f, v)].setdefault(r["model"], {"correct": 0, "total": 0})
-            cell["correct"] += r["correct"]
-            cell["total"] += 1
-    dial_list = []
-    for (family, factor), bands in sorted(dials.items()):
-        if len(bands) < 2:
-            continue
-        dial_list.append({"family": family, "factor": factor, "label": factor.replace("_", " "),
-                          "bands": [{"band": b, "results": bands[b]} for b in sorted(bands, key=_order)]})
-    return {
-        "tasks": len(tasks), "replies": len(rows), "errors": sum(1 for r in rows if r["error"]), "models": models,
-        "overall": overall,
-        "by_family": [{"family": f, "label": FAMILY_LABEL[f], "results": by_family[f]} for f in sorted(by_family)],
-        "by_kind": [{"kind": k, "family": next(f for f, ks in KINDS.items() if k in ks), "results": by_kind[k]}
-                    for k in sorted(by_kind)],
-        "dials": dial_list,
-    }
+    summary = summarize({**r, "factors": tasks[r["task_id"]].factors} for r in rows)
+    return {"tasks": len(tasks), **summary}
 
 
 @app.get("/api/results/tasks")
