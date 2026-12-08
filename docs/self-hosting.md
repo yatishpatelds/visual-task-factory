@@ -53,8 +53,8 @@ All in `.env`; [.env.example](../.env.example) documents each one. The main ones
 | `TRUSTED_PROXIES` | Your own proxy's address, so client IPs and HTTPS are seen correctly |
 | `SMTP_*` | Email for invitations and reset links (optional) |
 | `ORG_*` | Limits per organisation, including schedules and webhooks |
-| `PUBLIC_URL` | The console's address, for links in emails and webhook events |
-| `ALLOW_PRIVATE_ENDPOINTS` | `true` to let connections reach models on your private network |
+| `PUBLIC_URL` | The console's address, for links in emails and webhook events, and the single sign-on redirect address |
+| `ALLOW_PRIVATE_ENDPOINTS` | `true` to let connections reach models, and single sign-on reach an identity provider, on your private network (which may then use `http://`) |
 | `METRICS_TOKEN`, `SENTRY_DSN` | Metrics and error reporting (optional) |
 | `RUN_RETENTION_DAYS`, `AUDIT_RETENTION_DAYS` | How long runs and audit events are kept |
 | `BACKUP_DIR`, `BACKUP_KEEP_DAYS` | Where backups go and how long they are kept |

@@ -16,6 +16,7 @@ const TABS: { href: string; label: string; role: Role }[] = [
   { href: "/console/webhooks", label: "Webhooks", role: "admin" },
   { href: "/console/members", label: "Members", role: "viewer" },
   { href: "/console/api-tokens", label: "API tokens", role: "admin" },
+  { href: "/console/sso", label: "Single sign-on", role: "admin" },
   { href: "/console/audit", label: "Audit log", role: "admin" },
 ];
 
@@ -117,13 +118,55 @@ function useSubmit(action: () => Promise<void>) {
   return { submit, error, busy };
 }
 
+async function startSso(body: { email?: string; org_id?: number }) {
+  const { url } = await capi<{ url: string }>("/auth/sso/start", { body });
+  window.location.assign(url);
+}
+
 function SignIn({ onDone }: { onDone: () => Promise<void> }) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [mode, setMode] = useState<"password" | "sso">("password");
+  const [ssoError, setSsoError] = useState<string | null>(null);
   const { submit, error, busy } = useSubmit(async () => {
+    if (mode === "sso") return startSso({ email });
     await capi("/auth/login", { body: { email, password } });
     await onDone();
   });
+
+  // /console?sso=<organisation> starts that organisation's single sign-on;
+  // ?sso_error=... is a failed one coming back.
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const failed = params.get("sso_error");
+    const org = Number(params.get("sso"));
+    if (failed || org) window.history.replaceState(null, "", "/console");
+    if (failed) {
+      setMode("sso");
+      setSsoError(failed);
+    } else if (org) {
+      setMode("sso");
+      startSso({ org_id: org }).catch((err) => setSsoError(err instanceof Error ? err.message : String(err)));
+    }
+  }, []);
+
+  if (mode === "sso")
+    return (
+      <div className="mx-auto max-w-md py-10">
+        <Card title="Sign in with single sign-on">
+          <form onSubmit={submit} className="space-y-4">
+            <p className="text-sm text-slate-600">Enter your work email: you will continue at your organisation&apos;s sign-in page.</p>
+            <Field label="Work email"><Input type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} required /></Field>
+            {(error || ssoError) && <Alert>{error ?? ssoError}</Alert>}
+            <Button type="submit" disabled={busy} className="w-full">{busy && <Spinner />} Continue</Button>
+            <button type="button" className="text-xs text-slate-500 hover:text-slate-800" onClick={() => { setMode("password"); setSsoError(null); }}>
+              Sign in with a password instead
+            </button>
+          </form>
+        </Card>
+      </div>
+    );
+
   return (
     <div className="mx-auto max-w-md py-10">
       <Card title="Sign in">
@@ -134,6 +177,7 @@ function SignIn({ onDone }: { onDone: () => Promise<void> }) {
           </Field>
           {error && <Alert>{error}</Alert>}
           <Button type="submit" disabled={busy} className="w-full">{busy && <Spinner />} Sign in</Button>
+          <Button type="button" variant="secondary" className="w-full" onClick={() => setMode("sso")}>Sign in with single sign-on</Button>
           <p className="text-xs text-slate-500">Forgot your password? Ask an admin of your organisation for a reset link.</p>
         </form>
       </Card>

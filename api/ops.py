@@ -46,6 +46,7 @@ from api.models import (
     Run,
     RunResult,
     Schedule,
+    SsoConfig,
     TaskSet,
     User,
     UserSession,
@@ -366,6 +367,8 @@ def purge_org(s: Session, org_id: int) -> dict[str, int]:
         s.execute(delete(WebhookDelivery).where(WebhookDelivery.webhook_id.in_(hooks)))
     out["webhooks"] = s.execute(delete(Webhook).where(Webhook.org_id == org_id)).rowcount
 
+    s.execute(delete(SsoConfig).where(SsoConfig.org_id == org_id))
+    s.execute(delete(UserSession).where(UserSession.sso_org_id == org_id))  # these reach this organisation only
     s.execute(delete(Invitation).where(Invitation.org_id == org_id))
     s.execute(delete(AuditEvent).where(AuditEvent.org_id == org_id))
     s.execute(delete(Membership).where(Membership.org_id == org_id))

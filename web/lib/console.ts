@@ -62,7 +62,7 @@ export type Me = {
   role: Role;
   via: "session" | "token" | "admin";
   mail_enabled: boolean;
-  user: { id: number; email: string; name: string; orgs: { id: number; name: string; role: Role }[] } | null;
+  user: { id: number; email: string; name: string; sso?: boolean; orgs: { id: number; name: string; role: Role }[] } | null;
 };
 
 export type Member = {

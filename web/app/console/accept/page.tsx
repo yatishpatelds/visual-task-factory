@@ -39,8 +39,9 @@ function Accept() {
     setBusy(true);
     setError(null);
     try {
-      await capi("/auth/links/accept", { body: { token, name, password } });
-      window.location.assign("/console");
+      const out = await capi<{ sso_required?: boolean; sso_org_id?: number }>("/auth/links/accept", { body: { token, name, password } });
+      // An organisation that requires single sign-on is entered through it.
+      window.location.assign(out.sso_required ? `/console?sso=${out.sso_org_id}` : "/console");
     } catch (err) {
       setError(err instanceof Error ? err.message : String(err));
       setBusy(false);

@@ -77,6 +77,12 @@ export default function AccountPage() {
             <Field label="New password" hint="At least 10 characters.">
               <Input type="password" autoComplete="new-password" minLength={10} value={next} onChange={(e) => setNext(e.target.value)} required />
             </Field>
+            {me.user.sso && (
+              <p className="text-xs text-slate-500">
+                You signed in through your organisation&apos;s single sign-on, which manages your sign-in there. A password
+                is only used for organisations that do not require single sign-on.
+              </p>
+            )}
             {pw.message && <Alert tone={pw.message.ok ? "info" : "bad"}>{pw.message.text}</Alert>}
             <Button type="submit" disabled={pw.busy}>{pw.busy && <Spinner />} Change password</Button>
           </form>
