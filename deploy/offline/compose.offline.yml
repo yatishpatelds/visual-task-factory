@@ -1,0 +1,21 @@
+# Used together with docker-compose.yml on a server with no internet access
+# (see docs/air-gapped.md): every image comes from the bundle, none is pulled
+# or built, and Caddy uses the offline Caddyfile.
+services:
+  db:
+    pull_policy: never
+  api:
+    pull_policy: never
+  worker:
+    pull_policy: never
+  backup:
+    pull_policy: never
+  web:
+    pull_policy: never
+  caddy:
+    pull_policy: never
+    environment:
+      TLS_DIRECTIVE: ${TLS_DIRECTIVE:-}
+    volumes:
+      - ./deploy/Caddyfile.offline:/etc/caddy/Caddyfile:ro
+      - ./certs:/certs:ro

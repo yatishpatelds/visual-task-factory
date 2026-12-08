@@ -117,6 +117,14 @@ jobs:
           for i in $(seq 1 60); do curl -fs localhost:8080/api/health >/dev/null && break; sleep 2; done
           curl -fs localhost:8080/api/v1/task-sets -H "Authorization: Bearer $VTF_ADMIN_TOKEN" | grep -q '"name":"CI"'
           curl -fs localhost:8080/api/v1/connections -H "Authorization: Bearer $VTF_ADMIN_TOKEN" | grep -q '"key_hint":"…0000"'
+      - name: The offline install's scripts and Caddyfile are valid (docs/air-gapped.md)
+        run: |
+          shellcheck --severity=warning deploy/offline/*.sh
+          docker compose -f docker-compose.yml -f deploy/offline/compose.offline.yml config -q
+          for tls in "" "tls /certs/vtf.crt /certs/vtf.key"; do
+            docker run --rm -e DOMAIN=vtf.internal -e TLS_DIRECTIVE="$tls" \
+              -v "$PWD/deploy/offline/Caddyfile:/etc/caddy/Caddyfile:ro" caddy:2 caddy adapt --config /etc/caddy/Caddyfile > /dev/null
+          done
       - name: Logs on failure
         if: failure()
         run: docker compose logs --no-color

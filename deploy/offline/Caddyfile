@@ -1,0 +1,34 @@
+# Caddy for a server with no internet access (see docs/air-gapped.md).
+# No certificate is requested from Let's Encrypt. With DOMAIN set to a host
+# name, Caddy serves HTTPS with a certificate from its own local authority
+# (its root certificate is at /data/caddy/pki/authorities/local/root.crt in
+# the caddy_data volume: add it to your browsers' trusted roots), unless
+# TLS_DIRECTIVE names your own certificate, for example:
+#   TLS_DIRECTIVE=tls /certs/vtf.crt /certs/vtf.key   (files in ./certs)
+# DOMAIN=:80 serves plain HTTP, for example behind your own TLS proxy.
+{
+	local_certs
+	skip_install_trust
+	servers {
+		trusted_proxies static {$TRUSTED_PROXIES:private_ranges}
+	}
+}
+
+{$DOMAIN} {
+	{$TLS_DIRECTIVE}
+	encode zstd gzip
+
+	handle /api/* {
+		reverse_proxy api:8000
+	}
+
+	handle {
+		reverse_proxy web:3000
+	}
+
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		-Server
+	}
+}

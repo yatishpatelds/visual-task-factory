@@ -2,6 +2,10 @@
 
 For the engineer who installs and runs Visual Task Factory on their own server.
 
+For a server with no internet access, start with the
+[air-gapped install](air-gapped.md): one bundle with every image, and an
+install script.
+
 ## Requirements
 
 - A Linux server (VM) with Docker Engine 24+ and the Compose plugin.
