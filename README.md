@@ -142,11 +142,16 @@ checked task sets:
   (reads), member (also builds task sets, starts runs, tests connections), admin
   (also manages connections, members, API tokens and the audit log) and owner
   (also manages admins and owners). Invitations and password resets are links
-  an admin copies and sends, so no email server is needed.
+  an admin copies and sends, or that are emailed when SMTP is set up.
 - **API tokens** (`vtf_…`) let scripts and CI call `/api/v1` with a fixed role;
   the API reference is at `/api/docs`.
 - **Audit log:** sign-ins, membership and role changes, tokens, connections and
   runs, with who and from where.
+- **Email (optional):** with `SMTP_HOST`, `SMTP_USER` and `SMTP_PASSWORD` set
+  (and `SMTP_PORT`, `SMTP_FROM`, `PUBLIC_URL` if needed; see `.env.example`),
+  invitation and password-reset links are also emailed, and admins can send
+  themselves a test email from the Account page. The mail server's certificate
+  is always verified. Without SMTP, links are copied by hand as before.
 
 Data lives in PostgreSQL (SQLite when `DATABASE_URL` is unset, for local use);
 the schema is managed by Alembic (`alembic upgrade head`). On a new server,

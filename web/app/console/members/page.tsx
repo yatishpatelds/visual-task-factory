@@ -5,7 +5,9 @@ import { useCan, useMe } from "@/components/ConsoleContext";
 import { ShowOnce, absolute } from "@/components/CopyLink";
 import { Field, Input } from "@/components/form";
 import { Alert, Badge, Button, Card, PageHeader, Select, Skeleton, Spinner } from "@/components/ui";
-import { type Link, type Member, ROLES, ROLE_BLURB, ROLE_LABEL, type Role, capi, useLoad, when } from "@/lib/console";
+import {
+  type Link, type Member, ROLES, ROLE_BLURB, ROLE_LABEL, type Role, capi, linkNote, useLoad, when,
+} from "@/lib/console";
 
 export default function MembersPage() {
   const { me } = useMe();
@@ -13,7 +15,8 @@ export default function MembersPage() {
   const isOwner = useCan("owner");
   const members = useLoad<Member[]>("/org/members");
   const invites = useLoad<Link[]>(isAdmin ? "/org/invitations" : null);
-  const [shown, setShown] = useState<{ label: string; url: string; note: string } | null>(null);
+  const [shown, setShown] = useState<{ label: string; url: string; note: string; tone: "info" | "warn" } | null>(null);
+  const mail = !!me?.mail_enabled;
   const [error, setError] = useState<string | null>(null);
 
   // Admins manage viewers and members; owners manage everyone.
@@ -34,10 +37,10 @@ export default function MembersPage() {
   return (
     <>
       <PageHeader eyebrow="Console" title="Members">
-        Everyone in {me?.org.name}. Invitations and password resets are links you copy and send yourself.
+        Everyone in {me?.org.name}. {mail ? "Invitations and password resets are emailed, and you can also copy the link." : "Invitations and password resets are links you copy and send yourself."}
       </PageHeader>
       {error && <div className="mb-4"><Alert>{error}</Alert></div>}
-      {shown && <div className="mb-6"><ShowOnce label={shown.label} value={absolute(shown.url)} note={shown.note} /></div>}
+      {shown && <div className="mb-6"><ShowOnce label={shown.label} value={absolute(shown.url)} note={shown.note} tone={shown.tone} /></div>}
 
       <div className="grid gap-6 lg:grid-cols-[1fr_380px]">
         <div className="space-y-6">
@@ -62,7 +65,7 @@ export default function MembersPage() {
                           <Button variant="ghost" onClick={() => void run(async () => {
                             const link = await capi<Link>(`/org/members/${m.user_id}/reset-link`, { method: "POST" });
                             setShown({ label: `Password reset link for ${m.email}`, url: link.url!,
-                              note: "Valid for 24 hours and works once. Send it to them privately; it is not shown again." });
+                              note: linkNote(link, "Valid for 24 hours and works once."), tone: link.email_error ? "warn" : "info" });
                           })}>Reset link</Button>
                           <Button variant="ghost" onClick={() => {
                             if (confirm(`Remove ${m.name} from ${me?.org.name}?`))
@@ -101,9 +104,9 @@ export default function MembersPage() {
         </div>
 
         <div className="space-y-6">
-          {isAdmin && <Invite grantable={grantable} onInvited={(url, email) => {
-            setShown({ label: `Invitation link for ${email}`, url,
-              note: "Valid for 7 days and works once. Send it to them; it is not shown again." });
+          {isAdmin && <Invite grantable={grantable} mail={mail} onInvited={(link) => {
+            setShown({ label: `Invitation link for ${link.email}`, url: link.url!,
+              note: linkNote(link, "Valid for 7 days and works once."), tone: link.email_error ? "warn" : "info" });
             void invites.reload();
           }} />}
           <Card title="Roles">
@@ -119,8 +122,9 @@ export default function MembersPage() {
   );
 }
 
-function Invite({ grantable, onInvited }: { grantable: Role[]; onInvited: (url: string, email: string) => void }) {
+function Invite({ grantable, mail, onInvited }: { grantable: Role[]; mail: boolean; onInvited: (link: Link) => void }) {
   const [email, setEmail] = useState("");
+  const [send, setSend] = useState(true);
   const [role, setRole] = useState<Role>("member");
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -130,8 +134,8 @@ function Invite({ grantable, onInvited }: { grantable: Role[]; onInvited: (url: 
     setBusy(true);
     setError(null);
     try {
-      const link = await capi<Link>("/org/invitations", { body: { email, role } });
-      onInvited(link.url!, link.email);
+      const link = await capi<Link>("/org/invitations", { body: { email, role, send_email: mail && send } });
+      onInvited(link);
       setEmail("");
     } catch (err) {
       setError(err instanceof Error ? err.message : String(err));
@@ -147,8 +151,16 @@ function Invite({ grantable, onInvited }: { grantable: Role[]; onInvited: (url: 
         <Select id="invite-role" label="Role" value={role} onChange={(v) => setRole(v as Role)}>
           {grantable.map((r) => <option key={r} value={r}>{ROLE_LABEL[r]}</option>)}
         </Select>
+        {mail && (
+          <label className="flex items-center gap-2 text-sm text-slate-700">
+            <input type="checkbox" checked={send} onChange={(e) => setSend(e.target.checked)} />
+            Email the link to them
+          </label>
+        )}
         {error && <Alert>{error}</Alert>}
-        <Button type="submit" disabled={busy} className="w-full">{busy && <Spinner />} Create invitation link</Button>
+        <Button type="submit" disabled={busy} className="w-full">
+          {busy && <Spinner />} {mail && send ? "Send invitation" : "Create invitation link"}
+        </Button>
       </form>
     </Card>
   );
