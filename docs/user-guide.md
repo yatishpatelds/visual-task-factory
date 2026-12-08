@@ -150,7 +150,14 @@ shown once when you add the webhook: the console shows how to check it.
 **Send test** tries it at once. A delivery that fails is tried again over about
 8 hours; the last 50 deliveries are listed with their result.
 
-## 8. Limits
+## 8. Usage and limits
+
+**Usage** (admins) shows what your organisation used, per month and per day
+(UTC): model requests (failed ones included, since they were sent), input and
+output tokens, and tasks built into task sets. A request asked again after a
+failure counts again; a run resumed after a restart does not count what it had
+already recorded. Download any month as CSV. Totals stay after old runs are
+deleted.
 
 To keep the service fair for everyone, each organisation has limits, set by
 your administrator. The defaults are: 3 runs going at once, 20,000 model

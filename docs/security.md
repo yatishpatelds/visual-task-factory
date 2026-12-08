@@ -29,6 +29,7 @@ internal Docker network. The API and web containers run as non-root users.
 | Task sets | PostgreSQL | a seed and settings; images are redrawn from them, not stored |
 | Model replies, grades, token counts | PostgreSQL | per organisation (see Isolation) |
 | Audit log: who did what, from which IP | PostgreSQL | kept 365 days by default |
+| Usage totals: counts of requests, tokens and tasks per day | PostgreSQL | numbers only; kept after runs are deleted, removed with the organisation |
 | Webhook secrets and addresses | PostgreSQL | secrets encrypted as API keys are; deliveries (with their payloads) kept 30 days |
 
 **No client documents are uploaded or processed.** Every image is synthetic,

@@ -3,9 +3,22 @@ never see each other's data; memberships map users to organisations with a role.
 
 from __future__ import annotations
 
-from datetime import datetime
+from datetime import date, datetime
 
-from sqlalchemy import JSON, Boolean, DateTime, Float, ForeignKey, Index, Integer, String, Text, UniqueConstraint
+from sqlalchemy import (
+    JSON,
+    BigInteger,
+    Boolean,
+    Date,
+    DateTime,
+    Float,
+    ForeignKey,
+    Index,
+    Integer,
+    String,
+    Text,
+    UniqueConstraint,
+)
 from sqlalchemy.orm import Mapped, mapped_column
 
 from api.db import Base, utcnow
@@ -332,3 +345,18 @@ class SsoConfig(Base):
     enabled: Mapped[bool] = mapped_column(Boolean, default=True)
     created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
     updated_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+
+
+class UsageDaily(Base):
+    """What an organisation used, per day (UTC) and metric: the basis for
+    usage reports and billing. Counted as the work is recorded, in the same
+    transaction, so a retried request is never counted twice; kept when runs
+    are deleted by retention, removed with the organisation."""
+
+    __tablename__ = "usage_daily"
+    __table_args__ = (UniqueConstraint("org_id", "day", "metric", name="uq_usage_day_metric"),)
+    id: Mapped[int] = mapped_column(primary_key=True)
+    org_id: Mapped[int] = mapped_column(Integer, index=True)
+    day: Mapped[date] = mapped_column(Date)
+    metric: Mapped[str] = mapped_column(String(40))
+    quantity: Mapped[int] = mapped_column(BigInteger, default=0)

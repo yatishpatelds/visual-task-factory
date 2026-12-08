@@ -174,6 +174,9 @@ checked task sets:
   the API reference is at `/api/docs`.
 - **Audit log:** sign-ins, membership and role changes, tokens, connections and
   runs, with who and from where; exportable as CSV or JSON lines.
+- **Usage:** requests, tokens and tasks per organisation per day, counted
+  exactly once as work is recorded; a Usage page for admins, CSV exports, and
+  an operator export across organisations for billing.
 - **Security controls:** a session policy per organisation (inactivity and
   maximum length), everyone's list of signed-in browsers with sign-out, admins
   signing a member out, and an access-review export of members and tokens.

@@ -182,6 +182,22 @@ day, checks that it can be read, and deletes ones older than
 - **Errors**: set `SENTRY_DSN` (Sentry, or self-hosted GlitchTip).
 - **Logs**: `docker compose logs -f api worker`.
 
+## Usage across organisations
+
+Each organisation's admins see their own usage in the console. To bill or
+report across every organisation, the operator can export one month's totals
+with the admin token:
+
+```bash
+curl -fsS -H "Authorization: Bearer $VTF_ADMIN_TOKEN" \
+  "https://vtf.example.com/api/v1/operator/usage.csv?month=2026-11" -o usage-2026-11.csv
+```
+
+One row per organisation: model requests and failed requests, input and output
+tokens, tasks checked and tasks built. Without `month`, the export is for last
+month. The platform does not charge anyone itself: feed these totals to your
+invoicing system or a payment provider's usage records.
+
 ## Scaling
 
 - **Workers** carry out task-set builds and runs. Each takes up to

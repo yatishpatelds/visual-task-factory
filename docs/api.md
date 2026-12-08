@@ -18,7 +18,8 @@ Authorization: Bearer vtf_...
 ```
 
 Admin tokens can also read the audit log (`GET /api/v1/org/audit/export?since=2026-01-01&until=2026-03-31&format=csv|jsonl`)
-and the access review (`GET /api/v1/org/access-review.csv`) for compliance tooling.
+and the access review (`GET /api/v1/org/access-review.csv`) for compliance tooling,
+and usage (`GET /api/v1/org/usage`, `GET /api/v1/org/usage.csv?since=&until=`).
 
 Single sign-on settings are at `GET/PUT/DELETE /api/v1/org/sso` (owners change
 them; admins can read them and call `POST /api/v1/org/sso/test`); see
