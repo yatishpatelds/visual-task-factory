@@ -50,7 +50,8 @@ export type Reply = {
 
 export type AskResult = { task_id: string; answer: string | number; replies: Reply[]; remaining_this_hour: number };
 
-export type Tally = { correct: number; total: number };
+/** low and high: the 95% Wilson interval for the accuracy, as fractions. */
+export type Tally = { correct: number; total: number; low?: number; high?: number };
 export type ByModel = Record<string, Tally>;
 
 export type Summary = {
@@ -109,6 +110,10 @@ export async function api<T>(path: string, opts: Options = {}): Promise<T> {
 export const errorMessage = (e: unknown) => (e instanceof Error ? e.message : String(e));
 
 export const pct = (t?: Tally) => (t && t.total ? Math.round((100 * t.correct) / t.total) : 0);
+/** "70–80%": where the true accuracy probably lies (95% interval), or "" if unknown. */
+export const interval = (t?: Tally) =>
+  t && t.total && t.low !== undefined && t.high !== undefined
+    ? `${Math.round(100 * t.low)}–${Math.round(100 * t.high)}%` : "";
 
 /** "claude-sonnet-5-5" → "Claude Sonnet 5.5" */
 export function modelName(id: string): string {

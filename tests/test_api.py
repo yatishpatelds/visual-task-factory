@@ -71,8 +71,10 @@ def test_limiter():
 def test_results_match_the_submitted_run(client):
     s = client.get("/api/results/summary").json()
     assert s["tasks"] == 300 and s["replies"] == 600 and s["errors"] == 0
-    assert s["overall"]["claude-haiku-4-5"] == {"correct": 226, "total": 300}
-    assert s["overall"]["claude-sonnet-5-5"] == {"correct": 297, "total": 300}
+    haiku, sonnet = s["overall"]["claude-haiku-4-5"], s["overall"]["claude-sonnet-5-5"]
+    assert (haiku["correct"], haiku["total"]) == (226, 300) and (sonnet["correct"], sonnet["total"]) == (297, 300)
+    # 95% Wilson intervals: 226/300 = 75.3% (70.2-79.9%), 297/300 = 99.0% (97.1-99.7%)
+    assert (haiku["low"], haiku["high"]) == (0.7016, 0.7987) and (sonnet["low"], sonnet["high"]) == (0.971, 0.9966)
     assert not any(d["factor"] == "label_rotation" for d in s["dials"])
     tasks = client.get("/api/results/tasks").json()
     assert len(tasks) == 300

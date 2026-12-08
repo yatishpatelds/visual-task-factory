@@ -69,6 +69,8 @@ function NewRun() {
   const [chosen, setChosen] = useState<number[]>([]);
   const [name, setName] = useState("");
   const [budget, setBudget] = useState("");
+  const [repeats, setRepeats] = useState("1");
+  const [temperature, setTemperature] = useState("0");
   const [estimate, setEstimate] = useState<Estimate | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -78,9 +80,10 @@ function NewRun() {
   useEffect(() => {
     setEstimate(null);
     if (!effectiveSet || chosen.length === 0) return;
-    capi<Estimate>("/runs/estimate", { body: { task_set_id: Number(effectiveSet), connection_ids: chosen } })
-      .then(setEstimate).catch(() => setEstimate(null));
-  }, [effectiveSet, chosen]);
+    capi<Estimate>("/runs/estimate", {
+      body: { task_set_id: Number(effectiveSet), connection_ids: chosen, repeats: Number(repeats) },
+    }).then(setEstimate).catch(() => setEstimate(null));
+  }, [effectiveSet, chosen, repeats]);
 
   async function submit(e: FormEvent) {
     e.preventDefault();
@@ -89,7 +92,8 @@ function NewRun() {
     try {
       const run = await capi<Run>("/runs", {
         body: { task_set_id: Number(effectiveSet), connection_ids: chosen, name,
-          max_input_tokens: budget ? Number(budget) : null },
+          max_input_tokens: budget ? Number(budget) : null, repeats: Number(repeats),
+          temperature: temperature === "default" ? null : Number(temperature) },
       });
       router.push(`/console/runs/${run.id}`);
     } catch (err) {
@@ -127,6 +131,21 @@ function NewRun() {
         <Field label="Input token budget" hint="The run stops when it has used this many input tokens. Blank: no limit.">
           <Input type="number" min="1" value={budget} onChange={(e) => setBudget(e.target.value)} placeholder="no limit" />
         </Field>
+        <div className="grid grid-cols-2 gap-3">
+          <Select id="run-repeats" label="Asks per task" value={repeats} onChange={setRepeats}>
+            {[1, 2, 3, 4, 5].map((n) => <option key={n} value={n}>{n === 1 ? "1 (once)" : `${n} times`}</option>)}
+          </Select>
+          <Select id="run-temperature" label="Temperature" value={temperature} onChange={setTemperature}>
+            <option value="0">0 (most repeatable)</option>
+            <option value="0.7">0.7</option>
+            <option value="1">1</option>
+            <option value="default">Provider default</option>
+          </Select>
+        </div>
+        <p className="-mt-2 text-xs text-slate-500">
+          Asking each task several times shows how consistent a model is. With temperature 0 most models give the
+          same answer every time; use a higher temperature or the provider default to see how much answers vary.
+        </p>
         {estimate && (
           <div className="rounded-lg bg-slate-50 px-3 py-2.5 text-xs text-slate-600 ring-1 ring-inset ring-slate-200">
             About <b>{num(estimate.requests)}</b> requests, {num(estimate.input_tokens)} input and{" "}

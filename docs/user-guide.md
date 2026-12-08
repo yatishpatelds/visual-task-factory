@@ -71,6 +71,16 @@ shows the image, the question and the correct answer.
 you start you see an estimate of the requests, tokens and (with prices) cost.
 You can set a **token budget**: the run stops by itself when it is reached.
 
+Two more settings:
+
+- **Asks per task** (1 to 5): ask each task several times. The run page then
+  shows how consistent each model is: how many tasks it got right every time,
+  most times and at least once, and how often it gave the same answer. Requests
+  and cost grow with the number of asks.
+- **Temperature**: 0 (the default) makes most models answer as repeatably as
+  they can. To see how much a model's answers vary, choose a higher value or
+  the provider's default together with several asks. Some models ignore it.
+
 The run works in the background. You can close the browser. Its page shows
 progress, and you can:
 
@@ -92,6 +102,12 @@ A finished run shows:
   number of rows), which shows *where* a model starts to fail;
 - every task with each model's reply, the correct answer and the grade. Filter
   by model, family or right and wrong.
+
+**How sure are the numbers?** Each accuracy comes with a range, its 95%
+confidence interval: for example "75% (range 70–80%)" for 226 right out of 300.
+The fewer tasks, the wider the range. In the charts it is the thin line on each
+bar. If two models' ranges overlap, the run does not show which one is better:
+build a bigger task set before drawing conclusions.
 
 Every reply is graded by code against the value the image was drawn from; no
 model or person judges the answers. **Download CSV** exports every reply.

@@ -94,13 +94,15 @@ def _wait(exc: Exception, attempt: int) -> float:
     return min(base * 2 ** attempt * random.uniform(0.8, 1.2), MAX_WAIT)
 
 
-def _ask(client, model: Model, task: Task) -> dict:
+def _ask(client, model: Model, task: Task, temperature: float | None = 0) -> dict:
+    """Ask once (retrying what can be retried). temperature None sends none,
+    leaving the provider's default; models that refuse one are asked without."""
     url = "data:image/png;base64," + base64.b64encode(task.image).decode()
     started = time.monotonic()
     last = ""
     attempt = 0
     while attempt < ATTEMPTS:
-        sampling = {} if model.name in _NO_TEMPERATURE else {"temperature": 0}
+        sampling = {} if temperature is None or model.name in _NO_TEMPERATURE else {"temperature": temperature}
         try:
             r = client.chat.completions.create(
                 model=model.name, max_tokens=1024, **sampling,
