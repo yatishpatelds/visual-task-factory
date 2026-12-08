@@ -1,0 +1,362 @@
+{
+ "answer": "teal",
+ "answer_type": "label",
+ "factors": {
+  "least_visible_pct": 53.7,
+  "objects": 46,
+  "overlap": true,
+  "profile": "hard",
+  "question": "leftmost",
+  "scene": "shapes",
+  "similar_colours": true
+ },
+ "family": "diagrams",
+ "format_version": 1,
+ "kind": "shapes-leftmost",
+ "options": [
+  "blue",
+  "green",
+  "lime",
+  "navy",
+  "orange",
+  "pink",
+  "purple",
+  "red",
+  "teal"
+ ],
+ "prompt": "What colour is the shape furthest to the left?\nOptions: blue, green, lime, navy, orange, pink, purple, red, teal\nAnswer with only one of the options given, and nothing else.",
+ "question": "What colour is the shape furthest to the left?",
+ "seed": 181618363022113,
+ "source": {
+  "objects": [
+   {
+    "colour": "blue",
+    "r": 23,
+    "shape": "circle",
+    "x": 201,
+    "y": 502
+   },
+   {
+    "colour": "orange",
+    "r": 27,
+    "shape": "square",
+    "x": 262,
+    "y": 293
+   },
+   {
+    "colour": "teal",
+    "r": 20,
+    "shape": "circle",
+    "x": 641,
+    "y": 351
+   },
+   {
+    "colour": "purple",
+    "r": 20,
+    "shape": "triangle",
+    "x": 309,
+    "y": 374
+   },
+   {
+    "colour": "purple",
+    "r": 23,
+    "shape": "circle",
+    "x": 366,
+    "y": 347
+   },
+   {
+    "colour": "orange",
+    "r": 26,
+    "shape": "square",
+    "x": 366,
+    "y": 67
+   },
+   {
+    "colour": "red",
+    "r": 19,
+    "shape": "triangle",
+    "x": 614,
+    "y": 181
+   },
+   {
+    "colour": "blue",
+    "r": 24,
+    "shape": "circle",
+    "x": 432,
+    "y": 205
+   },
+   {
+    "colour": "teal",
+    "r": 14,
+    "shape": "circle",
+    "x": 359,
+    "y": 562
+   },
+   {
+    "colour": "blue",
+    "r": 28,
+    "shape": "square",
+    "x": 774,
+    "y": 348
+   },
+   {
+    "colour": "red",
+    "r": 23,
+    "shape": "triangle",
+    "x": 568,
+    "y": 552
+   },
+   {
+    "colour": "navy",
+    "r": 24,
+    "shape": "triangle",
+    "x": 317,
+    "y": 455
+   },
+   {
+    "colour": "orange",
+    "r": 13,
+    "shape": "circle",
+    "x": 238,
+    "y": 225
+   },
+   {
+    "colour": "red",
+    "r": 12,
+    "shape": "triangle",
+    "x": 401,
+    "y": 183
+   },
+   {
+    "colour": "lime",
+    "r": 27,
+    "shape": "square",
+    "x": 749,
+    "y": 142
+   },
+   {
+    "colour": "lime",
+    "r": 15,
+    "shape": "square",
+    "x": 331,
+    "y": 352
+   },
+   {
+    "colour": "teal",
+    "r": 14,
+    "shape": "circle",
+    "x": 114,
+    "y": 608
+   },
+   {
+    "colour": "lime",
+    "r": 15,
+    "shape": "triangle",
+    "x": 493,
+    "y": 404
+   },
+   {
+    "colour": "pink",
+    "r": 14,
+    "shape": "circle",
+    "x": 651,
+    "y": 316
+   },
+   {
+    "colour": "purple",
+    "r": 28,
+    "shape": "circle",
+    "x": 833,
+    "y": 314
+   },
+   {
+    "colour": "lime",
+    "r": 20,
+    "shape": "triangle",
+    "x": 189,
+    "y": 484
+   },
+   {
+    "colour": "lime",
+    "r": 12,
+    "shape": "square",
+    "x": 775,
+    "y": 79
+   },
+   {
+    "colour": "lime",
+    "r": 24,
+    "shape": "square",
+    "x": 208,
+    "y": 122
+   },
+   {
+    "colour": "red",
+    "r": 15,
+    "shape": "triangle",
+    "x": 393,
+    "y": 29
+   },
+   {
+    "colour": "red",
+    "r": 19,
+    "shape": "triangle",
+    "x": 672,
+    "y": 413
+   },
+   {
+    "colour": "blue",
+    "r": 28,
+    "shape": "triangle",
+    "x": 496,
+    "y": 136
+   },
+   {
+    "colour": "green",
+    "r": 23,
+    "shape": "circle",
+    "x": 642,
+    "y": 412
+   },
+   {
+    "colour": "red",
+    "r": 27,
+    "shape": "circle",
+    "x": 178,
+    "y": 167
+   },
+   {
+    "colour": "lime",
+    "r": 24,
+    "shape": "circle",
+    "x": 319,
+    "y": 203
+   },
+   {
+    "colour": "navy",
+    "r": 27,
+    "shape": "circle",
+    "x": 339,
+    "y": 218
+   },
+   {
+    "colour": "orange",
+    "r": 13,
+    "shape": "circle",
+    "x": 181,
+    "y": 221
+   },
+   {
+    "colour": "blue",
+    "r": 22,
+    "shape": "circle",
+    "x": 510,
+    "y": 603
+   },
+   {
+    "colour": "green",
+    "r": 12,
+    "shape": "triangle",
+    "x": 166,
+    "y": 606
+   },
+   {
+    "colour": "pink",
+    "r": 26,
+    "shape": "triangle",
+    "x": 252,
+    "y": 68
+   },
+   {
+    "colour": "pink",
+    "r": 21,
+    "shape": "circle",
+    "x": 826,
+    "y": 207
+   },
+   {
+    "colour": "orange",
+    "r": 13,
+    "shape": "square",
+    "x": 507,
+    "y": 231
+   },
+   {
+    "colour": "blue",
+    "r": 12,
+    "shape": "triangle",
+    "x": 860,
+    "y": 206
+   },
+   {
+    "colour": "pink",
+    "r": 17,
+    "shape": "circle",
+    "x": 661,
+    "y": 484
+   },
+   {
+    "colour": "purple",
+    "r": 24,
+    "shape": "circle",
+    "x": 790,
+    "y": 241
+   },
+   {
+    "colour": "navy",
+    "r": 17,
+    "shape": "triangle",
+    "x": 135,
+    "y": 422
+   },
+   {
+    "colour": "blue",
+    "r": 22,
+    "shape": "circle",
+    "x": 157,
+    "y": 115
+   },
+   {
+    "colour": "pink",
+    "r": 22,
+    "shape": "triangle",
+    "x": 339,
+    "y": 568
+   },
+   {
+    "colour": "teal",
+    "r": 12,
+    "shape": "square",
+    "x": 55,
+    "y": 156
+   },
+   {
+    "colour": "lime",
+    "r": 13,
+    "shape": "circle",
+    "x": 690,
+    "y": 605
+   },
+   {
+    "colour": "blue",
+    "r": 14,
+    "shape": "triangle",
+    "x": 470,
+    "y": 501
+   },
+   {
+    "colour": "lime",
+    "r": 25,
+    "shape": "triangle",
+    "x": 569,
+    "y": 348
+   }
+  ],
+  "scene": "shapes"
+ },
+ "spec": {
+  "q": "leftmost"
+ },
+ "task_id": "diagrams-0022",
+ "tolerance": 0.0
+}

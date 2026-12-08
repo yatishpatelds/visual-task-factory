@@ -1,0 +1,76 @@
+{
+ "answer": "Summit",
+ "answer_type": "label",
+ "factors": {
+  "categories": 13,
+  "chart": "bar",
+  "gridlines": false,
+  "horizontal": true,
+  "label_rotation": 0,
+  "log_scale": true,
+  "profile": "hard",
+  "question": "max",
+  "top_gap_pct": 4.4,
+  "value_labels": false
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "bar-max",
+ "options": [
+  "Coastal",
+  "Summit",
+  "Delta",
+  "Ridge",
+  "Bay",
+  "Harbor",
+  "Forest",
+  "Highland",
+  "Mesa",
+  "East",
+  "Lakes",
+  "Island",
+  "South"
+ ],
+ "prompt": "In the chart \"Orders by store\", which category has the highest value?\nOptions: Coastal, Summit, Delta, Ridge, Bay, Harbor, Forest, Highland, Mesa, East, Lakes, Island, South\nAnswer with only one of the options given, and nothing else.",
+ "question": "In the chart \"Orders by store\", which category has the highest value?",
+ "seed": 226929717331226,
+ "source": {
+  "chart": "bar",
+  "labels": [
+   "Coastal",
+   "Summit",
+   "Delta",
+   "Ridge",
+   "Bay",
+   "Harbor",
+   "Forest",
+   "Highland",
+   "Mesa",
+   "East",
+   "Lakes",
+   "Island",
+   "South"
+  ],
+  "title": "Orders by store",
+  "values": [
+   18,
+   1920,
+   1836,
+   949,
+   1424,
+   1593,
+   1156,
+   58,
+   610,
+   104,
+   1013,
+   183,
+   1772
+  ]
+ },
+ "spec": {
+  "q": "max"
+ },
+ "task_id": "charts-0083",
+ "tolerance": 0.0
+}

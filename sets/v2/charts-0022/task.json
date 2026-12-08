@@ -1,0 +1,84 @@
+{
+ "answer": 29,
+ "answer_type": "number",
+ "factors": {
+  "chart": "line",
+  "gridlines": true,
+  "markers": false,
+  "points": 11,
+  "profile": "hard",
+  "question": "value",
+  "series": 3
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "line-value",
+ "options": [],
+ "prompt": "What is the value of the line for series Alpha in Aug?\nAnswer with only a number, and nothing else.",
+ "question": "What is the value of the line for series Alpha in Aug?",
+ "seed": 194020643351373,
+ "source": {
+  "chart": "line",
+  "series": {
+   "Alpha": [
+    52,
+    12,
+    20,
+    16,
+    27,
+    44,
+    35,
+    29,
+    51,
+    70,
+    11
+   ],
+   "Bravo": [
+    55,
+    15,
+    45,
+    48,
+    61,
+    48,
+    12,
+    18,
+    65,
+    12,
+    12
+   ],
+   "Cedar": [
+    45,
+    34,
+    57,
+    41,
+    31,
+    60,
+    41,
+    67,
+    23,
+    23,
+    44
+   ]
+  },
+  "x": [
+   "Jan",
+   "Feb",
+   "Mar",
+   "Apr",
+   "May",
+   "Jun",
+   "Jul",
+   "Aug",
+   "Sep",
+   "Oct",
+   "Nov"
+  ]
+ },
+ "spec": {
+  "q": "value",
+  "series": "Alpha",
+  "x": "Aug"
+ },
+ "task_id": "charts-0022",
+ "tolerance": 4.0
+}

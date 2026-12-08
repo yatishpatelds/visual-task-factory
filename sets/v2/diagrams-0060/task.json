@@ -1,0 +1,209 @@
+{
+ "answer": "yes",
+ "answer_type": "label",
+ "factors": {
+  "edges": 40,
+  "layout": "circle",
+  "nodes": 12,
+  "profile": "hard",
+  "question": "linked",
+  "scene": "graph"
+ },
+ "family": "diagrams",
+ "format_version": 1,
+ "kind": "graph-linked",
+ "options": [
+  "yes",
+  "no"
+ ],
+ "prompt": "Is node L directly connected to node K by a line?\nOptions: yes, no\nAnswer with only one of the options given, and nothing else.",
+ "question": "Is node L directly connected to node K by a line?",
+ "seed": 273178556606187,
+ "source": {
+  "edges": [
+   [
+    "A",
+    "B"
+   ],
+   [
+    "A",
+    "D"
+   ],
+   [
+    "A",
+    "G"
+   ],
+   [
+    "A",
+    "H"
+   ],
+   [
+    "A",
+    "I"
+   ],
+   [
+    "A",
+    "J"
+   ],
+   [
+    "A",
+    "L"
+   ],
+   [
+    "B",
+    "C"
+   ],
+   [
+    "B",
+    "G"
+   ],
+   [
+    "B",
+    "H"
+   ],
+   [
+    "B",
+    "I"
+   ],
+   [
+    "C",
+    "D"
+   ],
+   [
+    "C",
+    "G"
+   ],
+   [
+    "C",
+    "H"
+   ],
+   [
+    "C",
+    "I"
+   ],
+   [
+    "C",
+    "K"
+   ],
+   [
+    "C",
+    "L"
+   ],
+   [
+    "D",
+    "E"
+   ],
+   [
+    "D",
+    "J"
+   ],
+   [
+    "D",
+    "K"
+   ],
+   [
+    "E",
+    "F"
+   ],
+   [
+    "E",
+    "H"
+   ],
+   [
+    "E",
+    "I"
+   ],
+   [
+    "E",
+    "J"
+   ],
+   [
+    "E",
+    "K"
+   ],
+   [
+    "E",
+    "L"
+   ],
+   [
+    "F",
+    "G"
+   ],
+   [
+    "F",
+    "I"
+   ],
+   [
+    "F",
+    "J"
+   ],
+   [
+    "F",
+    "K"
+   ],
+   [
+    "F",
+    "L"
+   ],
+   [
+    "G",
+    "H"
+   ],
+   [
+    "G",
+    "K"
+   ],
+   [
+    "G",
+    "L"
+   ],
+   [
+    "H",
+    "I"
+   ],
+   [
+    "H",
+    "L"
+   ],
+   [
+    "I",
+    "J"
+   ],
+   [
+    "I",
+    "L"
+   ],
+   [
+    "J",
+    "K"
+   ],
+   [
+    "K",
+    "L"
+   ]
+  ],
+  "layout": "circle",
+  "nodes": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F",
+   "G",
+   "H",
+   "I",
+   "J",
+   "K",
+   "L"
+  ],
+  "scene": "graph"
+ },
+ "spec": {
+  "a": "L",
+  "b": "K",
+  "q": "linked"
+ },
+ "task_id": "diagrams-0060",
+ "tolerance": 0.0
+}

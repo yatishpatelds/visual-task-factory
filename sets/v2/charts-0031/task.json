@@ -1,0 +1,79 @@
+{
+ "answer": "Summit",
+ "answer_type": "label",
+ "factors": {
+  "categories": 14,
+  "chart": "bar",
+  "gridlines": false,
+  "horizontal": false,
+  "label_rotation": 0,
+  "log_scale": false,
+  "profile": "hard",
+  "question": "max",
+  "top_gap_pct": 1.2,
+  "value_labels": false
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "bar-max",
+ "options": [
+  "West",
+  "Glacier",
+  "Summit",
+  "Coastal",
+  "Prairie",
+  "North",
+  "Island",
+  "South",
+  "Orchard",
+  "Delta",
+  "Highland",
+  "Canyon",
+  "Harbor",
+  "Central"
+ ],
+ "prompt": "In the chart \"Output by plant\", which category has the highest value?\nOptions: West, Glacier, Summit, Coastal, Prairie, North, Island, South, Orchard, Delta, Highland, Canyon, Harbor, Central\nAnswer with only one of the options given, and nothing else.",
+ "question": "In the chart \"Output by plant\", which category has the highest value?",
+ "seed": 170886667273910,
+ "source": {
+  "chart": "bar",
+  "labels": [
+   "West",
+   "Glacier",
+   "Summit",
+   "Coastal",
+   "Prairie",
+   "North",
+   "Island",
+   "South",
+   "Orchard",
+   "Delta",
+   "Highland",
+   "Canyon",
+   "Harbor",
+   "Central"
+  ],
+  "title": "Output by plant",
+  "values": [
+   2,
+   14,
+   87,
+   58,
+   17,
+   86,
+   69,
+   48,
+   83,
+   4,
+   71,
+   65,
+   33,
+   78
+  ]
+ },
+ "spec": {
+  "q": "max"
+ },
+ "task_id": "charts-0031",
+ "tolerance": 0.0
+}

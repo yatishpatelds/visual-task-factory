@@ -1,0 +1,53 @@
+{
+ "answer": 13.9,
+ "answer_type": "number",
+ "factors": {
+  "categories": 11,
+  "chart": "pie",
+  "percent_labels": false,
+  "profile": "hard",
+  "question": "share"
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "pie-share",
+ "options": [],
+ "prompt": "What percentage of the total is Plains?\nAnswer with only a number, and nothing else.",
+ "question": "What percentage of the total is Plains?",
+ "seed": 209240604191919,
+ "source": {
+  "chart": "pie",
+  "labels": [
+   "Orchard",
+   "Highland",
+   "West",
+   "Harbor",
+   "Glacier",
+   "Bay",
+   "North",
+   "Valley",
+   "Plains",
+   "Summit",
+   "Prairie"
+  ],
+  "values": [
+   22,
+   31,
+   9,
+   8,
+   19,
+   4,
+   51,
+   39,
+   41,
+   23,
+   47
+  ]
+ },
+ "spec": {
+  "label": "Plains",
+  "q": "share"
+ },
+ "task_id": "charts-0004",
+ "tolerance": 3.0
+}

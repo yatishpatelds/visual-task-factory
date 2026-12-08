@@ -1,0 +1,120 @@
+{
+ "answer": 17,
+ "answer_type": "integer",
+ "factors": {
+  "blur": 0,
+  "date_format": "iso",
+  "faded": false,
+  "font_size": 12,
+  "line_items": 17,
+  "noise": 0.03,
+  "profile": "hard",
+  "question": "lines",
+  "rotation_deg": 0
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-lines",
+ "options": [],
+ "prompt": "How many line items does this invoice list?\nAnswer with only a whole number, and nothing else.",
+ "question": "How many line items does this invoice list?",
+ "seed": 130565093576301,
+ "source": {
+  "date": "2025-12-18",
+  "items": [
+   {
+    "desc": "Desk lamp",
+    "price": 29.51,
+    "qty": 5
+   },
+   {
+    "desc": "Desk organiser",
+    "price": 130.1,
+    "qty": 1
+   },
+   {
+    "desc": "Wireless keyboard",
+    "price": 173.01,
+    "qty": 13
+   },
+   {
+    "desc": "Cleaning wipes",
+    "price": 104.88,
+    "qty": 1
+   },
+   {
+    "desc": "Copy paper (box)",
+    "price": 66.33,
+    "qty": 10
+   },
+   {
+    "desc": "Toner cartridge",
+    "price": 140.0,
+    "qty": 24
+   },
+   {
+    "desc": "Monitor stand",
+    "price": 122.94,
+    "qty": 20
+   },
+   {
+    "desc": "First aid kit",
+    "price": 88.03,
+    "qty": 18
+   },
+   {
+    "desc": "Cable ties (bag)",
+    "price": 99.4,
+    "qty": 7
+   },
+   {
+    "desc": "Extension lead",
+    "price": 48.78,
+    "qty": 15
+   },
+   {
+    "desc": "Mouse pad",
+    "price": 18.68,
+    "qty": 5
+   },
+   {
+    "desc": "Shelf bracket",
+    "price": 39.27,
+    "qty": 23
+   },
+   {
+    "desc": "Notebook, ruled",
+    "price": 23.37,
+    "qty": 6
+   },
+   {
+    "desc": "Whiteboard markers",
+    "price": 141.71,
+    "qty": 11
+   },
+   {
+    "desc": "Calculator",
+    "price": 148.12,
+    "qty": 15
+   },
+   {
+    "desc": "Binder clips (box)",
+    "price": 38.77,
+    "qty": 22
+   },
+   {
+    "desc": "Label printer roll",
+    "price": 130.23,
+    "qty": 8
+   }
+  ],
+  "number": "INV-11202",
+  "tax_rate": 20,
+  "vendor": "Orchard Packaging"
+ },
+ "spec": {
+  "q": "lines"
+ },
+ "task_id": "documents-0006",
+ "tolerance": 0.0
+}

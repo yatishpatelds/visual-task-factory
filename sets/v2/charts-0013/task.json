@@ -1,0 +1,70 @@
+{
+ "answer": 648,
+ "answer_type": "number",
+ "factors": {
+  "categories": 17,
+  "chart": "bar",
+  "gridlines": true,
+  "horizontal": false,
+  "label_rotation": 90,
+  "log_scale": true,
+  "profile": "hard",
+  "question": "value",
+  "value_labels": false
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "bar-value",
+ "options": [],
+ "prompt": "In the chart \"Orders by store\", what is the value for Ridge?\nAnswer with only a number, and nothing else.",
+ "question": "In the chart \"Orders by store\", what is the value for Ridge?",
+ "seed": 55822501918196,
+ "source": {
+  "chart": "bar",
+  "labels": [
+   "East",
+   "Prairie",
+   "Glacier",
+   "Meadow",
+   "West",
+   "Mesa",
+   "Bay",
+   "Orchard",
+   "Ridge",
+   "Delta",
+   "North",
+   "Valley",
+   "Highland",
+   "Island",
+   "Summit",
+   "Canyon",
+   "Lakes"
+  ],
+  "title": "Orders by store",
+  "values": [
+   70,
+   563,
+   111,
+   480,
+   1953,
+   238,
+   1464,
+   698,
+   648,
+   1664,
+   1353,
+   301,
+   76,
+   1249,
+   1159,
+   1602,
+   1985
+  ]
+ },
+ "spec": {
+  "label": "Ridge",
+  "q": "value"
+ },
+ "task_id": "charts-0013",
+ "tolerance": 51.84
+}

@@ -1,0 +1,70 @@
+{
+ "answer": 1207,
+ "answer_type": "number",
+ "factors": {
+  "categories": 17,
+  "chart": "bar",
+  "gridlines": true,
+  "horizontal": false,
+  "label_rotation": 0,
+  "log_scale": true,
+  "profile": "hard",
+  "question": "value",
+  "value_labels": false
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "bar-value",
+ "options": [],
+ "prompt": "In the chart \"Output by plant\", what is the value for Island?\nAnswer with only a number, and nothing else.",
+ "question": "In the chart \"Output by plant\", what is the value for Island?",
+ "seed": 93788973316403,
+ "source": {
+  "chart": "bar",
+  "labels": [
+   "Central",
+   "Lakes",
+   "Coastal",
+   "Island",
+   "Summit",
+   "Highland",
+   "Delta",
+   "Valley",
+   "Forest",
+   "Bay",
+   "South",
+   "Mesa",
+   "Plains",
+   "East",
+   "Canyon",
+   "North",
+   "Meadow"
+  ],
+  "title": "Output by plant",
+  "values": [
+   1955,
+   1877,
+   1808,
+   1207,
+   1472,
+   1284,
+   534,
+   24,
+   687,
+   101,
+   1489,
+   1072,
+   659,
+   36,
+   1116,
+   1558,
+   1987
+  ]
+ },
+ "spec": {
+  "label": "Island",
+  "q": "value"
+ },
+ "task_id": "charts-0016",
+ "tolerance": 96.56
+}

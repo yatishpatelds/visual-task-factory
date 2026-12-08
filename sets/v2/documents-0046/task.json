@@ -1,0 +1,110 @@
+{
+ "answer": 17141.76,
+ "answer_type": "number",
+ "factors": {
+  "blur": 0,
+  "date_format": "us_text",
+  "faded": true,
+  "font_size": 14,
+  "line_items": 15,
+  "noise": 0.03,
+  "profile": "hard",
+  "question": "total",
+  "rotation_deg": 8
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-total",
+ "options": [],
+ "prompt": "What is the total amount due on this invoice?\nAnswer with only a number, and nothing else.",
+ "question": "What is the total amount due on this invoice?",
+ "seed": 98463704738721,
+ "source": {
+  "date": "2025-07-02",
+  "items": [
+   {
+    "desc": "HDMI adapter",
+    "price": 124.09,
+    "qty": 11
+   },
+   {
+    "desc": "Monitor stand",
+    "price": 52.2,
+    "qty": 11
+   },
+   {
+    "desc": "Safety gloves (pair)",
+    "price": 179.83,
+    "qty": 14
+   },
+   {
+    "desc": "Bin liners (roll)",
+    "price": 35.04,
+    "qty": 10
+   },
+   {
+    "desc": "Stapler, heavy duty",
+    "price": 135.29,
+    "qty": 7
+   },
+   {
+    "desc": "Sticky notes (pack)",
+    "price": 52.51,
+    "qty": 3
+   },
+   {
+    "desc": "Cable ties (bag)",
+    "price": 36.5,
+    "qty": 23
+   },
+   {
+    "desc": "Label printer roll",
+    "price": 68.67,
+    "qty": 15
+   },
+   {
+    "desc": "Filing cabinet key",
+    "price": 158.24,
+    "qty": 15
+   },
+   {
+    "desc": "Printer paper (ream)",
+    "price": 69.44,
+    "qty": 12
+   },
+   {
+    "desc": "Wireless keyboard",
+    "price": 22.77,
+    "qty": 9
+   },
+   {
+    "desc": "Desk lamp",
+    "price": 42.63,
+    "qty": 16
+   },
+   {
+    "desc": "Copy paper (box)",
+    "price": 132.91,
+    "qty": 17
+   },
+   {
+    "desc": "Notebook, ruled",
+    "price": 146.19,
+    "qty": 12
+   },
+   {
+    "desc": "Desk organiser",
+    "price": 104.4,
+    "qty": 12
+   }
+  ],
+  "number": "INV-53633",
+  "tax_rate": 0,
+  "vendor": "Harbor Office Goods"
+ },
+ "spec": {
+  "q": "total"
+ },
+ "task_id": "documents-0046",
+ "tolerance": 0.005
+}

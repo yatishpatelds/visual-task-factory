@@ -1,0 +1,120 @@
+{
+ "answer": "2025-04-14",
+ "answer_type": "date",
+ "factors": {
+  "blur": 0.8,
+  "date_format": "us_text",
+  "faded": true,
+  "font_size": 14,
+  "line_items": 17,
+  "noise": 0.03,
+  "profile": "hard",
+  "question": "date",
+  "rotation_deg": 5
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-date",
+ "options": [],
+ "prompt": "What is the invoice date?\nAnswer with only a date written as YYYY-MM-DD, and nothing else.",
+ "question": "What is the invoice date?",
+ "seed": 234561285754583,
+ "source": {
+  "date": "2025-04-14",
+  "items": [
+   {
+    "desc": "Calculator",
+    "price": 147.57,
+    "qty": 22
+   },
+   {
+    "desc": "Envelopes (pack)",
+    "price": 55.74,
+    "qty": 1
+   },
+   {
+    "desc": "Printer paper (ream)",
+    "price": 107.54,
+    "qty": 6
+   },
+   {
+    "desc": "Sticky notes (pack)",
+    "price": 73.64,
+    "qty": 19
+   },
+   {
+    "desc": "Label printer roll",
+    "price": 80.03,
+    "qty": 1
+   },
+   {
+    "desc": "HDMI adapter",
+    "price": 176.53,
+    "qty": 7
+   },
+   {
+    "desc": "Toner cartridge",
+    "price": 100.29,
+    "qty": 18
+   },
+   {
+    "desc": "Mouse pad",
+    "price": 153.02,
+    "qty": 6
+   },
+   {
+    "desc": "Extension lead",
+    "price": 20.99,
+    "qty": 24
+   },
+   {
+    "desc": "Cleaning wipes",
+    "price": 116.31,
+    "qty": 18
+   },
+   {
+    "desc": "Notebook, ruled",
+    "price": 9.92,
+    "qty": 9
+   },
+   {
+    "desc": "First aid kit",
+    "price": 10.78,
+    "qty": 17
+   },
+   {
+    "desc": "Copy paper (box)",
+    "price": 34.74,
+    "qty": 24
+   },
+   {
+    "desc": "Whiteboard markers",
+    "price": 106.54,
+    "qty": 12
+   },
+   {
+    "desc": "Shelf bracket",
+    "price": 99.62,
+    "qty": 11
+   },
+   {
+    "desc": "Bin liners (roll)",
+    "price": 90.5,
+    "qty": 9
+   },
+   {
+    "desc": "Safety gloves (pair)",
+    "price": 70.34,
+    "qty": 12
+   }
+  ],
+  "number": "INV-19336",
+  "tax_rate": 10,
+  "vendor": "Harbor Office Goods"
+ },
+ "spec": {
+  "q": "date"
+ },
+ "task_id": "documents-0022",
+ "tolerance": 0.0
+}

@@ -1,0 +1,105 @@
+{
+ "answer": "INV-13580",
+ "answer_type": "text",
+ "factors": {
+  "blur": 0,
+  "date_format": "us_text",
+  "faded": true,
+  "font_size": 14,
+  "line_items": 14,
+  "noise": 0.07,
+  "profile": "hard",
+  "question": "number",
+  "rotation_deg": 8
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-number",
+ "options": [],
+ "prompt": "What is the invoice number?\nAnswer with only the exact text as printed, and nothing else.",
+ "question": "What is the invoice number?",
+ "seed": 26308385144370,
+ "source": {
+  "date": "2025-10-02",
+  "items": [
+   {
+    "desc": "Binder clips (box)",
+    "price": 65.04,
+    "qty": 5
+   },
+   {
+    "desc": "Calculator",
+    "price": 138.58,
+    "qty": 17
+   },
+   {
+    "desc": "Printer paper (ream)",
+    "price": 160.97,
+    "qty": 22
+   },
+   {
+    "desc": "Toner cartridge",
+    "price": 166.58,
+    "qty": 18
+   },
+   {
+    "desc": "Packing tape",
+    "price": 156.89,
+    "qty": 22
+   },
+   {
+    "desc": "First aid kit",
+    "price": 6.34,
+    "qty": 6
+   },
+   {
+    "desc": "Whiteboard markers",
+    "price": 36.63,
+    "qty": 5
+   },
+   {
+    "desc": "Cleaning wipes",
+    "price": 34.46,
+    "qty": 21
+   },
+   {
+    "desc": "Mouse pad",
+    "price": 91.01,
+    "qty": 1
+   },
+   {
+    "desc": "Monitor stand",
+    "price": 65.24,
+    "qty": 21
+   },
+   {
+    "desc": "Safety gloves (pair)",
+    "price": 14.74,
+    "qty": 21
+   },
+   {
+    "desc": "Desk lamp",
+    "price": 112.27,
+    "qty": 20
+   },
+   {
+    "desc": "Wireless keyboard",
+    "price": 91.55,
+    "qty": 15
+   },
+   {
+    "desc": "Bin liners (roll)",
+    "price": 179.64,
+    "qty": 9
+   }
+  ],
+  "number": "INV-13580",
+  "tax_rate": 20,
+  "vendor": "Bluefield Paper Co."
+ },
+ "spec": {
+  "q": "number"
+ },
+ "task_id": "documents-0086",
+ "tolerance": 0.0
+}

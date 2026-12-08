@@ -1,0 +1,115 @@
+{
+ "answer": "INV-93976",
+ "answer_type": "text",
+ "factors": {
+  "blur": 1.2,
+  "date_format": "us_text",
+  "faded": false,
+  "font_size": 16,
+  "line_items": 16,
+  "noise": 0.03,
+  "profile": "hard",
+  "question": "number",
+  "rotation_deg": 3
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-number",
+ "options": [],
+ "prompt": "What is the invoice number?\nAnswer with only the exact text as printed, and nothing else.",
+ "question": "What is the invoice number?",
+ "seed": 8466221768212,
+ "source": {
+  "date": "2025-06-08",
+  "items": [
+   {
+    "desc": "Ballpoint pens (box)",
+    "price": 11.67,
+    "qty": 12
+   },
+   {
+    "desc": "Sticky notes (pack)",
+    "price": 173.21,
+    "qty": 8
+   },
+   {
+    "desc": "Filing cabinet key",
+    "price": 43.61,
+    "qty": 1
+   },
+   {
+    "desc": "First aid kit",
+    "price": 80.39,
+    "qty": 14
+   },
+   {
+    "desc": "Desk lamp",
+    "price": 73.0,
+    "qty": 23
+   },
+   {
+    "desc": "Shelf bracket",
+    "price": 158.81,
+    "qty": 10
+   },
+   {
+    "desc": "USB-C cable",
+    "price": 13.92,
+    "qty": 17
+   },
+   {
+    "desc": "Desk organiser",
+    "price": 37.73,
+    "qty": 9
+   },
+   {
+    "desc": "Binder clips (box)",
+    "price": 54.78,
+    "qty": 23
+   },
+   {
+    "desc": "Monitor stand",
+    "price": 165.03,
+    "qty": 22
+   },
+   {
+    "desc": "Calculator",
+    "price": 126.72,
+    "qty": 24
+   },
+   {
+    "desc": "Bin liners (roll)",
+    "price": 142.77,
+    "qty": 14
+   },
+   {
+    "desc": "Toner cartridge",
+    "price": 161.28,
+    "qty": 15
+   },
+   {
+    "desc": "Extension lead",
+    "price": 36.16,
+    "qty": 2
+   },
+   {
+    "desc": "Whiteboard markers",
+    "price": 36.11,
+    "qty": 22
+   },
+   {
+    "desc": "Label printer roll",
+    "price": 119.0,
+    "qty": 17
+   }
+  ],
+  "number": "INV-93976",
+  "tax_rate": 5,
+  "vendor": "Northwind Supplies"
+ },
+ "spec": {
+  "q": "number"
+ },
+ "task_id": "documents-0020",
+ "tolerance": 0.0
+}

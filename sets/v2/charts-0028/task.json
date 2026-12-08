@@ -1,0 +1,76 @@
+{
+ "answer": "South",
+ "answer_type": "label",
+ "factors": {
+  "categories": 13,
+  "chart": "bar",
+  "gridlines": true,
+  "horizontal": false,
+  "label_rotation": 90,
+  "log_scale": false,
+  "profile": "hard",
+  "question": "min",
+  "top_gap_pct": 3.3,
+  "value_labels": false
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "bar-min",
+ "options": [
+  "Canyon",
+  "Alpine",
+  "Bay",
+  "East",
+  "North",
+  "Prairie",
+  "Central",
+  "Coastal",
+  "South",
+  "Orchard",
+  "Plains",
+  "Forest",
+  "Harbor"
+ ],
+ "prompt": "In the chart \"Output by plant\", which category has the lowest value?\nOptions: Canyon, Alpine, Bay, East, North, Prairie, Central, Coastal, South, Orchard, Plains, Forest, Harbor\nAnswer with only one of the options given, and nothing else.",
+ "question": "In the chart \"Output by plant\", which category has the lowest value?",
+ "seed": 177847938218649,
+ "source": {
+  "chart": "bar",
+  "labels": [
+   "Canyon",
+   "Alpine",
+   "Bay",
+   "East",
+   "North",
+   "Prairie",
+   "Central",
+   "Coastal",
+   "South",
+   "Orchard",
+   "Plains",
+   "Forest",
+   "Harbor"
+  ],
+  "title": "Output by plant",
+  "values": [
+   84,
+   97,
+   79,
+   76,
+   86,
+   8,
+   49,
+   40,
+   5,
+   10,
+   54,
+   67,
+   36
+  ]
+ },
+ "spec": {
+  "q": "min"
+ },
+ "task_id": "charts-0028",
+ "tolerance": 0.0
+}

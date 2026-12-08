@@ -1,0 +1,60 @@
+{
+ "answer": 308,
+ "answer_type": "number",
+ "factors": {
+  "categories": 12,
+  "chart": "bar",
+  "gridlines": true,
+  "horizontal": false,
+  "label_rotation": 0,
+  "log_scale": true,
+  "profile": "hard",
+  "question": "value",
+  "value_labels": false
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "bar-value",
+ "options": [],
+ "prompt": "In the chart \"Visitors by site\", what is the value for Valley?\nAnswer with only a number, and nothing else.",
+ "question": "In the chart \"Visitors by site\", what is the value for Valley?",
+ "seed": 209765275506943,
+ "source": {
+  "chart": "bar",
+  "labels": [
+   "Alpine",
+   "Highland",
+   "West",
+   "Harbor",
+   "East",
+   "Forest",
+   "Prairie",
+   "Meadow",
+   "Valley",
+   "Summit",
+   "Mesa",
+   "Coastal"
+  ],
+  "title": "Visitors by site",
+  "values": [
+   1487,
+   115,
+   980,
+   167,
+   940,
+   818,
+   1907,
+   335,
+   308,
+   390,
+   325,
+   673
+  ]
+ },
+ "spec": {
+  "label": "Valley",
+  "q": "value"
+ },
+ "task_id": "charts-0087",
+ "tolerance": 24.64
+}

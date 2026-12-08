@@ -1,0 +1,115 @@
+{
+ "answer": 23867.22,
+ "answer_type": "number",
+ "factors": {
+  "blur": 0,
+  "date_format": "long",
+  "faded": false,
+  "font_size": 14,
+  "line_items": 16,
+  "noise": 0.05,
+  "profile": "hard",
+  "question": "total",
+  "rotation_deg": 8
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-total",
+ "options": [],
+ "prompt": "What is the total amount due on this invoice?\nAnswer with only a number, and nothing else.",
+ "question": "What is the total amount due on this invoice?",
+ "seed": 213570059722156,
+ "source": {
+  "date": "2025-08-08",
+  "items": [
+   {
+    "desc": "Calculator",
+    "price": 135.86,
+    "qty": 19
+   },
+   {
+    "desc": "Shelf bracket",
+    "price": 51.6,
+    "qty": 16
+   },
+   {
+    "desc": "Cleaning wipes",
+    "price": 168.13,
+    "qty": 11
+   },
+   {
+    "desc": "Toner cartridge",
+    "price": 49.75,
+    "qty": 20
+   },
+   {
+    "desc": "Extension lead",
+    "price": 35.3,
+    "qty": 6
+   },
+   {
+    "desc": "Copy paper (box)",
+    "price": 64.35,
+    "qty": 8
+   },
+   {
+    "desc": "Mouse pad",
+    "price": 100.09,
+    "qty": 24
+   },
+   {
+    "desc": "Binder clips (box)",
+    "price": 27.34,
+    "qty": 20
+   },
+   {
+    "desc": "HDMI adapter",
+    "price": 32.09,
+    "qty": 13
+   },
+   {
+    "desc": "Stapler, heavy duty",
+    "price": 51.09,
+    "qty": 17
+   },
+   {
+    "desc": "Wireless keyboard",
+    "price": 172.89,
+    "qty": 10
+   },
+   {
+    "desc": "Desk lamp",
+    "price": 115.53,
+    "qty": 11
+   },
+   {
+    "desc": "Whiteboard markers",
+    "price": 71.06,
+    "qty": 12
+   },
+   {
+    "desc": "Label printer roll",
+    "price": 117.75,
+    "qty": 17
+   },
+   {
+    "desc": "USB-C cable",
+    "price": 133.5,
+    "qty": 21
+   },
+   {
+    "desc": "Notebook, ruled",
+    "price": 19.02,
+    "qty": 1
+   }
+  ],
+  "number": "INV-90540",
+  "tax_rate": 20,
+  "vendor": "Northwind Supplies"
+ },
+ "spec": {
+  "q": "total"
+ },
+ "task_id": "documents-0072",
+ "tolerance": 0.005
+}

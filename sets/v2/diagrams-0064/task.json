@@ -1,0 +1,227 @@
+{
+ "answer": 2,
+ "answer_type": "integer",
+ "factors": {
+  "objects": 28,
+  "overlap": false,
+  "profile": "hard",
+  "question": "count_kind",
+  "scene": "shapes",
+  "similar_colours": true
+ },
+ "family": "diagrams",
+ "format_version": 1,
+ "kind": "shapes-count_kind",
+ "options": [],
+ "prompt": "How many teal triangles are in the picture?\nAnswer with only a whole number, and nothing else.",
+ "question": "How many teal triangles are in the picture?",
+ "seed": 52801188192850,
+ "source": {
+  "objects": [
+   {
+    "colour": "orange",
+    "r": 19,
+    "shape": "square",
+    "x": 320,
+    "y": 562
+   },
+   {
+    "colour": "green",
+    "r": 26,
+    "shape": "triangle",
+    "x": 366,
+    "y": 598
+   },
+   {
+    "colour": "navy",
+    "r": 15,
+    "shape": "circle",
+    "x": 568,
+    "y": 272
+   },
+   {
+    "colour": "teal",
+    "r": 23,
+    "shape": "circle",
+    "x": 780,
+    "y": 533
+   },
+   {
+    "colour": "orange",
+    "r": 19,
+    "shape": "square",
+    "x": 140,
+    "y": 587
+   },
+   {
+    "colour": "purple",
+    "r": 20,
+    "shape": "square",
+    "x": 335,
+    "y": 237
+   },
+   {
+    "colour": "teal",
+    "r": 16,
+    "shape": "circle",
+    "x": 687,
+    "y": 399
+   },
+   {
+    "colour": "pink",
+    "r": 21,
+    "shape": "square",
+    "x": 503,
+    "y": 603
+   },
+   {
+    "colour": "navy",
+    "r": 24,
+    "shape": "circle",
+    "x": 321,
+    "y": 402
+   },
+   {
+    "colour": "navy",
+    "r": 18,
+    "shape": "square",
+    "x": 706,
+    "y": 523
+   },
+   {
+    "colour": "teal",
+    "r": 18,
+    "shape": "triangle",
+    "x": 499,
+    "y": 529
+   },
+   {
+    "colour": "teal",
+    "r": 19,
+    "shape": "triangle",
+    "x": 549,
+    "y": 433
+   },
+   {
+    "colour": "lime",
+    "r": 22,
+    "shape": "square",
+    "x": 305,
+    "y": 174
+   },
+   {
+    "colour": "orange",
+    "r": 17,
+    "shape": "circle",
+    "x": 764,
+    "y": 447
+   },
+   {
+    "colour": "red",
+    "r": 12,
+    "shape": "triangle",
+    "x": 346,
+    "y": 503
+   },
+   {
+    "colour": "orange",
+    "r": 27,
+    "shape": "square",
+    "x": 109,
+    "y": 189
+   },
+   {
+    "colour": "lime",
+    "r": 14,
+    "shape": "triangle",
+    "x": 147,
+    "y": 140
+   },
+   {
+    "colour": "navy",
+    "r": 13,
+    "shape": "triangle",
+    "x": 666,
+    "y": 63
+   },
+   {
+    "colour": "purple",
+    "r": 28,
+    "shape": "triangle",
+    "x": 232,
+    "y": 406
+   },
+   {
+    "colour": "pink",
+    "r": 15,
+    "shape": "square",
+    "x": 763,
+    "y": 163
+   },
+   {
+    "colour": "blue",
+    "r": 17,
+    "shape": "triangle",
+    "x": 34,
+    "y": 269
+   },
+   {
+    "colour": "orange",
+    "r": 16,
+    "shape": "circle",
+    "x": 429,
+    "y": 301
+   },
+   {
+    "colour": "green",
+    "r": 13,
+    "shape": "circle",
+    "x": 565,
+    "y": 591
+   },
+   {
+    "colour": "teal",
+    "r": 23,
+    "shape": "circle",
+    "x": 516,
+    "y": 99
+   },
+   {
+    "colour": "pink",
+    "r": 28,
+    "shape": "square",
+    "x": 156,
+    "y": 483
+   },
+   {
+    "colour": "lime",
+    "r": 28,
+    "shape": "square",
+    "x": 409,
+    "y": 80
+   },
+   {
+    "colour": "teal",
+    "r": 27,
+    "shape": "square",
+    "x": 118,
+    "y": 79
+   },
+   {
+    "colour": "red",
+    "r": 18,
+    "shape": "square",
+    "x": 841,
+    "y": 441
+   }
+  ],
+  "scene": "shapes"
+ },
+ "spec": {
+  "colour": "teal",
+  "q": "count_kind",
+  "shape": "triangle"
+ },
+ "task_id": "diagrams-0064",
+ "tolerance": 0.0
+}

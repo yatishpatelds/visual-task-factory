@@ -1,0 +1,69 @@
+{
+ "answer": -6,
+ "answer_type": "number",
+ "factors": {
+  "categories": 16,
+  "chart": "bar",
+  "gridlines": false,
+  "horizontal": false,
+  "label_rotation": 90,
+  "log_scale": false,
+  "profile": "hard",
+  "question": "diff",
+  "value_labels": false
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "bar-diff",
+ "options": [],
+ "prompt": "In the chart \"Visitors by site\", what is the value for North minus the value for Harbor?\nAnswer with only a number, and nothing else.",
+ "question": "In the chart \"Visitors by site\", what is the value for North minus the value for Harbor?",
+ "seed": 157121977912026,
+ "source": {
+  "chart": "bar",
+  "labels": [
+   "Harbor",
+   "Valley",
+   "Central",
+   "Forest",
+   "North",
+   "Prairie",
+   "Alpine",
+   "Delta",
+   "Glacier",
+   "West",
+   "Bay",
+   "Highland",
+   "East",
+   "Plains",
+   "Meadow",
+   "Coastal"
+  ],
+  "title": "Visitors by site",
+  "values": [
+   74,
+   44,
+   32,
+   85,
+   68,
+   51,
+   39,
+   54,
+   10,
+   24,
+   69,
+   90,
+   71,
+   26,
+   61,
+   56
+  ]
+ },
+ "spec": {
+  "a": "North",
+  "b": "Harbor",
+  "q": "diff"
+ },
+ "task_id": "charts-0007",
+ "tolerance": 5.4
+}

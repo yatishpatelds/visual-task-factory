@@ -1,0 +1,51 @@
+{
+ "answer": 18.1,
+ "answer_type": "number",
+ "factors": {
+  "categories": 10,
+  "chart": "pie",
+  "percent_labels": true,
+  "profile": "hard",
+  "question": "share"
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "pie-share",
+ "options": [],
+ "prompt": "What percentage of the total is Plains?\nAnswer with only a number, and nothing else.",
+ "question": "What percentage of the total is Plains?",
+ "seed": 99933809831172,
+ "source": {
+  "chart": "pie",
+  "labels": [
+   "Lakes",
+   "Delta",
+   "Plains",
+   "Mesa",
+   "Forest",
+   "Canyon",
+   "Glacier",
+   "Prairie",
+   "Coastal",
+   "North"
+  ],
+  "values": [
+   38,
+   7,
+   58,
+   12,
+   28,
+   18,
+   40,
+   54,
+   44,
+   21
+  ]
+ },
+ "spec": {
+  "label": "Plains",
+  "q": "share"
+ },
+ "task_id": "charts-0055",
+ "tolerance": 3.0
+}

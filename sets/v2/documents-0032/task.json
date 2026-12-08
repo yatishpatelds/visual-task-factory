@@ -1,0 +1,96 @@
+{
+ "answer": 22,
+ "answer_type": "integer",
+ "factors": {
+  "blur": 0.8,
+  "date_format": "iso",
+  "faded": false,
+  "font_size": 12,
+  "line_items": 12,
+  "noise": 0.03,
+  "profile": "hard",
+  "question": "qty",
+  "rotation_deg": 3
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-qty",
+ "options": [],
+ "prompt": "What quantity of \"Bin liners (roll)\" is invoiced?\nAnswer with only a whole number, and nothing else.",
+ "question": "What quantity of \"Bin liners (roll)\" is invoiced?",
+ "seed": 21189654333279,
+ "source": {
+  "date": "2025-08-30",
+  "items": [
+   {
+    "desc": "Shelf bracket",
+    "price": 36.34,
+    "qty": 21
+   },
+   {
+    "desc": "Desk organiser",
+    "price": 171.46,
+    "qty": 21
+   },
+   {
+    "desc": "Envelopes (pack)",
+    "price": 132.94,
+    "qty": 11
+   },
+   {
+    "desc": "Stapler, heavy duty",
+    "price": 155.38,
+    "qty": 22
+   },
+   {
+    "desc": "Copy paper (box)",
+    "price": 154.85,
+    "qty": 4
+   },
+   {
+    "desc": "Bin liners (roll)",
+    "price": 53.06,
+    "qty": 22
+   },
+   {
+    "desc": "Mouse pad",
+    "price": 139.62,
+    "qty": 21
+   },
+   {
+    "desc": "Whiteboard markers",
+    "price": 26.3,
+    "qty": 16
+   },
+   {
+    "desc": "Sticky notes (pack)",
+    "price": 53.26,
+    "qty": 12
+   },
+   {
+    "desc": "Monitor stand",
+    "price": 117.65,
+    "qty": 18
+   },
+   {
+    "desc": "Packing tape",
+    "price": 105.81,
+    "qty": 12
+   },
+   {
+    "desc": "Binder clips (box)",
+    "price": 93.41,
+    "qty": 20
+   }
+  ],
+  "number": "INV-80520",
+  "tax_rate": 20,
+  "vendor": "Lumen Print House"
+ },
+ "spec": {
+  "item": "Bin liners (roll)",
+  "q": "qty"
+ },
+ "task_id": "documents-0032",
+ "tolerance": 0.0
+}

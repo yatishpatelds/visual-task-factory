@@ -1,0 +1,285 @@
+{
+ "answer": 8,
+ "answer_type": "integer",
+ "factors": {
+  "edges": 59,
+  "layout": "circle",
+  "nodes": 16,
+  "profile": "hard",
+  "question": "degree",
+  "scene": "graph"
+ },
+ "family": "diagrams",
+ "format_version": 1,
+ "kind": "graph-degree",
+ "options": [],
+ "prompt": "How many lines connect directly to node E?\nAnswer with only a whole number, and nothing else.",
+ "question": "How many lines connect directly to node E?",
+ "seed": 261596130138840,
+ "source": {
+  "edges": [
+   [
+    "A",
+    "E"
+   ],
+   [
+    "A",
+    "G"
+   ],
+   [
+    "A",
+    "I"
+   ],
+   [
+    "A",
+    "K"
+   ],
+   [
+    "A",
+    "N"
+   ],
+   [
+    "B",
+    "F"
+   ],
+   [
+    "B",
+    "G"
+   ],
+   [
+    "B",
+    "I"
+   ],
+   [
+    "B",
+    "L"
+   ],
+   [
+    "B",
+    "M"
+   ],
+   [
+    "C",
+    "F"
+   ],
+   [
+    "C",
+    "G"
+   ],
+   [
+    "C",
+    "I"
+   ],
+   [
+    "C",
+    "L"
+   ],
+   [
+    "C",
+    "M"
+   ],
+   [
+    "C",
+    "N"
+   ],
+   [
+    "D",
+    "E"
+   ],
+   [
+    "D",
+    "G"
+   ],
+   [
+    "D",
+    "H"
+   ],
+   [
+    "D",
+    "K"
+   ],
+   [
+    "D",
+    "O"
+   ],
+   [
+    "D",
+    "P"
+   ],
+   [
+    "E",
+    "H"
+   ],
+   [
+    "E",
+    "I"
+   ],
+   [
+    "E",
+    "K"
+   ],
+   [
+    "E",
+    "L"
+   ],
+   [
+    "E",
+    "M"
+   ],
+   [
+    "E",
+    "P"
+   ],
+   [
+    "F",
+    "I"
+   ],
+   [
+    "F",
+    "J"
+   ],
+   [
+    "F",
+    "L"
+   ],
+   [
+    "G",
+    "H"
+   ],
+   [
+    "G",
+    "K"
+   ],
+   [
+    "G",
+    "N"
+   ],
+   [
+    "G",
+    "O"
+   ],
+   [
+    "H",
+    "I"
+   ],
+   [
+    "H",
+    "K"
+   ],
+   [
+    "H",
+    "L"
+   ],
+   [
+    "H",
+    "M"
+   ],
+   [
+    "H",
+    "N"
+   ],
+   [
+    "H",
+    "O"
+   ],
+   [
+    "I",
+    "L"
+   ],
+   [
+    "I",
+    "M"
+   ],
+   [
+    "I",
+    "N"
+   ],
+   [
+    "I",
+    "O"
+   ],
+   [
+    "I",
+    "P"
+   ],
+   [
+    "J",
+    "K"
+   ],
+   [
+    "J",
+    "M"
+   ],
+   [
+    "J",
+    "N"
+   ],
+   [
+    "J",
+    "O"
+   ],
+   [
+    "K",
+    "L"
+   ],
+   [
+    "K",
+    "N"
+   ],
+   [
+    "K",
+    "O"
+   ],
+   [
+    "K",
+    "P"
+   ],
+   [
+    "L",
+    "M"
+   ],
+   [
+    "L",
+    "O"
+   ],
+   [
+    "L",
+    "P"
+   ],
+   [
+    "N",
+    "O"
+   ],
+   [
+    "O",
+    "P"
+   ]
+  ],
+  "layout": "circle",
+  "nodes": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F",
+   "G",
+   "H",
+   "I",
+   "J",
+   "K",
+   "L",
+   "M",
+   "N",
+   "O",
+   "P"
+  ],
+  "scene": "graph"
+ },
+ "spec": {
+  "node": "E",
+  "q": "degree"
+ },
+ "task_id": "diagrams-0071",
+ "tolerance": 0.0
+}

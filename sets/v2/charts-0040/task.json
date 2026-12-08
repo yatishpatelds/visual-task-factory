@@ -1,0 +1,56 @@
+{
+ "answer": 88,
+ "answer_type": "number",
+ "factors": {
+  "categories": 10,
+  "chart": "bar",
+  "gridlines": true,
+  "horizontal": true,
+  "label_rotation": 0,
+  "log_scale": true,
+  "profile": "hard",
+  "question": "value",
+  "value_labels": false
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "bar-value",
+ "options": [],
+ "prompt": "In the chart \"Incidents by area\", what is the value for Delta?\nAnswer with only a number, and nothing else.",
+ "question": "In the chart \"Incidents by area\", what is the value for Delta?",
+ "seed": 115753489495996,
+ "source": {
+  "chart": "bar",
+  "labels": [
+   "North",
+   "Delta",
+   "West",
+   "Ridge",
+   "Glacier",
+   "Prairie",
+   "Forest",
+   "Harbor",
+   "Summit",
+   "Island"
+  ],
+  "title": "Incidents by area",
+  "values": [
+   153,
+   88,
+   1562,
+   1750,
+   267,
+   1798,
+   197,
+   565,
+   1014,
+   157
+  ]
+ },
+ "spec": {
+  "label": "Delta",
+  "q": "value"
+ },
+ "task_id": "charts-0040",
+ "tolerance": 7.04
+}

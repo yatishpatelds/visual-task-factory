@@ -1,0 +1,95 @@
+{
+ "answer": 10276.88,
+ "answer_type": "number",
+ "factors": {
+  "blur": 1.2,
+  "date_format": "long",
+  "faded": false,
+  "font_size": 16,
+  "line_items": 12,
+  "noise": 0.05,
+  "profile": "hard",
+  "question": "total",
+  "rotation_deg": 0
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-total",
+ "options": [],
+ "prompt": "What is the total amount due on this invoice?\nAnswer with only a number, and nothing else.",
+ "question": "What is the total amount due on this invoice?",
+ "seed": 28599107270297,
+ "source": {
+  "date": "2025-03-08",
+  "items": [
+   {
+    "desc": "Cable ties (bag)",
+    "price": 28.31,
+    "qty": 5
+   },
+   {
+    "desc": "Shelf bracket",
+    "price": 18.8,
+    "qty": 22
+   },
+   {
+    "desc": "Ballpoint pens (box)",
+    "price": 38.35,
+    "qty": 24
+   },
+   {
+    "desc": "Copy paper (box)",
+    "price": 44.11,
+    "qty": 9
+   },
+   {
+    "desc": "HDMI adapter",
+    "price": 177.63,
+    "qty": 2
+   },
+   {
+    "desc": "Safety gloves (pair)",
+    "price": 134.18,
+    "qty": 24
+   },
+   {
+    "desc": "Mouse pad",
+    "price": 19.83,
+    "qty": 20
+   },
+   {
+    "desc": "Desk organiser",
+    "price": 82.13,
+    "qty": 9
+   },
+   {
+    "desc": "Monitor stand",
+    "price": 78.68,
+    "qty": 23
+   },
+   {
+    "desc": "USB-C cable",
+    "price": 33.36,
+    "qty": 23
+   },
+   {
+    "desc": "Envelopes (pack)",
+    "price": 67.47,
+    "qty": 10
+   },
+   {
+    "desc": "Whiteboard markers",
+    "price": 19.19,
+    "qty": 23
+   }
+  ],
+  "number": "INV-12008",
+  "tax_rate": 0,
+  "vendor": "Kestrel Electrical"
+ },
+ "spec": {
+  "q": "total"
+ },
+ "task_id": "documents-0091",
+ "tolerance": 0.005
+}

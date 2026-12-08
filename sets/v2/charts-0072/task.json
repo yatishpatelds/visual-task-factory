@@ -1,0 +1,51 @@
+{
+ "answer": 13.3,
+ "answer_type": "number",
+ "factors": {
+  "categories": 10,
+  "chart": "pie",
+  "percent_labels": true,
+  "profile": "hard",
+  "question": "share"
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "pie-share",
+ "options": [],
+ "prompt": "What percentage of the total is South?\nAnswer with only a number, and nothing else.",
+ "question": "What percentage of the total is South?",
+ "seed": 242867115113056,
+ "source": {
+  "chart": "pie",
+  "labels": [
+   "Lakes",
+   "Island",
+   "South",
+   "Meadow",
+   "Prairie",
+   "Delta",
+   "Harbor",
+   "Central",
+   "Bay",
+   "Ridge"
+  ],
+  "values": [
+   31,
+   6,
+   50,
+   14,
+   47,
+   57,
+   54,
+   46,
+   53,
+   17
+  ]
+ },
+ "spec": {
+  "label": "South",
+  "q": "share"
+ },
+ "task_id": "charts-0072",
+ "tolerance": 3.0
+}

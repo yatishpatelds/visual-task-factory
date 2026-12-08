@@ -1,0 +1,262 @@
+{
+ "answer": 1,
+ "answer_type": "integer",
+ "factors": {
+  "objects": 33,
+  "overlap": false,
+  "profile": "hard",
+  "question": "count_kind",
+  "scene": "shapes",
+  "similar_colours": true
+ },
+ "family": "diagrams",
+ "format_version": 1,
+ "kind": "shapes-count_kind",
+ "options": [],
+ "prompt": "How many purple squares are in the picture?\nAnswer with only a whole number, and nothing else.",
+ "question": "How many purple squares are in the picture?",
+ "seed": 147583131046582,
+ "source": {
+  "objects": [
+   {
+    "colour": "pink",
+    "r": 18,
+    "shape": "triangle",
+    "x": 181,
+    "y": 309
+   },
+   {
+    "colour": "green",
+    "r": 14,
+    "shape": "square",
+    "x": 291,
+    "y": 406
+   },
+   {
+    "colour": "green",
+    "r": 17,
+    "shape": "circle",
+    "x": 87,
+    "y": 106
+   },
+   {
+    "colour": "pink",
+    "r": 12,
+    "shape": "square",
+    "x": 587,
+    "y": 217
+   },
+   {
+    "colour": "blue",
+    "r": 14,
+    "shape": "triangle",
+    "x": 121,
+    "y": 39
+   },
+   {
+    "colour": "lime",
+    "r": 14,
+    "shape": "circle",
+    "x": 676,
+    "y": 153
+   },
+   {
+    "colour": "orange",
+    "r": 17,
+    "shape": "circle",
+    "x": 61,
+    "y": 533
+   },
+   {
+    "colour": "orange",
+    "r": 17,
+    "shape": "triangle",
+    "x": 575,
+    "y": 170
+   },
+   {
+    "colour": "purple",
+    "r": 24,
+    "shape": "circle",
+    "x": 444,
+    "y": 120
+   },
+   {
+    "colour": "orange",
+    "r": 14,
+    "shape": "circle",
+    "x": 476,
+    "y": 271
+   },
+   {
+    "colour": "teal",
+    "r": 23,
+    "shape": "square",
+    "x": 641,
+    "y": 500
+   },
+   {
+    "colour": "purple",
+    "r": 15,
+    "shape": "triangle",
+    "x": 312,
+    "y": 499
+   },
+   {
+    "colour": "teal",
+    "r": 22,
+    "shape": "triangle",
+    "x": 855,
+    "y": 226
+   },
+   {
+    "colour": "red",
+    "r": 25,
+    "shape": "circle",
+    "x": 577,
+    "y": 93
+   },
+   {
+    "colour": "blue",
+    "r": 16,
+    "shape": "circle",
+    "x": 405,
+    "y": 53
+   },
+   {
+    "colour": "lime",
+    "r": 18,
+    "shape": "triangle",
+    "x": 400,
+    "y": 393
+   },
+   {
+    "colour": "green",
+    "r": 14,
+    "shape": "circle",
+    "x": 219,
+    "y": 616
+   },
+   {
+    "colour": "orange",
+    "r": 16,
+    "shape": "triangle",
+    "x": 806,
+    "y": 305
+   },
+   {
+    "colour": "teal",
+    "r": 24,
+    "shape": "circle",
+    "x": 263,
+    "y": 107
+   },
+   {
+    "colour": "red",
+    "r": 12,
+    "shape": "triangle",
+    "x": 741,
+    "y": 483
+   },
+   {
+    "colour": "blue",
+    "r": 23,
+    "shape": "square",
+    "x": 64,
+    "y": 237
+   },
+   {
+    "colour": "teal",
+    "r": 25,
+    "shape": "square",
+    "x": 133,
+    "y": 166
+   },
+   {
+    "colour": "teal",
+    "r": 28,
+    "shape": "triangle",
+    "x": 735,
+    "y": 131
+   },
+   {
+    "colour": "blue",
+    "r": 26,
+    "shape": "triangle",
+    "x": 668,
+    "y": 54
+   },
+   {
+    "colour": "purple",
+    "r": 22,
+    "shape": "triangle",
+    "x": 694,
+    "y": 259
+   },
+   {
+    "colour": "lime",
+    "r": 26,
+    "shape": "square",
+    "x": 851,
+    "y": 561
+   },
+   {
+    "colour": "pink",
+    "r": 20,
+    "shape": "circle",
+    "x": 515,
+    "y": 89
+   },
+   {
+    "colour": "blue",
+    "r": 16,
+    "shape": "square",
+    "x": 300,
+    "y": 450
+   },
+   {
+    "colour": "pink",
+    "r": 16,
+    "shape": "circle",
+    "x": 508,
+    "y": 450
+   },
+   {
+    "colour": "pink",
+    "r": 24,
+    "shape": "circle",
+    "x": 311,
+    "y": 335
+   },
+   {
+    "colour": "teal",
+    "r": 17,
+    "shape": "triangle",
+    "x": 616,
+    "y": 249
+   },
+   {
+    "colour": "purple",
+    "r": 20,
+    "shape": "square",
+    "x": 238,
+    "y": 282
+   },
+   {
+    "colour": "pink",
+    "r": 21,
+    "shape": "square",
+    "x": 121,
+    "y": 529
+   }
+  ],
+  "scene": "shapes"
+ },
+ "spec": {
+  "colour": "purple",
+  "q": "count_kind",
+  "shape": "square"
+ },
+ "task_id": "diagrams-0062",
+ "tolerance": 0.0
+}

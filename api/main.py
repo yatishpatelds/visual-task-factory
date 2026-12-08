@@ -23,8 +23,9 @@ from collections import defaultdict, deque
 from concurrent.futures import ThreadPoolExecutor
 from functools import lru_cache
 from pathlib import Path
+from typing import Annotated
 
-from fastapi import FastAPI, Header, HTTPException, Request
+from fastapi import FastAPI, Header, HTTPException, Query, Request
 from fastapi.responses import FileResponse, Response
 from pydantic import BaseModel, Field
 
@@ -41,8 +42,18 @@ from vtf.task import GENERATOR_VERSION, PROFILES_SINCE, Task, load_all
 from vtf.validate import check
 
 ROOT = Path(__file__).resolve().parent.parent
-SETS = ROOT / "sets" / "v1"
-RESULTS = ROOT / "results" / "v1"
+# Frozen task sets with a model run: shown on the Results and Explorer pages.
+RELEASES = {
+    "v1": {"label": "v1 · standard", "blurb": "The submitted set: 300 tasks, seed 2026, standard difficulty."},
+    "v2": {"label": "v2 · hard", "blurb": "300 tasks, seed 2027, hard profile: longer charts and invoices, "
+                                          "tilt and noise, crowded scenes, close values and colours."},
+}
+
+
+def release(name: str) -> tuple[Path, Path]:
+    if name not in RELEASES or not (ROOT / "results" / name / "results.jsonl").exists():
+        raise HTTPException(404, f"no results for set {name!r}")
+    return ROOT / "sets" / name, ROOT / "results" / name
 REPO_URL = "https://github.com/yatishpatelds/visual-task-factory"
 
 app = FastAPI(title="Visual Task Factory API", version="1.1.0", docs_url="/api/docs", openapi_url="/api/openapi.json")
@@ -248,23 +259,32 @@ def ask(req: AskRequest, request: Request, x_demo_password: str | None = Header(
 
 
 # ------------------------------------------------------------------ results
+SetName = Annotated[str, Query(alias="set")]
+
+
 @lru_cache
-def submitted():
-    tasks = {t.task_id: t for t in load_all(SETS)}
-    rows = [json.loads(line) for line in (RESULTS / "results.jsonl").read_text().splitlines()]
+def submitted(name: str = "v1"):
+    sets, results = release(name)
+    tasks = {t.task_id: t for t in load_all(sets)}
+    rows = [json.loads(line) for line in (results / "results.jsonl").read_text().splitlines()]
     return tasks, rows
 
 
+@app.get("/api/results/sets")
+def results_sets():
+    return [{"id": k, **v} for k, v in RELEASES.items() if (ROOT / "results" / k / "results.jsonl").exists()]
+
+
 @app.get("/api/results/summary")
-def results_summary():
-    tasks, rows = submitted()
+def results_summary(set_name: SetName = "v1"):
+    tasks, rows = submitted(set_name)
     summary = summarize({**r, "factors": tasks[r["task_id"]].factors} for r in rows)
-    return {"tasks": len(tasks), **summary}
+    return {"tasks": len(tasks), "set": set_name, **summary}
 
 
 @app.get("/api/results/tasks")
-def results_tasks():
-    tasks, rows = submitted()
+def results_tasks(set_name: SetName = "v1"):
+    tasks, rows = submitted(set_name)
     replies: dict = {}
     for r in rows:
         replies.setdefault(r["task_id"], {})[r["model"]] = {
@@ -273,15 +293,16 @@ def results_tasks():
     return [{"id": t.task_id, "family": t.family, "kind": t.kind, "question": t.question, "options": t.options,
              "answer": t.answer, "answer_type": t.answer_type,
              "factors": {k: v for k, v in t.factors.items() if k not in HIDDEN_DIALS},
-             "image_url": f"/api/results/tasks/{t.task_id}/image.png", "replies": replies.get(t.task_id, {})}
+             "image_url": f"/api/results/tasks/{t.task_id}/image.png" + ("" if set_name == "v1" else f"?set={set_name}"),
+             "replies": replies.get(t.task_id, {})}
             for t in sorted(tasks.values(), key=lambda t: t.task_id)]
 
 
 @app.get("/api/results/tasks/{task_id}/image.png")
-def results_image(task_id: str):
-    tasks, _ = submitted()
+def results_image(task_id: str, set_name: SetName = "v1"):
+    tasks, _ = submitted(set_name)
     if task_id not in tasks:  # only known ids: never a path from the client
         raise HTTPException(404, "unknown task")
-    return FileResponse(SETS / task_id / "image.png", media_type="image/png",
+    return FileResponse(release(set_name)[0] / task_id / "image.png", media_type="image/png",
                         headers={"Cache-Control": "public, max-age=86400"})
 

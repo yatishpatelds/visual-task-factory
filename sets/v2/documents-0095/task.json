@@ -1,0 +1,96 @@
+{
+ "answer": 23,
+ "answer_type": "integer",
+ "factors": {
+  "blur": 0.8,
+  "date_format": "iso",
+  "faded": false,
+  "font_size": 12,
+  "line_items": 12,
+  "noise": 0.05,
+  "profile": "hard",
+  "question": "qty",
+  "rotation_deg": 8
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-qty",
+ "options": [],
+ "prompt": "What quantity of \"Toner cartridge\" is invoiced?\nAnswer with only a whole number, and nothing else.",
+ "question": "What quantity of \"Toner cartridge\" is invoiced?",
+ "seed": 59429120362118,
+ "source": {
+  "date": "2025-01-23",
+  "items": [
+   {
+    "desc": "Label printer roll",
+    "price": 46.92,
+    "qty": 5
+   },
+   {
+    "desc": "Toner cartridge",
+    "price": 136.08,
+    "qty": 23
+   },
+   {
+    "desc": "Extension lead",
+    "price": 9.78,
+    "qty": 18
+   },
+   {
+    "desc": "Printer paper (ream)",
+    "price": 141.98,
+    "qty": 8
+   },
+   {
+    "desc": "Safety gloves (pair)",
+    "price": 18.87,
+    "qty": 23
+   },
+   {
+    "desc": "Mouse pad",
+    "price": 80.73,
+    "qty": 12
+   },
+   {
+    "desc": "Notebook, ruled",
+    "price": 46.12,
+    "qty": 16
+   },
+   {
+    "desc": "Stapler, heavy duty",
+    "price": 89.31,
+    "qty": 13
+   },
+   {
+    "desc": "Cleaning wipes",
+    "price": 153.55,
+    "qty": 21
+   },
+   {
+    "desc": "Shelf bracket",
+    "price": 156.41,
+    "qty": 22
+   },
+   {
+    "desc": "Calculator",
+    "price": 38.56,
+    "qty": 15
+   },
+   {
+    "desc": "Filing cabinet key",
+    "price": 67.71,
+    "qty": 6
+   }
+  ],
+  "number": "INV-94474",
+  "tax_rate": 5,
+  "vendor": "Granite Tools Ltd"
+ },
+ "spec": {
+  "item": "Toner cartridge",
+  "q": "qty"
+ },
+ "task_id": "documents-0095",
+ "tolerance": 0.0
+}

@@ -1,0 +1,101 @@
+{
+ "answer": 18,
+ "answer_type": "integer",
+ "factors": {
+  "blur": 1.2,
+  "date_format": "long",
+  "faded": false,
+  "font_size": 16,
+  "line_items": 13,
+  "noise": 0.05,
+  "profile": "hard",
+  "question": "qty",
+  "rotation_deg": 5
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-qty",
+ "options": [],
+ "prompt": "What quantity of \"Binder clips (box)\" is invoiced?\nAnswer with only a whole number, and nothing else.",
+ "question": "What quantity of \"Binder clips (box)\" is invoiced?",
+ "seed": 54159680833193,
+ "source": {
+  "date": "2025-04-29",
+  "items": [
+   {
+    "desc": "Copy paper (box)",
+    "price": 63.09,
+    "qty": 20
+   },
+   {
+    "desc": "Extension lead",
+    "price": 70.64,
+    "qty": 21
+   },
+   {
+    "desc": "Shelf bracket",
+    "price": 148.37,
+    "qty": 24
+   },
+   {
+    "desc": "Ballpoint pens (box)",
+    "price": 89.24,
+    "qty": 22
+   },
+   {
+    "desc": "Bin liners (roll)",
+    "price": 151.43,
+    "qty": 18
+   },
+   {
+    "desc": "Envelopes (pack)",
+    "price": 172.95,
+    "qty": 24
+   },
+   {
+    "desc": "Sticky notes (pack)",
+    "price": 46.08,
+    "qty": 8
+   },
+   {
+    "desc": "Binder clips (box)",
+    "price": 114.78,
+    "qty": 18
+   },
+   {
+    "desc": "Calculator",
+    "price": 131.54,
+    "qty": 8
+   },
+   {
+    "desc": "HDMI adapter",
+    "price": 178.93,
+    "qty": 14
+   },
+   {
+    "desc": "Desk lamp",
+    "price": 10.94,
+    "qty": 9
+   },
+   {
+    "desc": "Stapler, heavy duty",
+    "price": 27.06,
+    "qty": 11
+   },
+   {
+    "desc": "Wireless keyboard",
+    "price": 86.49,
+    "qty": 6
+   }
+  ],
+  "number": "INV-41711",
+  "tax_rate": 10,
+  "vendor": "Bluefield Paper Co."
+ },
+ "spec": {
+  "item": "Binder clips (box)",
+  "q": "qty"
+ },
+ "task_id": "documents-0024",
+ "tolerance": 0.0
+}

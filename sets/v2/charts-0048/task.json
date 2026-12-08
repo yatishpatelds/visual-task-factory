@@ -1,0 +1,73 @@
+{
+ "answer": 337,
+ "answer_type": "number",
+ "factors": {
+  "categories": 18,
+  "chart": "bar",
+  "gridlines": true,
+  "horizontal": false,
+  "label_rotation": 0,
+  "log_scale": true,
+  "profile": "hard",
+  "question": "diff",
+  "value_labels": false
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "bar-diff",
+ "options": [],
+ "prompt": "In the chart \"Sales by region\", what is the value for East minus the value for Prairie?\nAnswer with only a number, and nothing else.",
+ "question": "In the chart \"Sales by region\", what is the value for East minus the value for Prairie?",
+ "seed": 77780125667777,
+ "source": {
+  "chart": "bar",
+  "labels": [
+   "Lakes",
+   "Alpine",
+   "Coastal",
+   "Prairie",
+   "Glacier",
+   "Bay",
+   "East",
+   "Ridge",
+   "Forest",
+   "Valley",
+   "Mesa",
+   "Harbor",
+   "Delta",
+   "Highland",
+   "Island",
+   "South",
+   "Orchard",
+   "Central"
+  ],
+  "title": "Sales by region",
+  "values": [
+   1203,
+   315,
+   310,
+   489,
+   1621,
+   130,
+   826,
+   29,
+   780,
+   883,
+   83,
+   814,
+   350,
+   1026,
+   1544,
+   1414,
+   1456,
+   55
+  ]
+ },
+ "spec": {
+  "a": "East",
+  "b": "Prairie",
+  "q": "diff"
+ },
+ "task_id": "charts-0048",
+ "tolerance": 97.26
+}

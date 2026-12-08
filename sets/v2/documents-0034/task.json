@@ -1,0 +1,135 @@
+{
+ "answer": 20,
+ "answer_type": "integer",
+ "factors": {
+  "blur": 0,
+  "date_format": "iso",
+  "faded": true,
+  "font_size": 12,
+  "line_items": 20,
+  "noise": 0.07,
+  "profile": "hard",
+  "question": "lines",
+  "rotation_deg": 5
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-lines",
+ "options": [],
+ "prompt": "How many line items does this invoice list?\nAnswer with only a whole number, and nothing else.",
+ "question": "How many line items does this invoice list?",
+ "seed": 161022882056713,
+ "source": {
+  "date": "2025-04-28",
+  "items": [
+   {
+    "desc": "Toner cartridge",
+    "price": 160.94,
+    "qty": 8
+   },
+   {
+    "desc": "Label printer roll",
+    "price": 35.35,
+    "qty": 1
+   },
+   {
+    "desc": "Extension lead",
+    "price": 113.92,
+    "qty": 7
+   },
+   {
+    "desc": "Bin liners (roll)",
+    "price": 177.43,
+    "qty": 16
+   },
+   {
+    "desc": "Desk lamp",
+    "price": 56.59,
+    "qty": 18
+   },
+   {
+    "desc": "Cleaning wipes",
+    "price": 128.75,
+    "qty": 16
+   },
+   {
+    "desc": "Copy paper (box)",
+    "price": 125.31,
+    "qty": 2
+   },
+   {
+    "desc": "Packing tape",
+    "price": 145.29,
+    "qty": 5
+   },
+   {
+    "desc": "USB-C cable",
+    "price": 114.3,
+    "qty": 7
+   },
+   {
+    "desc": "Stapler, heavy duty",
+    "price": 4.89,
+    "qty": 3
+   },
+   {
+    "desc": "Safety gloves (pair)",
+    "price": 151.26,
+    "qty": 20
+   },
+   {
+    "desc": "Desk organiser",
+    "price": 157.65,
+    "qty": 1
+   },
+   {
+    "desc": "Binder clips (box)",
+    "price": 47.74,
+    "qty": 8
+   },
+   {
+    "desc": "Shelf bracket",
+    "price": 12.76,
+    "qty": 24
+   },
+   {
+    "desc": "Monitor stand",
+    "price": 108.07,
+    "qty": 22
+   },
+   {
+    "desc": "Wireless keyboard",
+    "price": 21.36,
+    "qty": 18
+   },
+   {
+    "desc": "Calculator",
+    "price": 13.12,
+    "qty": 1
+   },
+   {
+    "desc": "Notebook, ruled",
+    "price": 76.81,
+    "qty": 16
+   },
+   {
+    "desc": "Filing cabinet key",
+    "price": 123.06,
+    "qty": 15
+   },
+   {
+    "desc": "Sticky notes (pack)",
+    "price": 150.03,
+    "qty": 7
+   }
+  ],
+  "number": "INV-97379",
+  "tax_rate": 10,
+  "vendor": "Harbor Office Goods"
+ },
+ "spec": {
+  "q": "lines"
+ },
+ "task_id": "documents-0034",
+ "tolerance": 0.0
+}

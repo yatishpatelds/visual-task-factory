@@ -1,0 +1,56 @@
+{
+ "answer": "East",
+ "answer_type": "label",
+ "factors": {
+  "categories": 8,
+  "chart": "pie",
+  "percent_labels": false,
+  "profile": "hard",
+  "question": "max",
+  "top_gap_pct": 8.8
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "pie-max",
+ "options": [
+  "Summit",
+  "West",
+  "Orchard",
+  "East",
+  "Island",
+  "Central",
+  "Alpine",
+  "Harbor"
+ ],
+ "prompt": "Which category has the largest share of the pie?\nOptions: Summit, West, Orchard, East, Island, Central, Alpine, Harbor\nAnswer with only one of the options given, and nothing else.",
+ "question": "Which category has the largest share of the pie?",
+ "seed": 97404109383628,
+ "source": {
+  "chart": "pie",
+  "labels": [
+   "Summit",
+   "West",
+   "Orchard",
+   "East",
+   "Island",
+   "Central",
+   "Alpine",
+   "Harbor"
+  ],
+  "values": [
+   35,
+   28,
+   9,
+   38,
+   33,
+   25,
+   4,
+   21
+  ]
+ },
+ "spec": {
+  "q": "max"
+ },
+ "task_id": "charts-0099",
+ "tolerance": 0.0
+}

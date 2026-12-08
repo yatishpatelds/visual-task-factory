@@ -1,0 +1,235 @@
+{
+ "answer": "yes",
+ "answer_type": "label",
+ "factors": {
+  "edges": 46,
+  "layout": "circle",
+  "nodes": 14,
+  "profile": "hard",
+  "question": "linked",
+  "scene": "graph"
+ },
+ "family": "diagrams",
+ "format_version": 1,
+ "kind": "graph-linked",
+ "options": [
+  "yes",
+  "no"
+ ],
+ "prompt": "Is node C directly connected to node H by a line?\nOptions: yes, no\nAnswer with only one of the options given, and nothing else.",
+ "question": "Is node C directly connected to node H by a line?",
+ "seed": 204328073934315,
+ "source": {
+  "edges": [
+   [
+    "A",
+    "B"
+   ],
+   [
+    "A",
+    "E"
+   ],
+   [
+    "A",
+    "H"
+   ],
+   [
+    "A",
+    "I"
+   ],
+   [
+    "A",
+    "K"
+   ],
+   [
+    "A",
+    "N"
+   ],
+   [
+    "B",
+    "E"
+   ],
+   [
+    "B",
+    "F"
+   ],
+   [
+    "B",
+    "G"
+   ],
+   [
+    "B",
+    "I"
+   ],
+   [
+    "B",
+    "K"
+   ],
+   [
+    "C",
+    "G"
+   ],
+   [
+    "C",
+    "H"
+   ],
+   [
+    "C",
+    "I"
+   ],
+   [
+    "C",
+    "J"
+   ],
+   [
+    "D",
+    "E"
+   ],
+   [
+    "D",
+    "G"
+   ],
+   [
+    "D",
+    "H"
+   ],
+   [
+    "D",
+    "J"
+   ],
+   [
+    "D",
+    "L"
+   ],
+   [
+    "D",
+    "M"
+   ],
+   [
+    "D",
+    "N"
+   ],
+   [
+    "E",
+    "F"
+   ],
+   [
+    "E",
+    "H"
+   ],
+   [
+    "E",
+    "I"
+   ],
+   [
+    "E",
+    "K"
+   ],
+   [
+    "E",
+    "L"
+   ],
+   [
+    "E",
+    "M"
+   ],
+   [
+    "E",
+    "N"
+   ],
+   [
+    "F",
+    "G"
+   ],
+   [
+    "F",
+    "J"
+   ],
+   [
+    "F",
+    "L"
+   ],
+   [
+    "F",
+    "N"
+   ],
+   [
+    "G",
+    "H"
+   ],
+   [
+    "G",
+    "K"
+   ],
+   [
+    "G",
+    "L"
+   ],
+   [
+    "G",
+    "M"
+   ],
+   [
+    "H",
+    "K"
+   ],
+   [
+    "H",
+    "M"
+   ],
+   [
+    "H",
+    "N"
+   ],
+   [
+    "I",
+    "J"
+   ],
+   [
+    "I",
+    "N"
+   ],
+   [
+    "J",
+    "K"
+   ],
+   [
+    "J",
+    "M"
+   ],
+   [
+    "K",
+    "N"
+   ],
+   [
+    "M",
+    "N"
+   ]
+  ],
+  "layout": "circle",
+  "nodes": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F",
+   "G",
+   "H",
+   "I",
+   "J",
+   "K",
+   "L",
+   "M",
+   "N"
+  ],
+  "scene": "graph"
+ },
+ "spec": {
+  "a": "C",
+  "b": "H",
+  "q": "linked"
+ },
+ "task_id": "diagrams-0004",
+ "tolerance": 0.0
+}

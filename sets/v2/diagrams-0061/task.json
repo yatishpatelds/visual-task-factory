@@ -1,0 +1,214 @@
+{
+ "answer": "red",
+ "answer_type": "label",
+ "factors": {
+  "objects": 25,
+  "overlap": false,
+  "profile": "hard",
+  "question": "leftmost",
+  "scene": "shapes",
+  "similar_colours": true
+ },
+ "family": "diagrams",
+ "format_version": 1,
+ "kind": "shapes-leftmost",
+ "options": [
+  "blue",
+  "green",
+  "lime",
+  "navy",
+  "orange",
+  "pink",
+  "purple",
+  "red",
+  "teal"
+ ],
+ "prompt": "What colour is the shape furthest to the left?\nOptions: blue, green, lime, navy, orange, pink, purple, red, teal\nAnswer with only one of the options given, and nothing else.",
+ "question": "What colour is the shape furthest to the left?",
+ "seed": 20760694368616,
+ "source": {
+  "objects": [
+   {
+    "colour": "blue",
+    "r": 22,
+    "shape": "triangle",
+    "x": 532,
+    "y": 495
+   },
+   {
+    "colour": "purple",
+    "r": 27,
+    "shape": "triangle",
+    "x": 740,
+    "y": 560
+   },
+   {
+    "colour": "navy",
+    "r": 19,
+    "shape": "square",
+    "x": 820,
+    "y": 511
+   },
+   {
+    "colour": "red",
+    "r": 28,
+    "shape": "circle",
+    "x": 75,
+    "y": 321
+   },
+   {
+    "colour": "lime",
+    "r": 17,
+    "shape": "square",
+    "x": 367,
+    "y": 387
+   },
+   {
+    "colour": "pink",
+    "r": 25,
+    "shape": "triangle",
+    "x": 608,
+    "y": 103
+   },
+   {
+    "colour": "navy",
+    "r": 24,
+    "shape": "circle",
+    "x": 154,
+    "y": 54
+   },
+   {
+    "colour": "pink",
+    "r": 23,
+    "shape": "triangle",
+    "x": 790,
+    "y": 420
+   },
+   {
+    "colour": "blue",
+    "r": 24,
+    "shape": "square",
+    "x": 451,
+    "y": 587
+   },
+   {
+    "colour": "lime",
+    "r": 19,
+    "shape": "triangle",
+    "x": 375,
+    "y": 497
+   },
+   {
+    "colour": "red",
+    "r": 14,
+    "shape": "square",
+    "x": 531,
+    "y": 293
+   },
+   {
+    "colour": "blue",
+    "r": 24,
+    "shape": "triangle",
+    "x": 413,
+    "y": 74
+   },
+   {
+    "colour": "blue",
+    "r": 16,
+    "shape": "square",
+    "x": 110,
+    "y": 437
+   },
+   {
+    "colour": "orange",
+    "r": 26,
+    "shape": "circle",
+    "x": 224,
+    "y": 318
+   },
+   {
+    "colour": "red",
+    "r": 17,
+    "shape": "square",
+    "x": 153,
+    "y": 533
+   },
+   {
+    "colour": "lime",
+    "r": 25,
+    "shape": "square",
+    "x": 287,
+    "y": 70
+   },
+   {
+    "colour": "teal",
+    "r": 27,
+    "shape": "square",
+    "x": 768,
+    "y": 266
+   },
+   {
+    "colour": "pink",
+    "r": 28,
+    "shape": "square",
+    "x": 135,
+    "y": 150
+   },
+   {
+    "colour": "purple",
+    "r": 27,
+    "shape": "triangle",
+    "x": 585,
+    "y": 572
+   },
+   {
+    "colour": "red",
+    "r": 12,
+    "shape": "square",
+    "x": 601,
+    "y": 201
+   },
+   {
+    "colour": "red",
+    "r": 25,
+    "shape": "circle",
+    "x": 231,
+    "y": 204
+   },
+   {
+    "colour": "blue",
+    "r": 12,
+    "shape": "triangle",
+    "x": 334,
+    "y": 524
+   },
+   {
+    "colour": "orange",
+    "r": 26,
+    "shape": "square",
+    "x": 268,
+    "y": 587
+   },
+   {
+    "colour": "lime",
+    "r": 22,
+    "shape": "square",
+    "x": 152,
+    "y": 367
+   },
+   {
+    "colour": "teal",
+    "r": 21,
+    "shape": "square",
+    "x": 655,
+    "y": 548
+   }
+  ],
+  "scene": "shapes"
+ },
+ "spec": {
+  "q": "leftmost"
+ },
+ "task_id": "diagrams-0061",
+ "tolerance": 0.0
+}

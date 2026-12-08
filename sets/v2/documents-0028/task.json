@@ -1,0 +1,132 @@
+{
+ "answer": "Ballpoint pens (box)",
+ "answer_type": "label",
+ "factors": {
+  "blur": 0,
+  "date_format": "iso",
+  "faded": true,
+  "font_size": 12,
+  "line_items": 16,
+  "noise": 0.03,
+  "profile": "hard",
+  "question": "priciest",
+  "rotation_deg": 5
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-priciest",
+ "options": [
+  "Monitor stand",
+  "Wireless keyboard",
+  "Packing tape",
+  "Binder clips (box)",
+  "Desk organiser",
+  "Notebook, ruled",
+  "Whiteboard markers",
+  "Copy paper (box)",
+  "Extension lead",
+  "Toner cartridge",
+  "Cleaning wipes",
+  "Mouse pad",
+  "Sticky notes (pack)",
+  "HDMI adapter",
+  "Safety gloves (pair)",
+  "Ballpoint pens (box)"
+ ],
+ "prompt": "Which line item has the highest line total?\nOptions: Monitor stand, Wireless keyboard, Packing tape, Binder clips (box), Desk organiser, Notebook, ruled, Whiteboard markers, Copy paper (box), Extension lead, Toner cartridge, Cleaning wipes, Mouse pad, Sticky notes (pack), HDMI adapter, Safety gloves (pair), Ballpoint pens (box)\nAnswer with only one of the options given, and nothing else.",
+ "question": "Which line item has the highest line total?",
+ "seed": 206941583402560,
+ "source": {
+  "date": "2025-07-02",
+  "items": [
+   {
+    "desc": "Monitor stand",
+    "price": 78.75,
+    "qty": 17
+   },
+   {
+    "desc": "Wireless keyboard",
+    "price": 162.17,
+    "qty": 1
+   },
+   {
+    "desc": "Packing tape",
+    "price": 21.03,
+    "qty": 1
+   },
+   {
+    "desc": "Binder clips (box)",
+    "price": 26.95,
+    "qty": 11
+   },
+   {
+    "desc": "Desk organiser",
+    "price": 60.87,
+    "qty": 6
+   },
+   {
+    "desc": "Notebook, ruled",
+    "price": 26.74,
+    "qty": 23
+   },
+   {
+    "desc": "Whiteboard markers",
+    "price": 6.63,
+    "qty": 11
+   },
+   {
+    "desc": "Copy paper (box)",
+    "price": 91.94,
+    "qty": 16
+   },
+   {
+    "desc": "Extension lead",
+    "price": 145.59,
+    "qty": 9
+   },
+   {
+    "desc": "Toner cartridge",
+    "price": 62.17,
+    "qty": 22
+   },
+   {
+    "desc": "Cleaning wipes",
+    "price": 96.52,
+    "qty": 17
+   },
+   {
+    "desc": "Mouse pad",
+    "price": 127.8,
+    "qty": 14
+   },
+   {
+    "desc": "Sticky notes (pack)",
+    "price": 169.98,
+    "qty": 14
+   },
+   {
+    "desc": "HDMI adapter",
+    "price": 42.34,
+    "qty": 15
+   },
+   {
+    "desc": "Safety gloves (pair)",
+    "price": 87.08,
+    "qty": 10
+   },
+   {
+    "desc": "Ballpoint pens (box)",
+    "price": 174.06,
+    "qty": 20
+   }
+  ],
+  "number": "INV-52889",
+  "tax_rate": 20,
+  "vendor": "Kestrel Electrical"
+ },
+ "spec": {
+  "q": "priciest"
+ },
+ "task_id": "documents-0028",
+ "tolerance": 0.0
+}

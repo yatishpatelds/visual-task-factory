@@ -1,0 +1,100 @@
+{
+ "answer": 13798.96,
+ "answer_type": "number",
+ "factors": {
+  "blur": 0,
+  "date_format": "long",
+  "faded": true,
+  "font_size": 14,
+  "line_items": 13,
+  "noise": 0,
+  "profile": "hard",
+  "question": "total",
+  "rotation_deg": 0
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-total",
+ "options": [],
+ "prompt": "What is the total amount due on this invoice?\nAnswer with only a number, and nothing else.",
+ "question": "What is the total amount due on this invoice?",
+ "seed": 69693372721835,
+ "source": {
+  "date": "2025-04-22",
+  "items": [
+   {
+    "desc": "Filing cabinet key",
+    "price": 34.09,
+    "qty": 23
+   },
+   {
+    "desc": "Wireless keyboard",
+    "price": 154.36,
+    "qty": 17
+   },
+   {
+    "desc": "Copy paper (box)",
+    "price": 64.64,
+    "qty": 14
+   },
+   {
+    "desc": "Toner cartridge",
+    "price": 171.15,
+    "qty": 5
+   },
+   {
+    "desc": "HDMI adapter",
+    "price": 86.36,
+    "qty": 21
+   },
+   {
+    "desc": "First aid kit",
+    "price": 97.57,
+    "qty": 7
+   },
+   {
+    "desc": "Shelf bracket",
+    "price": 145.88,
+    "qty": 8
+   },
+   {
+    "desc": "Whiteboard markers",
+    "price": 23.21,
+    "qty": 11
+   },
+   {
+    "desc": "Bin liners (roll)",
+    "price": 1.9,
+    "qty": 16
+   },
+   {
+    "desc": "Notebook, ruled",
+    "price": 102.25,
+    "qty": 6
+   },
+   {
+    "desc": "Mouse pad",
+    "price": 20.77,
+    "qty": 10
+   },
+   {
+    "desc": "Envelopes (pack)",
+    "price": 65.59,
+    "qty": 23
+   },
+   {
+    "desc": "Ballpoint pens (box)",
+    "price": 25.58,
+    "qty": 2
+   }
+  ],
+  "number": "INV-34657",
+  "tax_rate": 20,
+  "vendor": "Kestrel Electrical"
+ },
+ "spec": {
+  "q": "total"
+ },
+ "task_id": "documents-0010",
+ "tolerance": 0.005
+}

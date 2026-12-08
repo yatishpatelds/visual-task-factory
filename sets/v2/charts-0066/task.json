@@ -1,0 +1,84 @@
+{
+ "answer": 65,
+ "answer_type": "number",
+ "factors": {
+  "chart": "line",
+  "gridlines": true,
+  "markers": true,
+  "points": 11,
+  "profile": "hard",
+  "question": "value",
+  "series": 3
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "line-value",
+ "options": [],
+ "prompt": "What is the value of the line for series Cedar in May?\nAnswer with only a number, and nothing else.",
+ "question": "What is the value of the line for series Cedar in May?",
+ "seed": 61792591385586,
+ "source": {
+  "chart": "line",
+  "series": {
+   "Alpha": [
+    57,
+    53,
+    11,
+    50,
+    69,
+    87,
+    79,
+    29,
+    38,
+    11,
+    79
+   ],
+   "Bravo": [
+    70,
+    74,
+    12,
+    61,
+    40,
+    67,
+    75,
+    28,
+    12,
+    36,
+    70
+   ],
+   "Cedar": [
+    64,
+    67,
+    42,
+    90,
+    65,
+    27,
+    45,
+    75,
+    87,
+    36,
+    12
+   ]
+  },
+  "x": [
+   "Jan",
+   "Feb",
+   "Mar",
+   "Apr",
+   "May",
+   "Jun",
+   "Jul",
+   "Aug",
+   "Sep",
+   "Oct",
+   "Nov"
+  ]
+ },
+ "spec": {
+  "q": "value",
+  "series": "Cedar",
+  "x": "May"
+ },
+ "task_id": "charts-0066",
+ "tolerance": 4.0
+}

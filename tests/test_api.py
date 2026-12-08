@@ -89,3 +89,15 @@ def test_a_hard_task_can_be_generated_and_linked(client):
     assert again["answer"] == t["answer"]
     assert client.get("/api/tasks/documents/2026/1?profile=hard&generator=2").status_code == 422
     assert client.get("/api/tasks/documents/2026/1?profile=extreme").status_code == 422
+
+
+def test_results_can_be_shown_for_each_frozen_set(client):
+    sets = [s["id"] for s in client.get("/api/results/sets").json()]
+    assert sets[:2] == ["v1", "v2"]
+    v2 = client.get("/api/results/summary?set=v2").json()
+    assert v2["tasks"] == 300 and v2["set"] == "v2" and v2["replies"] == 600
+    assert "profile" not in {d["factor"] for d in v2["dials"]}
+    task = client.get("/api/results/tasks?set=v2").json()[0]
+    assert task["image_url"].endswith("?set=v2")
+    assert client.get(task["image_url"]).content[:4] == b"\x89PNG"
+    assert client.get("/api/results/summary?set=v9").status_code == 404

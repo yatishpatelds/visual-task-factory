@@ -1,0 +1,62 @@
+{
+ "answer": 86,
+ "answer_type": "number",
+ "factors": {
+  "categories": 13,
+  "chart": "bar",
+  "gridlines": false,
+  "horizontal": false,
+  "label_rotation": 0,
+  "log_scale": false,
+  "profile": "hard",
+  "question": "value",
+  "value_labels": false
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "bar-value",
+ "options": [],
+ "prompt": "In the chart \"Visitors by site\", what is the value for East?\nAnswer with only a number, and nothing else.",
+ "question": "In the chart \"Visitors by site\", what is the value for East?",
+ "seed": 32500318881062,
+ "source": {
+  "chart": "bar",
+  "labels": [
+   "Alpine",
+   "Central",
+   "Highland",
+   "East",
+   "Glacier",
+   "Forest",
+   "Meadow",
+   "Valley",
+   "South",
+   "Harbor",
+   "Ridge",
+   "West",
+   "Coastal"
+  ],
+  "title": "Visitors by site",
+  "values": [
+   98,
+   72,
+   75,
+   86,
+   44,
+   25,
+   30,
+   15,
+   11,
+   62,
+   49,
+   24,
+   33
+  ]
+ },
+ "spec": {
+  "label": "East",
+  "q": "value"
+ },
+ "task_id": "charts-0044",
+ "tolerance": 2.94
+}

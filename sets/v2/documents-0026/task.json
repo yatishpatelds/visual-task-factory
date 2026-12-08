@@ -1,0 +1,105 @@
+{
+ "answer": 14795.23,
+ "answer_type": "number",
+ "factors": {
+  "blur": 1.2,
+  "date_format": "iso",
+  "faded": false,
+  "font_size": 16,
+  "line_items": 14,
+  "noise": 0,
+  "profile": "hard",
+  "question": "subtotal",
+  "rotation_deg": 0
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-subtotal",
+ "options": [],
+ "prompt": "What is the subtotal on this invoice, before tax?\nAnswer with only a number, and nothing else.",
+ "question": "What is the subtotal on this invoice, before tax?",
+ "seed": 243481900821175,
+ "source": {
+  "date": "2025-02-24",
+  "items": [
+   {
+    "desc": "Whiteboard markers",
+    "price": 167.71,
+    "qty": 4
+   },
+   {
+    "desc": "Desk lamp",
+    "price": 154.2,
+    "qty": 5
+   },
+   {
+    "desc": "Cleaning wipes",
+    "price": 67.53,
+    "qty": 10
+   },
+   {
+    "desc": "Calculator",
+    "price": 165.92,
+    "qty": 11
+   },
+   {
+    "desc": "Sticky notes (pack)",
+    "price": 88.52,
+    "qty": 16
+   },
+   {
+    "desc": "HDMI adapter",
+    "price": 102.46,
+    "qty": 10
+   },
+   {
+    "desc": "Extension lead",
+    "price": 143.56,
+    "qty": 6
+   },
+   {
+    "desc": "Envelopes (pack)",
+    "price": 94.87,
+    "qty": 24
+   },
+   {
+    "desc": "Mouse pad",
+    "price": 97.75,
+    "qty": 10
+   },
+   {
+    "desc": "Notebook, ruled",
+    "price": 34.21,
+    "qty": 9
+   },
+   {
+    "desc": "Cable ties (bag)",
+    "price": 100.53,
+    "qty": 6
+   },
+   {
+    "desc": "Shelf bracket",
+    "price": 44.94,
+    "qty": 14
+   },
+   {
+    "desc": "Packing tape",
+    "price": 70.36,
+    "qty": 15
+   },
+   {
+    "desc": "Wireless keyboard",
+    "price": 100.04,
+    "qty": 17
+   }
+  ],
+  "number": "INV-64028",
+  "tax_rate": 20,
+  "vendor": "Orchard Packaging"
+ },
+ "spec": {
+  "q": "subtotal"
+ },
+ "task_id": "documents-0026",
+ "tolerance": 0.005
+}

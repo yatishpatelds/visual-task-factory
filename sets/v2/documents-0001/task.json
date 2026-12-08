@@ -1,0 +1,116 @@
+{
+ "answer": 15,
+ "answer_type": "integer",
+ "factors": {
+  "blur": 1.2,
+  "date_format": "long",
+  "faded": false,
+  "font_size": 16,
+  "line_items": 16,
+  "noise": 0,
+  "profile": "hard",
+  "question": "qty",
+  "rotation_deg": 3
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-qty",
+ "options": [],
+ "prompt": "What quantity of \"Wireless keyboard\" is invoiced?\nAnswer with only a whole number, and nothing else.",
+ "question": "What quantity of \"Wireless keyboard\" is invoiced?",
+ "seed": 280230684637491,
+ "source": {
+  "date": "2025-05-13",
+  "items": [
+   {
+    "desc": "Shelf bracket",
+    "price": 31.99,
+    "qty": 1
+   },
+   {
+    "desc": "Filing cabinet key",
+    "price": 122.3,
+    "qty": 13
+   },
+   {
+    "desc": "USB-C cable",
+    "price": 43.53,
+    "qty": 3
+   },
+   {
+    "desc": "Copy paper (box)",
+    "price": 103.65,
+    "qty": 5
+   },
+   {
+    "desc": "Binder clips (box)",
+    "price": 18.67,
+    "qty": 20
+   },
+   {
+    "desc": "HDMI adapter",
+    "price": 168.57,
+    "qty": 19
+   },
+   {
+    "desc": "Wireless keyboard",
+    "price": 3.37,
+    "qty": 15
+   },
+   {
+    "desc": "Packing tape",
+    "price": 34.45,
+    "qty": 4
+   },
+   {
+    "desc": "Label printer roll",
+    "price": 110.48,
+    "qty": 19
+   },
+   {
+    "desc": "Desk organiser",
+    "price": 42.13,
+    "qty": 21
+   },
+   {
+    "desc": "Toner cartridge",
+    "price": 125.61,
+    "qty": 20
+   },
+   {
+    "desc": "Calculator",
+    "price": 20.09,
+    "qty": 12
+   },
+   {
+    "desc": "Ballpoint pens (box)",
+    "price": 71.71,
+    "qty": 11
+   },
+   {
+    "desc": "Bin liners (roll)",
+    "price": 98.69,
+    "qty": 7
+   },
+   {
+    "desc": "Safety gloves (pair)",
+    "price": 129.73,
+    "qty": 11
+   },
+   {
+    "desc": "Whiteboard markers",
+    "price": 12.91,
+    "qty": 7
+   }
+  ],
+  "number": "INV-82979",
+  "tax_rate": 5,
+  "vendor": "Bluefield Paper Co."
+ },
+ "spec": {
+  "item": "Wireless keyboard",
+  "q": "qty"
+ },
+ "task_id": "documents-0001",
+ "tolerance": 0.0
+}

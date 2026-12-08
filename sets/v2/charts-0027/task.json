@@ -1,0 +1,73 @@
+{
+ "answer": -1151,
+ "answer_type": "number",
+ "factors": {
+  "categories": 18,
+  "chart": "bar",
+  "gridlines": false,
+  "horizontal": true,
+  "label_rotation": 0,
+  "log_scale": true,
+  "profile": "hard",
+  "question": "diff",
+  "value_labels": false
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "bar-diff",
+ "options": [],
+ "prompt": "In the chart \"Output by plant\", what is the value for West minus the value for North?\nAnswer with only a number, and nothing else.",
+ "question": "In the chart \"Output by plant\", what is the value for West minus the value for North?",
+ "seed": 67467622184890,
+ "source": {
+  "chart": "bar",
+  "labels": [
+   "Lakes",
+   "Plains",
+   "Forest",
+   "West",
+   "Highland",
+   "Prairie",
+   "Coastal",
+   "Valley",
+   "Meadow",
+   "Central",
+   "Bay",
+   "East",
+   "Summit",
+   "Orchard",
+   "Alpine",
+   "North",
+   "Mesa",
+   "Ridge"
+  ],
+  "title": "Output by plant",
+  "values": [
+   1290,
+   265,
+   349,
+   59,
+   312,
+   853,
+   803,
+   1169,
+   552,
+   1586,
+   130,
+   1989,
+   671,
+   224,
+   1275,
+   1210,
+   388,
+   300
+  ]
+ },
+ "spec": {
+  "a": "West",
+  "b": "North",
+  "q": "diff"
+ },
+ "task_id": "charts-0027",
+ "tolerance": 119.34
+}

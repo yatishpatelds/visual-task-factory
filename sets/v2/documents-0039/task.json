@@ -1,0 +1,135 @@
+{
+ "answer": 27547.06,
+ "answer_type": "number",
+ "factors": {
+  "blur": 0,
+  "date_format": "iso",
+  "faded": true,
+  "font_size": 16,
+  "line_items": 20,
+  "noise": 0.07,
+  "profile": "hard",
+  "question": "subtotal",
+  "rotation_deg": 8
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-subtotal",
+ "options": [],
+ "prompt": "What is the subtotal on this invoice, before tax?\nAnswer with only a number, and nothing else.",
+ "question": "What is the subtotal on this invoice, before tax?",
+ "seed": 84050207218338,
+ "source": {
+  "date": "2025-08-22",
+  "items": [
+   {
+    "desc": "HDMI adapter",
+    "price": 122.07,
+    "qty": 24
+   },
+   {
+    "desc": "USB-C cable",
+    "price": 141.79,
+    "qty": 24
+   },
+   {
+    "desc": "Cable ties (bag)",
+    "price": 7.18,
+    "qty": 12
+   },
+   {
+    "desc": "Toner cartridge",
+    "price": 115.54,
+    "qty": 7
+   },
+   {
+    "desc": "Notebook, ruled",
+    "price": 90.54,
+    "qty": 23
+   },
+   {
+    "desc": "Printer paper (ream)",
+    "price": 162.06,
+    "qty": 3
+   },
+   {
+    "desc": "Shelf bracket",
+    "price": 136.09,
+    "qty": 12
+   },
+   {
+    "desc": "Ballpoint pens (box)",
+    "price": 86.98,
+    "qty": 10
+   },
+   {
+    "desc": "Binder clips (box)",
+    "price": 84.17,
+    "qty": 4
+   },
+   {
+    "desc": "Extension lead",
+    "price": 57.65,
+    "qty": 23
+   },
+   {
+    "desc": "Wireless keyboard",
+    "price": 141.01,
+    "qty": 15
+   },
+   {
+    "desc": "Monitor stand",
+    "price": 170.7,
+    "qty": 13
+   },
+   {
+    "desc": "Copy paper (box)",
+    "price": 34.3,
+    "qty": 1
+   },
+   {
+    "desc": "First aid kit",
+    "price": 164.91,
+    "qty": 19
+   },
+   {
+    "desc": "Calculator",
+    "price": 96.51,
+    "qty": 5
+   },
+   {
+    "desc": "Filing cabinet key",
+    "price": 68.07,
+    "qty": 15
+   },
+   {
+    "desc": "Bin liners (roll)",
+    "price": 25.49,
+    "qty": 13
+   },
+   {
+    "desc": "Desk organiser",
+    "price": 102.81,
+    "qty": 16
+   },
+   {
+    "desc": "Mouse pad",
+    "price": 44.06,
+    "qty": 24
+   },
+   {
+    "desc": "Cleaning wipes",
+    "price": 140.56,
+    "qty": 11
+   }
+  ],
+  "number": "INV-93756",
+  "tax_rate": 8,
+  "vendor": "Northwind Supplies"
+ },
+ "spec": {
+  "q": "subtotal"
+ },
+ "task_id": "documents-0039",
+ "tolerance": 0.005
+}

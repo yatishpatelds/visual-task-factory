@@ -1,0 +1,101 @@
+{
+ "answer": 22,
+ "answer_type": "integer",
+ "factors": {
+  "blur": 0,
+  "date_format": "long",
+  "faded": false,
+  "font_size": 12,
+  "line_items": 13,
+  "noise": 0.05,
+  "profile": "hard",
+  "question": "qty",
+  "rotation_deg": 0
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-qty",
+ "options": [],
+ "prompt": "What quantity of \"Safety gloves (pair)\" is invoiced?\nAnswer with only a whole number, and nothing else.",
+ "question": "What quantity of \"Safety gloves (pair)\" is invoiced?",
+ "seed": 133633183434159,
+ "source": {
+  "date": "2025-07-23",
+  "items": [
+   {
+    "desc": "Calculator",
+    "price": 54.89,
+    "qty": 10
+   },
+   {
+    "desc": "First aid kit",
+    "price": 130.11,
+    "qty": 12
+   },
+   {
+    "desc": "Bin liners (roll)",
+    "price": 42.79,
+    "qty": 21
+   },
+   {
+    "desc": "Extension lead",
+    "price": 47.69,
+    "qty": 7
+   },
+   {
+    "desc": "Desk organiser",
+    "price": 56.14,
+    "qty": 12
+   },
+   {
+    "desc": "Cable ties (bag)",
+    "price": 73.17,
+    "qty": 11
+   },
+   {
+    "desc": "Packing tape",
+    "price": 151.46,
+    "qty": 5
+   },
+   {
+    "desc": "Envelopes (pack)",
+    "price": 143.78,
+    "qty": 23
+   },
+   {
+    "desc": "Printer paper (ream)",
+    "price": 22.27,
+    "qty": 20
+   },
+   {
+    "desc": "Shelf bracket",
+    "price": 102.91,
+    "qty": 23
+   },
+   {
+    "desc": "Safety gloves (pair)",
+    "price": 115.37,
+    "qty": 22
+   },
+   {
+    "desc": "Cleaning wipes",
+    "price": 69.87,
+    "qty": 9
+   },
+   {
+    "desc": "Label printer roll",
+    "price": 77.99,
+    "qty": 11
+   }
+  ],
+  "number": "INV-23525",
+  "tax_rate": 0,
+  "vendor": "Bluefield Paper Co."
+ },
+ "spec": {
+  "item": "Safety gloves (pair)",
+  "q": "qty"
+ },
+ "task_id": "documents-0045",
+ "tolerance": 0.0
+}

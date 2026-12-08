@@ -1,0 +1,56 @@
+{
+ "answer": 335,
+ "answer_type": "number",
+ "factors": {
+  "categories": 10,
+  "chart": "bar",
+  "gridlines": false,
+  "horizontal": false,
+  "label_rotation": 0,
+  "log_scale": true,
+  "profile": "hard",
+  "question": "value",
+  "value_labels": true
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "bar-value",
+ "options": [],
+ "prompt": "In the chart \"Output by plant\", what is the value for Lakes?\nAnswer with only a number, and nothing else.",
+ "question": "In the chart \"Output by plant\", what is the value for Lakes?",
+ "seed": 148319176795584,
+ "source": {
+  "chart": "bar",
+  "labels": [
+   "Prairie",
+   "Island",
+   "Mesa",
+   "Lakes",
+   "Harbor",
+   "Forest",
+   "Valley",
+   "Canyon",
+   "Summit",
+   "Plains"
+  ],
+  "title": "Output by plant",
+  "values": [
+   1325,
+   199,
+   298,
+   335,
+   1105,
+   525,
+   883,
+   1000,
+   799,
+   1592
+  ]
+ },
+ "spec": {
+  "label": "Lakes",
+  "q": "value"
+ },
+ "task_id": "charts-0006",
+ "tolerance": 26.8
+}

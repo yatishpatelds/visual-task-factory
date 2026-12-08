@@ -1,0 +1,53 @@
+{
+ "answer": "Prairie",
+ "answer_type": "label",
+ "factors": {
+  "categories": 7,
+  "chart": "pie",
+  "percent_labels": false,
+  "profile": "hard",
+  "question": "max",
+  "top_gap_pct": 9.3
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "pie-max",
+ "options": [
+  "Delta",
+  "Plains",
+  "Lakes",
+  "Prairie",
+  "Island",
+  "Meadow",
+  "West"
+ ],
+ "prompt": "Which category has the largest share of the pie?\nOptions: Delta, Plains, Lakes, Prairie, Island, Meadow, West\nAnswer with only one of the options given, and nothing else.",
+ "question": "Which category has the largest share of the pie?",
+ "seed": 36834501384775,
+ "source": {
+  "chart": "pie",
+  "labels": [
+   "Delta",
+   "Plains",
+   "Lakes",
+   "Prairie",
+   "Island",
+   "Meadow",
+   "West"
+  ],
+  "values": [
+   20,
+   13,
+   7,
+   50,
+   45,
+   26,
+   46
+  ]
+ },
+ "spec": {
+  "q": "max"
+ },
+ "task_id": "charts-0035",
+ "tolerance": 0.0
+}

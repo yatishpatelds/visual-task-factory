@@ -1,0 +1,132 @@
+{
+ "answer": "Monitor stand",
+ "answer_type": "label",
+ "factors": {
+  "blur": 0,
+  "date_format": "long",
+  "faded": true,
+  "font_size": 12,
+  "line_items": 16,
+  "noise": 0.03,
+  "profile": "hard",
+  "question": "priciest",
+  "rotation_deg": 0
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-priciest",
+ "options": [
+  "Desk lamp",
+  "Binder clips (box)",
+  "Stapler, heavy duty",
+  "Monitor stand",
+  "HDMI adapter",
+  "Calculator",
+  "Copy paper (box)",
+  "Whiteboard markers",
+  "Ballpoint pens (box)",
+  "Bin liners (roll)",
+  "Extension lead",
+  "Packing tape",
+  "Envelopes (pack)",
+  "Filing cabinet key",
+  "Label printer roll",
+  "Desk organiser"
+ ],
+ "prompt": "Which line item has the highest line total?\nOptions: Desk lamp, Binder clips (box), Stapler, heavy duty, Monitor stand, HDMI adapter, Calculator, Copy paper (box), Whiteboard markers, Ballpoint pens (box), Bin liners (roll), Extension lead, Packing tape, Envelopes (pack), Filing cabinet key, Label printer roll, Desk organiser\nAnswer with only one of the options given, and nothing else.",
+ "question": "Which line item has the highest line total?",
+ "seed": 267411591149593,
+ "source": {
+  "date": "2025-11-06",
+  "items": [
+   {
+    "desc": "Desk lamp",
+    "price": 112.96,
+    "qty": 6
+   },
+   {
+    "desc": "Binder clips (box)",
+    "price": 25.07,
+    "qty": 8
+   },
+   {
+    "desc": "Stapler, heavy duty",
+    "price": 117.48,
+    "qty": 19
+   },
+   {
+    "desc": "Monitor stand",
+    "price": 130.81,
+    "qty": 19
+   },
+   {
+    "desc": "HDMI adapter",
+    "price": 95.56,
+    "qty": 1
+   },
+   {
+    "desc": "Calculator",
+    "price": 73.55,
+    "qty": 14
+   },
+   {
+    "desc": "Copy paper (box)",
+    "price": 111.28,
+    "qty": 16
+   },
+   {
+    "desc": "Whiteboard markers",
+    "price": 95.18,
+    "qty": 7
+   },
+   {
+    "desc": "Ballpoint pens (box)",
+    "price": 165.43,
+    "qty": 8
+   },
+   {
+    "desc": "Bin liners (roll)",
+    "price": 129.76,
+    "qty": 3
+   },
+   {
+    "desc": "Extension lead",
+    "price": 125.4,
+    "qty": 12
+   },
+   {
+    "desc": "Packing tape",
+    "price": 166.95,
+    "qty": 4
+   },
+   {
+    "desc": "Envelopes (pack)",
+    "price": 24.05,
+    "qty": 11
+   },
+   {
+    "desc": "Filing cabinet key",
+    "price": 106.09,
+    "qty": 13
+   },
+   {
+    "desc": "Label printer roll",
+    "price": 5.19,
+    "qty": 4
+   },
+   {
+    "desc": "Desk organiser",
+    "price": 78.77,
+    "qty": 10
+   }
+  ],
+  "number": "INV-86962",
+  "tax_rate": 0,
+  "vendor": "Summit Lab Supply"
+ },
+ "spec": {
+  "q": "priciest"
+ },
+ "task_id": "documents-0089",
+ "tolerance": 0.0
+}

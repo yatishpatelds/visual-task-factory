@@ -1,0 +1,64 @@
+{
+ "answer": 12,
+ "answer_type": "number",
+ "factors": {
+  "categories": 14,
+  "chart": "bar",
+  "gridlines": false,
+  "horizontal": false,
+  "label_rotation": 90,
+  "log_scale": false,
+  "profile": "hard",
+  "question": "value",
+  "value_labels": false
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "bar-value",
+ "options": [],
+ "prompt": "In the chart \"Orders by store\", what is the value for Lakes?\nAnswer with only a number, and nothing else.",
+ "question": "In the chart \"Orders by store\", what is the value for Lakes?",
+ "seed": 273969172095920,
+ "source": {
+  "chart": "bar",
+  "labels": [
+   "Valley",
+   "Glacier",
+   "South",
+   "Central",
+   "Lakes",
+   "Summit",
+   "Alpine",
+   "Mesa",
+   "Coastal",
+   "Bay",
+   "East",
+   "Orchard",
+   "Forest",
+   "Ridge"
+  ],
+  "title": "Orders by store",
+  "values": [
+   24,
+   47,
+   81,
+   16,
+   12,
+   48,
+   51,
+   2,
+   86,
+   29,
+   80,
+   22,
+   13,
+   11
+  ]
+ },
+ "spec": {
+  "label": "Lakes",
+  "q": "value"
+ },
+ "task_id": "charts-0084",
+ "tolerance": 2.58
+}

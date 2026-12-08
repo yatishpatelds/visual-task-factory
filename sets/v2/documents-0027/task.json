@@ -1,0 +1,95 @@
+{
+ "answer": 13681.14,
+ "answer_type": "number",
+ "factors": {
+  "blur": 0,
+  "date_format": "iso",
+  "faded": true,
+  "font_size": 14,
+  "line_items": 12,
+  "noise": 0.05,
+  "profile": "hard",
+  "question": "total",
+  "rotation_deg": 3
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-total",
+ "options": [],
+ "prompt": "What is the total amount due on this invoice?\nAnswer with only a number, and nothing else.",
+ "question": "What is the total amount due on this invoice?",
+ "seed": 184156782889704,
+ "source": {
+  "date": "2025-12-05",
+  "items": [
+   {
+    "desc": "Sticky notes (pack)",
+    "price": 83.97,
+    "qty": 18
+   },
+   {
+    "desc": "Packing tape",
+    "price": 50.2,
+    "qty": 18
+   },
+   {
+    "desc": "Safety gloves (pair)",
+    "price": 117.1,
+    "qty": 3
+   },
+   {
+    "desc": "Bin liners (roll)",
+    "price": 32.4,
+    "qty": 1
+   },
+   {
+    "desc": "Extension lead",
+    "price": 152.07,
+    "qty": 1
+   },
+   {
+    "desc": "Label printer roll",
+    "price": 153.32,
+    "qty": 21
+   },
+   {
+    "desc": "Notebook, ruled",
+    "price": 4.95,
+    "qty": 20
+   },
+   {
+    "desc": "Binder clips (box)",
+    "price": 16.33,
+    "qty": 21
+   },
+   {
+    "desc": "Toner cartridge",
+    "price": 172.27,
+    "qty": 5
+   },
+   {
+    "desc": "USB-C cable",
+    "price": 45.23,
+    "qty": 21
+   },
+   {
+    "desc": "Shelf bracket",
+    "price": 154.15,
+    "qty": 2
+   },
+   {
+    "desc": "Whiteboard markers",
+    "price": 163.99,
+    "qty": 24
+   }
+  ],
+  "number": "INV-62092",
+  "tax_rate": 8,
+  "vendor": "Kestrel Electrical"
+ },
+ "spec": {
+  "q": "total"
+ },
+ "task_id": "documents-0027",
+ "tolerance": 0.005
+}

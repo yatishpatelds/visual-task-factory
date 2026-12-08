@@ -1,0 +1,110 @@
+{
+ "answer": 15,
+ "answer_type": "integer",
+ "factors": {
+  "blur": 1.5,
+  "date_format": "iso",
+  "faded": false,
+  "font_size": 14,
+  "line_items": 15,
+  "noise": 0.07,
+  "profile": "hard",
+  "question": "lines",
+  "rotation_deg": 3
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-lines",
+ "options": [],
+ "prompt": "How many line items does this invoice list?\nAnswer with only a whole number, and nothing else.",
+ "question": "How many line items does this invoice list?",
+ "seed": 131709759257322,
+ "source": {
+  "date": "2025-11-19",
+  "items": [
+   {
+    "desc": "Safety gloves (pair)",
+    "price": 140.35,
+    "qty": 1
+   },
+   {
+    "desc": "Stapler, heavy duty",
+    "price": 28.98,
+    "qty": 24
+   },
+   {
+    "desc": "Desk organiser",
+    "price": 164.74,
+    "qty": 15
+   },
+   {
+    "desc": "Cable ties (bag)",
+    "price": 123.91,
+    "qty": 7
+   },
+   {
+    "desc": "Sticky notes (pack)",
+    "price": 31.24,
+    "qty": 5
+   },
+   {
+    "desc": "Bin liners (roll)",
+    "price": 85.73,
+    "qty": 18
+   },
+   {
+    "desc": "Whiteboard markers",
+    "price": 91.14,
+    "qty": 3
+   },
+   {
+    "desc": "Binder clips (box)",
+    "price": 139.05,
+    "qty": 7
+   },
+   {
+    "desc": "Filing cabinet key",
+    "price": 138.7,
+    "qty": 21
+   },
+   {
+    "desc": "Label printer roll",
+    "price": 176.27,
+    "qty": 2
+   },
+   {
+    "desc": "Notebook, ruled",
+    "price": 142.05,
+    "qty": 5
+   },
+   {
+    "desc": "Extension lead",
+    "price": 89.63,
+    "qty": 18
+   },
+   {
+    "desc": "Monitor stand",
+    "price": 137.14,
+    "qty": 19
+   },
+   {
+    "desc": "HDMI adapter",
+    "price": 36.25,
+    "qty": 13
+   },
+   {
+    "desc": "Shelf bracket",
+    "price": 109.51,
+    "qty": 12
+   }
+  ],
+  "number": "INV-82193",
+  "tax_rate": 20,
+  "vendor": "Kestrel Electrical"
+ },
+ "spec": {
+  "q": "lines"
+ },
+ "task_id": "documents-0031",
+ "tolerance": 0.0
+}

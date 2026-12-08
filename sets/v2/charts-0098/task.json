@@ -1,0 +1,45 @@
+{
+ "answer": 5.4,
+ "answer_type": "number",
+ "factors": {
+  "categories": 7,
+  "chart": "pie",
+  "percent_labels": true,
+  "profile": "hard",
+  "question": "share"
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "pie-share",
+ "options": [],
+ "prompt": "What percentage of the total is Glacier?\nAnswer with only a number, and nothing else.",
+ "question": "What percentage of the total is Glacier?",
+ "seed": 83938657783767,
+ "source": {
+  "chart": "pie",
+  "labels": [
+   "Lakes",
+   "Glacier",
+   "West",
+   "Meadow",
+   "Canyon",
+   "North",
+   "Valley"
+  ],
+  "values": [
+   26,
+   16,
+   58,
+   51,
+   55,
+   36,
+   52
+  ]
+ },
+ "spec": {
+  "label": "Glacier",
+  "q": "share"
+ },
+ "task_id": "charts-0098",
+ "tolerance": 3.0
+}

@@ -1,0 +1,135 @@
+{
+ "answer": 23588.37,
+ "answer_type": "number",
+ "factors": {
+  "blur": 1.2,
+  "date_format": "iso",
+  "faded": false,
+  "font_size": 16,
+  "line_items": 20,
+  "noise": 0.05,
+  "profile": "hard",
+  "question": "subtotal",
+  "rotation_deg": 3
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-subtotal",
+ "options": [],
+ "prompt": "What is the subtotal on this invoice, before tax?\nAnswer with only a number, and nothing else.",
+ "question": "What is the subtotal on this invoice, before tax?",
+ "seed": 162546933808654,
+ "source": {
+  "date": "2025-08-15",
+  "items": [
+   {
+    "desc": "First aid kit",
+    "price": 41.8,
+    "qty": 20
+   },
+   {
+    "desc": "Label printer roll",
+    "price": 144.45,
+    "qty": 9
+   },
+   {
+    "desc": "Sticky notes (pack)",
+    "price": 149.02,
+    "qty": 13
+   },
+   {
+    "desc": "Extension lead",
+    "price": 69.34,
+    "qty": 10
+   },
+   {
+    "desc": "Desk lamp",
+    "price": 38.72,
+    "qty": 6
+   },
+   {
+    "desc": "Copy paper (box)",
+    "price": 69.74,
+    "qty": 3
+   },
+   {
+    "desc": "Notebook, ruled",
+    "price": 73.91,
+    "qty": 21
+   },
+   {
+    "desc": "Ballpoint pens (box)",
+    "price": 170.2,
+    "qty": 8
+   },
+   {
+    "desc": "Toner cartridge",
+    "price": 30.96,
+    "qty": 14
+   },
+   {
+    "desc": "Whiteboard markers",
+    "price": 166.47,
+    "qty": 17
+   },
+   {
+    "desc": "Filing cabinet key",
+    "price": 58.25,
+    "qty": 7
+   },
+   {
+    "desc": "USB-C cable",
+    "price": 13.31,
+    "qty": 13
+   },
+   {
+    "desc": "HDMI adapter",
+    "price": 166.87,
+    "qty": 4
+   },
+   {
+    "desc": "Safety gloves (pair)",
+    "price": 78.47,
+    "qty": 20
+   },
+   {
+    "desc": "Binder clips (box)",
+    "price": 164.91,
+    "qty": 20
+   },
+   {
+    "desc": "Bin liners (roll)",
+    "price": 155.07,
+    "qty": 4
+   },
+   {
+    "desc": "Stapler, heavy duty",
+    "price": 106.39,
+    "qty": 18
+   },
+   {
+    "desc": "Shelf bracket",
+    "price": 137.02,
+    "qty": 11
+   },
+   {
+    "desc": "Envelopes (pack)",
+    "price": 24.2,
+    "qty": 15
+   },
+   {
+    "desc": "Calculator",
+    "price": 168.16,
+    "qty": 10
+   }
+  ],
+  "number": "INV-34791",
+  "tax_rate": 0,
+  "vendor": "Summit Lab Supply"
+ },
+ "spec": {
+  "q": "subtotal"
+ },
+ "task_id": "documents-0073",
+ "tolerance": 0.005
+}

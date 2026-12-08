@@ -1,0 +1,65 @@
+{
+ "answer": "Harbor",
+ "answer_type": "label",
+ "factors": {
+  "categories": 11,
+  "chart": "pie",
+  "percent_labels": false,
+  "profile": "hard",
+  "question": "max",
+  "top_gap_pct": 9.3
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "pie-max",
+ "options": [
+  "Highland",
+  "North",
+  "Lakes",
+  "Central",
+  "Orchard",
+  "Forest",
+  "East",
+  "West",
+  "Harbor",
+  "Valley",
+  "Ridge"
+ ],
+ "prompt": "Which category has the largest share of the pie?\nOptions: Highland, North, Lakes, Central, Orchard, Forest, East, West, Harbor, Valley, Ridge\nAnswer with only one of the options given, and nothing else.",
+ "question": "Which category has the largest share of the pie?",
+ "seed": 125903785545596,
+ "source": {
+  "chart": "pie",
+  "labels": [
+   "Highland",
+   "North",
+   "Lakes",
+   "Central",
+   "Orchard",
+   "Forest",
+   "East",
+   "West",
+   "Harbor",
+   "Valley",
+   "Ridge"
+  ],
+  "values": [
+   14,
+   21,
+   28,
+   19,
+   49,
+   10,
+   34,
+   12,
+   53,
+   43,
+   32
+  ]
+ },
+ "spec": {
+  "q": "max"
+ },
+ "task_id": "charts-0036",
+ "tolerance": 0.0
+}

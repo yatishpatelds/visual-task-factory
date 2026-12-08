@@ -1,0 +1,27 @@
+[
+ {
+  "name": "rebuilds_identically",
+  "passed": true,
+  "detail": "The seed rebuilds the same pixels and the same task."
+ },
+ {
+  "name": "answer_derived_from_data",
+  "passed": true,
+  "detail": "Derived again from the data: 'Prairie'."
+ },
+ {
+  "name": "answer_well_formed",
+  "passed": true,
+  "detail": "A label answer."
+ },
+ {
+  "name": "answer_not_in_question",
+  "passed": true,
+  "detail": "The question does not contain the answer."
+ },
+ {
+  "name": "image_usable",
+  "passed": true,
+  "detail": "800x500 pixels, contrast 73."
+ }
+]

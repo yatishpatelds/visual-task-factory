@@ -1,0 +1,281 @@
+{
+ "answer": 36,
+ "answer_type": "integer",
+ "factors": {
+  "objects": 36,
+  "overlap": false,
+  "profile": "hard",
+  "question": "count_all",
+  "scene": "shapes",
+  "similar_colours": true
+ },
+ "family": "diagrams",
+ "format_version": 1,
+ "kind": "shapes-count_all",
+ "options": [],
+ "prompt": "How many shapes are in the picture in total?\nAnswer with only a whole number, and nothing else.",
+ "question": "How many shapes are in the picture in total?",
+ "seed": 196434751804234,
+ "source": {
+  "objects": [
+   {
+    "colour": "navy",
+    "r": 17,
+    "shape": "circle",
+    "x": 548,
+    "y": 146
+   },
+   {
+    "colour": "red",
+    "r": 25,
+    "shape": "square",
+    "x": 346,
+    "y": 512
+   },
+   {
+    "colour": "blue",
+    "r": 28,
+    "shape": "triangle",
+    "x": 150,
+    "y": 229
+   },
+   {
+    "colour": "blue",
+    "r": 13,
+    "shape": "triangle",
+    "x": 535,
+    "y": 56
+   },
+   {
+    "colour": "purple",
+    "r": 21,
+    "shape": "triangle",
+    "x": 357,
+    "y": 248
+   },
+   {
+    "colour": "red",
+    "r": 12,
+    "shape": "triangle",
+    "x": 609,
+    "y": 574
+   },
+   {
+    "colour": "teal",
+    "r": 19,
+    "shape": "square",
+    "x": 506,
+    "y": 133
+   },
+   {
+    "colour": "pink",
+    "r": 15,
+    "shape": "circle",
+    "x": 529,
+    "y": 527
+   },
+   {
+    "colour": "pink",
+    "r": 15,
+    "shape": "square",
+    "x": 740,
+    "y": 195
+   },
+   {
+    "colour": "purple",
+    "r": 26,
+    "shape": "square",
+    "x": 430,
+    "y": 296
+   },
+   {
+    "colour": "purple",
+    "r": 18,
+    "shape": "square",
+    "x": 699,
+    "y": 74
+   },
+   {
+    "colour": "green",
+    "r": 17,
+    "shape": "triangle",
+    "x": 409,
+    "y": 539
+   },
+   {
+    "colour": "green",
+    "r": 15,
+    "shape": "circle",
+    "x": 304,
+    "y": 171
+   },
+   {
+    "colour": "navy",
+    "r": 20,
+    "shape": "triangle",
+    "x": 643,
+    "y": 210
+   },
+   {
+    "colour": "orange",
+    "r": 13,
+    "shape": "triangle",
+    "x": 281,
+    "y": 560
+   },
+   {
+    "colour": "lime",
+    "r": 27,
+    "shape": "square",
+    "x": 810,
+    "y": 209
+   },
+   {
+    "colour": "red",
+    "r": 21,
+    "shape": "triangle",
+    "x": 113,
+    "y": 391
+   },
+   {
+    "colour": "purple",
+    "r": 25,
+    "shape": "triangle",
+    "x": 468,
+    "y": 398
+   },
+   {
+    "colour": "green",
+    "r": 26,
+    "shape": "triangle",
+    "x": 230,
+    "y": 367
+   },
+   {
+    "colour": "lime",
+    "r": 21,
+    "shape": "square",
+    "x": 255,
+    "y": 425
+   },
+   {
+    "colour": "blue",
+    "r": 15,
+    "shape": "square",
+    "x": 480,
+    "y": 77
+   },
+   {
+    "colour": "purple",
+    "r": 25,
+    "shape": "circle",
+    "x": 133,
+    "y": 299
+   },
+   {
+    "colour": "red",
+    "r": 14,
+    "shape": "triangle",
+    "x": 40,
+    "y": 51
+   },
+   {
+    "colour": "navy",
+    "r": 13,
+    "shape": "triangle",
+    "x": 236,
+    "y": 616
+   },
+   {
+    "colour": "pink",
+    "r": 13,
+    "shape": "square",
+    "x": 701,
+    "y": 297
+   },
+   {
+    "colour": "pink",
+    "r": 19,
+    "shape": "square",
+    "x": 88,
+    "y": 110
+   },
+   {
+    "colour": "pink",
+    "r": 16,
+    "shape": "square",
+    "x": 811,
+    "y": 435
+   },
+   {
+    "colour": "teal",
+    "r": 12,
+    "shape": "circle",
+    "x": 53,
+    "y": 553
+   },
+   {
+    "colour": "red",
+    "r": 27,
+    "shape": "square",
+    "x": 215,
+    "y": 92
+   },
+   {
+    "colour": "teal",
+    "r": 13,
+    "shape": "circle",
+    "x": 343,
+    "y": 300
+   },
+   {
+    "colour": "navy",
+    "r": 25,
+    "shape": "circle",
+    "x": 408,
+    "y": 408
+   },
+   {
+    "colour": "green",
+    "r": 13,
+    "shape": "triangle",
+    "x": 637,
+    "y": 279
+   },
+   {
+    "colour": "teal",
+    "r": 24,
+    "shape": "square",
+    "x": 102,
+    "y": 461
+   },
+   {
+    "colour": "red",
+    "r": 18,
+    "shape": "square",
+    "x": 871,
+    "y": 31
+   },
+   {
+    "colour": "pink",
+    "r": 19,
+    "shape": "triangle",
+    "x": 766,
+    "y": 91
+   },
+   {
+    "colour": "lime",
+    "r": 24,
+    "shape": "triangle",
+    "x": 198,
+    "y": 34
+   }
+  ],
+  "scene": "shapes"
+ },
+ "spec": {
+  "q": "count_all"
+ },
+ "task_id": "diagrams-0035",
+ "tolerance": 0.0
+}

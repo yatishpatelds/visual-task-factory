@@ -27,10 +27,9 @@ jobs:
         run: ruff check vtf api tests
       - name: Tests
         run: pytest -q
-      - name: The submitted set rebuilds and passes every check on Linux
+      - name: The frozen sets rebuild and pass every check on Linux
         run: |
-          cp -r sets/v1 "$RUNNER_TEMP/v1"
-          vtf validate "$RUNNER_TEMP/v1"
+          for v in v1 v2; do cp -r sets/$v "$RUNNER_TEMP/$v" && vtf validate "$RUNNER_TEMP/$v"; done
 
   web:
     name: Web app
@@ -69,7 +68,7 @@ jobs:
       - name: Every page and API route answers through Caddy
         run: |
           for i in $(seq 1 60); do curl -fs localhost:8080/api/health && break; sleep 2; done
-          for path in / /playground /results /explorer /how-it-works /console /api/meta /api/results/summary; do
+          for path in / /playground /results /explorer /how-it-works /console /api/meta /api/results/summary '/api/results/summary?set=v2'; do
             code=$(curl -s -o /dev/null -w '%{http_code}' "localhost:8080$path")
             echo "$path $code"; test "$code" = 200
           done

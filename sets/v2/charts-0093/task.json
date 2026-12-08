@@ -1,0 +1,59 @@
+{
+ "answer": 863,
+ "answer_type": "number",
+ "factors": {
+  "categories": 11,
+  "chart": "bar",
+  "gridlines": false,
+  "horizontal": false,
+  "label_rotation": 90,
+  "log_scale": true,
+  "profile": "hard",
+  "question": "diff",
+  "value_labels": false
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "bar-diff",
+ "options": [],
+ "prompt": "In the chart \"Visitors by site\", what is the value for Ridge minus the value for Coastal?\nAnswer with only a number, and nothing else.",
+ "question": "In the chart \"Visitors by site\", what is the value for Ridge minus the value for Coastal?",
+ "seed": 33998991121412,
+ "source": {
+  "chart": "bar",
+  "labels": [
+   "Highland",
+   "Coastal",
+   "Ridge",
+   "Mesa",
+   "Summit",
+   "Orchard",
+   "Central",
+   "North",
+   "Island",
+   "Harbor",
+   "Forest"
+  ],
+  "title": "Visitors by site",
+  "values": [
+   1659,
+   1059,
+   1922,
+   239,
+   1107,
+   1512,
+   813,
+   732,
+   1417,
+   431,
+   249
+  ]
+ },
+ "spec": {
+  "a": "Ridge",
+  "b": "Coastal",
+  "q": "diff"
+ },
+ "task_id": "charts-0093",
+ "tolerance": 115.32
+}

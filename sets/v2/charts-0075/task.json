@@ -1,0 +1,53 @@
+{
+ "answer": "Meadow",
+ "answer_type": "label",
+ "factors": {
+  "categories": 7,
+  "chart": "pie",
+  "percent_labels": false,
+  "profile": "hard",
+  "question": "max",
+  "top_gap_pct": 5.4
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "pie-max",
+ "options": [
+  "South",
+  "Summit",
+  "Highland",
+  "North",
+  "Meadow",
+  "Bay",
+  "Ridge"
+ ],
+ "prompt": "Which category has the largest share of the pie?\nOptions: South, Summit, Highland, North, Meadow, Bay, Ridge\nAnswer with only one of the options given, and nothing else.",
+ "question": "Which category has the largest share of the pie?",
+ "seed": 260678255732826,
+ "source": {
+  "chart": "pie",
+  "labels": [
+   "South",
+   "Summit",
+   "Highland",
+   "North",
+   "Meadow",
+   "Bay",
+   "Ridge"
+  ],
+  "values": [
+   57,
+   4,
+   16,
+   15,
+   60,
+   34,
+   40
+  ]
+ },
+ "spec": {
+  "q": "max"
+ },
+ "task_id": "charts-0075",
+ "tolerance": 0.0
+}

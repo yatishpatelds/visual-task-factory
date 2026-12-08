@@ -34,11 +34,14 @@ RANGES: dict[str, dict[str, dict]] = {
     "documents": {
         "standard": {
             "line_items": (2, 12), "font_size": [14, 16, 18, 22], "rotation_deg": [0, 0, 0, 1.5, 3, 5],
-            "blur": [0, 0, 0.6, 1.2], "noise": [0, 0, 0.02, 0.05], "faded_p": 0.25,
+            "blur": [0, 0, 0.6, 1.2], "noise": [0, 0, 0.02, 0.05], "faded_p": 0.25, "max_blur_if_faded": None,
         },
         "hard": {
             "line_items": (12, 20), "font_size": [12, 14, 16], "rotation_deg": [0, 3, 5, 8],
             "blur": [0, 0.8, 1.2, 1.5], "noise": [0, 0.03, 0.05, 0.07], "faded_p": 0.4,
+            # Faded ink under heavy blur left digits unreadable to a person in the first
+            # v2 draw, so a faded invoice draws its blur from the lighter values only.
+            "max_blur_if_faded": 1.0,
         },
     },
     "diagrams": {

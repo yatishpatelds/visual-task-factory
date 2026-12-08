@@ -1,0 +1,53 @@
+{
+ "answer": "Valley",
+ "answer_type": "label",
+ "factors": {
+  "categories": 7,
+  "chart": "pie",
+  "percent_labels": false,
+  "profile": "hard",
+  "question": "max",
+  "top_gap_pct": 8.0
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "pie-max",
+ "options": [
+  "Mesa",
+  "Coastal",
+  "Highland",
+  "Valley",
+  "North",
+  "Harbor",
+  "Island"
+ ],
+ "prompt": "Which category has the largest share of the pie?\nOptions: Mesa, Coastal, Highland, Valley, North, Harbor, Island\nAnswer with only one of the options given, and nothing else.",
+ "question": "Which category has the largest share of the pie?",
+ "seed": 248899538045859,
+ "source": {
+  "chart": "pie",
+  "labels": [
+   "Mesa",
+   "Coastal",
+   "Highland",
+   "Valley",
+   "North",
+   "Harbor",
+   "Island"
+  ],
+  "values": [
+   18,
+   19,
+   21,
+   32,
+   7,
+   13,
+   30
+  ]
+ },
+ "spec": {
+  "q": "max"
+ },
+ "task_id": "charts-0026",
+ "tolerance": 0.0
+}

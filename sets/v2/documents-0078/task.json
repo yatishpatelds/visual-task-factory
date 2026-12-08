@@ -1,0 +1,110 @@
+{
+ "answer": 15,
+ "answer_type": "integer",
+ "factors": {
+  "blur": 0,
+  "date_format": "iso",
+  "faded": true,
+  "font_size": 14,
+  "line_items": 15,
+  "noise": 0.05,
+  "profile": "hard",
+  "question": "lines",
+  "rotation_deg": 0
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-lines",
+ "options": [],
+ "prompt": "How many line items does this invoice list?\nAnswer with only a whole number, and nothing else.",
+ "question": "How many line items does this invoice list?",
+ "seed": 104322492964289,
+ "source": {
+  "date": "2025-12-03",
+  "items": [
+   {
+    "desc": "Sticky notes (pack)",
+    "price": 16.52,
+    "qty": 24
+   },
+   {
+    "desc": "Calculator",
+    "price": 129.85,
+    "qty": 5
+   },
+   {
+    "desc": "Shelf bracket",
+    "price": 132.98,
+    "qty": 15
+   },
+   {
+    "desc": "Bin liners (roll)",
+    "price": 27.12,
+    "qty": 20
+   },
+   {
+    "desc": "Printer paper (ream)",
+    "price": 4.6,
+    "qty": 22
+   },
+   {
+    "desc": "First aid kit",
+    "price": 78.66,
+    "qty": 21
+   },
+   {
+    "desc": "Filing cabinet key",
+    "price": 32.45,
+    "qty": 7
+   },
+   {
+    "desc": "Label printer roll",
+    "price": 177.0,
+    "qty": 19
+   },
+   {
+    "desc": "Cleaning wipes",
+    "price": 119.62,
+    "qty": 23
+   },
+   {
+    "desc": "Whiteboard markers",
+    "price": 145.65,
+    "qty": 15
+   },
+   {
+    "desc": "Safety gloves (pair)",
+    "price": 135.42,
+    "qty": 1
+   },
+   {
+    "desc": "Envelopes (pack)",
+    "price": 81.15,
+    "qty": 23
+   },
+   {
+    "desc": "Desk organiser",
+    "price": 93.37,
+    "qty": 16
+   },
+   {
+    "desc": "Notebook, ruled",
+    "price": 16.57,
+    "qty": 14
+   },
+   {
+    "desc": "Cable ties (bag)",
+    "price": 97.8,
+    "qty": 7
+   }
+  ],
+  "number": "INV-95054",
+  "tax_rate": 5,
+  "vendor": "Northwind Supplies"
+ },
+ "spec": {
+  "q": "lines"
+ },
+ "task_id": "documents-0078",
+ "tolerance": 0.0
+}

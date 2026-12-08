@@ -178,3 +178,13 @@ def test_a_hard_set_records_its_profile_and_validates(tmp_path):
     generate(tmp_path / "s", ["charts"], 3, 5, profile="hard")
     assert json.loads((tmp_path / "s" / "manifest.json").read_text())["profile"] == "hard"
     assert validate(tmp_path / "s")["passed"] == 3
+
+
+def test_hard_invoices_never_combine_faded_ink_with_heavy_blur():
+    seen = 0
+    for i in range(60):
+        f = build("documents", 3, i, profile="hard").factors
+        if f["faded"]:
+            seen += 1
+            assert f["blur"] <= 1.0
+    assert seen >= 10

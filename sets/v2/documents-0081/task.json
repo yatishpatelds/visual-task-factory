@@ -1,0 +1,136 @@
+{
+ "answer": 12,
+ "answer_type": "integer",
+ "factors": {
+  "blur": 1.2,
+  "date_format": "long",
+  "faded": false,
+  "font_size": 16,
+  "line_items": 20,
+  "noise": 0,
+  "profile": "hard",
+  "question": "qty",
+  "rotation_deg": 3
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-qty",
+ "options": [],
+ "prompt": "What quantity of \"Whiteboard markers\" is invoiced?\nAnswer with only a whole number, and nothing else.",
+ "question": "What quantity of \"Whiteboard markers\" is invoiced?",
+ "seed": 139986500185657,
+ "source": {
+  "date": "2025-03-16",
+  "items": [
+   {
+    "desc": "Sticky notes (pack)",
+    "price": 94.96,
+    "qty": 13
+   },
+   {
+    "desc": "USB-C cable",
+    "price": 127.05,
+    "qty": 2
+   },
+   {
+    "desc": "Cleaning wipes",
+    "price": 12.8,
+    "qty": 9
+   },
+   {
+    "desc": "Ballpoint pens (box)",
+    "price": 164.7,
+    "qty": 4
+   },
+   {
+    "desc": "Filing cabinet key",
+    "price": 25.25,
+    "qty": 18
+   },
+   {
+    "desc": "Copy paper (box)",
+    "price": 75.83,
+    "qty": 6
+   },
+   {
+    "desc": "Desk organiser",
+    "price": 79.71,
+    "qty": 23
+   },
+   {
+    "desc": "Notebook, ruled",
+    "price": 121.36,
+    "qty": 16
+   },
+   {
+    "desc": "Whiteboard markers",
+    "price": 128.07,
+    "qty": 12
+   },
+   {
+    "desc": "Extension lead",
+    "price": 140.18,
+    "qty": 14
+   },
+   {
+    "desc": "Stapler, heavy duty",
+    "price": 102.77,
+    "qty": 18
+   },
+   {
+    "desc": "First aid kit",
+    "price": 4.97,
+    "qty": 19
+   },
+   {
+    "desc": "HDMI adapter",
+    "price": 144.48,
+    "qty": 21
+   },
+   {
+    "desc": "Mouse pad",
+    "price": 4.64,
+    "qty": 1
+   },
+   {
+    "desc": "Envelopes (pack)",
+    "price": 29.63,
+    "qty": 9
+   },
+   {
+    "desc": "Toner cartridge",
+    "price": 132.81,
+    "qty": 14
+   },
+   {
+    "desc": "Label printer roll",
+    "price": 134.93,
+    "qty": 8
+   },
+   {
+    "desc": "Monitor stand",
+    "price": 109.92,
+    "qty": 6
+   },
+   {
+    "desc": "Printer paper (ream)",
+    "price": 72.38,
+    "qty": 1
+   },
+   {
+    "desc": "Bin liners (roll)",
+    "price": 178.82,
+    "qty": 21
+   }
+  ],
+  "number": "INV-18080",
+  "tax_rate": 8,
+  "vendor": "Northwind Supplies"
+ },
+ "spec": {
+  "item": "Whiteboard markers",
+  "q": "qty"
+ },
+ "task_id": "documents-0081",
+ "tolerance": 0.0
+}

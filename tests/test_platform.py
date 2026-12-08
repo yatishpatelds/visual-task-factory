@@ -289,5 +289,5 @@ def test_a_hard_task_set_rebuilds_by_its_profile(client):
     item = client.get(f"/api/v1/task-sets/{ts['id']}/tasks", headers=AUTH).json()["items"][0]
     assert "profile=hard" in item["image_url"]
     detail = client.get(item["detail_url"]).json()
-    assert detail["profile"] == "hard" and detail["factors"]["profile"] == "hard"
+    assert detail["profile"] == "hard" and detail["factors"]["objects" if "objects" in detail["factors"] else "nodes"] >= 9
     assert all(c["passed"] for c in detail["checks"])

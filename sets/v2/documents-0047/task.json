@@ -1,0 +1,95 @@
+{
+ "answer": 20712.53,
+ "answer_type": "number",
+ "factors": {
+  "blur": 1.2,
+  "date_format": "iso",
+  "faded": false,
+  "font_size": 16,
+  "line_items": 12,
+  "noise": 0.05,
+  "profile": "hard",
+  "question": "total",
+  "rotation_deg": 3
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-total",
+ "options": [],
+ "prompt": "What is the total amount due on this invoice?\nAnswer with only a number, and nothing else.",
+ "question": "What is the total amount due on this invoice?",
+ "seed": 190810006452473,
+ "source": {
+  "date": "2025-08-23",
+  "items": [
+   {
+    "desc": "Label printer roll",
+    "price": 157.45,
+    "qty": 12
+   },
+   {
+    "desc": "Monitor stand",
+    "price": 138.41,
+    "qty": 16
+   },
+   {
+    "desc": "Notebook, ruled",
+    "price": 157.48,
+    "qty": 24
+   },
+   {
+    "desc": "Cleaning wipes",
+    "price": 40.87,
+    "qty": 20
+   },
+   {
+    "desc": "Bin liners (roll)",
+    "price": 23.9,
+    "qty": 15
+   },
+   {
+    "desc": "Cable ties (bag)",
+    "price": 121.49,
+    "qty": 19
+   },
+   {
+    "desc": "USB-C cable",
+    "price": 160.87,
+    "qty": 24
+   },
+   {
+    "desc": "Filing cabinet key",
+    "price": 134.31,
+    "qty": 15
+   },
+   {
+    "desc": "First aid kit",
+    "price": 63.92,
+    "qty": 24
+   },
+   {
+    "desc": "Binder clips (box)",
+    "price": 29.55,
+    "qty": 5
+   },
+   {
+    "desc": "Desk lamp",
+    "price": 65.26,
+    "qty": 3
+   },
+   {
+    "desc": "Toner cartridge",
+    "price": 28.72,
+    "qty": 2
+   }
+  ],
+  "number": "INV-41827",
+  "tax_rate": 8,
+  "vendor": "Orchard Packaging"
+ },
+ "spec": {
+  "q": "total"
+ },
+ "task_id": "documents-0047",
+ "tolerance": 0.005
+}

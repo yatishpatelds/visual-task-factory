@@ -1,0 +1,130 @@
+{
+ "answer": 11437.67,
+ "answer_type": "number",
+ "factors": {
+  "blur": 0.8,
+  "date_format": "iso",
+  "faded": false,
+  "font_size": 12,
+  "line_items": 19,
+  "noise": 0.05,
+  "profile": "hard",
+  "question": "total",
+  "rotation_deg": 0
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-total",
+ "options": [],
+ "prompt": "What is the total amount due on this invoice?\nAnswer with only a number, and nothing else.",
+ "question": "What is the total amount due on this invoice?",
+ "seed": 8748063849659,
+ "source": {
+  "date": "2025-01-06",
+  "items": [
+   {
+    "desc": "Mouse pad",
+    "price": 7.94,
+    "qty": 17
+   },
+   {
+    "desc": "Envelopes (pack)",
+    "price": 69.05,
+    "qty": 1
+   },
+   {
+    "desc": "Toner cartridge",
+    "price": 30.35,
+    "qty": 7
+   },
+   {
+    "desc": "Packing tape",
+    "price": 6.86,
+    "qty": 16
+   },
+   {
+    "desc": "First aid kit",
+    "price": 29.77,
+    "qty": 4
+   },
+   {
+    "desc": "Printer paper (ream)",
+    "price": 90.83,
+    "qty": 2
+   },
+   {
+    "desc": "Calculator",
+    "price": 37.99,
+    "qty": 4
+   },
+   {
+    "desc": "USB-C cable",
+    "price": 116.17,
+    "qty": 23
+   },
+   {
+    "desc": "Notebook, ruled",
+    "price": 65.46,
+    "qty": 4
+   },
+   {
+    "desc": "Ballpoint pens (box)",
+    "price": 11.3,
+    "qty": 6
+   },
+   {
+    "desc": "Binder clips (box)",
+    "price": 24.65,
+    "qty": 6
+   },
+   {
+    "desc": "Label printer roll",
+    "price": 64.62,
+    "qty": 1
+   },
+   {
+    "desc": "Safety gloves (pair)",
+    "price": 30.47,
+    "qty": 16
+   },
+   {
+    "desc": "Whiteboard markers",
+    "price": 27.22,
+    "qty": 13
+   },
+   {
+    "desc": "HDMI adapter",
+    "price": 119.35,
+    "qty": 22
+   },
+   {
+    "desc": "Desk organiser",
+    "price": 79.75,
+    "qty": 21
+   },
+   {
+    "desc": "Filing cabinet key",
+    "price": 64.4,
+    "qty": 23
+   },
+   {
+    "desc": "Desk lamp",
+    "price": 36.13,
+    "qty": 17
+   },
+   {
+    "desc": "Cable ties (bag)",
+    "price": 3.71,
+    "qty": 2
+   }
+  ],
+  "number": "INV-84503",
+  "tax_rate": 0,
+  "vendor": "Northwind Supplies"
+ },
+ "spec": {
+  "q": "total"
+ },
+ "task_id": "documents-0054",
+ "tolerance": 0.005
+}

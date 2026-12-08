@@ -1,0 +1,104 @@
+{
+ "answer": 62,
+ "answer_type": "number",
+ "factors": {
+  "chart": "line",
+  "gridlines": false,
+  "markers": false,
+  "points": 10,
+  "profile": "hard",
+  "question": "value",
+  "series": 5
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "line-value",
+ "options": [],
+ "prompt": "What is the value of the line for series Ember in Feb?\nAnswer with only a number, and nothing else.",
+ "question": "What is the value of the line for series Ember in Feb?",
+ "seed": 216702656871197,
+ "source": {
+  "chart": "line",
+  "series": {
+   "Alpha": [
+    58,
+    39,
+    32,
+    31,
+    72,
+    79,
+    66,
+    76,
+    62,
+    49
+   ],
+   "Bravo": [
+    37,
+    54,
+    60,
+    14,
+    66,
+    79,
+    48,
+    19,
+    47,
+    69
+   ],
+   "Cedar": [
+    31,
+    85,
+    44,
+    36,
+    83,
+    10,
+    47,
+    46,
+    50,
+    23
+   ],
+   "Dune": [
+    26,
+    15,
+    70,
+    73,
+    28,
+    28,
+    35,
+    17,
+    12,
+    62
+   ],
+   "Ember": [
+    67,
+    62,
+    84,
+    31,
+    87,
+    71,
+    84,
+    32,
+    52,
+    68
+   ]
+  },
+  "x": [
+   "Jan",
+   "Feb",
+   "Mar",
+   "Apr",
+   "May",
+   "Jun",
+   "Jul",
+   "Aug",
+   "Sep",
+   "Oct"
+  ]
+ },
+ "spec": {
+  "q": "value",
+  "series": "Ember",
+  "x": "Feb"
+ },
+ "task_id": "charts-0088",
+ "tolerance": 4.0
+}

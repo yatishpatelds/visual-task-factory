@@ -1,0 +1,130 @@
+{
+ "answer": 14435.34,
+ "answer_type": "number",
+ "factors": {
+  "blur": 0.8,
+  "date_format": "us_text",
+  "faded": false,
+  "font_size": 16,
+  "line_items": 19,
+  "noise": 0,
+  "profile": "hard",
+  "question": "total",
+  "rotation_deg": 3
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-total",
+ "options": [],
+ "prompt": "What is the total amount due on this invoice?\nAnswer with only a number, and nothing else.",
+ "question": "What is the total amount due on this invoice?",
+ "seed": 229291397655352,
+ "source": {
+  "date": "2025-08-14",
+  "items": [
+   {
+    "desc": "Envelopes (pack)",
+    "price": 24.65,
+    "qty": 22
+   },
+   {
+    "desc": "Packing tape",
+    "price": 141.07,
+    "qty": 2
+   },
+   {
+    "desc": "Shelf bracket",
+    "price": 27.18,
+    "qty": 20
+   },
+   {
+    "desc": "Ballpoint pens (box)",
+    "price": 81.27,
+    "qty": 22
+   },
+   {
+    "desc": "Binder clips (box)",
+    "price": 143.69,
+    "qty": 9
+   },
+   {
+    "desc": "Filing cabinet key",
+    "price": 5.35,
+    "qty": 14
+   },
+   {
+    "desc": "Monitor stand",
+    "price": 105.19,
+    "qty": 1
+   },
+   {
+    "desc": "Printer paper (ream)",
+    "price": 127.06,
+    "qty": 17
+   },
+   {
+    "desc": "Notebook, ruled",
+    "price": 4.68,
+    "qty": 3
+   },
+   {
+    "desc": "Wireless keyboard",
+    "price": 2.59,
+    "qty": 1
+   },
+   {
+    "desc": "Mouse pad",
+    "price": 29.85,
+    "qty": 11
+   },
+   {
+    "desc": "Sticky notes (pack)",
+    "price": 171.85,
+    "qty": 3
+   },
+   {
+    "desc": "Desk organiser",
+    "price": 131.0,
+    "qty": 11
+   },
+   {
+    "desc": "Whiteboard markers",
+    "price": 26.31,
+    "qty": 11
+   },
+   {
+    "desc": "Desk lamp",
+    "price": 79.59,
+    "qty": 16
+   },
+   {
+    "desc": "Extension lead",
+    "price": 8.16,
+    "qty": 6
+   },
+   {
+    "desc": "Copy paper (box)",
+    "price": 34.76,
+    "qty": 21
+   },
+   {
+    "desc": "Toner cartridge",
+    "price": 172.13,
+    "qty": 2
+   },
+   {
+    "desc": "HDMI adapter",
+    "price": 158.92,
+    "qty": 10
+   }
+  ],
+  "number": "INV-65644",
+  "tax_rate": 8,
+  "vendor": "Lumen Print House"
+ },
+ "spec": {
+  "q": "total"
+ },
+ "task_id": "documents-0029",
+ "tolerance": 0.005
+}

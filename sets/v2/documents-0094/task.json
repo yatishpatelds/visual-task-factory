@@ -1,0 +1,100 @@
+{
+ "answer": 13,
+ "answer_type": "integer",
+ "factors": {
+  "blur": 1.2,
+  "date_format": "iso",
+  "faded": false,
+  "font_size": 14,
+  "line_items": 13,
+  "noise": 0,
+  "profile": "hard",
+  "question": "lines",
+  "rotation_deg": 5
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-lines",
+ "options": [],
+ "prompt": "How many line items does this invoice list?\nAnswer with only a whole number, and nothing else.",
+ "question": "How many line items does this invoice list?",
+ "seed": 49641106694185,
+ "source": {
+  "date": "2025-07-29",
+  "items": [
+   {
+    "desc": "Sticky notes (pack)",
+    "price": 46.29,
+    "qty": 20
+   },
+   {
+    "desc": "Mouse pad",
+    "price": 60.77,
+    "qty": 3
+   },
+   {
+    "desc": "Packing tape",
+    "price": 13.79,
+    "qty": 6
+   },
+   {
+    "desc": "Safety gloves (pair)",
+    "price": 12.48,
+    "qty": 13
+   },
+   {
+    "desc": "Binder clips (box)",
+    "price": 40.8,
+    "qty": 5
+   },
+   {
+    "desc": "First aid kit",
+    "price": 123.78,
+    "qty": 5
+   },
+   {
+    "desc": "Shelf bracket",
+    "price": 19.86,
+    "qty": 17
+   },
+   {
+    "desc": "USB-C cable",
+    "price": 39.92,
+    "qty": 6
+   },
+   {
+    "desc": "Desk organiser",
+    "price": 1.93,
+    "qty": 5
+   },
+   {
+    "desc": "Calculator",
+    "price": 145.61,
+    "qty": 16
+   },
+   {
+    "desc": "Copy paper (box)",
+    "price": 103.53,
+    "qty": 4
+   },
+   {
+    "desc": "Bin liners (roll)",
+    "price": 76.25,
+    "qty": 18
+   },
+   {
+    "desc": "Stapler, heavy duty",
+    "price": 128.89,
+    "qty": 11
+   }
+  ],
+  "number": "INV-20232",
+  "tax_rate": 5,
+  "vendor": "Granite Tools Ltd"
+ },
+ "spec": {
+  "q": "lines"
+ },
+ "task_id": "documents-0094",
+ "tolerance": 0.0
+}

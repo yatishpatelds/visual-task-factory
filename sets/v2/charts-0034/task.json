@@ -1,0 +1,56 @@
+{
+ "answer": "Alpine",
+ "answer_type": "label",
+ "factors": {
+  "categories": 8,
+  "chart": "pie",
+  "percent_labels": false,
+  "profile": "hard",
+  "question": "max",
+  "top_gap_pct": 3.5
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "pie-max",
+ "options": [
+  "Lakes",
+  "Glacier",
+  "Orchard",
+  "Valley",
+  "Alpine",
+  "Plains",
+  "West",
+  "Meadow"
+ ],
+ "prompt": "Which category has the largest share of the pie?\nOptions: Lakes, Glacier, Orchard, Valley, Alpine, Plains, West, Meadow\nAnswer with only one of the options given, and nothing else.",
+ "question": "Which category has the largest share of the pie?",
+ "seed": 114426772274041,
+ "source": {
+  "chart": "pie",
+  "labels": [
+   "Lakes",
+   "Glacier",
+   "Orchard",
+   "Valley",
+   "Alpine",
+   "Plains",
+   "West",
+   "Meadow"
+  ],
+  "values": [
+   58,
+   7,
+   3,
+   49,
+   60,
+   43,
+   9,
+   21
+  ]
+ },
+ "spec": {
+  "q": "max"
+ },
+ "task_id": "charts-0034",
+ "tolerance": 0.0
+}

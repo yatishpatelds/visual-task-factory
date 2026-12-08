@@ -1,0 +1,125 @@
+{
+ "answer": 19215.76,
+ "answer_type": "number",
+ "factors": {
+  "blur": 0,
+  "date_format": "us_text",
+  "faded": true,
+  "font_size": 12,
+  "line_items": 18,
+  "noise": 0,
+  "profile": "hard",
+  "question": "subtotal",
+  "rotation_deg": 5
+ },
+ "family": "documents",
+ "format_version": 1,
+ "kind": "invoice-subtotal",
+ "options": [],
+ "prompt": "What is the subtotal on this invoice, before tax?\nAnswer with only a number, and nothing else.",
+ "question": "What is the subtotal on this invoice, before tax?",
+ "seed": 96617260342912,
+ "source": {
+  "date": "2025-03-22",
+  "items": [
+   {
+    "desc": "Stapler, heavy duty",
+    "price": 168.81,
+    "qty": 7
+   },
+   {
+    "desc": "Mouse pad",
+    "price": 9.83,
+    "qty": 18
+   },
+   {
+    "desc": "Cable ties (bag)",
+    "price": 165.15,
+    "qty": 18
+   },
+   {
+    "desc": "Desk lamp",
+    "price": 39.34,
+    "qty": 20
+   },
+   {
+    "desc": "Envelopes (pack)",
+    "price": 132.99,
+    "qty": 6
+   },
+   {
+    "desc": "Shelf bracket",
+    "price": 142.4,
+    "qty": 24
+   },
+   {
+    "desc": "Monitor stand",
+    "price": 32.08,
+    "qty": 12
+   },
+   {
+    "desc": "Label printer roll",
+    "price": 76.93,
+    "qty": 24
+   },
+   {
+    "desc": "Calculator",
+    "price": 73.77,
+    "qty": 9
+   },
+   {
+    "desc": "Wireless keyboard",
+    "price": 96.55,
+    "qty": 21
+   },
+   {
+    "desc": "Printer paper (ream)",
+    "price": 36.48,
+    "qty": 20
+   },
+   {
+    "desc": "Packing tape",
+    "price": 65.53,
+    "qty": 3
+   },
+   {
+    "desc": "Binder clips (box)",
+    "price": 22.84,
+    "qty": 22
+   },
+   {
+    "desc": "Notebook, ruled",
+    "price": 131.32,
+    "qty": 7
+   },
+   {
+    "desc": "Safety gloves (pair)",
+    "price": 50.41,
+    "qty": 8
+   },
+   {
+    "desc": "Cleaning wipes",
+    "price": 17.6,
+    "qty": 2
+   },
+   {
+    "desc": "Ballpoint pens (box)",
+    "price": 129.57,
+    "qty": 9
+   },
+   {
+    "desc": "USB-C cable",
+    "price": 91.53,
+    "qty": 11
+   }
+  ],
+  "number": "INV-45304",
+  "tax_rate": 0,
+  "vendor": "Kestrel Electrical"
+ },
+ "spec": {
+  "q": "subtotal"
+ },
+ "task_id": "documents-0040",
+ "tolerance": 0.005
+}

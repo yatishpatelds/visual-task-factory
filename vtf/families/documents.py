@@ -82,6 +82,8 @@ def make(seed: int, generator: int = GENERATOR_VERSION, profile: str = "standard
     blur = rng.choice(R["blur"])
     noise = rng.choice(R["noise"])
     faded = rng.random() < R["faded_p"]
+    if faded and R["max_blur_if_faded"] is not None and blur > R["max_blur_if_faded"]:
+        blur = rng.choice([b for b in R["blur"] if b <= R["max_blur_if_faded"]])
     image = _draw(source, date_format, font_size, rotation, blur, noise, faded, rng)
 
     q = rng.choice(["total", "subtotal", "number", "date", "lines", "qty", "priciest"])

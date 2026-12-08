@@ -1,0 +1,68 @@
+{
+ "answer": 18,
+ "answer_type": "number",
+ "factors": {
+  "categories": 16,
+  "chart": "bar",
+  "gridlines": false,
+  "horizontal": false,
+  "label_rotation": 90,
+  "log_scale": true,
+  "profile": "hard",
+  "question": "value",
+  "value_labels": false
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "bar-value",
+ "options": [],
+ "prompt": "In the chart \"Sales by region\", what is the value for Highland?\nAnswer with only a number, and nothing else.",
+ "question": "In the chart \"Sales by region\", what is the value for Highland?",
+ "seed": 215597263026984,
+ "source": {
+  "chart": "bar",
+  "labels": [
+   "West",
+   "Harbor",
+   "North",
+   "Island",
+   "Delta",
+   "Mesa",
+   "Forest",
+   "Lakes",
+   "Plains",
+   "Highland",
+   "Canyon",
+   "South",
+   "Meadow",
+   "Orchard",
+   "Ridge",
+   "Summit"
+  ],
+  "title": "Sales by region",
+  "values": [
+   363,
+   1034,
+   1677,
+   729,
+   242,
+   151,
+   1003,
+   1624,
+   1658,
+   18,
+   1747,
+   1553,
+   490,
+   348,
+   1946,
+   268
+  ]
+ },
+ "spec": {
+  "label": "Highland",
+  "q": "value"
+ },
+ "task_id": "charts-0001",
+ "tolerance": 1.44
+}

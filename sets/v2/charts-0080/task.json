@@ -1,0 +1,67 @@
+{
+ "answer": 30,
+ "answer_type": "number",
+ "factors": {
+  "categories": 15,
+  "chart": "bar",
+  "gridlines": false,
+  "horizontal": false,
+  "label_rotation": 0,
+  "log_scale": false,
+  "profile": "hard",
+  "question": "diff",
+  "value_labels": false
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "bar-diff",
+ "options": [],
+ "prompt": "In the chart \"Incidents by area\", what is the value for Valley minus the value for Lakes?\nAnswer with only a number, and nothing else.",
+ "question": "In the chart \"Incidents by area\", what is the value for Valley minus the value for Lakes?",
+ "seed": 201265013732733,
+ "source": {
+  "chart": "bar",
+  "labels": [
+   "Coastal",
+   "Alpine",
+   "Forest",
+   "Orchard",
+   "Canyon",
+   "Summit",
+   "Valley",
+   "Plains",
+   "West",
+   "Bay",
+   "Highland",
+   "Lakes",
+   "East",
+   "South",
+   "Central"
+  ],
+  "title": "Incidents by area",
+  "values": [
+   7,
+   28,
+   95,
+   86,
+   57,
+   24,
+   72,
+   51,
+   76,
+   78,
+   17,
+   42,
+   99,
+   87,
+   47
+  ]
+ },
+ "spec": {
+  "a": "Valley",
+  "b": "Lakes",
+  "q": "diff"
+ },
+ "task_id": "charts-0080",
+ "tolerance": 5.94
+}

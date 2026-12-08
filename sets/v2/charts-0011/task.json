@@ -1,0 +1,45 @@
+{
+ "answer": 23.5,
+ "answer_type": "number",
+ "factors": {
+  "categories": 7,
+  "chart": "pie",
+  "percent_labels": false,
+  "profile": "hard",
+  "question": "share"
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "pie-share",
+ "options": [],
+ "prompt": "What percentage of the total is Glacier?\nAnswer with only a number, and nothing else.",
+ "question": "What percentage of the total is Glacier?",
+ "seed": 194595029483052,
+ "source": {
+  "chart": "pie",
+  "labels": [
+   "Plains",
+   "Alpine",
+   "Delta",
+   "Bay",
+   "Glacier",
+   "Ridge",
+   "South"
+  ],
+  "values": [
+   8,
+   7,
+   23,
+   28,
+   43,
+   45,
+   29
+  ]
+ },
+ "spec": {
+  "label": "Glacier",
+  "q": "share"
+ },
+ "task_id": "charts-0011",
+ "tolerance": 3.0
+}

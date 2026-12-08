@@ -1,0 +1,121 @@
+{
+ "answer": "Oct",
+ "answer_type": "label",
+ "factors": {
+  "chart": "line",
+  "gridlines": false,
+  "markers": false,
+  "points": 11,
+  "profile": "hard",
+  "question": "peak",
+  "series": 5
+ },
+ "family": "charts",
+ "format_version": 1,
+ "kind": "line-peak",
+ "options": [
+  "Jan",
+  "Feb",
+  "Mar",
+  "Apr",
+  "May",
+  "Jun",
+  "Jul",
+  "Aug",
+  "Sep",
+  "Oct",
+  "Nov"
+ ],
+ "prompt": "In which month is the line for series Alpha at its highest?\nOptions: Jan, Feb, Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov\nAnswer with only one of the options given, and nothing else.",
+ "question": "In which month is the line for series Alpha at its highest?",
+ "seed": 261749054028182,
+ "source": {
+  "chart": "line",
+  "series": {
+   "Alpha": [
+    64,
+    14,
+    80,
+    51,
+    23,
+    16,
+    74,
+    12,
+    59,
+    86,
+    67
+   ],
+   "Bravo": [
+    88,
+    30,
+    72,
+    38,
+    58,
+    86,
+    10,
+    81,
+    30,
+    52,
+    64
+   ],
+   "Cedar": [
+    76,
+    53,
+    73,
+    31,
+    76,
+    51,
+    80,
+    88,
+    87,
+    25,
+    26
+   ],
+   "Dune": [
+    46,
+    39,
+    58,
+    82,
+    17,
+    52,
+    24,
+    66,
+    60,
+    29,
+    48
+   ],
+   "Ember": [
+    10,
+    81,
+    28,
+    84,
+    70,
+    11,
+    55,
+    57,
+    58,
+    34,
+    56
+   ]
+  },
+  "x": [
+   "Jan",
+   "Feb",
+   "Mar",
+   "Apr",
+   "May",
+   "Jun",
+   "Jul",
+   "Aug",
+   "Sep",
+   "Oct",
+   "Nov"
+  ]
+ },
+ "spec": {
+  "q": "peak",
+  "series": "Alpha"
+ },
+ "task_id": "charts-0082",
+ "tolerance": 0.0
+}
