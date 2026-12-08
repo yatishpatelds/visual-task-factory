@@ -37,6 +37,8 @@ from vtf.evaluate import _ask, models_from_env, read_env
 from vtf.generate import build
 from vtf.grading import grade
 from vtf.profiles import PROFILES
+from vtf.sweeps import SWEEPS
+from vtf.sweeps import split as split_index
 from vtf.task import GENERATOR_VERSION, PROFILES_SINCE, Task, load_all
 from vtf.validate import check
 
@@ -93,17 +95,17 @@ limiter = Limiter()
 # -------------------------------------------------------------------- tasks
 @lru_cache(maxsize=512)
 def task_at(family: str, set_seed: int, index: int, generator: int = GENERATOR_VERSION,
-            profile: str = "standard") -> Task:
+            profile: str = "standard", sweep: str = "") -> Task:
     with DRAW_LOCK:
-        return build(family, set_seed, index, generator, profile)
+        return build(family, set_seed, index, generator, profile, sweep or None)
 
 
 @lru_cache(maxsize=512)
 def checks_for(family: str, set_seed: int, index: int, generator: int = GENERATOR_VERSION,
-               profile: str = "standard") -> tuple:
-    task = task_at(family, set_seed, index, generator, profile)
+               profile: str = "standard", sweep: str = "") -> tuple:
+    task = task_at(family, set_seed, index, generator, profile, sweep)
     with DRAW_LOCK:
-        return tuple(check(task, set_seed, generator, profile))
+        return tuple(check(task, set_seed, generator, profile, sweep or None))
 
 
 def _valid_generator(generator: int, profile: str = "standard") -> None:
@@ -115,6 +117,17 @@ def _valid_generator(generator: int, profile: str = "standard") -> None:
         raise HTTPException(422, f"generator {generator} has only the standard profile")
 
 
+def _valid_sweep(family: str, index: int, sweep: str) -> None:
+    if not sweep:
+        return
+    if sweep not in SWEEPS:
+        raise HTTPException(422, f"unknown sweep {sweep!r}")
+    if SWEEPS[sweep].family != family:
+        raise HTTPException(422, f"sweep {sweep!r} is for {SWEEPS[sweep].family}")
+    if split_index(index)[0] >= len(SWEEPS[sweep].values):
+        raise HTTPException(422, "index out of range for this sweep")
+
+
 def _valid(family: str, set_seed: int, index: int) -> None:
     if family not in KINDS:
         raise HTTPException(404, f"unknown family {family!r}")
@@ -122,30 +135,31 @@ def _valid(family: str, set_seed: int, index: int) -> None:
         raise HTTPException(422, "set seed or index out of range")
 
 
-def task_query(generator: int = GENERATOR_VERSION, profile: str = "standard") -> str:
-    """The query string that rebuilds a task by older rules or another profile."""
+def task_query(generator: int = GENERATOR_VERSION, profile: str = "standard", sweep: str = "") -> str:
+    """The query string that rebuilds a task by older rules, another profile or in a sweep."""
     params = ([f"generator={generator}"] if generator != GENERATOR_VERSION else []) + \
-        ([f"profile={profile}"] if profile != "standard" else [])
+        ([f"profile={profile}"] if profile != "standard" else []) + ([f"sweep={sweep}"] if sweep else [])
     return "?" + "&".join(params) if params else ""
 
 
 def image_url(family: str, set_seed: int, index: int, generator: int = GENERATOR_VERSION,
-              profile: str = "standard") -> str:
-    return f"/api/tasks/{family}/{set_seed}/{index}/image.png" + task_query(generator, profile)
+              profile: str = "standard", sweep: str = "") -> str:
+    return f"/api/tasks/{family}/{set_seed}/{index}/image.png" + task_query(generator, profile, sweep)
 
 
 def task_payload(family: str, set_seed: int, index: int, generator: int = GENERATOR_VERSION,
-                 profile: str = "standard") -> dict:
-    t = task_at(family, set_seed, index, generator, profile)
+                 profile: str = "standard", sweep: str = "") -> dict:
+    t = task_at(family, set_seed, index, generator, profile, sweep)
     return {
         "id": t.task_id, "family": family, "family_label": FAMILY_LABEL[family], "kind": t.kind,
         "set_seed": set_seed, "index": index, "seed": t.seed, "generator": generator, "profile": profile,
+        **({"sweep": sweep} if sweep else {}),
         "question": t.question, "options": t.options, "prompt": t.prompt(),
         "answer": t.answer, "answer_type": t.answer_type, "tolerance": t.tolerance,
         "factors": {k: v for k, v in t.factors.items() if k not in HIDDEN_DIALS},
-        "image_url": image_url(family, set_seed, index, generator, profile),
+        "image_url": image_url(family, set_seed, index, generator, profile, sweep),
         "checks": [{"name": r.name, "label": CHECK_LABEL.get(r.name, r.name), "passed": r.passed, "detail": r.detail}
-                   for r in checks_for(family, set_seed, index, generator, profile)],
+                   for r in checks_for(family, set_seed, index, generator, profile, sweep)],
     }
 
 
@@ -174,6 +188,8 @@ def meta():
     ms, why = configured_models()
     return {
         "families": [{"id": f, "label": FAMILY_LABEL[f], "blurb": FAMILY_BLURB[f], "kinds": k} for f, k in KINDS.items()],
+        "sweeps": [{"id": i, "family": w.family, "label": w.label, "dial": w.dial, "values": list(w.values),
+                    "unit": w.unit, "paired": w.paired} for i, w in SWEEPS.items()],
         "models": [{"name": m.name, "role": m.role} for m, _ in ms],
         "ask_enabled": bool(ms), "ask_disabled_reason": why or None,
         "password_required": bool(settings().get("APP_PASSWORD")),
@@ -194,18 +210,21 @@ def generate(req: GenerateRequest):
 
 
 @app.get("/api/tasks/{family}/{set_seed}/{index}")
-def get_task(family: str, set_seed: int, index: int, generator: int = GENERATOR_VERSION, profile: str = "standard"):
+def get_task(family: str, set_seed: int, index: int, generator: int = GENERATOR_VERSION, profile: str = "standard",
+             sweep: str = ""):
     _valid(family, set_seed, index)
     _valid_generator(generator, profile)
-    return task_payload(family, set_seed, index, generator, profile)
+    _valid_sweep(family, index, sweep)
+    return task_payload(family, set_seed, index, generator, profile, sweep)
 
 
 @app.get("/api/tasks/{family}/{set_seed}/{index}/image.png")
 def task_image(family: str, set_seed: int, index: int, generator: int = GENERATOR_VERSION,
-               profile: str = "standard"):
+               profile: str = "standard", sweep: str = ""):
     _valid(family, set_seed, index)
     _valid_generator(generator, profile)
-    return Response(task_at(family, set_seed, index, generator, profile).image, media_type="image/png",
+    _valid_sweep(family, index, sweep)
+    return Response(task_at(family, set_seed, index, generator, profile, sweep).image, media_type="image/png",
                     headers={"Cache-Control": "public, max-age=86400, immutable"})
 
 

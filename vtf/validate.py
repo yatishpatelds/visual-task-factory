@@ -56,9 +56,9 @@ def _differing_pixels(a: bytes, b: bytes) -> tuple[int, int] | None:
     return total - largest.histogram()[0], total
 
 
-def _rebuild(task: Task, set_seed: int, generator: int, profile: str) -> Result:
+def _rebuild(task: Task, set_seed: int, generator: int, profile: str, sweep: str | None = None) -> Result:
     index = int(task.task_id.rsplit("-", 1)[1])
-    again = build(task.family, set_seed, index, generator, profile)
+    again = build(task.family, set_seed, index, generator, profile, sweep)
     if again.meta() != task.meta():
         return Result("rebuilds_identically", False, "The rebuilt task differs: question, answer or data.")
     pixels = _differing_pixels(again.image, task.image)
@@ -74,8 +74,9 @@ def _rebuild(task: Task, set_seed: int, generator: int, profile: str) -> Result:
     return Result("rebuilds_identically", False, f"The rebuilt image differs in {n} of {total} pixels.")
 
 
-def check(task: Task, set_seed: int, generator: int = GENERATOR_VERSION, profile: str = "standard") -> list[Result]:
-    out = [_rebuild(task, set_seed, generator, profile)]
+def check(task: Task, set_seed: int, generator: int = GENERATOR_VERSION, profile: str = "standard",
+          sweep: str | None = None) -> list[Result]:
+    out = [_rebuild(task, set_seed, generator, profile, sweep)]
 
     derived = FAMILIES[task.family].derive(task.source, task.spec)
     ok = derived == task.answer

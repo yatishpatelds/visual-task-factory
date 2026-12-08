@@ -37,7 +37,7 @@ Then, at once:
 | `caddy` | Reverse proxy, the only published port. Automatic HTTPS for `DOMAIN` |
 | `web` | The Next.js console and public pages |
 | `api` | FastAPI. Applies database migrations on start |
-| `worker` | Builds task sets and runs evaluations. Scale with `--scale worker=N` |
+| `worker` | Builds task sets and runs evaluations. Scale with `--scale worker=N`. Healthy while it records a heartbeat (`python -m api.worker check`) |
 | `db` | PostgreSQL 17 (volume `pgdata`) |
 | `backup` | Daily `pg_dump` into `./backups` |
 

@@ -138,6 +138,9 @@ class TaskSet(Base):
     set_seed: Mapped[int] = mapped_column(Integer)
     generator: Mapped[int] = mapped_column(Integer)
     profile: Mapped[str] = mapped_column(String(20), default="standard", server_default="standard")
+    # A controlled sweep (vtf/sweeps.py): each base task drawn once per level of
+    # one dial. Its items' indexes are level * STRIDE + base. None: a plain set.
+    sweep: Mapped[str | None] = mapped_column(String(40), nullable=True)
     families: Mapped[list] = mapped_column(JSON)
     kinds: Mapped[list] = mapped_column(JSON, default=list)  # empty: every question type
     per_family: Mapped[int] = mapped_column(Integer)

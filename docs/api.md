@@ -56,6 +56,13 @@ curl -s -X POST "$VTF/task-sets" -H "$AUTH" -H 'content-type: application/json' 
 Poll `GET $VTF/task-sets/12` until `status` is `ready` (or `failed`, with
 `error`). **Reuse one ready set for every run you want to compare.**
 
+A **sweep** set steps one difficulty setting through fixed levels on the same
+base tasks: add `"sweep": "invoice-blur"` with `"families": ["documents"]`.
+`GET /api/meta` lists the sweeps (`id`, `family`, `dial`, `values`, and
+`paired`: whether every level has the same content). `per_family` then counts
+base tasks; each is drawn at every level. A sweep task's index is
+`level * 100000 + base`.
+
 ### 3. Start a run
 
 ```bash
@@ -87,7 +94,11 @@ Optional fields:
   `high` are the 95% confidence interval (Wilson) for the accuracy. With
   `repeats` above 1 it also has `consistency`: per model, the number of
   `tasks`, and how many were `all_correct`, `majority_correct`, `any_correct`
-  and gave the `same_answer` every time.
+  and gave the `same_answer` every time. For a sweep set it has `sweep`, with
+  `levels`: each level's `value` and `results`, and for paired sweeps
+  `vs_first`, per model, `pairs`, `worse`, `better` and `p` (exact McNemar
+  test against the first level; below 0.05 the change is unlikely to be
+  chance).
 - `GET $VTF/runs/41/results?model=&family=&outcome=wrong&offset=0&limit=200`:
   each reply with the correct answer and grade, and `attempt` (0 for the
   first ask of a task, 1 for the second, ...).

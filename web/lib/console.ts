@@ -142,6 +142,9 @@ export type TaskSet = {
   set_seed: number;
   generator: number;
   profile: "standard" | "hard";
+  /** a SweepInfo id, or null for a mixed set */
+  sweep: string | null;
+  sweep_label: string | null;
   families: string[];
   kinds: string[];
   per_family: number;
@@ -194,7 +197,14 @@ export type Run = {
 /** Per model, over tasks asked more than once: how many it got right every time, at least once, mostly, and how many got the same answer every time. */
 export type Consistency = Record<string, { tasks: number; all_correct: number; any_correct: number; majority_correct: number; same_answer: number }>;
 
-export type RunSummary = Omit<Summary, "tasks"> & { run: Run; overall: ByModel; consistency?: Consistency };
+/** Per level of a sweep run. vs_first (paired sweeps): per model, tasks right at the first level and wrong here (worse), the reverse (better), and the exact McNemar p-value. */
+export type SweepSummary = {
+  id: string; family: string; dial: string; label: string; unit: string; paired: boolean;
+  levels: { level: number; value: number | boolean; results: ByModel;
+    vs_first?: Record<string, { pairs: number; worse: number; better: number; p: number }> }[];
+};
+
+export type RunSummary = Omit<Summary, "tasks"> & { run: Run; overall: ByModel; consistency?: Consistency; sweep?: SweepSummary };
 
 export type ResultRow = {
   task_id: string;
@@ -203,6 +213,8 @@ export type ResultRow = {
   model: string;
   /** 0 for the first ask of a task, 1 for the second... */
   attempt: number;
+  /** in a sweep run: the dial and its level, e.g. "blur 1.2" */
+  level?: string;
   question: string;
   answer: string | number;
   reply: string;

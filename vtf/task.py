@@ -21,6 +21,7 @@ FORMAT_VERSION = 1
 #   3: adds difficulty profiles (vtf/profiles.py); the standard profile draws exactly as 2
 GENERATOR_VERSION = 3
 PROFILES_SINCE = 3  # the first generator version with a profile other than "standard"
+SWEEPS_SINCE = 3  # sweeps (vtf/sweeps.py) pin dials; unpinned draws are unchanged, so no new version
 
 # How an answer is graded. Every type is graded by code, never by a model.
 ANSWER_TYPES = {

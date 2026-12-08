@@ -4,7 +4,7 @@ import { type FormEvent, useEffect, useState } from "react";
 import { useCan } from "@/components/ConsoleContext";
 import { Check, Empty, Field, Input } from "@/components/form";
 import { Alert, Badge, Button, Card, PageHeader, Select, Skeleton, Spinner } from "@/components/ui";
-import { FAMILY_LABEL, api, kindLabel, type Meta } from "@/lib/api";
+import { FAMILY_LABEL, api, kindLabel, levelLabel, type Meta } from "@/lib/api";
 import { type Page, type SetTask, type TaskSet, capi, useLoad, when } from "@/lib/console";
 
 export default function TaskSetsPage() {
@@ -32,10 +32,12 @@ export default function TaskSetsPage() {
                     <div>
                       <p className="font-medium text-slate-900">{s.name}</p>
                       <p className="text-sm text-slate-600">
-                        {s.families.map((f) => FAMILY_LABEL[f] ?? f).join(", ")} · {s.per_family} per family
+                        {s.sweep ? `Sweep: ${s.sweep_label ?? s.sweep} · ${s.per_family} base tasks`
+                          : `${s.families.map((f) => FAMILY_LABEL[f] ?? f).join(", ")} · ${s.per_family} per family`}
                         {s.kinds.length > 0 && ` · ${s.kinds.length} question types`}
                       </p>
                       <p className="mt-1 text-xs text-slate-500">
+                        {s.sweep && <Badge tone="brand" className="mr-1.5">Sweep</Badge>}
                         {s.profile === "hard" && <Badge tone="accent" className="mr-1.5">Hard</Badge>}
                         Seed {s.set_seed} · generator {s.generator} · {when(s.created_at)}
                         {s.status === "ready" && ` · ${s.checked} checked, ${s.rejected} rejected`}
@@ -101,6 +103,7 @@ function NewSet({ onCreated }: { onCreated: () => void }) {
   const [perFamily, setPerFamily] = useState("50");
   const [seed, setSeed] = useState("");
   const [profile, setProfile] = useState("standard");
+  const [sweepId, setSweepId] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
@@ -109,6 +112,8 @@ function NewSet({ onCreated }: { onCreated: () => void }) {
   }, []);
 
   const toggle = (list: string[], v: string, on: boolean) => (on ? [...list, v] : list.filter((x) => x !== v));
+  const sweep = meta?.sweeps.find((w) => w.id === sweepId) ?? null;
+  const chosenFamilies = sweep ? [sweep.family] : families;
 
   async function submit(e: FormEvent) {
     e.preventDefault();
@@ -116,7 +121,8 @@ function NewSet({ onCreated }: { onCreated: () => void }) {
     setError(null);
     try {
       await capi("/task-sets", {
-        body: { name, families, kinds, per_family: Number(perFamily), set_seed: seed === "" ? null : Number(seed), profile },
+        body: { name, families: chosenFamilies, kinds, per_family: Number(perFamily),
+          set_seed: seed === "" ? null : Number(seed), profile, sweep: sweep?.id ?? null },
       });
       setName("");
       onCreated();
@@ -131,7 +137,19 @@ function NewSet({ onCreated }: { onCreated: () => void }) {
     <Card title="New task set">
       <form onSubmit={submit} className="space-y-4">
         <Field label="Name"><Input value={name} onChange={(e) => setName(e.target.value)} placeholder="Q1 benchmark" required /></Field>
-        <div>
+        <Select id="set-kind" label="Kind of set" value={sweepId} onChange={(v) => { setSweepId(v); setKinds([]); }}>
+          <option value="">Mixed: every dial drawn at random</option>
+          {(meta?.sweeps ?? []).map((w) => <option key={w.id} value={w.id}>Sweep: {w.label}</option>)}
+        </Select>
+        {sweep && (
+          <p className="-mt-2 rounded-lg bg-slate-50 px-3 py-2 text-xs text-slate-600 ring-1 ring-inset ring-slate-200">
+            Each base task is drawn at every level: {sweep.values.map((v) => levelLabel(v, sweep.unit)).join(", ")}.{" "}
+            {sweep.paired
+              ? "Only this setting changes between levels: the same content and question, so accuracy compares level by level on identical tasks."
+              : "This setting changes the content itself, so the tasks at each level share a seed but not their data."}
+          </p>
+        )}
+        <div className={sweep ? "hidden" : ""}>
           <span className="mb-1.5 block text-xs font-medium text-slate-600">Image families</span>
           <div className="space-y-2">
             {(meta?.families ?? []).map((f) => (
@@ -145,7 +163,7 @@ function NewSet({ onCreated }: { onCreated: () => void }) {
             Question types <span className="text-slate-500">({kinds.length ? `${kinds.length} chosen` : "all"})</span>
           </summary>
           <div className="max-h-64 space-y-1 overflow-y-auto px-3 pb-3">
-            {(meta?.families ?? []).filter((f) => families.includes(f.id)).flatMap((f) => f.kinds).map((k) => (
+            {(meta?.families ?? []).filter((f) => chosenFamilies.includes(f.id)).flatMap((f) => f.kinds).map((k) => (
               <label key={k} className="flex items-center gap-2 text-sm text-slate-700">
                 <input type="checkbox" checked={kinds.includes(k)} onChange={(e) => setKinds(toggle(kinds, k, e.target.checked))} />
                 {kindLabel(k)}
@@ -158,7 +176,7 @@ function NewSet({ onCreated }: { onCreated: () => void }) {
           <option value="hard">Hard: longer charts and invoices, tilt, noise, crowded scenes</option>
         </Select>
         <div className="grid grid-cols-2 gap-3">
-          <Field label="Tasks per family">
+          <Field label={sweep ? `Base tasks (× ${sweep.values.length} levels)` : "Tasks per family"}>
             <Input type="number" min="1" max="500" value={perFamily} onChange={(e) => setPerFamily(e.target.value)} required />
           </Field>
           <Field label="Set seed" hint="Blank: random">
@@ -166,7 +184,7 @@ function NewSet({ onCreated }: { onCreated: () => void }) {
           </Field>
         </div>
         {error && <Alert>{error}</Alert>}
-        <Button type="submit" disabled={busy || families.length === 0} className="w-full">
+        <Button type="submit" disabled={busy || chosenFamilies.length === 0} className="w-full">
           {busy && <Spinner />} Build task set
         </Button>
       </form>

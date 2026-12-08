@@ -1,6 +1,7 @@
 """The background worker: claims jobs from the database and carries them out.
 
 Run with:  python -m api.worker
+Health:    python -m api.worker check   (exit 0 if a worker on this host beat lately)
 
 Several workers can run at once: on PostgreSQL each claim locks its job row
 (FOR UPDATE SKIP LOCKED). Each worker also carries out up to WORKER_JOBS jobs
@@ -157,5 +158,18 @@ def main() -> None:
     log.info("worker stopped")
 
 
+def healthy(host: str | None = None, within: timedelta = timedelta(seconds=60)) -> bool:
+    """Whether a worker process on this host recorded a heartbeat lately: the
+    container health check. A stuck or crashed worker stops beating."""
+    from api.models import WorkerBeat
+    prefix = f"{host or os.uname().nodename}:"  # as ops.worker_name() names it
+    with session() as s:
+        return s.scalar(select(WorkerBeat.name).where(
+            WorkerBeat.name.startswith(prefix, autoescape=True), WorkerBeat.seen_at > utcnow() - within).limit(1)) is not None
+
+
 if __name__ == "__main__":
+    import sys
+    if sys.argv[1:] == ["check"]:
+        sys.exit(0 if healthy() else 1)
     main()

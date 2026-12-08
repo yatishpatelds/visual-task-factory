@@ -85,3 +85,47 @@ def consistency(rows: Iterable[dict]) -> dict:
         m["majority_correct"] += right * 2 > len(group)
         m["same_answer"] += len(answers) == 1 and not any(g["error"] for g in group)
     return out
+
+
+def mcnemar_p(worse: int, better: int) -> float:
+    """Exact two-sided McNemar test on paired outcomes: the chance of a split
+    at least this uneven between tasks that got worse and tasks that got better
+    if the level made no difference. Small (under 0.05): the change is real."""
+    n = worse + better
+    if n == 0:
+        return 1.0
+    tail = sum(math.comb(n, i) for i in range(min(worse, better) + 1)) / 2 ** n
+    return round(min(1.0, 2 * tail), 4)
+
+
+def sweep_summary(rows: Iterable[dict], sweep_id: str) -> dict:
+    """Accuracy at each level of a sweep set's dial, per model. rows: model,
+    task_index, attempt, correct. For a paired sweep (same content at every
+    level) each level is also compared with the first, task by task."""
+    from vtf.sweeps import get, split
+
+    sweep = get(sweep_id)
+    by_level: dict = {}
+    outcome: dict = {}  # (model, base, attempt) -> {level: correct}
+    for r in rows:
+        level, base = split(r["task_index"])
+        _add(by_level, level, r["model"], r["correct"])
+        outcome.setdefault((r["model"], base, r.get("attempt", 0)), {})[level] = bool(r["correct"])
+    _with_intervals(by_level)
+    levels = []
+    for level, value in enumerate(sweep.values):
+        entry: dict = {"level": level, "value": value, "results": by_level.get(level, {})}
+        if sweep.paired and level > 0:
+            vs: dict = {}
+            for (model, _b, _a), o in outcome.items():
+                if 0 in o and level in o:
+                    c = vs.setdefault(model, {"pairs": 0, "worse": 0, "better": 0})
+                    c["pairs"] += 1
+                    c["worse"] += o[0] and not o[level]
+                    c["better"] += o[level] and not o[0]
+            for c in vs.values():
+                c["p"] = mcnemar_p(c["worse"], c["better"])
+            entry["vs_first"] = vs
+        levels.append(entry)
+    return {"id": sweep_id, "family": sweep.family, "dial": sweep.dial, "label": sweep.label, "unit": sweep.unit,
+            "paired": sweep.paired, "levels": levels}

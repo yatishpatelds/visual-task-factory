@@ -184,3 +184,19 @@ def test_one_worker_carries_out_several_jobs_at_once_without_taking_one_twice(cl
         jobs = s.query(Job).all()
         assert sorted((j.status, j.attempts) for j in jobs) == [("done", 1)] * 3
     assert [t["status"] for t in client.get("/api/v1/task-sets", headers=AUTH).json()] == ["ready"] * 3
+
+
+def test_worker_health_check_follows_its_heartbeat(client):
+    from datetime import timedelta
+
+    from api import ops, worker
+    from api.db import session, utcnow
+    from api.models import WorkerBeat
+
+    assert not worker.healthy("box")
+    ops.beat("box:1")
+    assert worker.healthy("box") and not worker.healthy("bo")
+    with session() as s:
+        s.get(WorkerBeat, "box:1").seen_at = utcnow() - timedelta(minutes=5)
+        s.commit()
+    assert not worker.healthy("box")

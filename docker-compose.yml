@@ -45,6 +45,11 @@ services:
     image: ${VTF_API_IMAGE:-vtf-api:local}
     build: .
     command: ["python", "-m", "api.worker"]
+    healthcheck:  # the image's own check is the API's; the worker serves no port
+      test: ["CMD", "python", "-m", "api.worker", "check"]
+      interval: 30s
+      timeout: 10s
+      start_period: 30s
     env_file:
       - path: .env
         required: false
