@@ -1,0 +1,16 @@
+.env
+.env.*
+!.env.example
+.venv/
+.git/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+video/
+*.pdf
+*.pptx
+scratch/
+web/
+node_modules/

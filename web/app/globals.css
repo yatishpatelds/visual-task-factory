@@ -1,0 +1,16 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand: #176eb8;
+  --color-brand-dark: #0f5594;
+  --color-brand-soft: #eaf2fa;
+  --color-accent: #dc8335;
+  --color-accent-soft: #fcf1e7;
+  --color-ink: #0f1016;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+html { color: var(--color-ink); background: #f7f8fa; }
+body { -webkit-font-smoothing: antialiased; }
+::selection { background: #cfe2f5; }

@@ -1,0 +1,42 @@
+# Next.js web app + FastAPI behind Caddy (automatic HTTPS).
+# Settings come from .env on the server: model settings (see .env.example),
+# APP_PASSWORD, MAX_MODEL_CALLS, and DOMAIN (e.g. vtf.example.com for HTTPS,
+# or ":80" to serve plain HTTP on the server's IP).
+services:
+  api:
+    build: .
+    env_file: .env
+    restart: unless-stopped
+    expose:
+      - "8000"
+
+  web:
+    build:
+      context: ./web
+      args:
+        API_URL: http://api:8000
+    restart: unless-stopped
+    depends_on:
+      - api
+    expose:
+      - "3000"
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    depends_on:
+      - api
+      - web
+    ports:
+      - "${HTTP_PORT:-80}:80"
+      - "${HTTPS_PORT:-443}:443"
+    environment:
+      DOMAIN: ${DOMAIN:-:80}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  caddy_data:
+  caddy_config:

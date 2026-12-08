@@ -67,6 +67,49 @@ resumes where it stopped if interrupted. After a change to the grading code,
 `uv run vtf regrade sets/v1 --results results/v1/results.jsonl` grades the
 stored replies again without asking any model. Tests: `uv run pytest`.
 
+## Web app
+
+A FastAPI service ([api/main.py](api/main.py)) and a Next.js front end
+([web/](web/)) show the pipeline in a browser:
+
+- **Playground:** pick a family and question type, generate a new task, see
+  its five checks pass, then ask the configured models and see each reply
+  graded by code. Every task has a shareable link (family, seed and index
+  rebuild it exactly).
+- **Results:** accuracy by model, family, question type and difficulty dial,
+  from `results/v1`.
+- **Explorer:** every submitted task with both models' replies, filtered by
+  family, question type and outcome.
+
+Run it locally (Python 3.11+ and Node 22+):
+
+```bash
+pip install -e ".[api]"            # or: uv sync --extra api
+uvicorn api.main:app --reload       # API on http://localhost:8000 (docs at /api/docs)
+cd web && npm ci && npm run dev     # web app on http://localhost:3000
+```
+
+Only asking a model needs the model settings in `.env`; everything else works
+without credentials. The API rebuilds each task on the server, so the answer
+used for grading never comes from the browser. Optional settings:
+`APP_PASSWORD` (asking a model then needs this password) and
+`MAX_MODEL_CALLS` (model requests per client IP per hour, default 30).
+
+### Deploy on a server
+
+With Docker and Docker Compose on the server:
+
+```bash
+git clone https://github.com/yatishpatelds/visual-task-factory.git && cd visual-task-factory
+cp .env.example .env    # model settings, plus DOMAIN=demo.example.com (or DOMAIN=:80 for plain HTTP)
+./deploy/deploy.sh      # git pull, then build and start api, web and Caddy
+```
+
+Caddy serves ports 80 and 443, sends `/api/*` to FastAPI and everything else
+to Next.js, and gets an HTTPS certificate for `DOMAIN` automatically once the
+domain points at the server. `.env` stays on the server: it is never copied
+into an image. To use other host ports, set `HTTP_PORT` and `HTTPS_PORT`.
+
 ## What is in this repository
 
 | Path | What it is |
@@ -75,7 +118,10 @@ stored replies again without asking any model. Tests: `uv run pytest`.
 | `sets/v1/` | The submitted task set: 300 tasks, 100 per family, seed 2026, each with its `checks.json` |
 | `results/v1/` | Every graded reply (`results.jsonl`), and the report tables and charts |
 | `FINDINGS.md` | What the results show about each model's strengths and weaknesses |
-| `tests/` | Tests for the generators, the checks and the grading |
+| `api/` | FastAPI service for the web app |
+| `web/` | Next.js front end (TypeScript, Tailwind, Recharts) |
+| `Dockerfile`, `docker-compose.yml`, `deploy/` | API image, the three-service stack behind Caddy (HTTPS), and the deploy script |
+| `tests/` | Tests for the generators, the checks, the grading and the API |
 
 ## Models
 

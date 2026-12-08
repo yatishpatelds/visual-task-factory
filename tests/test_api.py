@@ -1,0 +1,81 @@
+"""The HTTP API: tasks, checks, results, and the model step's guards."""
+
+import pytest
+
+pytest.importorskip("fastapi")
+from fastapi.testclient import TestClient
+
+from api import main
+
+
+@pytest.fixture
+def client(monkeypatch, tmp_path):
+    monkeypatch.setenv("ENV_FILE", str(tmp_path / "missing.env"))  # no models configured
+    for name in ("MODEL_ROLES", "REASONING_API_KEY", "NON_REASONING_API_KEY", "APP_PASSWORD"):
+        monkeypatch.delenv(name, raising=False)
+    main.settings.cache_clear()
+    main.configured_models.cache_clear()
+    yield TestClient(main.app)
+    for cached in (main.settings, main.configured_models):
+        getattr(cached, "cache_clear", lambda: None)()  # a test may have replaced it
+
+
+def test_meta_without_credentials(client):
+    m = client.get("/api/meta").json()
+    assert [f["id"] for f in m["families"]] == ["charts", "documents", "diagrams"]
+    assert m["ask_enabled"] is False and m["models"] == []
+
+
+def test_generate_a_task_of_the_chosen_type(client):
+    r = client.post("/api/tasks", json={"family": "diagrams", "kind": "graph-degree", "set_seed": 2026})
+    assert r.status_code == 200
+    t = r.json()
+    assert t["kind"] == "graph-degree"
+    assert len(t["checks"]) == 5 and all(c["passed"] for c in t["checks"])
+    img = client.get(t["image_url"])
+    assert img.headers["content-type"] == "image/png" and img.content[:4] == b"\x89PNG"
+
+
+def test_task_link_is_deterministic(client):
+    a = client.get("/api/tasks/charts/2026/1").json()
+    b = client.get("/api/tasks/charts/2026/1").json()
+    assert a == b and a["id"] == "charts-0001" and a["answer"] == "Mesa"
+
+
+def test_bad_input_is_refused(client):
+    assert client.post("/api/tasks", json={"family": "nope"}).status_code == 404
+    assert client.post("/api/tasks", json={"family": "charts", "kind": "invoice-total"}).status_code == 422
+    assert client.get("/api/tasks/charts/-1/0").status_code == 422
+
+
+def test_ask_is_off_without_models(client):
+    r = client.post("/api/ask", json={"family": "charts", "set_seed": 2026, "index": 1, "models": ["x"]})
+    assert r.status_code == 503
+
+
+def test_ask_needs_the_password_when_set(client, monkeypatch):
+    monkeypatch.setenv("APP_PASSWORD", "secret")
+    monkeypatch.setattr(main, "configured_models", lambda: ([(object(), None)], ""))
+    main.settings.cache_clear()
+    r = client.post("/api/ask", json={"family": "charts", "set_seed": 2026, "index": 1, "models": ["x"]})
+    assert r.status_code == 401
+
+
+def test_limiter():
+    lim = main.Limiter()
+    assert lim.take("ip", 2, 3) == (True, 1)
+    assert lim.take("ip", 2, 3) == (False, 1)
+    assert lim.take("other", 3, 3) == (True, 0)
+
+
+def test_results_match_the_submitted_run(client):
+    s = client.get("/api/results/summary").json()
+    assert s["tasks"] == 300 and s["replies"] == 600 and s["errors"] == 0
+    assert s["overall"]["claude-haiku-4-5"] == {"correct": 226, "total": 300}
+    assert s["overall"]["claude-sonnet-5-5"] == {"correct": 297, "total": 300}
+    assert not any(d["factor"] == "label_rotation" for d in s["dials"])
+    tasks = client.get("/api/results/tasks").json()
+    assert len(tasks) == 300
+    assert sum(not t["replies"]["claude-haiku-4-5"]["correct"] for t in tasks) == 74
+    assert client.get(tasks[0]["image_url"]).status_code == 200
+    assert client.get("/api/results/tasks/..%2F..%2Fpyproject.toml/image.png").status_code == 404
