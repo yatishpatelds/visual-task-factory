@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "Generate visual tasks with answers known by construction, and measure where vision models fail"
 requires-python = ">=3.11"
 dependencies = [
-    "matplotlib==3.10.*",
+    "matplotlib>=3.10,<3.12",
     "pillow==11.*",
     "openai>=1.40",
 ]
