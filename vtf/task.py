@@ -14,6 +14,12 @@ from pathlib import Path
 
 FORMAT_VERSION = 1
 
+# The drawing rules a set was made with, recorded in its manifest. A change that
+# alters any image or task bumps it; older sets keep rebuilding by their own rules.
+#   1: the submitted set (sets/v1, whose manifest predates this field)
+#   2: horizontal bar charts record label_rotation 0, since their labels are drawn level
+GENERATOR_VERSION = 2
+
 # How an answer is graded. Every type is graded by code, never by a model.
 ANSWER_TYPES = {
     "integer": "a whole number",

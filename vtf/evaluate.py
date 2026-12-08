@@ -23,7 +23,7 @@ from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from pathlib import Path
 
-from vtf.grading import grade
+from vtf.grading import GRADER_VERSION, grade
 from vtf.task import Task, load_all
 
 
@@ -124,7 +124,7 @@ def evaluate(tasks_dir: Path, out: Path, env_path: Path, workers: int = 6, limit
         answer = _ask(clients[m], m, t)
         correct, parsed = (False, None) if answer["error"] else grade(t, answer["reply"])
         row = {"task_id": t.task_id, "family": t.family, "kind": t.kind, "model": m.name, "role": m.role,
-               "answer": t.answer, "parsed": parsed, "correct": correct, **answer}
+               "answer": t.answer, "parsed": parsed, "correct": correct, "grader": GRADER_VERSION, **answer}
         with lock, results.open("a") as f:
             f.write(json.dumps(row) + "\n")
         return correct
@@ -145,7 +145,7 @@ def regrade(tasks_dir: Path, results: Path) -> tuple[int, int]:
         r = json.loads(line)
         correct, parsed = (False, None) if r["error"] else grade(tasks[r["task_id"]], r["reply"])
         changed += correct != r["correct"]
-        r.update(correct=correct, parsed=parsed)
+        r.update(correct=correct, parsed=parsed, grader=GRADER_VERSION)
         rows.append(json.dumps(r))
     results.write_text("\n".join(rows) + "\n")
     return len(rows), changed

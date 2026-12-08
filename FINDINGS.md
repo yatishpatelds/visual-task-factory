@@ -139,3 +139,25 @@ what was measured.
 |---|---|---|---|
 | claude-sonnet-5-5 | 1.5 | 229,217 | 15,376 |
 | claude-haiku-4-5 | 1.1 | 225,309 | 1,678 |
+
+## Since the submission (December 2026)
+
+The set and results above stay frozen as v1. Four of the limits listed are
+now handled in the code, without changing what v1 measured:
+
+- **Rebuilds on Linux.** The submitted set has now been rebuilt on Linux too.
+  298 of 300 tasks match pixel for pixel. charts-0071 and charts-0072 match in
+  question, answer and data, and their images differ in 73 and 71 edge pixels
+  (about 0.02%) from anti-aliasing. The rebuild check now allows up to 0.1% of
+  pixels to differ, reports the count, and CI runs it on Linux on every change.
+- **`label_rotation` on horizontal bar charts.** Generator version 2 records
+  `label_rotation` 0 on horizontal charts, where labels are drawn level. A
+  set's manifest records its generator version; v1 has none and keeps
+  rebuilding by version 1 rules.
+- **The documents-0093 false negative.** Grader version 2 accepts a text
+  answer with a leading label such as "No." or "Invoice number:". Regrading the
+  v1 replies with it changes exactly one verdict, documents-0093 for Haiku 4.5
+  (226 to 227 of 300). The results above keep the grader version 1 verdicts;
+  new results record the grader version on every row.
+- **Tests.** The request code in `evaluate.py` (retries, the temperature
+  fallback, errors that never contain the key) and `report.py` now have tests.

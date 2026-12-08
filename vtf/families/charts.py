@@ -16,7 +16,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-from vtf.task import Task
+from vtf.task import GENERATOR_VERSION, Task
 
 FAMILY = "charts"
 WORDS = ["North", "South", "East", "West", "Central", "Coastal", "Alpine", "Delta", "Harbor",
@@ -65,17 +65,17 @@ def _gap_pct(values: list[float], top: bool) -> float:
     return round(100 * abs(s[0] - s[1]) / span, 1)
 
 
-def make(seed: int) -> Task:
+def make(seed: int, generator: int = GENERATOR_VERSION) -> Task:
     rng = random.Random(seed)
     chart = rng.choice(["bar", "bar", "line", "pie"])
     if chart == "bar":
-        return _bar(rng, seed)
+        return _bar(rng, seed, generator)
     if chart == "line":
         return _line(rng, seed)
     return _pie(rng, seed)
 
 
-def _bar(rng: random.Random, seed: int) -> Task:
+def _bar(rng: random.Random, seed: int, generator: int) -> Task:
     while True:
         n = rng.randint(3, 14)
         labels = rng.sample(WORDS, n)
@@ -89,6 +89,8 @@ def _bar(rng: random.Random, seed: int) -> Task:
     rotate = rng.choice([0, 0, 45, 90])
     show_values = rng.random() < 0.35
     horizontal = rng.random() < 0.25
+    if horizontal and generator >= 2:
+        rotate = 0  # category labels sit level on the y axis: record what is drawn
     grid = rng.random() < 0.5
     title = rng.choice(TOPICS)
 

@@ -3,8 +3,10 @@
 A task is kept only if every check passes; a failure is reported with its
 reason, never hidden. No model takes part.
 
-1. rebuilds_identically: the task's seed rebuilds the same image, pixel for
-   pixel, and the same question and answer.
+1. rebuilds_identically: the task's seed rebuilds the same question, answer
+   and data, and the same image: pixel for pixel on the machine that made it.
+   On another platform the font rasteriser may shade a few edge pixels
+   differently; up to 0.1% of the pixels may differ, and the count is reported.
 2. answer_derived_from_data: the answer, worked out again from the stored
    data by code, equals the stored answer.
 3. answer_well_formed: the answer has the declared type (a label answer is
@@ -21,11 +23,11 @@ import re
 from dataclasses import dataclass
 from pathlib import Path
 
-from PIL import Image, ImageStat
+from PIL import Image, ImageChops, ImageStat
 
 from vtf.families import FAMILIES
 from vtf.generate import build
-from vtf.task import ANSWER_TYPES, Task, load_all
+from vtf.task import ANSWER_TYPES, GENERATOR_VERSION, Task, load_all
 
 
 @dataclass
@@ -35,19 +37,45 @@ class Result:
     detail: str
 
 
-def _pixels(png: bytes) -> tuple:
-    """Decoded pixels: PNG bytes may differ between zlib builds, pixels may not."""
-    img = Image.open(io.BytesIO(png))
-    return img.size, img.mode, img.tobytes()
+# Anti-aliasing differences between platforms touch a few edge pixels; a real
+# change to a drawing touches far more.
+MAX_DIFFERING_PIXELS = 0.001
 
 
-def check(task: Task, set_seed: int) -> list[Result]:
-    out = []
+def _differing_pixels(a: bytes, b: bytes) -> tuple[int, int] | None:
+    """(pixels that differ, total pixels), or None if size or mode differ.
+    Decoded pixels are compared: PNG bytes may differ between zlib builds."""
+    ia, ib = Image.open(io.BytesIO(a)), Image.open(io.BytesIO(b))
+    if ia.size != ib.size or ia.mode != ib.mode:
+        return None
+    total = ia.size[0] * ia.size[1]
+    if ia.tobytes() == ib.tobytes():
+        return 0, total
+    r, g, b = ImageChops.difference(ia.convert("RGB"), ib.convert("RGB")).split()
+    largest = ImageChops.lighter(ImageChops.lighter(r, g), b)  # a pixel differs if any channel does
+    return total - largest.histogram()[0], total
+
+
+def _rebuild(task: Task, set_seed: int, generator: int) -> Result:
     index = int(task.task_id.rsplit("-", 1)[1])
-    again = build(task.family, set_seed, index)
-    same = _pixels(again.image) == _pixels(task.image) and again.meta() == task.meta()
-    out.append(Result("rebuilds_identically", same,
-                      "The seed rebuilds the same pixels and the same task." if same else "The rebuilt task differs."))
+    again = build(task.family, set_seed, index, generator)
+    if again.meta() != task.meta():
+        return Result("rebuilds_identically", False, "The rebuilt task differs: question, answer or data.")
+    pixels = _differing_pixels(again.image, task.image)
+    if pixels is None:
+        return Result("rebuilds_identically", False, "The rebuilt image has a different size or mode.")
+    n, total = pixels
+    if n == 0:
+        return Result("rebuilds_identically", True, "The seed rebuilds the same pixels and the same task.")
+    if n <= MAX_DIFFERING_PIXELS * total:
+        return Result("rebuilds_identically", True,
+                      f"The seed rebuilds the same task; {n} edge pixels ({100 * n / total:.3f}%) are shaded "
+                      "differently, as anti-aliasing does across platforms.")
+    return Result("rebuilds_identically", False, f"The rebuilt image differs in {n} of {total} pixels.")
+
+
+def check(task: Task, set_seed: int, generator: int = GENERATOR_VERSION) -> list[Result]:
+    out = [_rebuild(task, set_seed, generator)]
 
     derived = FAMILIES[task.family].derive(task.source, task.spec)
     ok = derived == task.answer
@@ -82,9 +110,10 @@ def check(task: Task, set_seed: int) -> list[Result]:
 
 def validate(root: Path) -> dict:
     manifest = json.loads((root / "manifest.json").read_text())
+    generator = manifest.get("generator", 1)  # the submitted set predates the field
     report = {"checked": 0, "passed": 0, "failed": []}
     for task in load_all(root):
-        results = check(task, manifest["set_seed"])
+        results = check(task, manifest["set_seed"], generator)
         report["checked"] += 1
         if all(r.passed for r in results):
             report["passed"] += 1

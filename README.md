@@ -33,8 +33,9 @@ measures exactly that, with each difficulty set on purpose and recorded.
    chose and writes `image.png` and `task.json`: the question, the answer, how
    to grade it, the data, and the difficulty settings.
 2. **Validate** (`vtf validate`). Five deterministic checks on every task,
-   before any model sees it: the seed rebuilds the same pixels and the same
-   task; the answer, worked out again from the data by code, matches; the
+   before any model sees it: the seed rebuilds the same task and the same
+   pixels (on another platform, at most 0.1% of edge pixels may be shaded
+   differently by anti-aliasing, and the count is reported); the answer, worked out again from the data by code, matches; the
    answer has the declared type; the question does not contain the answer; the
    image has a sensible size and is not blank.
 3. **Evaluate** (`vtf evaluate`). Each model gets the image and the question
@@ -66,6 +67,12 @@ uv run vtf report sets/v1 --results results/v1/results.jsonl --out results/v1/re
 resumes where it stopped if interrupted. After a change to the grading code,
 `uv run vtf regrade sets/v1 --results results/v1/results.jsonl` grades the
 stored replies again without asking any model. Tests: `uv run pytest`.
+
+Sets and results are versioned: a set's `manifest.json` records the generator
+version it was made with (the submitted `sets/v1` predates the field and is
+version 1), and every graded reply records the grader version. CI on GitHub
+Actions runs the tests, rebuilds and checks the submitted set on Linux, builds
+the web app, and smoke-tests the Docker stack on every push.
 
 ## Web app
 

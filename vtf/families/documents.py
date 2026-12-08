@@ -14,7 +14,7 @@ from datetime import date, timedelta
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
-from vtf.task import Task
+from vtf.task import GENERATOR_VERSION, Task
 
 FAMILY = "documents"
 VENDORS = ["Northwind Supplies", "Bluefield Paper Co.", "Granite Tools Ltd", "Harbor Office Goods",
@@ -53,7 +53,7 @@ def derive(source: dict, spec: dict):
     raise ValueError(f"cannot derive {spec}")
 
 
-def make(seed: int) -> Task:
+def make(seed: int, generator: int = GENERATOR_VERSION) -> Task:  # same rules in every version
     rng = random.Random(seed)
     while True:
         n = rng.randint(2, 12)
