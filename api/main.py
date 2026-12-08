@@ -26,6 +26,7 @@ from fastapi import FastAPI, Header, HTTPException, Query, Request
 from fastapi.responses import FileResponse, Response
 from pydantic import BaseModel, Field
 
+from api import ops
 from api.auth import router as auth_router
 from api.catalog import CHECK_LABEL, DRAW_LOCK, FAMILY_BLURB, FAMILY_LABEL, HIDDEN_DIALS, KINDS
 from api.limits import Limiter
@@ -58,6 +59,8 @@ app = FastAPI(title="Visual Task Factory API", version="1.1.0", docs_url="/api/d
 app.include_router(auth_router)
 app.include_router(org_router)
 app.include_router(platform_router)
+app.include_router(ops.router)
+app.middleware("http")(ops.metrics_middleware)
 
 # ----------------------------------------------------------------- settings
 @lru_cache
@@ -286,3 +289,5 @@ def results_image(task_id: str, set_name: SetName = "v1"):
     return FileResponse(release(set_name)[0] / task_id / "image.png", media_type="image/png",
                         headers={"Cache-Control": "public, max-age=86400"})
 
+
+ops.init_error_tracking("api")  # last: it reads settings() above
