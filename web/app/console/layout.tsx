@@ -17,6 +17,7 @@ const TABS: { href: string; label: string; role: Role }[] = [
   { href: "/console/members", label: "Members", role: "viewer" },
   { href: "/console/api-tokens", label: "API tokens", role: "admin" },
   { href: "/console/security", label: "Security", role: "admin" },
+  { href: "/console/usage", label: "Usage", role: "admin" },
   { href: "/console/audit", label: "Audit log", role: "admin" },
 ];
 

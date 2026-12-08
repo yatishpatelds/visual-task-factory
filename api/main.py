@@ -37,6 +37,7 @@ from api.platform import router as platform_router
 from api.sso import router as sso_router
 from api.sso import settings_router as sso_settings_router
 from api.summary import summarize
+from api.usage import router as usage_router
 from vtf.evaluate import _ask, models_from_env, read_env
 from vtf.generate import build
 from vtf.grading import grade
@@ -68,6 +69,7 @@ app.include_router(platform_router)
 app.include_router(automation_router)
 app.include_router(sso_router)
 app.include_router(controls_router)
+app.include_router(usage_router)
 app.include_router(sso_settings_router)
 app.include_router(ops.router)
 app.middleware("http")(ops.metrics_middleware)

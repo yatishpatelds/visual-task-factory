@@ -18,7 +18,7 @@ from concurrent.futures import ThreadPoolExecutor
 from sqlalchemy import case, func, select, update
 from sqlalchemy.exc import IntegrityError
 
-from api import crypto, netcheck
+from api import crypto, netcheck, usage
 from api.catalog import DRAW_LOCK, KINDS
 from api.db import session, utcnow
 from api.models import Connection, Job, Run, RunResult, TaskSet
@@ -98,6 +98,7 @@ def _build_set(set_id: int, beat: Callable[[], None]) -> None:
         if ts.sweep:
             items, checked, rejected = _build_sweep(ts, beat)
             ts.items, ts.checked, ts.rejected, ts.status, ts.error = items, checked, rejected, "ready", None
+            usage.meter(s, ts.org_id, {"tasks_checked": checked, "tasks_built": len(items)})
             s.commit()
             return
         wanted = set(ts.kinds or [])
@@ -126,6 +127,7 @@ def _build_set(set_id: int, beat: Callable[[], None]) -> None:
                     rejected += 1  # never shown to a model
                 beat()
         ts.items, ts.checked, ts.rejected, ts.status, ts.error = items, checked, rejected, "ready", None
+        usage.meter(s, ts.org_id, {"tasks_checked": checked, "tasks_built": len(items)})
         s.commit()
 
 
@@ -187,6 +189,7 @@ def execute_run(run_id: int, beat: Callable[[], None] = lambda: None) -> None:
             .where(RunResult.run_id == run_id))}
         items, set_seed, generator, profile, sweep = list(ts.items), ts.set_seed, ts.generator, ts.profile, ts.sweep
         repeats, temperature = max(1, run.repeats or 1), run.temperature
+        org_id = run.org_id
 
     try:
         for c in conns:
@@ -234,6 +237,9 @@ def execute_run(run_id: int, beat: Callable[[], None] = lambda: None) -> None:
                 done=Run.done + 1, correct=Run.correct + int(correct), errors=Run.errors + int(bool(answer["error"])),
                 input_tokens=Run.input_tokens + (answer["input_tokens"] or 0),
                 output_tokens=Run.output_tokens + (answer["output_tokens"] or 0)))
+            usage.meter(s, org_id, {"model_requests": 1, "model_errors": int(bool(answer["error"])),
+                                    "input_tokens": answer["input_tokens"] or 0,
+                                    "output_tokens": answer["output_tokens"] or 0})
             s.commit()
 
     def work(item: list) -> None:
