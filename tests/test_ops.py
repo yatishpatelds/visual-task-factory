@@ -168,3 +168,19 @@ def test_deleting_removes_everything_the_organisation_owns(app, monkeypatch):
     assert owner.get("/api/v1/me").status_code == 401 and lone.get("/api/v1/me").status_code == 401
     me = both.get("/api/v1/me").json()  # still signed in, moved to their other organisation
     assert me["org"]["id"] == other["id"]
+
+
+def test_one_worker_carries_out_several_jobs_at_once_without_taking_one_twice(client):
+    import threading
+
+    for name in ("a", "b", "c"):
+        client.post("/api/v1/task-sets", headers=AUTH, json={"name": name, "families": ["charts"], "per_family": 2})
+    threads = [threading.Thread(target=worker.run_once) for _ in range(3)]
+    for t in threads:
+        t.start()
+    for t in threads:
+        t.join()
+    with dbmod.session() as s:
+        jobs = s.query(Job).all()
+        assert sorted((j.status, j.attempts) for j in jobs) == [("done", 1)] * 3
+    assert [t["status"] for t in client.get("/api/v1/task-sets", headers=AUTH).json()] == ["ready"] * 3

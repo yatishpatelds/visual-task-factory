@@ -3,13 +3,16 @@
 Run with:  python -m api.worker
 
 Several workers can run at once: on PostgreSQL each claim locks its job row
-(FOR UPDATE SKIP LOCKED). A running job sends a heartbeat; a job whose
+(FOR UPDATE SKIP LOCKED). Each worker also carries out up to WORKER_JOBS jobs
+at the same time (default 3): a run spends most of its time waiting for model
+replies, so one process can serve several organisations' runs at once. A running job sends a heartbeat; a job whose
 heartbeat stops (its worker died) is claimed again and resumes.
 """
 
 from __future__ import annotations
 
 import logging
+import os
 import signal
 import threading
 import time
@@ -27,6 +30,8 @@ POLL_SECONDS = 2.0
 HEARTBEAT_SECONDS = 15.0
 STALE_AFTER = timedelta(seconds=90)
 MAX_ATTEMPTS = 3
+JOBS = max(1, int(os.environ.get("WORKER_JOBS", "3")))
+_claiming = threading.Lock()  # one claim at a time in this process (SQLite has no row locks)
 BEAT_SECONDS = 10.0
 HOUSEKEEPING_SECONDS = 3600.0
 
@@ -94,7 +99,8 @@ def run_job(job: Job) -> None:
 
 def run_once() -> bool:
     """Carry out one job if there is one. Returns whether there was."""
-    job = claim()
+    with _claiming:
+        job = claim()
     if job is None:
         return False
     run_job(job)
@@ -119,19 +125,30 @@ def main() -> None:
             except Exception:  # noqa: BLE001  the database may be restarting
                 log.warning("could not record the worker heartbeat")
 
+    def slot() -> None:  # one of JOBS loops, each carrying out one job at a time
+        while not stopping.is_set():
+            try:
+                if not run_once():
+                    stopping.wait(POLL_SECONDS)
+            except Exception:  # e.g. the database restarting: wait and try again
+                log.exception("worker loop error")
+                stopping.wait(POLL_SECONDS)
+
     ops.beat(name)
     threading.Thread(target=beat_forever, daemon=True).start()
+    for _ in range(JOBS):
+        threading.Thread(target=slot, daemon=True).start()
+    log.info("carrying out up to %d jobs at once", JOBS)
     while not stopping.is_set():
-        try:
-            now = time.monotonic()
-            if now - last_housekeeping > HOUSEKEEPING_SECONDS:
-                last_housekeeping = now
+        if time.monotonic() - last_housekeeping > HOUSEKEEPING_SECONDS:
+            last_housekeeping = time.monotonic()
+            try:
                 ops.housekeeping()
-            if not run_once():
-                stopping.wait(POLL_SECONDS)
-        except Exception:  # e.g. the database restarting: wait and try again
-            log.exception("worker loop error")
-            time.sleep(POLL_SECONDS)
+            except Exception:
+                log.exception("housekeeping failed")
+        stopping.wait(POLL_SECONDS)
+    # Jobs still going stop with the process; their heartbeats stop, so another
+    # worker picks them up and carries on where they left off.
     beating.set()
     try:
         ops.forget_worker(name)

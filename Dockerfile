@@ -22,4 +22,7 @@ HEALTHCHECK --interval=30s --timeout=5s --start-period=20s \
 # Migrations first, then the API. Only Caddy reaches this port, so the client
 # address it forwards can be trusted. The worker runs this image with
 # `python -m api.worker` instead.
-CMD ["sh", "-c", "alembic upgrade head && exec uvicorn api.main:app --host 0.0.0.0 --port 8000 --workers 2 --proxy-headers --forwarded-allow-ips '*'"]
+# One process by default: the per-minute API limit and the request metrics
+# are kept in process memory, so they are exact with one. Routes run on a
+# thread pool; set API_PROCESSES for more (each then counts on its own).
+CMD ["sh", "-c", "alembic upgrade head && exec uvicorn api.main:app --host 0.0.0.0 --port 8000 --workers ${API_PROCESSES:-1} --proxy-headers --forwarded-allow-ips '*'"]

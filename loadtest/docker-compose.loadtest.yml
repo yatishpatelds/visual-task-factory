@@ -1,0 +1,17 @@
+# Adds a fake model to the stack for load tests (see loadtest/README.md):
+#   docker compose -f docker-compose.yml -f loadtest/docker-compose.loadtest.yml up -d --build --scale worker=4
+services:
+  fake-model:
+    image: python:3.12-slim
+    command: ["python", "/fake_model.py"]
+    environment:
+      FAKE_LATENCY: ${FAKE_LATENCY:-0.8}
+      FAKE_ERROR_RATE: ${FAKE_ERROR_RATE:-0.02}
+    volumes:
+      - ./loadtest/fake_model.py:/fake_model.py:ro
+  api:
+    environment:
+      ALLOW_PRIVATE_ENDPOINTS: "true"  # the fake model is on the stack's own network
+  worker:
+    environment:
+      ALLOW_PRIVATE_ENDPOINTS: "true"

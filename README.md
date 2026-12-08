@@ -18,6 +18,11 @@ that work, you need to know which conditions break it: more categories, a log
 scale, a tilted or noisy scan, overlapping shapes, a dense graph. This project
 measures exactly that, with each difficulty set on purpose and recorded.
 
+**Guides:** [user guide](docs/user-guide.md) (the console) ·
+[API guide](docs/api.md) (scripts and CI) ·
+[self-hosting guide](docs/self-hosting.md) (install, upgrade, back up, monitor) ·
+[security overview](docs/security.md) · [reporting a vulnerability](SECURITY.md)
+
 ## Image families
 
 | Family | Images | Questions | Difficulty dials |
@@ -171,6 +176,10 @@ python -m api.worker                # in another: builds task sets, carries out 
 
 ### Deploy on a server
 
+The [self-hosting guide](docs/self-hosting.md) covers everything below in
+more depth: staging, upgrades and rollbacks with released images, deploying
+from GitHub Actions, backups, monitoring and scaling.
+
 With Docker and Docker Compose on the server:
 
 ```bash
@@ -274,7 +283,10 @@ set `TRUSTED_PROXIES` to that address.
 | `sets/v2/`, `results/v2/`, `FINDINGS-v2.md` | The harder v2 set (hard profile, seed 2027), its graded replies and report, and what they show |
 | `api/` | FastAPI service: the demo API (`main.py`), the platform API (`platform.py`), database models and migrations, and the background worker (`runner.py`, `worker.py`) |
 | `web/` | Next.js front end (TypeScript, Tailwind, Recharts) |
-| `Dockerfile`, `docker-compose.yml`, `deploy/` | API image, the stack (PostgreSQL, API, worker, web) behind Caddy (HTTPS), and the deploy script |
+| `Dockerfile`, `docker-compose.yml`, `deploy/` | API image, the stack (PostgreSQL, API, worker, web, backups) behind Caddy (HTTPS), and the deploy, backup and restore scripts |
+| `docs/`, `SECURITY.md` | User, API and self-hosting guides, the security overview, and how to report a vulnerability |
+| `loadtest/` | A fake model server and a load test of many organisations running at once, with its latest report |
+| `.github/workflows/` | CI (tests, lint, Docker stack, backup restore), security scans, and image releases with deploys |
 | `tests/` | Tests for the generators, the checks, the grading, the API and the platform |
 
 ## Models

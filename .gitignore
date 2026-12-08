@@ -20,3 +20,6 @@ node_modules/
 
 # Database backups (deploy/backup.sh): they hold client data
 /backups/
+
+# The version deploy.sh last started on this server
+.deployed-version
