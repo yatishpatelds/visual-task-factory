@@ -27,6 +27,11 @@ function useForm(action: () => Promise<string>) {
 export default function AccountPage() {
   const { me, refresh } = useMe();
   const isOwner = useCan("owner");
+  const isAdmin = useCan("admin");
+  const testMail = useForm(async () => {
+    const r = await capi<{ sent_to: string }>("/org/test-email", { method: "POST" });
+    return `Test email sent to ${r.sent_to}. Check that inbox (and its spam folder).`;
+  });
   const [current, setCurrent] = useState("");
   const [next, setNext] = useState("");
   const [orgName, setOrgName] = useState("");
@@ -82,6 +87,22 @@ export default function AccountPage() {
               ))}
             </ul>
           </Card>
+          {isAdmin && (
+            <Card title="Email">
+              {me.mail_enabled ? (
+                <form onSubmit={testMail.submit} className="space-y-3">
+                  <p className="text-sm text-slate-600">Invitations and password-reset links are emailed from this server.</p>
+                  <Button type="submit" variant="secondary" disabled={testMail.busy}>{testMail.busy && <Spinner />} Send me a test email</Button>
+                  {testMail.message && <Alert tone={testMail.message.ok ? "info" : "bad"}>{testMail.message.text}</Alert>}
+                </form>
+              ) : (
+                <p className="text-sm text-slate-600">
+                  Email is off: admins copy invitation and reset links by hand. Set SMTP_HOST, SMTP_USER and SMTP_PASSWORD
+                  on the server to email them.
+                </p>
+              )}
+            </Card>
+          )}
           {isOwner && (
             <Card title={`Rename ${me.org.name}`}>
               <form onSubmit={renameOrg.submit} className="flex gap-2">

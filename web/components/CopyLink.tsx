@@ -4,10 +4,10 @@ import { useState } from "react";
 import { Alert, Button } from "./ui";
 
 /** A secret shown once (a link or a token), with a copy button. */
-export function ShowOnce({ label, value, note }: { label: string; value: string; note: string }) {
+export function ShowOnce({ label, value, note, tone = "info" }: { label: string; value: string; note: string; tone?: "info" | "warn" }) {
   const [copied, setCopied] = useState(false);
   return (
-    <Alert tone="info">
+    <Alert tone={tone}>
       <p className="mb-2 font-medium">{label}</p>
       <div className="flex gap-2">
         <input readOnly value={value} onFocus={(e) => e.target.select()} aria-label={label}

@@ -61,6 +61,7 @@ export type Me = {
   org: { id: number; name: string };
   role: Role;
   via: "session" | "token" | "admin";
+  mail_enabled: boolean;
   user: { id: number; email: string; name: string; orgs: { id: number; name: string; role: Role }[] } | null;
 };
 
@@ -74,7 +75,24 @@ export type Member = {
   is_you: boolean;
 };
 
-export type Link = { id: number; kind: "invite" | "reset"; email: string; role: Role; created_at: string; expires_at: string; url?: string };
+export type Link = {
+  id: number;
+  kind: "invite" | "reset";
+  email: string;
+  role: Role;
+  created_at: string;
+  expires_at: string;
+  url?: string;
+  emailed?: boolean;
+  email_error?: string | null;
+};
+
+/** What to tell the admin about a link just created: emailed, or copy it. */
+export function linkNote(link: Link, validity: string): string {
+  if (link.emailed) return `Emailed to ${link.email}. ${validity} You can also copy it; it is not shown again.`;
+  if (link.email_error) return `Not emailed: ${link.email_error}. Copy it and send it yourself. ${validity}`;
+  return `${validity} Send it to them privately; it is not shown again.`;
+}
 
 export type ApiTokenRow = { id: number; name: string; prefix: string; role: Role; created_at: string; last_used_at: string | null; token?: string };
 

@@ -5,7 +5,8 @@ Roles: viewer (read), member (+ build task sets, start and manage runs, test
 connections), admin (+ connections, members, links, API tokens, audit log),
 owner (+ make or remove admins and owners, rename the organisation).
 
-Links are returned once, for the admin to send; no email server is needed.
+Links are returned once. When SMTP is configured (api/mailer.py) they are also
+emailed to the person; without it, the admin copies and sends them.
 """
 
 from __future__ import annotations
@@ -17,6 +18,7 @@ from fastapi.responses import Response
 from pydantic import BaseModel, Field
 from sqlalchemy import func, select
 
+from api import mailer
 from api.auth import (
     DB,
     INVITE_DAYS,
@@ -49,6 +51,7 @@ def me(actor: Viewer, db: DB):
     org = db.get(Organization, actor.org_id)
     user = db.get(User, actor.user_id) if actor.user_id else None
     return {"org": {"id": org.id, "name": org.name}, "role": actor.role, "via": actor.via,
+            "mail_enabled": mailer.enabled(),
             "user": user_out(db, user) if user else None, "generator": GENERATOR_VERSION, "grader": GRADER_VERSION}
 
 
@@ -142,6 +145,34 @@ def remove_member(user_id: int, actor: Admin, request: Request, db: DB):
 class InviteIn(BaseModel):
     email: str = Field(min_length=3, max_length=320, pattern=r"^[^@\s]+@[^@\s]+$")
     role: str = Field(default="member", pattern=RolePattern)
+    send_email: bool = True
+
+
+class ResetIn(BaseModel):
+    send_email: bool = True
+
+
+def public_url(request: Request, path: str) -> str:
+    base = (mailer._setting("PUBLIC_URL") or str(request.base_url)).rstrip("/")
+    return base + path
+
+
+def _actor_name(db, actor: Actor) -> str:
+    user = db.get(User, actor.user_id) if actor.user_id else None
+    return f"{user.name} ({user.email})" if user else "An admin"
+
+
+def _mail(out: dict, send) -> dict:
+    """Try to email a link; report the outcome next to the link."""
+    out["emailed"], out["email_error"] = False, None
+    if not mailer.enabled():
+        return out
+    try:
+        send()
+        out["emailed"] = True
+    except mailer.MailError as exc:
+        out["email_error"] = str(exc)
+    return out
 
 
 def _link_out(inv: Invitation, token: str | None = None) -> dict:
@@ -174,7 +205,16 @@ def invite(req: InviteIn, actor: Admin, request: Request, db: DB):
     db.add(inv)
     audit(db, actor, "member.invited", f"{email} as {req.role}", request=request)
     db.commit()
-    return _link_out(inv, token)
+    out = _link_out(inv, token)
+    if not req.send_email:
+        return out | {"emailed": False, "email_error": None}
+    org = db.get(Organization, actor.org_id)
+    out = _mail(out, lambda: mailer.invitation(email, org.name, req.role, _actor_name(db, actor),
+                                              public_url(request, out["url"]), INVITE_DAYS))
+    if out["emailed"]:
+        audit(db, actor, "member.invitation_emailed", email, request=request)
+        db.commit()
+    return out
 
 
 @router.delete("/org/invitations/{inv_id}", status_code=204)
@@ -189,7 +229,7 @@ def revoke_invitation(inv_id: int, actor: Admin, request: Request, db: DB):
 
 
 @router.post("/org/members/{user_id}/reset-link", status_code=201)
-def reset_link(user_id: int, actor: Admin, request: Request, db: DB):
+def reset_link(user_id: int, actor: Admin, request: Request, db: DB, req: ResetIn | None = None):
     """A link for a member who forgot their password; valid for 24 hours."""
     m = _membership(db, actor, user_id)
     _check_role_change(actor, m.role, None)
@@ -200,7 +240,32 @@ def reset_link(user_id: int, actor: Admin, request: Request, db: DB):
     db.add(inv)
     audit(db, actor, "member.reset_link_created", user.email, request=request)
     db.commit()
-    return _link_out(inv, token)
+    out = _link_out(inv, token)
+    if req is not None and not req.send_email:
+        return out | {"emailed": False, "email_error": None}
+    org = db.get(Organization, actor.org_id)
+    out = _mail(out, lambda: mailer.password_reset(user.email, org.name, public_url(request, out["url"]), RESET_HOURS))
+    if out["emailed"]:
+        audit(db, actor, "member.reset_link_emailed", user.email, request=request)
+        db.commit()
+    return out
+
+
+@router.post("/org/test-email")
+def test_email(actor: Admin, request: Request, db: DB):
+    """Send a test message to the signed-in admin's own address."""
+    if actor.user_id is None:
+        raise HTTPException(400, "Sign in as a person to send a test email to yourself")
+    if not mailer.enabled():
+        raise HTTPException(503, "Email is not configured on this server")
+    to = db.get(User, actor.user_id).email
+    try:
+        mailer.test_message(to)
+    except mailer.MailError as exc:
+        raise HTTPException(502, str(exc)) from exc
+    audit(db, actor, "mail.test_sent", to, request=request)
+    db.commit()
+    return {"sent_to": to}
 
 
 # --------------------------------------------------------------- API tokens
