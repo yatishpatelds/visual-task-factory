@@ -32,6 +32,7 @@ from pydantic import BaseModel, Field, field_validator
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from api import limits
 from api.db import get_db, utcnow
 from api.models import ROLES, ApiToken, AuditEvent, Invitation, Membership, Organization, User, UserSession
 
@@ -122,6 +123,13 @@ def _bearer(request: Request) -> str:
 
 
 def current_actor(request: Request, db: DB) -> Actor:
+    actor = _resolve_actor(request, db)
+    if actor.via != "admin":
+        limits.check_api_call(actor.org_id)
+    return actor
+
+
+def _resolve_actor(request: Request, db: DB) -> Actor:
     bearer = _bearer(request)
     if bearer:
         admin = os.environ.get("VTF_ADMIN_TOKEN", "")
@@ -161,7 +169,7 @@ def current_actor(request: Request, db: DB) -> Actor:
                 if other:
                     sess.org_id = other.org_id
                     db.commit()
-                    return current_actor(request, db)
+                    return _resolve_actor(request, db)
     raise HTTPException(401, "Not signed in")
 
 

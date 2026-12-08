@@ -17,9 +17,6 @@ import hmac
 import json
 import os
 import random
-import threading
-import time
-from collections import defaultdict, deque
 from concurrent.futures import ThreadPoolExecutor
 from functools import lru_cache
 from pathlib import Path
@@ -31,6 +28,7 @@ from pydantic import BaseModel, Field
 
 from api.auth import router as auth_router
 from api.catalog import CHECK_LABEL, DRAW_LOCK, FAMILY_BLURB, FAMILY_LABEL, HIDDEN_DIALS, KINDS
+from api.limits import Limiter
 from api.org import router as org_router
 from api.platform import router as platform_router
 from api.summary import summarize
@@ -84,24 +82,6 @@ def max_calls() -> int:
         return max(0, int(settings().get("MAX_MODEL_CALLS", "30")))
     except ValueError:
         return 30
-
-
-class Limiter:
-    """At most `limit` model requests per client in any rolling hour."""
-
-    def __init__(self, window: float = 3600.0):
-        self.window, self.hits, self.lock = window, defaultdict(deque), threading.Lock()
-
-    def take(self, key: str, n: int, limit: int) -> tuple[bool, int]:
-        now = time.monotonic()
-        with self.lock:
-            q = self.hits[key]
-            while q and now - q[0] > self.window:
-                q.popleft()
-            if len(q) + n > limit:
-                return False, max(0, limit - len(q))
-            q.extend([now] * n)
-            return True, limit - len(q)
 
 
 limiter = Limiter()

@@ -18,7 +18,7 @@ from pydantic import BaseModel, Field, field_validator
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
-from api import crypto, runner
+from api import crypto, limits, runner
 from api.auth import DB, Actor, Admin, Member, Viewer, audit
 from api.catalog import DRAW_LOCK, KINDS
 from api.db import utcnow
@@ -172,6 +172,7 @@ def list_task_sets(actor: Viewer, db: DB):
 def create_task_set(req: TaskSetIn, actor: Member, db: DB):
     if req.kinds and not any(set(req.kinds) & set(KINDS[f]) for f in req.families):
         raise HTTPException(422, "None of the chosen question types belongs to the chosen families")
+    limits.check_new_set(db, actor.org_id)
     seed = req.set_seed if req.set_seed is not None else int.from_bytes(os.urandom(4), "big") % 2**31
     ts = TaskSet(org_id=actor.org_id, name=req.name.strip(), set_seed=seed, generator=GENERATOR_VERSION, profile=req.profile,
                  families=req.families, kinds=req.kinds, per_family=req.per_family, created_by=actor.user_id)
@@ -241,6 +242,7 @@ def estimate_run(req: EstimateIn, actor: Viewer, db: DB):
 @router.post("/runs", status_code=201)
 def create_run(req: RunIn, actor: Member, request: Request, db: DB):
     ts, conns = _run_inputs(req, actor, db)
+    limits.check_new_run(db, actor.org_id, len(ts.items) * len(conns))
     run = Run(org_id=ts.org_id, task_set_id=ts.id, name=req.name.strip() or f"{ts.name} run",
               connection_ids=[c.id for c in conns], total=len(ts.items) * len(conns),
               max_input_tokens=req.max_input_tokens, estimate=runner.estimate(len(ts.items), conns),
@@ -290,12 +292,13 @@ def retry_errors(run_id: int, actor: Member, db: DB):
 def _restart(r: Run, db: Session, retry_errors: bool) -> dict:
     if r.status in ("queued", "running"):
         raise HTTPException(409, "The run is still going")
+    if r.status == "completed" and not retry_errors:
+        raise HTTPException(409, "The run is complete")
+    limits.check_new_run(db, r.org_id, 0)  # counts toward the runs going at once, not the daily requests
     if retry_errors:
         for row in db.scalars(select(RunResult).where(RunResult.run_id == r.id, RunResult.error.is_not(None))):
             db.delete(row)
         db.flush()
-    elif r.status == "completed":
-        raise HTTPException(409, "The run is complete")
     over = r.max_input_tokens is not None and r.input_tokens >= r.max_input_tokens
     if r.status == "budget_stopped" and over and not retry_errors:
         raise HTTPException(409, "The run reached its token budget: raise it first")

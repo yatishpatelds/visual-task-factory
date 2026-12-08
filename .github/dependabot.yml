@@ -1,0 +1,24 @@
+# Weekly pull requests for dependency updates. Pillow and matplotlib stay on
+# their pinned major versions: they draw the frozen task sets, so a new major
+# version needs generator version 4 (see security/pip-audit-ignore.txt).
+version: 2
+updates:
+  - package-ecosystem: pip
+    directory: /
+    schedule: {interval: weekly}
+    ignore:
+      - dependency-name: pillow
+        update-types: ["version-update:semver-major"]
+      - dependency-name: matplotlib
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+  - package-ecosystem: npm
+    directory: /web
+    schedule: {interval: weekly}
+    groups:
+      web: {patterns: ["*"], update-types: ["minor", "patch"]}
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: {interval: weekly}
+  - package-ecosystem: docker
+    directory: /
+    schedule: {interval: weekly}

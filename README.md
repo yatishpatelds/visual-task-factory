@@ -211,6 +211,27 @@ throttling, the audit log) and that they used HTTPS (secure session cookie,
 `https://` links in emails). If nginx reaches the VM from a public address,
 set `TRUSTED_PROXIES` to that address.
 
+### Security and limits
+
+- **Limits per organisation** keep one client from crowding out the others or
+  running up a bill by mistake: runs going at once (3), model requests per 24
+  hours (20,000), task sets per 24 hours (50) and API calls per minute (600).
+  Change them with the `ORG_*` settings in `.env`; `0` turns one off. Going
+  over returns HTTP 429 with the reason. `VTF_ADMIN_TOKEN` is never limited.
+- **Model requests** that cannot succeed (wrong key, unknown model, bad
+  request) fail at once; rate limits (429), server errors and network errors
+  are retried with growing waits, honouring the provider's `Retry-After`.
+- **Replacing the master key** (`VTF_SECRET_KEY`): put the old key in
+  `VTF_PREVIOUS_SECRET_KEYS` and a new one in `VTF_SECRET_KEY`, restart, run
+  `docker compose exec api python -m api.crypto rotate`, then remove the old
+  key and restart again.
+- **CI scans** every change and every week: Python dependencies (pip-audit),
+  the web app's dependencies (npm audit) and the whole git history for secrets
+  (gitleaks). Dependabot opens update pull requests weekly.
+  [security/pip-audit-ignore.txt](security/pip-audit-ignore.txt) lists the
+  vulnerabilities reviewed as unreachable, and why: Pillow stays on 11.x so the
+  frozen task sets rebuild byte for byte.
+
 ## What is in this repository
 
 | Path | What it is |
