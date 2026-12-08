@@ -98,3 +98,33 @@ def test_models_from_env_reads_roles_and_normalises_endpoints():
     assert models_from_env(env) == [Model("fast", "m", "https://gw.example/v1", "k")]
     with pytest.raises(SystemExit, match="FAST_API_KEY"):
         models_from_env({**env, "FAST_API_KEY": ""})
+
+
+class StatusError(Exception):
+    """Stands in for openai.APIStatusError: a status code and response headers."""
+
+    def __init__(self, status, retry_after=None):
+        super().__init__(f"Error code: {status}")
+        self.status_code = status
+        self.response = SimpleNamespace(headers={"retry-after": retry_after} if retry_after else {})
+
+
+def test_an_error_retrying_cannot_fix_is_not_retried():
+    client = FakeClient(StatusError(401), "never asked")
+    out = _ask(client, MODEL, build("charts", 2026, 1))
+    assert out["reply"] == "" and "401" in out["error"] and len(client.calls) == 1
+
+
+def test_rate_limits_wait_as_the_provider_asks(monkeypatch):
+    waits = []
+    monkeypatch.setattr(evaluate.time, "sleep", waits.append)
+    client = FakeClient(StatusError(429, "7"), StatusError(429), StatusError(503), "Mesa")
+    assert _ask(client, MODEL, build("charts", 2026, 1))["reply"] == "Mesa"
+    assert waits[0] == 7.0
+    assert 8 <= waits[1] <= 12  # no Retry-After: 5 s doubled for a 429, with jitter
+    assert 6 <= waits[2] <= 10  # a server error: 2 s doubled twice
+    assert len(client.calls) == 4
+
+
+def test_a_huge_retry_after_is_capped():
+    assert evaluate._wait(StatusError(429, "3600"), 0) == evaluate.MAX_WAIT

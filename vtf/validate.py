@@ -45,7 +45,7 @@ MAX_DIFFERING_PIXELS = 0.001
 def _differing_pixels(a: bytes, b: bytes) -> tuple[int, int] | None:
     """(pixels that differ, total pixels), or None if size or mode differ.
     Decoded pixels are compared: PNG bytes may differ between zlib builds."""
-    ia, ib = Image.open(io.BytesIO(a)), Image.open(io.BytesIO(b))
+    ia, ib = Image.open(io.BytesIO(a), formats=["PNG"]), Image.open(io.BytesIO(b), formats=["PNG"])
     if ia.size != ib.size or ia.mode != ib.mode:
         return None
     total = ia.size[0] * ia.size[1]
@@ -100,7 +100,7 @@ def check(task: Task, set_seed: int, generator: int = GENERATOR_VERSION, profile
     out.append(Result("answer_not_in_question", not leak,
                       "The question does not contain the answer." if not leak else "The question contains the answer."))
 
-    img = Image.open(io.BytesIO(task.image))
+    img = Image.open(io.BytesIO(task.image), formats=["PNG"])
     w, h = img.size
     spread = max(ImageStat.Stat(img.convert("L")).stddev[0], 0)
     usable = 300 <= w <= 2400 and 300 <= h <= 2400 and spread > 5

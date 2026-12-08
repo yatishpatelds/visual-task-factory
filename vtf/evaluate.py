@@ -17,6 +17,7 @@ from __future__ import annotations
 import base64
 import json
 import os
+import random
 import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
@@ -62,11 +63,43 @@ def models_from_env(env: dict[str, str]) -> list[Model]:
 _NO_TEMPERATURE: set[str] = set()
 
 
+# Errors that asking again cannot fix (bad request, wrong key, no such model):
+# recorded at once instead of retried. 429 (rate limited), 5xx and network
+# errors are retried with growing waits, honouring the provider's Retry-After.
+FATAL_STATUS = {400, 401, 403, 404, 405, 413, 422}
+ATTEMPTS = 4
+MAX_WAIT = 60.0
+
+
+def _status(exc: Exception) -> int | None:
+    code = getattr(exc, "status_code", None)
+    return code if isinstance(code, int) else None
+
+
+def _retry_after(exc: Exception) -> float | None:
+    headers = getattr(getattr(exc, "response", None), "headers", None) or {}
+    try:
+        value = float(headers.get("retry-after") or headers.get("Retry-After"))
+    except (TypeError, ValueError, AttributeError):
+        return None
+    return value if value >= 0 else None
+
+
+def _wait(exc: Exception, attempt: int) -> float:
+    """Seconds to wait before attempt number `attempt + 1`."""
+    asked = _retry_after(exc)
+    if asked is not None:
+        return min(asked, MAX_WAIT)
+    base = 5.0 if _status(exc) == 429 else 2.0
+    return min(base * 2 ** attempt * random.uniform(0.8, 1.2), MAX_WAIT)
+
+
 def _ask(client, model: Model, task: Task) -> dict:
     url = "data:image/png;base64," + base64.b64encode(task.image).decode()
     started = time.monotonic()
     last = ""
-    for attempt in range(4):
+    attempt = 0
+    while attempt < ATTEMPTS:
         sampling = {} if model.name in _NO_TEMPERATURE else {"temperature": 0}
         try:
             r = client.chat.completions.create(
@@ -85,7 +118,11 @@ def _ask(client, model: Model, task: Task) -> dict:
             if "temperature" in str(exc).lower() and sampling:
                 _NO_TEMPERATURE.add(model.name)
                 continue  # not a failure of the task: ask again at once, without it
-            time.sleep(2 * (attempt + 1))
+            if _status(exc) in FATAL_STATUS:
+                break
+            attempt += 1
+            if attempt < ATTEMPTS:
+                time.sleep(_wait(exc, attempt - 1))
     return {"reply": "", "error": last, "finish": None, "seconds": round(time.monotonic() - started, 2),
             "input_tokens": None, "output_tokens": None}
 

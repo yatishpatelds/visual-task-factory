@@ -1,0 +1,51 @@
+name: Security
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "17 5 * * 1"  # weekly, for vulnerabilities published since the last change
+
+permissions:
+  contents: read
+
+jobs:
+  python-deps:
+    name: Python dependencies (pip-audit)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -e ".[api]" pip-audit
+      - name: No known vulnerability, except those reviewed in security/pip-audit-ignore.txt
+        run: |
+          ignore=$(sed 's/#.*//' security/pip-audit-ignore.txt | awk 'NF{printf " --ignore-vuln %s", $1}')
+          pip-audit --skip-editable $ignore
+
+  web-deps:
+    name: Web dependencies (npm audit)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: No high or critical vulnerability in what the app ships
+        run: npm audit --omit=dev --audit-level=high
+
+  secrets:
+    name: No secrets in the repository (gitleaks)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - name: Scan every commit
+        run: docker run --rm -v "$PWD:/repo" zricethezav/gitleaks:v8.28.0 git /repo --redact --no-banner
