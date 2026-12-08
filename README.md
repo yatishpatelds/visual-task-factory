@@ -166,6 +166,9 @@ checked task sets:
   (also manages connections, members, API tokens and the audit log) and owner
   (also manages admins and owners). Invitations and password resets are links
   an admin copies and sends, or that are emailed when SMTP is set up.
+- **Single sign-on:** an organisation can connect its OpenID Connect identity
+  provider (Okta, Microsoft Entra ID, Google Workspace, Keycloak...), add new
+  people automatically, and require single sign-on for everyone but owners.
 - **API tokens** (`vtf_…`) let scripts and CI call `/api/v1` with a fixed role;
   the API reference is at `/api/docs`.
 - **Audit log:** sign-ins, membership and role changes, tokens, connections and

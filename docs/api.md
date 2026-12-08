@@ -17,6 +17,11 @@ token is shown once. Send it on every request:
 Authorization: Bearer vtf_...
 ```
 
+Single sign-on settings are at `GET/PUT/DELETE /api/v1/org/sso` (owners change
+them; admins can read them and call `POST /api/v1/org/sso/test`); see
+`/api/docs`. A token keeps working when an organisation requires single
+sign-on.
+
 A token acts in one organisation with its role. Token requests do not need the
 console's `X-VTF-CSRF` header. Revoke a token in the console when it is no
 longer needed. All examples use:

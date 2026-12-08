@@ -157,13 +157,36 @@ your administrator. The defaults are: 3 runs going at once, 20,000 model
 requests per 24 hours, 50 new task sets per 24 hours and 600 API calls per
 minute, 20 schedules and 10 webhooks. Going over one shows a message saying which, and when you can carry on.
 
-## 9. API tokens (admins)
+## 9. Single sign-on (owners)
+
+**Single sign-on** connects your organisation to your identity provider: any
+OpenID Connect provider, such as Okta, Microsoft Entra ID, Google Workspace or
+Keycloak.
+
+1. In your provider, register a web application using the *redirect address*
+   shown on the page, with the `openid`, `email` and `profile` scopes.
+2. Enter the provider's *issuer*, the application's *client ID* and *client
+   secret*, and your email domains. Only addresses in those domains can sign
+   in through the provider.
+3. Optionally, **add new people automatically**: anyone your provider signs
+   in with one of your domains joins as a viewer or member. Otherwise, invite
+   people as usual; they can then sign in either way.
+4. Try it from a private window: **Sign in with single sign-on** on the
+   sign-in page, with your work email, or the organisation's *sign-in link*.
+5. Optionally, **require single sign-on**: members, viewers and admins can
+   then only sign in through the provider. Owners can still use their
+   password, in case the provider breaks.
+
+A browser signed in through single sign-on works in this organisation only. To
+work in another organisation, sign out and sign in again there.
+
+## 10. API tokens (admins)
 
 For scripts and CI pipelines: **API tokens > New token**, with a name and a
 role. The token is shown once; store it in your CI's secrets. See the
 [API guide](api.md).
 
-## 10. Leaving, and deleting your data
+## 11. Leaving, and deleting your data
 
 - An admin can remove a member; their sign-ins to that organisation end at once.
 - An owner can delete the whole organisation under **Account**, typing its

@@ -51,6 +51,25 @@ those synthetic images and fixed questions.
   hours respectively.
 - **API tokens** (`vtf_…`, for CI): belong to one organisation with a fixed
   role, shown once, revocable.
+- **Single sign-on** (OpenID Connect, one identity provider per
+  organisation): the authorization code flow with PKCE, a `state` and a
+  `nonce` kept in a 10-minute encrypted cookie, and the client secret stored
+  encrypted like model API keys. The ID token's signature is checked against
+  the provider's published keys (RS256/384/512, PS256/384/512,
+  ES256/384/512; `none` and HMAC are refused), with its issuer, audience,
+  expiry and nonce. The email must be in one of the domains the organisation
+  listed, and must not be marked unverified. Calls to the provider go through
+  the same address checks as model endpoints, with no redirects.
+  **A single sign-on session reaches only the organisation whose provider
+  signed it in**: an organisation controls its own provider and so could sign
+  in any email address, and this keeps it from ever reaching another
+  organisation's data, even for an account that belongs to both. Switching
+  organisation in such a session is refused.
+- **Requiring single sign-on**: an owner can turn off password sign-in for
+  an organisation. Existing password sessions of members, viewers and admins
+  stop working there at once. Owners keep password sign-in, so a broken
+  identity provider cannot lock an organisation out; API tokens are not
+  affected. Settings changes, sign-ins and failures are in the audit log.
 - **Admin token** (`VTF_ADMIN_TOKEN`, server environment): creates the first
   account and acts as an owner for emergencies. It should be kept like a root
   password. Its use is recorded in the audit log as `admin-token`.

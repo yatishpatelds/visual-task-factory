@@ -52,7 +52,7 @@ def me(actor: Viewer, db: DB):
     user = db.get(User, actor.user_id) if actor.user_id else None
     return {"org": {"id": org.id, "name": org.name}, "role": actor.role, "via": actor.via,
             "mail_enabled": mailer.enabled(),
-            "user": user_out(db, user) if user else None, "generator": GENERATOR_VERSION, "grader": GRADER_VERSION}
+            "user": user_out(db, user, actor) if user else None, "generator": GENERATOR_VERSION, "grader": GRADER_VERSION}
 
 
 class OrgIn(BaseModel):

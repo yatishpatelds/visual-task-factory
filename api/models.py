@@ -55,6 +55,9 @@ class UserSession(Base):
     last_seen_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
     ip: Mapped[str | None] = mapped_column(String(64), nullable=True)
     user_agent: Mapped[str | None] = mapped_column(String(300), nullable=True)
+    # Set when the browser signed in through an organisation's single sign-on:
+    # the session then reaches that organisation only.
+    sso_org_id: Mapped[int | None] = mapped_column(Integer, nullable=True)
 
 
 class Invitation(Base):
@@ -305,3 +308,22 @@ class WebhookDelivery(Base):
     error: Mapped[str | None] = mapped_column(Text, nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow, index=True)
     delivered_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+
+
+class SsoConfig(Base):
+    """An organisation's OpenID Connect identity provider. A browser signed in
+    through it reaches that organisation only (UserSession.sso_org_id)."""
+
+    __tablename__ = "sso_configs"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    org_id: Mapped[int] = mapped_column(ForeignKey("organizations.id"), unique=True)
+    issuer: Mapped[str] = mapped_column(String(500))
+    client_id: Mapped[str] = mapped_column(String(300))
+    client_secret_encrypted: Mapped[str] = mapped_column(Text)
+    domains: Mapped[list] = mapped_column(JSON)  # email domains the provider may sign in, lower-case
+    auto_join: Mapped[bool] = mapped_column(Boolean, default=False)  # add new people at default_role
+    default_role: Mapped[str] = mapped_column(String(20), default="viewer")
+    required: Mapped[bool] = mapped_column(Boolean, default=False)  # no password sign-in, except owners
+    enabled: Mapped[bool] = mapped_column(Boolean, default=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+    updated_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)

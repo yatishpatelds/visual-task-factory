@@ -9,6 +9,12 @@ A request is authenticated one of three ways:
   - the admin token (VTF_ADMIN_TOKEN): owner of the first organisation. For
     setting up the first account and for emergencies.
 
+A browser signs in with a password, or through an organisation's single
+sign-on (api/sso.py). A single sign-on session reaches that organisation only,
+so one organisation's identity provider can never open another's data. An
+organisation can require single sign-on: password sessions then cannot enter
+it, except an owner's, so a broken identity provider cannot lock everyone out.
+
 Passwords are hashed with scrypt; session, invitation and API tokens are
 random and only their SHA-256 is stored.
 """
@@ -34,7 +40,7 @@ from sqlalchemy.orm import Session
 
 from api import limits
 from api.db import get_db, utcnow
-from api.models import ROLES, ApiToken, AuditEvent, Invitation, Membership, Organization, User, UserSession
+from api.models import ROLES, ApiToken, AuditEvent, Invitation, Membership, Organization, SsoConfig, User, UserSession
 
 COOKIE = "vtf_session"
 SESSION_DAYS = 14
@@ -117,6 +123,16 @@ def first_org(db: Session) -> Organization:
     return org
 
 
+def sso_required(db: Session, org_id: int) -> bool:
+    return db.scalars(select(SsoConfig.id).where(SsoConfig.org_id == org_id, SsoConfig.enabled.is_(True),
+                                                 SsoConfig.required.is_(True))).first() is not None
+
+
+def password_may_enter(db: Session, membership: Membership) -> bool:
+    """Whether a password session may use this membership."""
+    return membership.role == "owner" or not sso_required(db, membership.org_id)
+
+
 def _bearer(request: Request) -> str:
     header = request.headers.get("authorization", "")
     return header[7:].strip() if header[:7].lower() == "bearer " else ""
@@ -154,6 +170,11 @@ def _resolve_actor(request: Request, db: DB) -> Actor:
             now = utcnow()
             membership = db.scalars(select(Membership).where(Membership.user_id == user.id,
                                                              Membership.org_id == sess.org_id)).first()
+            if sess.sso_org_id is not None:
+                if sess.org_id != sess.sso_org_id or not _sso_enabled(db, sess.sso_org_id):
+                    membership = None
+            elif membership and not password_may_enter(db, membership):
+                membership = None
             if sess.expires_at > now and user.is_active and membership:
                 if request.method not in SAFE_METHODS and request.headers.get(CSRF_HEADER) != "1":
                     raise HTTPException(403, "Missing the X-VTF-CSRF header")
@@ -162,15 +183,20 @@ def _resolve_actor(request: Request, db: DB) -> Actor:
                     db.commit()
                 return Actor(org_id=sess.org_id, role=membership.role, user_id=user.id, label=user.email,
                              session_id=sess.id)
-            if membership is None and sess.expires_at > now and user.is_active:
+            if membership is None and sess.expires_at > now and user.is_active and sess.sso_org_id is None:
                 # Removed from the session's organisation: fall back to another one.
-                other = db.scalars(select(Membership).where(Membership.user_id == user.id)
-                                   .order_by(Membership.id)).first()
+                other = next((m for m in db.scalars(select(Membership).where(Membership.user_id == user.id)
+                                                    .order_by(Membership.id)) if password_may_enter(db, m)), None)
                 if other:
                     sess.org_id = other.org_id
                     db.commit()
                     return _resolve_actor(request, db)
     raise HTTPException(401, "Not signed in")
+
+
+def _sso_enabled(db: Session, org_id: int) -> bool:
+    return db.scalars(select(SsoConfig.id).where(SsoConfig.org_id == org_id,
+                                                 SsoConfig.enabled.is_(True))).first() is not None
 
 
 def need(role: str):
@@ -249,13 +275,15 @@ class SetupIn(Password):
     org_name: str = Field(min_length=1, max_length=200)
 
 
-def start_session(db: Session, response: Response, request: Request, user: User, org_id: int) -> None:
+def start_session(db: Session, response: Response, request: Request, user: User, org_id: int,
+                  sso: bool = False) -> None:
     token, digest = new_token()
     now = utcnow()
     for old in db.scalars(select(UserSession).where(UserSession.user_id == user.id, UserSession.expires_at < now)):
         db.delete(old)
     db.add(UserSession(token_hash=digest, user_id=user.id, org_id=org_id, expires_at=now + timedelta(days=SESSION_DAYS),
-                       ip=client_ip(request), user_agent=(request.headers.get("user-agent") or "")[:300]))
+                       ip=client_ip(request), user_agent=(request.headers.get("user-agent") or "")[:300],
+                       sso_org_id=org_id if sso else None))
     user.last_login_at = now
     secure = request.url.scheme == "https"
     response.set_cookie(COOKIE, token, max_age=SESSION_DAYS * 86400, httponly=True, secure=secure, samesite="lax",
@@ -263,10 +291,16 @@ def start_session(db: Session, response: Response, request: Request, user: User,
 
 
 def user_out(db: Session, user: User, actor: Actor | None = None) -> dict:
-    orgs = db.execute(select(Organization, Membership.role).join(Membership, Membership.org_id == Organization.id)
-                      .where(Membership.user_id == user.id).order_by(Organization.name)).all()
-    return {"id": user.id, "email": user.email, "name": user.name,
-            "orgs": [{"id": o.id, "name": o.name, "role": role} for o, role in orgs]}
+    """The account and the organisations this browser can switch to."""
+    q = (select(Organization, Membership).join(Membership, Membership.org_id == Organization.id)
+         .where(Membership.user_id == user.id).order_by(Organization.name))
+    sess = db.get(UserSession, actor.session_id) if actor and actor.session_id else None
+    if sess and sess.sso_org_id is not None:
+        q = q.where(Organization.id == sess.sso_org_id)
+    rows = [(o, m) for o, m in db.execute(q).all() if (sess and sess.sso_org_id is not None)
+            or password_may_enter(db, m)]
+    return {"id": user.id, "email": user.email, "name": user.name, "sso": bool(sess and sess.sso_org_id is not None),
+            "orgs": [{"id": o.id, "name": o.name, "role": m.role} for o, m in rows]}
 
 
 @router.get("/status")
@@ -309,9 +343,14 @@ def login(req: Credentials, request: Request, response: Response, db: DB):
         audit(db, email, "auth.login_failed", request=request)
         db.commit()
         raise HTTPException(401, "Wrong email or password")
-    membership = db.scalars(select(Membership).where(Membership.user_id == user.id).order_by(Membership.id)).first()
-    if membership is None:
+    memberships = list(db.scalars(select(Membership).where(Membership.user_id == user.id).order_by(Membership.id)))
+    if not memberships:
         raise HTTPException(403, "This account belongs to no organisation")
+    membership = next((m for m in memberships if password_may_enter(db, m)), None)
+    if membership is None:
+        audit(db, email, "auth.login_needs_sso", org_id=memberships[0].org_id, request=request)
+        db.commit()
+        raise HTTPException(403, "Your organisation requires single sign-on: choose \"Sign in with single sign-on\"")
     start_session(db, response, request, user, membership.org_id)
     audit(db, user.email, "auth.login", org_id=membership.org_id, request=request)
     db.commit()
@@ -339,9 +378,16 @@ class SwitchIn(BaseModel):
 def switch_org(req: SwitchIn, actor: Viewer, db: DB):
     if actor.session_id is None:
         raise HTTPException(400, "Only a signed-in browser can switch organisation")
-    if not db.scalars(select(Membership).where(Membership.user_id == actor.user_id,
-                                               Membership.org_id == req.org_id)).first():
+    sess = db.get(UserSession, actor.session_id)
+    if sess.sso_org_id is not None and req.org_id != sess.sso_org_id:
+        raise HTTPException(403, "This browser signed in through single sign-on, which covers one organisation: "
+                                 "sign out and sign in again for another")
+    m = db.scalars(select(Membership).where(Membership.user_id == actor.user_id,
+                                            Membership.org_id == req.org_id)).first()
+    if not m:
         raise HTTPException(404, "No such organisation")
+    if sess.sso_org_id is None and not password_may_enter(db, m):
+        raise HTTPException(403, "This organisation requires single sign-on: sign out and sign in with it")
     db.get(UserSession, actor.session_id).org_id = req.org_id
     db.commit()
     return {"org_id": req.org_id}
@@ -422,6 +468,10 @@ def accept(req: AcceptIn, request: Request, response: Response, db: DB):
     inv.used_at = utcnow()
     db.flush()
     audit(db, user.email, action, user.email, org_id=inv.org_id, request=request)
+    m = db.scalars(select(Membership).where(Membership.user_id == user.id, Membership.org_id == inv.org_id)).first()
+    if m and not password_may_enter(db, m):
+        db.commit()  # the account is ready; this organisation is entered through its single sign-on
+        return {**user_out(db, user), "sso_required": True, "sso_org_id": inv.org_id}
     start_session(db, response, request, user, inv.org_id)
     db.commit()
     return user_out(db, user)

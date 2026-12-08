@@ -33,6 +33,8 @@ from api.catalog import CHECK_LABEL, DRAW_LOCK, FAMILY_BLURB, FAMILY_LABEL, HIDD
 from api.limits import Limiter
 from api.org import router as org_router
 from api.platform import router as platform_router
+from api.sso import router as sso_router
+from api.sso import settings_router as sso_settings_router
 from api.summary import summarize
 from vtf.evaluate import _ask, models_from_env, read_env
 from vtf.generate import build
@@ -63,6 +65,8 @@ app.include_router(auth_router)
 app.include_router(org_router)
 app.include_router(platform_router)
 app.include_router(automation_router)
+app.include_router(sso_router)
+app.include_router(sso_settings_router)
 app.include_router(ops.router)
 app.middleware("http")(ops.metrics_middleware)
 
