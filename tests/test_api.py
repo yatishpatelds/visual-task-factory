@@ -79,3 +79,13 @@ def test_results_match_the_submitted_run(client):
     assert sum(not t["replies"]["claude-haiku-4-5"]["correct"] for t in tasks) == 74
     assert client.get(tasks[0]["image_url"]).status_code == 200
     assert client.get("/api/results/tasks/..%2F..%2Fpyproject.toml/image.png").status_code == 404
+
+
+def test_a_hard_task_can_be_generated_and_linked(client):
+    t = client.post("/api/tasks", json={"family": "documents", "set_seed": 2026, "profile": "hard"}).json()
+    assert t["profile"] == "hard" and t["factors"]["line_items"] >= 12
+    assert t["image_url"].endswith("?profile=hard")
+    again = client.get(f"/api/tasks/documents/2026/{t['index']}?profile=hard").json()
+    assert again["answer"] == t["answer"]
+    assert client.get("/api/tasks/documents/2026/1?profile=hard&generator=2").status_code == 422
+    assert client.get("/api/tasks/documents/2026/1?profile=extreme").status_code == 422

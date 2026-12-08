@@ -16,13 +16,18 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
+from vtf.profiles import ranges
 from vtf.task import GENERATOR_VERSION, Task
 
 FAMILY = "charts"
 WORDS = ["North", "South", "East", "West", "Central", "Coastal", "Alpine", "Delta", "Harbor",
          "Prairie", "Summit", "Valley", "Mesa", "Lakes", "Forest", "Canyon", "Island", "Plains"]
 MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+# The hard profile draws from longer lists (new names appended, so the standard
+# profile's draws are unchanged).
+WORDS_HARD = WORDS + ["Ridge", "Meadow", "Bay", "Highland", "Glacier", "Orchard"]
 SERIES = ["Alpha", "Bravo", "Cedar", "Dune"]
+SERIES_HARD = SERIES + ["Ember", "Fjord"]
 TOPICS = ["Sales by region", "Visitors by site", "Orders by store", "Incidents by area", "Output by plant"]
 
 
@@ -65,33 +70,39 @@ def _gap_pct(values: list[float], top: bool) -> float:
     return round(100 * abs(s[0] - s[1]) / span, 1)
 
 
-def make(seed: int, generator: int = GENERATOR_VERSION) -> Task:
+def make(seed: int, generator: int = GENERATOR_VERSION, profile: str = "standard") -> Task:
     rng = random.Random(seed)
-    chart = rng.choice(["bar", "bar", "line", "pie"])
+    R = ranges(FAMILY, profile)
+    chart = rng.choice(R["chart"])
     if chart == "bar":
-        return _bar(rng, seed, generator)
-    if chart == "line":
-        return _line(rng, seed)
-    return _pie(rng, seed)
+        task = _bar(rng, seed, generator, R, profile)
+    elif chart == "line":
+        task = _line(rng, seed, R, profile)
+    else:
+        task = _pie(rng, seed, R, profile)
+    if profile != "standard":
+        task.factors["profile"] = profile
+    return task
 
 
-def _bar(rng: random.Random, seed: int, generator: int) -> Task:
+def _bar(rng: random.Random, seed: int, generator: int, R: dict, profile: str) -> Task:
+    words = WORDS if profile == "standard" else WORDS_HARD
     while True:
-        n = rng.randint(3, 14)
-        labels = rng.sample(WORDS, n)
-        log = rng.random() < 0.2
+        n = rng.randint(*R["bar_categories"])
+        labels = rng.sample(words, n)
+        log = rng.random() < R["log_scale_p"]
         values = [rng.randint(5, 2000) if log else rng.randint(2, 100) for _ in labels]
         q = rng.choice(["value", "max", "min", "count", "diff"])
-        if q in ("max", "min") and _gap_pct(values, q == "max") < 1.0:
-            continue  # a tie by eye is not a fair question
+        if q in ("max", "min") and not R["min_top_gap_pct"] <= _gap_pct(values, q == "max") <= R["max_top_gap_pct"]:
+            continue  # a tie by eye is not a fair question; the hard profile keeps the top two close
         if len(set(values)) == len(values):
             break
-    rotate = rng.choice([0, 0, 45, 90])
-    show_values = rng.random() < 0.35
-    horizontal = rng.random() < 0.25
+    rotate = rng.choice(R["rotation"])
+    show_values = rng.random() < R["value_labels_p"]
+    horizontal = rng.random() < R["horizontal_p"]
     if horizontal and generator >= 2:
         rotate = 0  # category labels sit level on the y axis: record what is drawn
-    grid = rng.random() < 0.5
+    grid = rng.random() < R["gridlines_p"]
     title = rng.choice(TOPICS)
 
     fig, ax = plt.subplots(figsize=(8, 5))
@@ -145,19 +156,20 @@ def _bar(rng: random.Random, seed: int, generator: int) -> Task:
     )
 
 
-def _line(rng: random.Random, seed: int) -> Task:
-    k = rng.randint(1, 4)
-    months = MONTHS[: rng.randint(6, 12)]
+def _line(rng: random.Random, seed: int, R: dict, profile: str) -> Task:
+    names = SERIES if profile == "standard" else SERIES_HARD
+    k = rng.randint(*R["line_series"])
+    months = MONTHS[: rng.randint(*R["line_points"])]
     while True:
-        series = {SERIES[i]: [rng.randint(10, 90) for _ in months] for i in range(k)}
-        ys = series[SERIES[rng.randrange(k)]]
+        series = {names[i]: [rng.randint(10, 90) for _ in months] for i in range(k)}
+        ys = series[names[rng.randrange(k)]]
         low, high = sorted(ys)[-2:]
         if high - low >= 3:
             break
     name = next(s for s, v in series.items() if v is ys)
     q = rng.choice(["peak", "value"])
-    markers = rng.random() < 0.5
-    grid = rng.random() < 0.5
+    markers = rng.random() < R["markers_p"]
+    grid = rng.random() < R["gridlines_p"]
     fig, ax = plt.subplots(figsize=(8, 5))
     for s, v in series.items():
         ax.plot(months, v, marker="o" if markers else None, label=s)
@@ -188,15 +200,16 @@ def _line(rng: random.Random, seed: int) -> Task:
     )
 
 
-def _pie(rng: random.Random, seed: int) -> Task:
+def _pie(rng: random.Random, seed: int, R: dict, profile: str) -> Task:
+    words = WORDS if profile == "standard" else WORDS_HARD
     while True:
-        n = rng.randint(3, 9)
-        labels = rng.sample(WORDS, n)
+        n = rng.randint(*R["pie_slices"])
+        labels = rng.sample(words, n)
         values = [rng.randint(3, 60) for _ in labels]
-        if _gap_pct(values, True) >= 4 and len(set(values)) == n:
+        if R["pie_min_top_gap_pct"] <= _gap_pct(values, True) <= R["pie_max_top_gap_pct"] and len(set(values)) == n:
             break
     q = rng.choice(["max", "share"])
-    pct = rng.random() < 0.5
+    pct = rng.random() < R["percent_labels_p"]
     fig, ax = plt.subplots(figsize=(7, 5))
     ax.pie(values, labels=labels, autopct="%1.0f%%" if pct else None, startangle=rng.choice([0, 90, 140]),
            textprops={"fontsize": 9})

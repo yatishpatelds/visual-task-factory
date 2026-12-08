@@ -1,6 +1,8 @@
 """Every family: tasks rebuild byte for byte, answers follow from the data, and
 every generated task passes the deterministic checks."""
 
+import json
+import math
 from pathlib import Path
 
 import pytest
@@ -106,3 +108,73 @@ def test_a_few_shaded_pixels_pass_but_a_changed_drawing_fails():
     few = with_pixels_changed(70)
     assert few.passed and "70 edge pixels" in few.detail
     assert not with_pixels_changed(5000).passed
+
+
+# ------------------------------------------------------------ difficulty profiles
+def test_the_standard_profile_draws_exactly_as_generator_2():
+    for family in ("charts", "documents", "diagrams"):
+        for i in range(12):
+            a, b = build(family, 2026, i, generator=2), build(family, 2026, i, generator=3)
+            assert a.meta() | {"factors": None} == b.meta() | {"factors": None} and a.factors == b.factors
+            assert a.image == b.image, (family, i)
+
+
+def test_the_hard_profile_stays_in_its_ranges_and_passes_every_check():
+    from vtf.profiles import RANGES
+
+    for family in ("charts", "documents", "diagrams"):
+        R = RANGES[family]["hard"]
+        for i in range(10):
+            t = build(family, 99, i, profile="hard")
+            assert t.factors["profile"] == "hard"
+            assert all(r.passed for r in check(t, 99, profile="hard")), (family, i)
+            f = t.factors
+            if family == "documents":
+                assert R["line_items"][0] <= f["line_items"] <= R["line_items"][1]
+            if t.kind.startswith("bar"):
+                assert R["bar_categories"][0] <= f["categories"] <= R["bar_categories"][1]
+            if t.kind.startswith(("bar-max", "bar-min")):
+                assert f["top_gap_pct"] <= R["max_top_gap_pct"]
+            if t.kind.startswith("graph"):
+                assert R["nodes"][0] <= f["nodes"] <= R["nodes"][1]
+
+
+def test_hard_shape_scenes_keep_every_shape_half_visible():
+    from vtf.families.diagrams import _visible_fractions
+
+    seen = 0
+    for i in range(40):
+        t = build("diagrams", 7, i, profile="hard")
+        if t.factors.get("scene") == "shapes" and t.factors["overlap"]:
+            seen += 1
+            assert min(_visible_fractions(t.source["objects"])) >= 0.5
+            assert t.factors["least_visible_pct"] >= 50
+    assert seen >= 3
+
+
+def test_hard_graph_lines_never_pass_under_another_node():
+
+    from vtf.families.diagrams import H, W, _clear
+
+    for i in range(40):
+        t = build("diagrams", 11, i, profile="hard")
+        if t.factors.get("scene") != "graph":
+            continue
+        nodes, n = t.source["nodes"], len(t.source["nodes"])
+        pos = {nm: (W / 2 + 250 * math.cos(2 * math.pi * k / n), H / 2 + 250 * math.sin(2 * math.pi * k / n))
+               for k, nm in enumerate(nodes)}
+        for a, b in t.source["edges"]:
+            assert all(_clear(pos[a], pos[b], pos[c]) for c in nodes if c not in (a, b))
+
+
+def test_a_profile_needs_a_generator_that_has_it():
+    with pytest.raises(ValueError):
+        build("charts", 1, 0, generator=2, profile="hard")
+    with pytest.raises(ValueError):
+        build("charts", 1, 0, profile="extreme")
+
+
+def test_a_hard_set_records_its_profile_and_validates(tmp_path):
+    generate(tmp_path / "s", ["charts"], 3, 5, profile="hard")
+    assert json.loads((tmp_path / "s" / "manifest.json").read_text())["profile"] == "hard"
+    assert validate(tmp_path / "s")["passed"] == 3

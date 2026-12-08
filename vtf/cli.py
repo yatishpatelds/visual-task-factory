@@ -19,6 +19,8 @@ def main(argv: list[str] | None = None) -> int:
     g.add_argument("--per-family", type=int, default=40)
     g.add_argument("--families", default=",".join(FAMILIES))
     g.add_argument("--seed", type=int, default=2026)
+    g.add_argument("--profile", default="standard", choices=["standard", "hard"],
+                   help="difficulty profile (see vtf/profiles.py)")
 
     v = sub.add_parser("validate", help="run the deterministic checks on a task set")
     v.add_argument("tasks", type=Path)
@@ -47,7 +49,7 @@ def main(argv: list[str] | None = None) -> int:
         unknown = set(families) - set(FAMILIES)
         if unknown:
             p.error(f"unknown families: {', '.join(sorted(unknown))}")
-        tasks = generate(a.out, families, a.per_family, a.seed)
+        tasks = generate(a.out, families, a.per_family, a.seed, profile=a.profile)
         print(f"{len(tasks)} tasks in {a.out}")
     elif a.command == "validate":
         from vtf.validate import validate

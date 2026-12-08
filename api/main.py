@@ -36,7 +36,8 @@ from api.summary import summarize
 from vtf.evaluate import _ask, models_from_env, read_env
 from vtf.generate import build
 from vtf.grading import grade
-from vtf.task import GENERATOR_VERSION, Task, load_all
+from vtf.profiles import PROFILES
+from vtf.task import GENERATOR_VERSION, PROFILES_SINCE, Task, load_all
 from vtf.validate import check
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -97,21 +98,27 @@ limiter = Limiter()
 
 # -------------------------------------------------------------------- tasks
 @lru_cache(maxsize=512)
-def task_at(family: str, set_seed: int, index: int, generator: int = GENERATOR_VERSION) -> Task:
+def task_at(family: str, set_seed: int, index: int, generator: int = GENERATOR_VERSION,
+            profile: str = "standard") -> Task:
     with DRAW_LOCK:
-        return build(family, set_seed, index, generator)
+        return build(family, set_seed, index, generator, profile)
 
 
 @lru_cache(maxsize=512)
-def checks_for(family: str, set_seed: int, index: int, generator: int = GENERATOR_VERSION) -> tuple:
-    task = task_at(family, set_seed, index, generator)
+def checks_for(family: str, set_seed: int, index: int, generator: int = GENERATOR_VERSION,
+               profile: str = "standard") -> tuple:
+    task = task_at(family, set_seed, index, generator, profile)
     with DRAW_LOCK:
-        return tuple(check(task, set_seed, generator))
+        return tuple(check(task, set_seed, generator, profile))
 
 
-def _valid_generator(generator: int) -> None:
+def _valid_generator(generator: int, profile: str = "standard") -> None:
     if not 1 <= generator <= GENERATOR_VERSION:
         raise HTTPException(422, f"generator must be between 1 and {GENERATOR_VERSION}")
+    if profile not in PROFILES:
+        raise HTTPException(422, f"profile must be one of {', '.join(PROFILES)}")
+    if profile != "standard" and generator < PROFILES_SINCE:
+        raise HTTPException(422, f"generator {generator} has only the standard profile")
 
 
 def _valid(family: str, set_seed: int, index: int) -> None:
@@ -121,22 +128,30 @@ def _valid(family: str, set_seed: int, index: int) -> None:
         raise HTTPException(422, "set seed or index out of range")
 
 
-def image_url(family: str, set_seed: int, index: int, generator: int = GENERATOR_VERSION) -> str:
-    url = f"/api/tasks/{family}/{set_seed}/{index}/image.png"
-    return url if generator == GENERATOR_VERSION else f"{url}?generator={generator}"
+def task_query(generator: int = GENERATOR_VERSION, profile: str = "standard") -> str:
+    """The query string that rebuilds a task by older rules or another profile."""
+    params = ([f"generator={generator}"] if generator != GENERATOR_VERSION else []) + \
+        ([f"profile={profile}"] if profile != "standard" else [])
+    return "?" + "&".join(params) if params else ""
 
 
-def task_payload(family: str, set_seed: int, index: int, generator: int = GENERATOR_VERSION) -> dict:
-    t = task_at(family, set_seed, index, generator)
+def image_url(family: str, set_seed: int, index: int, generator: int = GENERATOR_VERSION,
+              profile: str = "standard") -> str:
+    return f"/api/tasks/{family}/{set_seed}/{index}/image.png" + task_query(generator, profile)
+
+
+def task_payload(family: str, set_seed: int, index: int, generator: int = GENERATOR_VERSION,
+                 profile: str = "standard") -> dict:
+    t = task_at(family, set_seed, index, generator, profile)
     return {
         "id": t.task_id, "family": family, "family_label": FAMILY_LABEL[family], "kind": t.kind,
-        "set_seed": set_seed, "index": index, "seed": t.seed, "generator": generator,
+        "set_seed": set_seed, "index": index, "seed": t.seed, "generator": generator, "profile": profile,
         "question": t.question, "options": t.options, "prompt": t.prompt(),
         "answer": t.answer, "answer_type": t.answer_type, "tolerance": t.tolerance,
         "factors": {k: v for k, v in t.factors.items() if k not in HIDDEN_DIALS},
-        "image_url": image_url(family, set_seed, index, generator),
+        "image_url": image_url(family, set_seed, index, generator, profile),
         "checks": [{"name": r.name, "label": CHECK_LABEL.get(r.name, r.name), "passed": r.passed, "detail": r.detail}
-                   for r in checks_for(family, set_seed, index, generator)],
+                   for r in checks_for(family, set_seed, index, generator, profile)],
     }
 
 
@@ -144,12 +159,14 @@ class GenerateRequest(BaseModel):
     family: str
     kind: str = "any"
     set_seed: int = Field(2026, ge=0, lt=2**31)
+    profile: str = Field("standard", pattern="^(standard|hard)$")
 
 
 class AskRequest(BaseModel):
     family: str
     set_seed: int = Field(ge=0, lt=2**31)
     index: int = Field(ge=0, lt=10**9)
+    profile: str = Field("standard", pattern="^(standard|hard)$")
     models: list[str] = Field(min_length=1, max_length=8)
 
 
@@ -166,7 +183,7 @@ def meta():
         "models": [{"name": m.name, "role": m.role} for m, _ in ms],
         "ask_enabled": bool(ms), "ask_disabled_reason": why or None,
         "password_required": bool(settings().get("APP_PASSWORD")),
-        "max_model_calls_per_hour": max_calls(), "repo_url": REPO_URL,
+        "max_model_calls_per_hour": max_calls(), "repo_url": REPO_URL, "profiles": list(PROFILES),
     }
 
 
@@ -177,23 +194,24 @@ def generate(req: GenerateRequest):
         raise HTTPException(422, f"unknown question type {req.kind!r} for {req.family}")
     start = random.randrange(1, 9_000_000)
     for index in range(start, start + 600):
-        if req.kind == "any" or task_at(req.family, req.set_seed, index).kind == req.kind:
-            return task_payload(req.family, req.set_seed, index)
+        if req.kind == "any" or task_at(req.family, req.set_seed, index, GENERATOR_VERSION, req.profile).kind == req.kind:
+            return task_payload(req.family, req.set_seed, index, GENERATOR_VERSION, req.profile)
     raise HTTPException(404, "no task of that type found; try again")
 
 
 @app.get("/api/tasks/{family}/{set_seed}/{index}")
-def get_task(family: str, set_seed: int, index: int, generator: int = GENERATOR_VERSION):
+def get_task(family: str, set_seed: int, index: int, generator: int = GENERATOR_VERSION, profile: str = "standard"):
     _valid(family, set_seed, index)
-    _valid_generator(generator)
-    return task_payload(family, set_seed, index, generator)
+    _valid_generator(generator, profile)
+    return task_payload(family, set_seed, index, generator, profile)
 
 
 @app.get("/api/tasks/{family}/{set_seed}/{index}/image.png")
-def task_image(family: str, set_seed: int, index: int, generator: int = GENERATOR_VERSION):
+def task_image(family: str, set_seed: int, index: int, generator: int = GENERATOR_VERSION,
+               profile: str = "standard"):
     _valid(family, set_seed, index)
-    _valid_generator(generator)
-    return Response(task_at(family, set_seed, index, generator).image, media_type="image/png",
+    _valid_generator(generator, profile)
+    return Response(task_at(family, set_seed, index, generator, profile).image, media_type="image/png",
                     headers={"Cache-Control": "public, max-age=86400, immutable"})
 
 
@@ -216,7 +234,7 @@ def ask(req: AskRequest, request: Request, x_demo_password: str | None = Header(
     ok, left = limiter.take(client_ip(request), len(chosen), max_calls())
     if not ok:
         raise HTTPException(429, f"Request limit reached: {left} model requests left this hour")
-    task = task_at(req.family, req.set_seed, req.index)
+    task = task_at(req.family, req.set_seed, req.index, GENERATOR_VERSION, req.profile)
 
     def one(pair):
         m, client = pair

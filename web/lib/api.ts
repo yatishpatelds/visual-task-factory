@@ -12,6 +12,7 @@ export type Task = {
   set_seed: number;
   index: number;
   seed: number;
+  profile: "standard" | "hard";
   question: string;
   options: string[];
   prompt: string;

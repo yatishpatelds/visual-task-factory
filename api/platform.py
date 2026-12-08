@@ -135,6 +135,7 @@ class TaskSetIn(BaseModel):
     kinds: list[str] = Field(default_factory=list)
     per_family: int = Field(ge=1, le=MAX_PER_FAMILY)
     set_seed: int | None = Field(default=None, ge=0, le=2**31 - 1)
+    profile: str = Field(default="standard", pattern="^(standard|hard)$")
 
     @field_validator("families")
     @classmethod
@@ -155,7 +156,7 @@ class TaskSetIn(BaseModel):
 
 
 def task_set_out(ts: TaskSet) -> dict:
-    return {"id": ts.id, "name": ts.name, "set_seed": ts.set_seed, "generator": ts.generator,
+    return {"id": ts.id, "name": ts.name, "set_seed": ts.set_seed, "generator": ts.generator, "profile": ts.profile,
             "families": ts.families, "kinds": ts.kinds, "per_family": ts.per_family, "status": ts.status,
             "tasks": len(ts.items or []), "checked": ts.checked, "rejected": ts.rejected, "error": ts.error,
             "created_at": _time(ts.created_at)}
@@ -172,7 +173,7 @@ def create_task_set(req: TaskSetIn, actor: Member, db: DB):
     if req.kinds and not any(set(req.kinds) & set(KINDS[f]) for f in req.families):
         raise HTTPException(422, "None of the chosen question types belongs to the chosen families")
     seed = req.set_seed if req.set_seed is not None else int.from_bytes(os.urandom(4), "big") % 2**31
-    ts = TaskSet(org_id=actor.org_id, name=req.name.strip(), set_seed=seed, generator=GENERATOR_VERSION,
+    ts = TaskSet(org_id=actor.org_id, name=req.name.strip(), set_seed=seed, generator=GENERATOR_VERSION, profile=req.profile,
                  families=req.families, kinds=req.kinds, per_family=req.per_family, created_by=actor.user_id)
     db.add(ts)
     db.flush()
@@ -190,7 +191,7 @@ def get_task_set(set_id: int, actor: Viewer, db: DB):
 def task_set_tasks(set_id: int, actor: Viewer, db: DB, offset: int = Query(0, ge=0), limit: int = Query(50, ge=1, le=200)):
     ts = _own(db, actor, TaskSet, set_id)
     items = ts.items or []
-    q = f"generator={ts.generator}"
+    q = f"generator={ts.generator}&profile={ts.profile}"
     page = [{"family": f, "index": i, "kind": k, "task_id": f"{f}-{i:04d}",
              "image_url": f"/api/tasks/{f}/{ts.set_seed}/{i}/image.png?{q}",
              "detail_url": f"/api/tasks/{f}/{ts.set_seed}/{i}?{q}"} for f, i, k in items[offset:offset + limit]]
@@ -346,7 +347,7 @@ def run_results(run_id: int, actor: Viewer, db: DB, offset: int = Query(0, ge=0)
         q = q.where(RunResult.error.is_not(None))
     total = db.scalar(select(func.count()).select_from(q.subquery()))
     rows = db.scalars(q.order_by(RunResult.family, RunResult.task_index, RunResult.model).offset(offset).limit(limit))
-    gen = f"generator={ts.generator}"
+    gen = f"generator={ts.generator}&profile={ts.profile}"
     items = [{"task_id": f"{x.family}-{x.task_index:04d}", "family": x.family, "kind": x.kind, "model": x.model,
               "question": x.question, "answer": x.answer, "reply": x.reply, "parsed": x.parsed,
               "correct": x.correct, "error": x.error, "seconds": x.seconds, "input_tokens": x.input_tokens,

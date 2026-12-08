@@ -14,13 +14,14 @@ import random
 
 from PIL import Image, ImageDraw, ImageFont
 
+from vtf.profiles import ranges
 from vtf.task import GENERATOR_VERSION, Task
 
 FAMILY = "diagrams"
 COLOURS = {"red": (220, 50, 47), "blue": (38, 110, 210), "green": (60, 160, 70),
            "orange": (245, 140, 20), "purple": (130, 70, 180)}
 # Close to the colours above: used only when the "similar colours" dial is on.
-LOOKALIKES = {"teal": (40, 150, 140), "pink": (230, 110, 160)}
+LOOKALIKES = {"teal": (40, 150, 140), "pink": (230, 110, 160), "navy": (28, 52, 130), "lime": (150, 200, 60)}
 SHAPES = ["circle", "square", "triangle"]
 W, H = 900, 640
 
@@ -59,21 +60,50 @@ def _png(img: Image.Image) -> bytes:
     return buf.getvalue()
 
 
-def make(seed: int, generator: int = GENERATOR_VERSION) -> Task:  # same rules in every version
+def make(seed: int, generator: int = GENERATOR_VERSION, profile: str = "standard") -> Task:
     rng = random.Random(seed)
-    return _shapes(rng, seed) if rng.random() < 0.6 else _graph(rng, seed)
+    R = ranges(FAMILY, profile)
+    task = _shapes(rng, seed, R) if rng.random() < R["shapes_p"] else _graph(rng, seed, R)
+    if profile != "standard":
+        task.factors["profile"] = profile
+    return task
 
 
-def _shapes(rng: random.Random, seed: int) -> Task:
-    n = rng.randint(4, 30)
-    overlap = rng.random() < 0.35
-    similar = rng.random() < 0.3
-    palette = dict(COLOURS, **(LOOKALIKES if similar else {}))
+def _draw_shape(d: ImageDraw.ImageDraw, o: dict, fill, outline) -> None:
+    x, y, r = o["x"], o["y"], o["r"]
+    if o["shape"] == "circle":
+        d.ellipse((x - r, y - r, x + r, y + r), fill=fill, outline=outline)
+    elif o["shape"] == "square":
+        d.rectangle((x - r, y - r, x + r, y + r), fill=fill, outline=outline)
+    else:
+        d.polygon([(x, y - r), (x - r, y + r), (x + r, y + r)], fill=fill, outline=outline)
+
+
+def _visible_fractions(objs: list[dict]) -> list[float]:
+    """How much of each shape is left uncovered by the shapes drawn after it."""
+    mask = Image.new("L", (W, H), 0)
+    d = ImageDraw.Draw(mask)
+    for i, o in enumerate(objs, start=1):
+        _draw_shape(d, o, i, i)
+    shown = mask.histogram()
+    out = []
+    for i, o in enumerate(objs, start=1):
+        alone = Image.new("L", (W, H), 0)
+        _draw_shape(ImageDraw.Draw(alone), o, 1, 1)
+        out.append(shown[i] / (alone.histogram()[1] or 1))
+    return out
+
+
+def _shapes(rng: random.Random, seed: int, R: dict) -> Task:
+    n = rng.randint(*R["objects"])
+    overlap = rng.random() < R["overlap_p"]
+    similar = rng.random() < R["similar_p"]
+    palette = dict(COLOURS, **({k: LOOKALIKES[k] for k in R["lookalikes"]} if similar else {}))
     objs: list[dict] = []
     tries = 0
     while len(objs) < n and tries < 5000:
         tries += 1
-        r = rng.randint(18, 42)
+        r = rng.randint(*R["radius"])
         o = {"shape": rng.choice(SHAPES), "colour": rng.choice(list(palette)),
              "x": rng.randint(r + 10, W - r - 10), "y": rng.randint(r + 10, H - r - 10), "r": r}
         # Without the overlap dial, centres stay 2.15 times the larger radius
@@ -82,17 +112,15 @@ def _shapes(rng: random.Random, seed: int) -> Task:
         # 0.9 times the larger radius apart.
         min_gap = 0.9 if overlap else 2.15
         if all(math.dist((o["x"], o["y"]), (p["x"], p["y"])) > min_gap * max(o["r"], p["r"]) for p in objs):
+            # The hard profile also keeps every shape at least min_visible uncovered,
+            # so crowding makes a scene harder to count, not impossible.
+            if R["min_visible"] and overlap and min(_visible_fractions([*objs, o])) < R["min_visible"]:
+                continue
             objs.append(o)
     img = Image.new("RGB", (W, H), "white")
     d = ImageDraw.Draw(img)
     for o in objs:
-        x, y, r, c = o["x"], o["y"], o["r"], palette[o["colour"]]
-        if o["shape"] == "circle":
-            d.ellipse((x - r, y - r, x + r, y + r), fill=c, outline="black")
-        elif o["shape"] == "square":
-            d.rectangle((x - r, y - r, x + r, y + r), fill=c, outline="black")
-        else:
-            d.polygon([(x, y - r), (x - r, y + r), (x + r, y + r)], fill=c, outline="black")
+        _draw_shape(d, o, palette[o["colour"]], "black")
     source = {"scene": "shapes", "objects": objs}
     lefts = sorted(o["x"] - o["r"] for o in objs)
     q = rng.choice(["count_kind", "count_all", "leftmost"])
@@ -111,6 +139,8 @@ def _shapes(rng: random.Random, seed: int) -> Task:
         options = sorted(palette)
     factors = {"scene": "shapes", "question": q, "objects": len(objs), "overlap": overlap,
                "similar_colours": similar}
+    if R["min_visible"] and overlap:
+        factors["least_visible_pct"] = round(100 * min(_visible_fractions(objs)), 1)
     return Task(
         task_id="", family=FAMILY, kind=f"shapes-{q}", question=question,
         answer=derive(source, spec), answer_type=answer_type, seed=seed, factors=factors,
@@ -118,13 +148,13 @@ def _shapes(rng: random.Random, seed: int) -> Task:
     )
 
 
-def _graph(rng: random.Random, seed: int) -> Task:
-    n = rng.randint(4, 12)
+def _graph(rng: random.Random, seed: int, R: dict) -> Task:
+    n = rng.randint(*R["nodes"])
     names = [chr(ord("A") + i) for i in range(n)]
-    density = rng.choice([0.2, 0.35, 0.5])
+    density = rng.choice(R["density"])
     pairs = [(a, b) for i, a in enumerate(names) for b in names[i + 1:]]
     edges = [p for p in pairs if rng.random() < density] or [pairs[0]]
-    layout = rng.choice(["circle", "random"])
+    layout = rng.choice(R["layout"])
     pos: dict = {}
     if layout == "random":
         # A line passing through a third node would read as two links: re-place
@@ -145,6 +175,11 @@ def _graph(rng: random.Random, seed: int) -> Task:
         # On a circle, a chord never passes through another node.
         pos = {nm: (W / 2 + 250 * math.cos(2 * math.pi * i / n), H / 2 + 250 * math.sin(2 * math.pi * i / n))
                for i, nm in enumerate(names)}
+        if R["clear_chords"]:
+            # With many nodes on the circle, a short chord passes under its
+            # neighbour's disc and would read as two links: leave such chords out.
+            edges = [(a, b) for a, b in edges if all(_clear(pos[a], pos[b], pos[c]) for c in names if c not in (a, b))]
+            edges = edges or [(names[0], names[n // 2])]
     img = Image.new("RGB", (W, H), "white")
     d = ImageDraw.Draw(img)
     for a, b in edges:

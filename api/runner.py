@@ -97,13 +97,13 @@ def build_set(set_id: int, beat: Callable[[], None] = lambda: None) -> None:
                 if index >= ts.per_family * SCAN_FACTOR:
                     raise JobFailed(f"could not find {ts.per_family} {family} tasks of the chosen question types")
                 with DRAW_LOCK:
-                    task = build(family, ts.set_seed, index, ts.generator)
+                    task = build(family, ts.set_seed, index, ts.generator, ts.profile)
                 task_index, index = index, index + 1
                 if family_kinds and task.kind not in family_kinds:
                     continue
                 checked += 1
                 with DRAW_LOCK:
-                    results = check(task, ts.set_seed, ts.generator)
+                    results = check(task, ts.set_seed, ts.generator, ts.profile)
                 if all(r.passed for r in results):
                     items.append([family, task_index, task.kind])
                     found += 1
@@ -132,7 +132,7 @@ def execute_run(run_id: int, beat: Callable[[], None] = lambda: None) -> None:
         s.commit()
         done = {tuple(row) for row in s.execute(
             select(RunResult.connection_id, RunResult.family, RunResult.task_index).where(RunResult.run_id == run_id))}
-        items, set_seed, generator = list(ts.items), ts.set_seed, ts.generator
+        items, set_seed, generator, profile = list(ts.items), ts.set_seed, ts.generator, ts.profile
 
     try:
         models = {c.id: model_for(c) for c in conns}
@@ -186,7 +186,7 @@ def execute_run(run_id: int, beat: Callable[[], None] = lambda: None) -> None:
         if not todo or should_stop():
             return
         with DRAW_LOCK:
-            task = build(family, set_seed, index, generator)
+            task = build(family, set_seed, index, generator, profile)
         for cid in todo:
             if should_stop():
                 return

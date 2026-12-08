@@ -23,6 +23,7 @@ function Playground() {
   const [family, setFamily] = useState(params.get("family") ?? params.get("f") ?? "charts");
   const [kind, setKind] = useState("any");
   const [seed, setSeed] = useState(2026);
+  const [profile, setProfile] = useState(params.get("p") === "hard" ? "hard" : "standard");
   const [task, setTask] = useState<Task | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -42,13 +43,14 @@ function Playground() {
     setAskError(null);
   }
 
-  async function generate(f = family, k = kind, s = seed) {
+  async function generate(f = family, k = kind, s = seed, p = profile) {
     setLoading(true);
     setError(null);
     try {
-      const t = await api<Task>("/api/tasks", { body: { family: f, kind: k, set_seed: s } });
+      const t = await api<Task>("/api/tasks", { body: { family: f, kind: k, set_seed: s, profile: p } });
       show(t);
-      router.replace(`/playground?f=${t.family}&s=${t.set_seed}&i=${t.index}`, { scroll: false });
+      const hard = t.profile === "hard" ? "&p=hard" : "";
+      router.replace(`/playground?f=${t.family}&s=${t.set_seed}&i=${t.index}${hard}`, { scroll: false });
     } catch (e) {
       setError(errorMessage(e));
     } finally {
@@ -68,7 +70,8 @@ function Playground() {
     const f = params.get("f"), s = params.get("s"), i = params.get("i");
     if (f && s && i) {
       setLoading(true);
-      api<Task>(`/api/tasks/${encodeURIComponent(f)}/${Number(s)}/${Number(i)}`)
+      const p = params.get("p") === "hard" ? "?profile=hard" : "";
+      api<Task>(`/api/tasks/${encodeURIComponent(f)}/${Number(s)}/${Number(i)}${p}`)
         .then((t) => { show(t); setFamily(t.family); setSeed(t.set_seed); })
         .catch((e) => setError(errorMessage(e)))
         .finally(() => setLoading(false));
@@ -85,7 +88,7 @@ function Playground() {
     setResult(null);
     try {
       const r = await api<AskResult>("/api/ask", {
-        body: { family: task.family, set_seed: task.set_seed, index: task.index, models: chosen },
+        body: { family: task.family, set_seed: task.set_seed, index: task.index, profile: task.profile, models: chosen },
         headers: password ? { "x-demo-password": password } : {},
       });
       r.replies = orderModels(r.replies.map((x) => x.model)).map((m) => r.replies.find((x) => x.model === m)!);
@@ -136,6 +139,21 @@ function Playground() {
                 <option value="any">Any question type</option>
                 {kinds.map((k) => <option key={k} value={k}>{kindLabel(k)}</option>)}
               </Select>
+              <div>
+                <span className="mb-1.5 block text-xs font-medium text-slate-600">Difficulty</span>
+                <div className="grid grid-cols-2 gap-1 rounded-lg bg-slate-100 p-1" role="radiogroup" aria-label="Difficulty">
+                  {[["standard", "Standard"], ["hard", "Hard"]].map(([id, label]) => (
+                    <button key={id} role="radio" aria-checked={profile === id} onClick={() => setProfile(id)}
+                      className={cx("rounded-md px-3 py-1.5 text-sm font-medium transition",
+                        profile === id ? "bg-white text-slate-900 shadow-sm" : "text-slate-600 hover:text-slate-900")}>
+                      {label}
+                    </button>
+                  ))}
+                </div>
+                <p className="mt-1 text-xs text-slate-500">
+                  {profile === "hard" ? "More rows, tilt and noise; crowded scenes; close values and colours." : "The rules of the submitted set."}
+                </p>
+              </div>
               <label className="block" htmlFor="seed">
                 <span className="mb-1.5 block text-xs font-medium text-slate-600">Set seed</span>
                 <input id="seed" type="number" min={0} value={seed}

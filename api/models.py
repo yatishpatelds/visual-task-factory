@@ -137,6 +137,7 @@ class TaskSet(Base):
     name: Mapped[str] = mapped_column(String(200))
     set_seed: Mapped[int] = mapped_column(Integer)
     generator: Mapped[int] = mapped_column(Integer)
+    profile: Mapped[str] = mapped_column(String(20), default="standard", server_default="standard")
     families: Mapped[list] = mapped_column(JSON)
     kinds: Mapped[list] = mapped_column(JSON, default=list)  # empty: every question type
     per_family: Mapped[int] = mapped_column(Integer)

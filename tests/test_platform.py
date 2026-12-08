@@ -281,3 +281,13 @@ def test_migrations_build_the_same_schema(tmp_path, monkeypatch):
     command.upgrade(cfg, "head")
     command.check(cfg)  # raises if the models and the migrations differ
     dbmod.reset_engine()
+
+
+def test_a_hard_task_set_rebuilds_by_its_profile(client):
+    ts = task_set(client, families=["diagrams"], per_family=2, profile="hard")
+    assert ts["status"] == "ready" and ts["profile"] == "hard"
+    item = client.get(f"/api/v1/task-sets/{ts['id']}/tasks", headers=AUTH).json()["items"][0]
+    assert "profile=hard" in item["image_url"]
+    detail = client.get(item["detail_url"]).json()
+    assert detail["profile"] == "hard" and detail["factors"]["profile"] == "hard"
+    assert all(c["passed"] for c in detail["checks"])
