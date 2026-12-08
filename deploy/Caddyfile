@@ -1,3 +1,13 @@
+{
+	servers {
+		# Keep the client's address and scheme when another proxy (your own nginx,
+		# a load balancer) sits in front and sends X-Forwarded-For/-Proto. Only
+		# these addresses are believed; set TRUSTED_PROXIES to your proxy's IP
+		# (e.g. 10.0.0.5/32) to narrow it.
+		trusted_proxies static {$TRUSTED_PROXIES:private_ranges}
+	}
+}
+
 {$DOMAIN} {
 	encode zstd gzip
 
