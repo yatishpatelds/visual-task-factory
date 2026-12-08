@@ -90,7 +90,7 @@ def test_the_platform_needs_the_admin_token(client, monkeypatch):
     assert client.get("/api/v1/me", headers={"Authorization": "Bearer wrong"}).status_code == 401
     assert client.get("/api/v1/me", headers=AUTH).json()["org"]["name"] == "Default"
     monkeypatch.delenv("VTF_ADMIN_TOKEN")
-    assert client.get("/api/v1/me", headers=AUTH).status_code == 503
+    assert client.get("/api/v1/me", headers=AUTH).status_code == 401
 
 
 def test_the_demo_api_stays_open(client):

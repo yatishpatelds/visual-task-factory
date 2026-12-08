@@ -1,0 +1,106 @@
+"use client";
+
+import { type FormEvent, useState } from "react";
+import { useCan, useMe } from "@/components/ConsoleContext";
+import { Field, Input } from "@/components/form";
+import { Alert, Button, Card, PageHeader, Spinner } from "@/components/ui";
+import { ROLE_LABEL, capi } from "@/lib/console";
+
+function useForm(action: () => Promise<string>) {
+  const [message, setMessage] = useState<{ ok: boolean; text: string } | null>(null);
+  const [busy, setBusy] = useState(false);
+  async function submit(e: FormEvent) {
+    e.preventDefault();
+    setBusy(true);
+    setMessage(null);
+    try {
+      setMessage({ ok: true, text: await action() });
+    } catch (err) {
+      setMessage({ ok: false, text: err instanceof Error ? err.message : String(err) });
+    } finally {
+      setBusy(false);
+    }
+  }
+  return { submit, message, busy };
+}
+
+export default function AccountPage() {
+  const { me, refresh } = useMe();
+  const isOwner = useCan("owner");
+  const [current, setCurrent] = useState("");
+  const [next, setNext] = useState("");
+  const [orgName, setOrgName] = useState("");
+  const [rename, setRename] = useState(me?.org.name ?? "");
+
+  const pw = useForm(async () => {
+    await capi("/auth/password", { body: { current_password: current, password: next } });
+    setCurrent("");
+    setNext("");
+    return "Password changed. Other browsers were signed out.";
+  });
+  const newOrg = useForm(async () => {
+    const org = await capi<{ id: number }>("/orgs", { body: { name: orgName } });
+    await capi("/auth/switch-org", { body: { org_id: org.id } });
+    window.location.assign("/console");
+    return "Created.";
+  });
+  const renameOrg = useForm(async () => {
+    await capi("/org", { method: "PATCH", body: { name: rename } });
+    await refresh();
+    return "Renamed.";
+  });
+
+  if (!me?.user) return <Alert tone="info">You are using a token: it has no account settings.</Alert>;
+
+  return (
+    <>
+      <PageHeader eyebrow="Console" title="Your account">
+        {me.user.name} · {me.user.email}
+      </PageHeader>
+      <div className="grid gap-6 lg:grid-cols-2">
+        <Card title="Change password">
+          <form onSubmit={pw.submit} className="space-y-4">
+            <Field label="Current password">
+              <Input type="password" autoComplete="current-password" value={current} onChange={(e) => setCurrent(e.target.value)} required />
+            </Field>
+            <Field label="New password" hint="At least 10 characters.">
+              <Input type="password" autoComplete="new-password" minLength={10} value={next} onChange={(e) => setNext(e.target.value)} required />
+            </Field>
+            {pw.message && <Alert tone={pw.message.ok ? "info" : "bad"}>{pw.message.text}</Alert>}
+            <Button type="submit" disabled={pw.busy}>{pw.busy && <Spinner />} Change password</Button>
+          </form>
+        </Card>
+
+        <div className="space-y-6">
+          <Card title="Your organisations">
+            <ul className="space-y-1 text-sm">
+              {me.user.orgs.map((o) => (
+                <li key={o.id} className="flex justify-between">
+                  <span className={o.id === me.org.id ? "font-medium text-slate-900" : "text-slate-700"}>{o.name}</span>
+                  <span className="text-slate-500">{ROLE_LABEL[o.role]}</span>
+                </li>
+              ))}
+            </ul>
+          </Card>
+          {isOwner && (
+            <Card title={`Rename ${me.org.name}`}>
+              <form onSubmit={renameOrg.submit} className="flex gap-2">
+                <Input value={rename} onChange={(e) => setRename(e.target.value)} required aria-label="Organisation name" />
+                <Button type="submit" variant="secondary" disabled={renameOrg.busy}>Rename</Button>
+              </form>
+              {renameOrg.message && <div className="mt-3"><Alert tone={renameOrg.message.ok ? "info" : "bad"}>{renameOrg.message.text}</Alert></div>}
+            </Card>
+          )}
+          <Card title="New organisation">
+            <form onSubmit={newOrg.submit} className="flex gap-2">
+              <Input value={orgName} onChange={(e) => setOrgName(e.target.value)} placeholder="Name" required aria-label="New organisation name" />
+              <Button type="submit" variant="secondary" disabled={newOrg.busy}>Create</Button>
+            </form>
+            <p className="mt-2 text-xs text-slate-500">You will own it. Its data is separate from every other organisation.</p>
+            {newOrg.message && !newOrg.message.ok && <div className="mt-3"><Alert>{newOrg.message.text}</Alert></div>}
+          </Card>
+        </div>
+      </div>
+    </>
+  );
+}

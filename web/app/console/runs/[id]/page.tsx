@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { AccuracyChart } from "@/components/AccuracyChart";
+import { useCan } from "@/components/ConsoleContext";
 import { Empty } from "@/components/form";
 import { Alert, Badge, Button, Card, PageHeader, Select, Skeleton, Stat, cx, scoreTone } from "@/components/ui";
 import { FAMILY_LABEL, kindLabel, modelName, pct } from "@/lib/api";
@@ -19,6 +20,7 @@ export default function RunPage() {
   const active = r ? isActive(r.status) : true;
   // The summary is heavier: refreshed less often while the run goes, and once when it ends.
   const summary = useLoad<RunSummary>(r ? `/runs/${id}/summary` : null, active, 6000);
+  const isMember = useCan("member");
   const [busy, setBusy] = useState(false);
   const [actionError, setActionError] = useState<string | null>(null);
 
@@ -67,17 +69,17 @@ export default function RunPage() {
             {r.cancel_requested && isActive(r.status) && <span className="text-xs text-slate-500">stopping…</span>}
           </div>
           <div className="flex flex-wrap gap-2">
-            {isActive(r.status) && <Button variant="secondary" disabled={busy || r.cancel_requested} onClick={() => act("/cancel")}>Cancel</Button>}
-            {(r.status === "cancelled" || r.status === "failed" || (r.status === "budget_stopped" && !overBudget)) && (
+            {isMember && isActive(r.status) && <Button variant="secondary" disabled={busy || r.cancel_requested} onClick={() => act("/cancel")}>Cancel</Button>}
+            {isMember && (r.status === "cancelled" || r.status === "failed" || (r.status === "budget_stopped" && !overBudget)) && (
               <Button disabled={busy} onClick={() => act("/resume")}>Resume</Button>
             )}
-            {r.status === "budget_stopped" && overBudget && (
+            {isMember && r.status === "budget_stopped" && overBudget && (
               <Button variant="secondary" disabled={busy} onClick={() => {
                 const v = prompt("New input token budget (blank: no limit)", String((r.max_input_tokens ?? 0) * 2));
                 if (v !== null) void act("", { max_input_tokens: v.trim() ? Number(v) : null });
               }}>Raise budget</Button>
             )}
-            {!isActive(r.status) && r.errors > 0 && (
+            {isMember && !isActive(r.status) && r.errors > 0 && (
               <Button variant="secondary" disabled={busy} onClick={() => act("/retry-errors")}>Retry {r.errors} failed</Button>
             )}
             <Button variant="secondary" disabled={r.done === 0} onClick={() => void download(`/runs/${id}/export.csv`, `run-${id}.csv`)}>

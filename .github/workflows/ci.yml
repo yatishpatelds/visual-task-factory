@@ -88,6 +88,19 @@ jobs:
           test "$status" = ready
           curl -fs -X POST localhost:8080/api/v1/connections -H "$auth" -H 'content-type: application/json' \
             -d '{"name":"CI","endpoint":"https://example.invalid","model":"m","api_key":"sk-ci-0000"}' | grep -q '"key_hint":"…0000"'
+      - name: Accounts, sessions and API tokens
+        run: |
+          B=localhost:8080/api/v1; J='content-type: application/json'; C=/tmp/cookies
+          curl -fs -c $C -X POST $B/auth/setup -H "$J" \
+            -d "{\"setup_token\":\"$VTF_ADMIN_TOKEN\",\"email\":\"owner@example.com\",\"name\":\"CI Owner\",\"password\":\"ci-password-123\",\"org_name\":\"CI Org\"}" >/dev/null
+          curl -fs -b $C $B/me | grep -q '"role":"owner"'
+          # A change from the browser session without the CSRF header is refused.
+          test "$(curl -s -o /dev/null -w '%{http_code}' -b $C -X POST $B/org/api-tokens -H "$J" -d '{"name":"x"}')" = 403
+          tok=$(curl -fs -b $C -X POST $B/org/api-tokens -H "$J" -H 'x-vtf-csrf: 1' -d '{"name":"CI","role":"viewer"}' \
+            | python3 -c "import json,sys; print(json.load(sys.stdin)['token'])")
+          curl -fs $B/runs -H "Authorization: Bearer $tok" >/dev/null
+          test "$(curl -s -o /dev/null -w '%{http_code}' -X POST $B/task-sets -H "Authorization: Bearer $tok" -H "$J" \
+            -d '{"name":"x","families":["charts"],"per_family":1}')" = 403
       - name: Logs on failure
         if: failure()
         run: docker compose logs --no-color

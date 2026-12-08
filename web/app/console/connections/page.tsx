@@ -1,6 +1,7 @@
 "use client";
 
 import { type FormEvent, useState } from "react";
+import { useCan } from "@/components/ConsoleContext";
 import { Empty, Field, Input } from "@/components/form";
 import { Alert, Badge, Button, Card, PageHeader, Skeleton, Spinner } from "@/components/ui";
 import { type Connection, capi, useLoad, when } from "@/lib/console";
@@ -9,6 +10,8 @@ const BLANK = { name: "", endpoint: "", model: "", api_key: "", input_price: "",
 
 export default function ConnectionsPage() {
   const { data, error, reload } = useLoad<Connection[]>("/connections");
+  const isAdmin = useCan("admin");
+  const isMember = useCan("member");
   const [form, setForm] = useState(BLANK);
   const [formError, setFormError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
@@ -62,7 +65,7 @@ export default function ConnectionsPage() {
         only their last four characters are.
       </PageHeader>
 
-      <div className="grid gap-6 lg:grid-cols-[1fr_380px]">
+      <div className={isAdmin ? "grid gap-6 lg:grid-cols-[1fr_380px]" : ""}>
         <Card title="Connections">
           {error && <Alert>{error}</Alert>}
           {!data ? <Skeleton className="h-32" /> : data.length === 0 ? (
@@ -87,10 +90,12 @@ export default function ConnectionsPage() {
                     )}
                   </div>
                   <div className="flex shrink-0 gap-2">
-                    <Button variant="secondary" onClick={() => test(c.id)} disabled={testing !== null}>
-                      {testing === c.id && <Spinner />} Test
-                    </Button>
-                    <Button variant="ghost" onClick={() => archive(c)}>Remove</Button>
+                    {isMember && (
+                      <Button variant="secondary" onClick={() => test(c.id)} disabled={testing !== null}>
+                        {testing === c.id && <Spinner />} Test
+                      </Button>
+                    )}
+                    {isAdmin && <Button variant="ghost" onClick={() => archive(c)}>Remove</Button>}
                   </div>
                 </li>
               ))}
@@ -98,7 +103,7 @@ export default function ConnectionsPage() {
           )}
         </Card>
 
-        <Card title="Add a connection">
+        {isAdmin && <Card title="Add a connection">
           <form onSubmit={save} className="space-y-4">
             <Field label="Name"><Input value={form.name} onChange={set("name")} placeholder="Production model" required /></Field>
             <Field label="Endpoint" hint="The base URL; /v1 is added if missing.">
@@ -119,7 +124,7 @@ export default function ConnectionsPage() {
             {formError && <Alert>{formError}</Alert>}
             <Button type="submit" disabled={saving} className="w-full">{saving && <Spinner />} Save connection</Button>
           </form>
-        </Card>
+        </Card>}
       </div>
     </>
   );
